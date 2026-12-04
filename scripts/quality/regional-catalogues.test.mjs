@@ -117,6 +117,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
     aachen: [58, 50, 16],
     'rhein-kreis-neuss': [58, 48, 10],
     'rhein-sieg': [66, 36, 12],
+    'rhein-berg': [66, 36, 12],
     leverkusen: []
   };
   assert.deepEqual(Object.keys(catalogues).sort(), Object.keys(expectedSections).sort());
@@ -156,11 +157,72 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
     assert(!known.has(key), `Doppelte Signatur im Gesamtpool: ${id}`);
     known.add(key);
   }
-  assert([...used].every(id => known.has(signature(byId.get(id)))));
+  const learningIds = Object.entries(catalogues)
+    .filter(([slug]) => !editions[slug].exam)
+    .flatMap(([, entries]) => entries.map(entry => entry.id));
+  assert(learningIds.every(id => known.has(signature(byId.get(id)))));
+  const rbkOnly = catalogues['rhein-berg'].filter(entry => !learningIds.includes(entry.id));
+  assert.deepEqual(rbkOnly.map(entry => entry.sourceId), ['A47', 'A54', 'B16', 'B21', 'C8', 'C11']);
+  assert(rbkOnly.every(entry => !allQuestionIds.includes(entry.id)));
+
+  const rbkKeys = JSON.parse(readFileSync(resolve(projectRoot, 'scripts/quality/rbk-keys.json'), 'utf8'));
+  const actualKeys = Object.fromEntries(catalogues['rhein-berg'].map(({ id, sourceId }) =>
+    [sourceId, byId.get(id).correct]));
+  assert.deepEqual(actualKeys, rbkKeys);
   const lookup = (slug, sourceId) => byId.get(catalogues[slug].find(entry => entry.sourceId === sourceId).id);
   assert.deepEqual(lookup('koeln-2019', 'A1').correct, ['A', 'B', 'C']);
   assert.deepEqual(lookup('bonn-historisch', 'A2').correct, ['A:1', 'B:6', 'C:3', 'D:4', 'E:2', 'F:5']);
   assert.deepEqual(lookup('rhein-sieg', 'B16').options, ['A', 'B', 'D']);
   assert.deepEqual(lookup('rhein-sieg', 'B16').correct, ['A', 'B']);
+  assert.deepEqual(lookup('rhein-berg', 'B16').options, ['A', 'B', 'C']);
+  assert.deepEqual(lookup('rhein-berg', 'B16').correct, ['A', 'B']);
   assert.notDeepEqual(lookup('koeln-2019', 'A2').images, lookup('bonn-historisch', 'A2').images);
+});
+
+test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und Sitzungstrennung', () => {
+  const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
+  const before = fixtures.plain(env.trainer.profiles);
+  const catalogueSelect = { append() {}, querySelector: () => null };
+  const examOptions = [];
+  env.scope.document = {
+    getElementById: name => ({ modeSelect: catalogueSelect, testSelect: { append: option => examOptions.push(option) } })[name] ?? null,
+    createElement: () => ({})
+  };
+  vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
+  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && mode !== 'rbkexam'),
+    Object.keys(before).filter(mode => before[mode].examCount));
+  for (const [mode, profile] of Object.entries(before)) assert.deepEqual(fixtures.plain(env.trainer.profiles[mode]), profile);
+
+  const first = fixtures.session(env, '?mode=rbkexam');
+  const pool = env.scope.LHUNDG_DATA[first.config.pool];
+  assert.equal(first.answerKey.startsWith('lhundg-rbkexam-v1:'), true);
+  assert.equal(first.metaKey.startsWith('lhundg-rbkexam-meta-v2:'), true);
+  assert.equal(first.kind, 'sessionStorage');
+  assert.equal(first.questions.length, 38);
+  assert.equal(new Set(first.questions.map(question => question.id)).size, 38);
+  assert.equal(pool.length, 114);
+  assert.equal(new Set(Object.values(first.config.catalogueEntries).map(entry => entry.sourceId[0])).size, 3);
+  assert.deepEqual(examOptions.map(option => option.value), ['rbkexam']);
+
+  const ordered = Array.from(pool);
+  const multiple = ordered.find(question => question.type === 'multi' && question.correct.length > 1);
+  const selectedIds = [multiple, ...ordered.filter(question => question !== multiple)].slice(0, 38).map(question => question.id);
+  const query = `?mode=rbkexam&ids=${selectedIds.join(',')}`;
+  const exam = fixtures.session(env, query);
+  const results = new env.trainer.Results(exam, {});
+  for (const question of exam.questions.slice(1, 27)) exam.state.answers.set(question.id, new Set(question.correct));
+  exam.state.answers.set(multiple.id, new Set(multiple.correct.slice(0, 1)));
+  const incomplete = results.calculate(exam.questions);
+  assert.equal(incomplete.correct, 26);
+  assert.equal(results.title(incomplete, false), 'Noch ein bisschen üben.');
+  exam.state.answers.set(multiple.id, new Set(multiple.correct));
+  const complete = results.calculate(exam.questions);
+  assert.equal(complete.correct, 27);
+  assert.equal(results.title(complete, false), 'Übungstest bestanden.');
+  exam.persist();
+
+  const restored = fixtures.session(env, query);
+  assert.equal(restored.state.answers.size, 27);
+  assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
+  assert.equal(fixtures.session(env, '?mode=all').questions.length, 750);
 });

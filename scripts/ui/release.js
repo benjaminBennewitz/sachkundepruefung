@@ -10,6 +10,16 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.04.2',
+    date: '4. Dezember 2026',
+    title: 'Neue Prüfungssimulation für den Rheinisch-Bergischen Kreis.',
+    message: 'Die neue Übung greift die bestätigten Eckdaten des örtlichen Veterinäramtes auf.',
+    features: [
+      ['38 Fragen zum Üben.', 'Die Simulation zieht zufällige Fragen aus der abgeglichenen Fassung für den Rheinisch-Bergischen Kreis.'],
+      ['27 vollständig richtige Antworten.', 'Die bestätigte Bestehensgrenze liegt bei 27 von 38 Fragen. Mehrfachantworten geben keine Teilpunkte.'],
+      ['Örtliche Hinweise zur Prüfung.', 'Unter „Haltung & Recht“ stehen Terminvereinbarung, Ausweis, Gebühren, Barzahlung und die Möglichkeit zur einmaligen Wiederholung.']
+    ]
+  }, {
     version: '2026.12.04',
     date: '4. Dezember 2026',
     title: 'Sechs neue Lernkataloge für NRW.',

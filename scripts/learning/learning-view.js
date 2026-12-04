@@ -61,7 +61,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
   /** Erstellt die Fragenübersicht gesammelt; nur sichtbare Karten werden später gerendert. */
   createNavigation() {
     const fragment = document.createDocumentFragment();                                                     // Sammelt die Fragenbuttons vor dem gemeinsamen Einfügen ins DOM.
-    const numbered = ['all', 'mg', 'mgexam', 'exam34', 'exam11', 'essenexam'].includes(this.session.mode);  // Gemeinsame Pools und Tests zeigen laufende statt quellbezogener Nummern.
+    const numbered = this.session.isExam || ['all', 'mg'].includes(this.session.mode);  // Gemeinsame Pools und Tests zeigen laufende statt quellbezogener Nummern.
 
     // Erzeugt für jede Frage ihren Direktverweis mit Position und nachvollziehbarer Herkunft.
     this.session.questions.forEach((question, index) => {

@@ -164,7 +164,10 @@ function extendAllPool(base, regional) {
   const byId = new Map([...base.LHUNDG_QUESTIONS, ...regional.questions].map(question => [question.id, question]));
   const known = new Set(originalPool.map(signature));
   const allQuestionIds = originalPool.map(question => question.id);
-  for (const { id } of Object.values(regional.catalogues).flat()) {
+  const learningCatalogues = Object.entries(regional.catalogues)
+    .filter(([slug]) => !base.LHUNDG_REGIONAL_EDITIONS[slug].exam)
+    .flatMap(([, entries]) => entries);
+  for (const { id } of learningCatalogues) {
     const key = signature(byId.get(id));
     if (known.has(key)) continue;
     known.add(key);

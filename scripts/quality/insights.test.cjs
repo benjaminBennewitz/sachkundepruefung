@@ -140,7 +140,7 @@ test('Der Überblick zeigt den bisherigen Lernstand mit der aktualisierten Katal
 });
 
 test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Profilen', () => {
-  const env = environment(['data', 'essen', 'core', 'profiles', 'regional-packs']);
+  const env = environment(['data', 'essen', 'core', 'profiles', 'regional-packs', 'regional-catalogues']);
   const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
   const cards = [...html.matchAll(/data-catalogue-mode="([^"]+)" data-question-count="(\d+)"/g)];
   assert.equal(cards.length, Object.values(env.trainer.profiles).filter(profile => profile.key).length);
@@ -149,7 +149,11 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
     assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
   }
   const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>(\d+)<\/strong>/g)];
-  assert.equal(tests.length, 4);
-  for (const [, mode, count] of tests) assert.equal(Number(count), env.trainer.profiles[mode].examCount);
+  assert.equal(tests.length, 5);
+  const regionalExam = env.scope.LHUNDG_REGIONAL_EDITIONS['rhein-berg'].exam;
+  for (const [, mode, count] of tests) {
+    const profile = mode === regionalExam.mode ? regionalExam : env.trainer.profiles[mode];
+    assert.equal(Number(count), profile.examCount);
+  }
   assert(!html.includes('scripts/learning/data.js'));
 });

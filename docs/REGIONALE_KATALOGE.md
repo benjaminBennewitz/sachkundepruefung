@@ -101,3 +101,36 @@ Antwortoptionen, Lösungsschlüssel oder Bilder ergeben eine eigene Frage.
 Unterschiede in der Reihenfolge von Lösungen ändern die Frage nicht. Ein
 gemeinsam gespeicherter Inhalt zeigt beim Lernen trotzdem die Originalnummer
 und Quelle des gerade ausgewählten Katalogs.
+
+## Prüfungssimulation Rheinisch-Bergischer Kreis
+
+Quellen sind die schriftliche Auskunft vom 4. Dezember 2026 des Veterinäramtes,
+gezeichnet „Im Auftrag Schönfeld“, und die übermittelte 26-seitige Ausgabe
+MFB-05-02-00, Fassung 04. Die [amtliche Serviceseite des Kreises](https://www.rbk-direkt.de/dienstleistung/322/hund---sachkunde-zur-hundehaltung-nachweisen)
+bestätigt Umfang, Bestehensgrenze, Terminabsprache, Personalausweis, Regelgebühr
+und Barzahlung. Die einmalige Wiederholung und mögliche Ermäßigung auf 40,00 €
+bei Tierheimübernahme sind nach Angaben der schriftlichen Auskunft erfasst.
+
+Abgeglichen wurden Verhalten (A1–A66), Gesundheit (B1–B36), Rechtliches (C1–C12)
+und alle 114 Lösungen. Die Lösungsbuchstaben und Zuordnungspaare stimmen mit
+Rhein-Sieg überein. A2, A3, A4 und A6 zeigen dieselben Aufgabenbilder und
+Bildnummern. Layout-, Satz- und Grammatikunterschiede ohne fachliche Auswirkung
+verwenden dieselben Fragenreferenzen. Das betrifft insbesondere A42, A48 und B19
+(Grammatik), A9 und B27 (Groß- und Kleinschreibung) sowie A2, A20, A34, A38, B7,
+B36, C9 und C10 (Leerzeichen, Bindestriche oder Punktierung). Insgesamt werden
+108 Referenzen wiederverwendet.
+
+| Originalnummer | Unterschied zum vorhandenen Trainerbestand |
+| --- | --- |
+| A47 | Antwort C vollständig übernommen. Der Rhein-Sieg-Datensatz enthält einen gekürzten Mittelsatz. |
+| A54 | Rheinisch-Bergischer Wortlaut der Antwort C mit „seinen/ihren“ übernommen. |
+| B16 | „Er soll nüchtern sein“ ist C in Rhein-Berg und D in Rhein-Sieg. Beide Schlüssel lauten A/B. |
+| B21 | Der Satz zur tierärztlichen Verschreibung in Antwort B steht in beiden PDFs und fehlte im Rhein-Sieg-Datensatz. |
+| C8 | Antwort D wurde einschließlich Sachkundenachweis und Nachweis der Unterbringung übernommen. Der bisherige Rhein-Sieg-Datensatz enthält den Text gekürzt. |
+| C11 | Antwort C nennt vollständig, wer die Verhaltensprüfung durchführen kann. Der bisherige Rhein-Sieg-Datensatz enthält den Text gekürzt. |
+
+Die sechs Varianten werden für die Prüfungssimulation referenziert. Der
+Lernbereich „Alle Quellen“ umfasst weiterhin seinen 750er-Pool. Die Simulation
+verwendet die bestehende Zufallsauswahl ohne festes Themenkontingent und wertet
+27 vollständig richtige von 38 Fragen als bestanden. Die Dauer und eine feste
+Themenverteilung sind in der schriftlichen Auskunft nicht angegeben.

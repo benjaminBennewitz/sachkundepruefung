@@ -60,7 +60,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     // Der 34er-Test verwendet ausschließlich Rhein-Erft 203.
     if (mode === 'exam34') return 'legacy203';
 
-    return 'mg';
+    return this.session.config.learningMode ?? 'mg';
   }
 
   /** Stellt Testauswahl, Abschlussaktionen und die einmalige Startmeldung ein. */

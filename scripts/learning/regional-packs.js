@@ -10063,6 +10063,173 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": false,
       "images": []
+    },
+    {
+      "id": 1500506066,
+      "uid": "regional-q-f3348b15b49b565c1a7e6ea1",
+      "source": "Rheinisch-Bergischer Kreis",
+      "sourceKey": "regional-rhein-berg",
+      "sourceId": "A47",
+      "sourcePage": 11,
+      "type": "multi",
+      "prompt": "Aggressive Verhaltensweisen …",
+      "category": "Verhalten und Erziehung",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answers": {
+        "A": "gehören zum normalen Verhaltensrepertoire des Hundes",
+        "B": "sind nicht normal",
+        "C": "übersteigertes und unangemessenes Aggressionsverhalten sollte mit einem/einer fachkundigen Hundetrainer(in) und einem Tierarzt/einer Tierärztin besprochen und behandelt werden"
+      },
+      "correct": [
+        "A",
+        "C"
+      ],
+      "requiresVisual": false,
+      "images": []
+    },
+    {
+      "id": 3882330914,
+      "uid": "regional-q-ed1ad7bae99e71a45032538f",
+      "source": "Rheinisch-Bergischer Kreis",
+      "sourceKey": "regional-rhein-berg",
+      "sourceId": "A54",
+      "sourcePage": 12,
+      "type": "multi",
+      "prompt": "An wen sollten Sie sich wenden, wenn es zu Problemen im Zusammenleben kommt?",
+      "category": "Verhalten und Erziehung",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answers": {
+        "A": "Der Züchter/die Züchterin oder ein anderer Halter/Halterin derselben Rasse",
+        "B": "Ein Tierarzt/eine Tierärztin, der/die sich auf Verhalten spezialisiert hat",
+        "C": "Ein anderer Hundebesitzer/eine andere Hundebesitzerin, der/die seinen/ihren Hund gut unter Kontrolle hat",
+        "D": "Ein moderner und erfahrener Hundetrainer/eine Hundetrainerin, der/die im Bereich Problemverhalten speziell geschult ist"
+      },
+      "correct": [
+        "B",
+        "D"
+      ],
+      "requiresVisual": false,
+      "images": []
+    },
+    {
+      "id": 1723260469,
+      "uid": "regional-q-635dff087075491fa6c65b7f",
+      "source": "Rheinisch-Bergischer Kreis",
+      "sourceKey": "regional-rhein-berg",
+      "sourceId": "B16",
+      "sourcePage": 17,
+      "type": "multi",
+      "prompt": "In welchem Zustand sollte sich der Hund zum Zeitpunkt der Impfung befinden?",
+      "category": "Gesundheit und Haltung",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answers": {
+        "A": "er soll gesund sein",
+        "B": "er soll frei von Würmern sein",
+        "C": "er soll nüchtern sein"
+      },
+      "correct": [
+        "A",
+        "B"
+      ],
+      "requiresVisual": false,
+      "images": []
+    },
+    {
+      "id": 1777921910,
+      "uid": "regional-q-0a5d57f26fe0849e5bc60e1b",
+      "source": "Rheinisch-Bergischer Kreis",
+      "sourceKey": "regional-rhein-berg",
+      "sourceId": "B21",
+      "sourcePage": 18,
+      "type": "multi",
+      "prompt": "Wie können Flöhe am Hund effektiv bekämpft werden?",
+      "category": "Gesundheit und Haltung",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answers": {
+        "A": "in dem man den Hund häufig schwimmen lässt",
+        "B": "durch sog. Antiparasitika, z. B. „spot on“ Präparate oder Tabletten, die ausschließlich Ihr Tierarzt/Ihre Tierärztin verschreiben kann",
+        "C": "durch rohe Zwiebeln"
+      },
+      "correct": [
+        "B"
+      ],
+      "requiresVisual": false,
+      "images": []
+    },
+    {
+      "id": 846518350,
+      "uid": "regional-q-3f4881418b9e55482c475291",
+      "source": "Rheinisch-Bergischer Kreis",
+      "sourceKey": "regional-rhein-berg",
+      "sourceId": "C8",
+      "sourcePage": 23,
+      "type": "multi",
+      "prompt": "Für nach § 3 LHundG NRW gefährliche Hunde gilt …",
+      "category": "Recht",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answers": {
+        "A": "Ein Einfuhr- und Verbringungsverbot.",
+        "B": "Ein Zuchtverbot.",
+        "C": "Eine generelle Maulkorb- und Leinenpflicht (Befreiungsmöglichkeit nach amtlicher Verhaltensprüfung).",
+        "D": "Eine Erlaubnispflicht für die Haltung (Volljährigkeit des Halters/der Halterin, Sachkundenachweis des amtl. Tierarztes/ der amtl. Tierärztin, Nachweis zur ausbruchssicheren Unterbringung."
+      },
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "requiresVisual": false,
+      "images": []
+    },
+    {
+      "id": 2605594091,
+      "uid": "regional-q-2d4c867f8964f3c20fa19c16",
+      "source": "Rheinisch-Bergischer Kreis",
+      "sourceKey": "regional-rhein-berg",
+      "sourceId": "C11",
+      "sourcePage": 24,
+      "type": "multi",
+      "prompt": "Bei Hunden bestimmter Rassen nach § 10 LHundG NRW gilt folgendes:",
+      "category": "Recht",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answers": {
+        "A": "Für die Rassen Alano, American Bulldog, Bullmastiff, Mastiff, Mastino Espanol, Mastino Napoletano, Fila Brasileiro, Dogo Argentino, Rottweiler, Taso Inu und deren Kreuzungen wird ein erhöhtes Gefahrenpotential vermutet und die Haltung wird stärker reglementiert",
+        "B": "Es besteht ein Zuchtverbot.",
+        "C": "Die Verhaltensprüfung zur Befreiung der Leinen- und Maulkorbpflicht kann durch einen amtlichen Tierarzt/ einer amtlichen Tierärztin oder von einer anerkannten sachverständigen Stelle durchgeführt werden."
+      },
+      "correct": [
+        "A",
+        "C"
+      ],
+      "requiresVisual": false,
+      "images": []
     }
   ],
   "catalogues": {
@@ -13616,6 +13783,578 @@ window.LHUNDG_REGIONAL_PACKS = {
         "id": 3417331066,
         "sourceId": "C10",
         "sourcePage": 19
+      }
+    ],
+    "rhein-berg": [
+      {
+        "id": 879029187,
+        "sourceId": "A1",
+        "sourcePage": 1
+      },
+      {
+        "id": 115440899,
+        "sourceId": "A2",
+        "sourcePage": 1
+      },
+      {
+        "id": 2003,
+        "sourceId": "A3",
+        "sourcePage": 2
+      },
+      {
+        "id": 1964381782,
+        "sourceId": "A4",
+        "sourcePage": 2
+      },
+      {
+        "id": 2767003894,
+        "sourceId": "A5",
+        "sourcePage": 2
+      },
+      {
+        "id": 2543630663,
+        "sourceId": "A6",
+        "sourcePage": 3
+      },
+      {
+        "id": 4000418423,
+        "sourceId": "A7",
+        "sourcePage": 3
+      },
+      {
+        "id": 663577742,
+        "sourceId": "A8",
+        "sourcePage": 3
+      },
+      {
+        "id": 82077395,
+        "sourceId": "A9",
+        "sourcePage": 3
+      },
+      {
+        "id": 1084174505,
+        "sourceId": "A10",
+        "sourcePage": 4
+      },
+      {
+        "id": 1041,
+        "sourceId": "A11",
+        "sourcePage": 4
+      },
+      {
+        "id": 4233125141,
+        "sourceId": "A12",
+        "sourcePage": 4
+      },
+      {
+        "id": 2425851476,
+        "sourceId": "A13",
+        "sourcePage": 4
+      },
+      {
+        "id": 3172833736,
+        "sourceId": "A14",
+        "sourcePage": 4
+      },
+      {
+        "id": 651184622,
+        "sourceId": "A15",
+        "sourcePage": 5
+      },
+      {
+        "id": 2686453316,
+        "sourceId": "A16",
+        "sourcePage": 5
+      },
+      {
+        "id": 3744672171,
+        "sourceId": "A17",
+        "sourcePage": 5
+      },
+      {
+        "id": 1256699738,
+        "sourceId": "A18",
+        "sourcePage": 5
+      },
+      {
+        "id": 3615742325,
+        "sourceId": "A19",
+        "sourcePage": 5
+      },
+      {
+        "id": 4292880549,
+        "sourceId": "A20",
+        "sourcePage": 6
+      },
+      {
+        "id": 1023,
+        "sourceId": "A21",
+        "sourcePage": 6
+      },
+      {
+        "id": 1002181323,
+        "sourceId": "A22",
+        "sourcePage": 6
+      },
+      {
+        "id": 3437337842,
+        "sourceId": "A23",
+        "sourcePage": 6
+      },
+      {
+        "id": 25237897,
+        "sourceId": "A24",
+        "sourcePage": 6
+      },
+      {
+        "id": 2600138405,
+        "sourceId": "A25",
+        "sourcePage": 6
+      },
+      {
+        "id": 3669957600,
+        "sourceId": "A26",
+        "sourcePage": 7
+      },
+      {
+        "id": 624941608,
+        "sourceId": "A27",
+        "sourcePage": 7
+      },
+      {
+        "id": 3814947357,
+        "sourceId": "A28",
+        "sourcePage": 7
+      },
+      {
+        "id": 473515111,
+        "sourceId": "A29",
+        "sourcePage": 7
+      },
+      {
+        "id": 2054237691,
+        "sourceId": "A30",
+        "sourcePage": 7
+      },
+      {
+        "id": 3716341471,
+        "sourceId": "A31",
+        "sourcePage": 7
+      },
+      {
+        "id": 1029,
+        "sourceId": "A32",
+        "sourcePage": 8
+      },
+      {
+        "id": 2787326016,
+        "sourceId": "A33",
+        "sourcePage": 8
+      },
+      {
+        "id": 1100315474,
+        "sourceId": "A34",
+        "sourcePage": 8
+      },
+      {
+        "id": 3720091843,
+        "sourceId": "A35",
+        "sourcePage": 8
+      },
+      {
+        "id": 299445012,
+        "sourceId": "A36",
+        "sourcePage": 8
+      },
+      {
+        "id": 2598976981,
+        "sourceId": "A37",
+        "sourcePage": 9
+      },
+      {
+        "id": 1008,
+        "sourceId": "A38",
+        "sourcePage": 9
+      },
+      {
+        "id": 1055,
+        "sourceId": "A39",
+        "sourcePage": 9
+      },
+      {
+        "id": 2769242098,
+        "sourceId": "A40",
+        "sourcePage": 9
+      },
+      {
+        "id": 1169320512,
+        "sourceId": "A41",
+        "sourcePage": 9
+      },
+      {
+        "id": 2154172520,
+        "sourceId": "A42",
+        "sourcePage": 10
+      },
+      {
+        "id": 4190493083,
+        "sourceId": "A43",
+        "sourcePage": 10
+      },
+      {
+        "id": 2047,
+        "sourceId": "A44",
+        "sourcePage": 10
+      },
+      {
+        "id": 3237365045,
+        "sourceId": "A45",
+        "sourcePage": 10
+      },
+      {
+        "id": 1066,
+        "sourceId": "A46",
+        "sourcePage": 10
+      },
+      {
+        "id": 1500506066,
+        "sourceId": "A47",
+        "sourcePage": 11
+      },
+      {
+        "id": 2053,
+        "sourceId": "A48",
+        "sourcePage": 11
+      },
+      {
+        "id": 1004,
+        "sourceId": "A49",
+        "sourcePage": 11
+      },
+      {
+        "id": 2055,
+        "sourceId": "A50",
+        "sourcePage": 11
+      },
+      {
+        "id": 2056,
+        "sourceId": "A51",
+        "sourcePage": 11
+      },
+      {
+        "id": 2057,
+        "sourceId": "A52",
+        "sourcePage": 11
+      },
+      {
+        "id": 4141527409,
+        "sourceId": "A53",
+        "sourcePage": 12
+      },
+      {
+        "id": 3882330914,
+        "sourceId": "A54",
+        "sourcePage": 12
+      },
+      {
+        "id": 860592977,
+        "sourceId": "A55",
+        "sourcePage": 12
+      },
+      {
+        "id": 2045095529,
+        "sourceId": "A56",
+        "sourcePage": 12
+      },
+      {
+        "id": 3901772290,
+        "sourceId": "A57",
+        "sourcePage": 12
+      },
+      {
+        "id": 771501579,
+        "sourceId": "A58",
+        "sourcePage": 13
+      },
+      {
+        "id": 490703261,
+        "sourceId": "A59",
+        "sourcePage": 13
+      },
+      {
+        "id": 3443066984,
+        "sourceId": "A60",
+        "sourcePage": 13
+      },
+      {
+        "id": 959423089,
+        "sourceId": "A61",
+        "sourcePage": 13
+      },
+      {
+        "id": 2357683408,
+        "sourceId": "A62",
+        "sourcePage": 14
+      },
+      {
+        "id": 4113842073,
+        "sourceId": "A63",
+        "sourcePage": 14
+      },
+      {
+        "id": 1502176417,
+        "sourceId": "A64",
+        "sourcePage": 14
+      },
+      {
+        "id": 750599224,
+        "sourceId": "A65",
+        "sourcePage": 14
+      },
+      {
+        "id": 710774819,
+        "sourceId": "A66",
+        "sourcePage": 14
+      },
+      {
+        "id": 1543286376,
+        "sourceId": "B1",
+        "sourcePage": 15
+      },
+      {
+        "id": 2601312957,
+        "sourceId": "B2",
+        "sourcePage": 15
+      },
+      {
+        "id": 472534200,
+        "sourceId": "B3",
+        "sourcePage": 15
+      },
+      {
+        "id": 969212819,
+        "sourceId": "B4",
+        "sourcePage": 15
+      },
+      {
+        "id": 580457332,
+        "sourceId": "B5",
+        "sourcePage": 15
+      },
+      {
+        "id": 2516351032,
+        "sourceId": "B6",
+        "sourcePage": 16
+      },
+      {
+        "id": 3345462365,
+        "sourceId": "B7",
+        "sourcePage": 16
+      },
+      {
+        "id": 1351333889,
+        "sourceId": "B8",
+        "sourcePage": 16
+      },
+      {
+        "id": 680744906,
+        "sourceId": "B9",
+        "sourcePage": 16
+      },
+      {
+        "id": 2304361075,
+        "sourceId": "B10",
+        "sourcePage": 16
+      },
+      {
+        "id": 2073,
+        "sourceId": "B11",
+        "sourcePage": 16
+      },
+      {
+        "id": 509414405,
+        "sourceId": "B12",
+        "sourcePage": 17
+      },
+      {
+        "id": 2072053135,
+        "sourceId": "B13",
+        "sourcePage": 17
+      },
+      {
+        "id": 1821801111,
+        "sourceId": "B14",
+        "sourcePage": 17
+      },
+      {
+        "id": 1575471310,
+        "sourceId": "B15",
+        "sourcePage": 17
+      },
+      {
+        "id": 1723260469,
+        "sourceId": "B16",
+        "sourcePage": 17
+      },
+      {
+        "id": 642268490,
+        "sourceId": "B17",
+        "sourcePage": 17
+      },
+      {
+        "id": 2083,
+        "sourceId": "B18",
+        "sourcePage": 18
+      },
+      {
+        "id": 2084,
+        "sourceId": "B19",
+        "sourcePage": 18
+      },
+      {
+        "id": 1048,
+        "sourceId": "B20",
+        "sourcePage": 18
+      },
+      {
+        "id": 1777921910,
+        "sourceId": "B21",
+        "sourcePage": 18
+      },
+      {
+        "id": 1032,
+        "sourceId": "B22",
+        "sourcePage": 18
+      },
+      {
+        "id": 3826191366,
+        "sourceId": "B23",
+        "sourcePage": 18
+      },
+      {
+        "id": 2700564322,
+        "sourceId": "B24",
+        "sourcePage": 19
+      },
+      {
+        "id": 3359947213,
+        "sourceId": "B25",
+        "sourcePage": 19
+      },
+      {
+        "id": 2622145254,
+        "sourceId": "B26",
+        "sourcePage": 19
+      },
+      {
+        "id": 1735835453,
+        "sourceId": "B27",
+        "sourcePage": 19
+      },
+      {
+        "id": 4033906805,
+        "sourceId": "B28",
+        "sourcePage": 19
+      },
+      {
+        "id": 346045446,
+        "sourceId": "B29",
+        "sourcePage": 19
+      },
+      {
+        "id": 167687431,
+        "sourceId": "B30",
+        "sourcePage": 20
+      },
+      {
+        "id": 1027769061,
+        "sourceId": "B31",
+        "sourcePage": 20
+      },
+      {
+        "id": 3024272956,
+        "sourceId": "B32",
+        "sourcePage": 20
+      },
+      {
+        "id": 883532332,
+        "sourceId": "B33",
+        "sourcePage": 20
+      },
+      {
+        "id": 2202451409,
+        "sourceId": "B34",
+        "sourcePage": 20
+      },
+      {
+        "id": 982535605,
+        "sourceId": "B35",
+        "sourcePage": 21
+      },
+      {
+        "id": 1165726644,
+        "sourceId": "B36",
+        "sourcePage": 21
+      },
+      {
+        "id": 1770259903,
+        "sourceId": "C1",
+        "sourcePage": 22
+      },
+      {
+        "id": 1942766358,
+        "sourceId": "C2",
+        "sourcePage": 22
+      },
+      {
+        "id": 1632779339,
+        "sourceId": "C3",
+        "sourcePage": 22
+      },
+      {
+        "id": 1050478809,
+        "sourceId": "C4",
+        "sourcePage": 22
+      },
+      {
+        "id": 2257700140,
+        "sourceId": "C5",
+        "sourcePage": 22
+      },
+      {
+        "id": 3050092813,
+        "sourceId": "C6",
+        "sourcePage": 23
+      },
+      {
+        "id": 2009500877,
+        "sourceId": "C7",
+        "sourcePage": 23
+      },
+      {
+        "id": 846518350,
+        "sourceId": "C8",
+        "sourcePage": 23
+      },
+      {
+        "id": 600238711,
+        "sourceId": "C9",
+        "sourcePage": 23
+      },
+      {
+        "id": 1285984317,
+        "sourceId": "C10",
+        "sourcePage": 23
+      },
+      {
+        "id": 2605594091,
+        "sourceId": "C11",
+        "sourcePage": 24
+      },
+      {
+        "id": 2007725449,
+        "sourceId": "C12",
+        "sourcePage": 24
       }
     ]
   },
