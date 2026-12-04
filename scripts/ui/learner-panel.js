@@ -43,7 +43,10 @@
       if (learning && (changed || prepared) && !initial) {
         const target = new URL(location.href);
         /* Eine fremde Person erhält keine laufende Prüfungsfolge oder Importaktion als Einstieg. */
-        if (changed) target.searchParams.delete('ids');
+        if (changed) {
+          target.searchParams.delete('ids');
+          target.searchParams.delete('attempt');
+        }
         target.searchParams.delete('action');
         target.hash = 'trainer';
         const mode = target.searchParams.get('mode');

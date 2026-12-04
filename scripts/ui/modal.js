@@ -30,6 +30,7 @@
    * @property {HTMLElement} [returnFocus] Fokusziel nach dem Schließen.
    * @property {HTMLElement} [stickyHeader] Bestehender Zusatzinhalt im beim Scrollen fixierten Dialogkopf.
    * @property {boolean} [closeButton] Zeigt einen beschrifteten Schließen-Button neben dem Titel.
+   * @property {AbortSignal} [signal] Überspringt oder schließt diesen Dialog bei externem Abbruch.
    */
 
   ui.Modal = class Modal {
@@ -68,12 +69,19 @@
      * @returns {Promise<string>} Ergebnis nach Schließen und Fokus-Rückgabe.
      */
     present(options) {
+      const { signal } = options;
+      if (signal?.aborted) return Promise.resolve('cancel');
       return new Promise(resolve => {
         const origin = options.returnFocus || document.activeElement;  // Fokusziel vor dem Öffnen dieser Entscheidung.
 
         this.dialog.replaceChildren(this.buildCard(options));
         this.dialog.returnValue = '';
-        this.dialog.addEventListener('close', () => this.finish(origin, resolve), { once: true });
+        const abort = () => this.dialog.close('cancel');
+        signal?.addEventListener('abort', abort, { once: true });
+        this.dialog.addEventListener('close', () => {
+          signal?.removeEventListener('abort', abort);
+          this.finish(origin, resolve);
+        }, { once: true });
         document.documentElement.classList.add('modal-open');
         this.dialog.showModal();
         /* Längere Lesetexte beginnen oben, statt durch eine Aktion am Ende nach unten zu springen. */

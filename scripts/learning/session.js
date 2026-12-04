@@ -19,11 +19,16 @@ window.LHUNDG_TRAINER.Session = class Session {
     this.config = this.profiles[this.mode];                                                     // Konfiguration des für diese Sitzung ausgewählten Profils.
     this.isExam = Number.isInteger(this.config.examCount);                                      // Ein festgelegter Testumfang kennzeichnet einen Prüfungsmodus.
 
+    const minutes = this.config.durationMinutes;
+    const timeLimit = Number.isFinite(minutes) ? Math.ceil(minutes * 60_000) : 0;
+    this.timeLimit = this.isExam && Number.isSafeInteger(timeLimit) && timeLimit > 0 ? timeLimit : 0;
     this.questions = this.selectQuestions();                      // Konkreter Katalog oder konkrete Testfolge dieser Sitzung.
     this.kind = this.isExam ? 'sessionStorage' : 'localStorage';  // Tests bleiben in sessionStorage; Kataloge verwenden localStorage.
     this.answerKey = this.getAnswerKey();                         // Bestehender Schlüssel für Antworten dieses Katalogs oder Tests.
     this.metaKey = this.getMetaKey();                             // Passender Schlüssel für Position, Merker und Bewertungssignaturen.
 
+    const savedDeadline = this.timeLimit ? this.readMeta().deadline : null;
+    this.deadline = Number.isSafeInteger(savedDeadline) && savedDeadline > 0 ? savedDeadline : null;
     this.state = this.restoreState();  // Zentraler wiederhergestellter Zustand für Antworten, Merker und Anzeige.
     this.restoreChecked();             // Übernimmt nur Bewertungen, die noch zur aktuellen Antwortsignatur passen.
   }
@@ -60,7 +65,7 @@ window.LHUNDG_TRAINER.Session = class Session {
     if (!this.isExam) return pool;
 
     const questions = this.restoreExamQuestions(pool);  // Wiederhergestellte oder neu gezogene Prüfungsfolge.
-    this.updateExamUrl(questions);                      // Hält die konkrete Testfolge für Reload und Wiederherstellung in der URL fest.
+    this.updateExamUrl(questions);                      // Hält Testfolge und Versuch für Reload und Wiederherstellung in der URL fest.
 
     return questions;
   }
@@ -75,6 +80,8 @@ window.LHUNDG_TRAINER.Session = class Session {
 
     // Nur eine vollständige, eindeutige und zum Pool gehörende ID-Folge wird unverändert wiederhergestellt.
     if (correctCount && uniqueIds && knownIds) {
+      const attempt = this.params.get('attempt') || '';
+      if (this.timeLimit && /^[a-z0-9-]{8,80}$/u.test(attempt)) this.attempt = attempt;
       return ids.map(id => byId.get(id));
     }
 
@@ -87,24 +94,43 @@ window.LHUNDG_TRAINER.Session = class Session {
     const ids = questions.map(question => question.id).join(',');  // Konkrete Fragenfolge für einen stabil wiederherstellbaren Prüfungstest.
 
     url.searchParams.set('ids', ids);
+    if (this.timeLimit) {
+      this.attempt ??= window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+      url.searchParams.set('attempt', this.attempt);
+    }
     history.replaceState(null, '', url);  // Aktualisiert die Adresse ohne Seitenreload und ohne zusätzlichen Verlaufseintrag.
+  }
+
+  /** @returns {string} Kennung der Fragenfolge, bei Zeitlimit zusätzlich je Prüfungsversuch. */
+  examStorageId() {
+    const ids = this.questions.map(question => question.id).join('-');
+    return this.attempt ? `${ids}:${this.attempt}` : ids;
+  }
+
+  /** Startet nur einen neuen, tatsächlich geöffneten Prüfungsversuch. */
+  startExamClock() {
+    if (!this.timeLimit || this.deadline !== null || this.state.finished) return;
+    this.deadline = Date.now() + this.timeLimit;
+    this.persist();
+  }
+
+  /** @returns {boolean} Ob die Frist laut absolutem Endzeitpunkt abgelaufen ist. */
+  examTimeExpired() {
+    return this.deadline !== null && Date.now() >= this.deadline;
   }
 
   /** @returns {string} Unveränderter Antwortschlüssel für Katalog oder konkrete Testfolge. */
   getAnswerKey() {
-    const ids = this.questions.map(question => question.id).join('-');  // Reihenfolgeabhängiger Schlüsselteil zur Trennung konkreter Tests.
-
     // Prüfungsfolgen erhalten eigene Schlüssel; Kataloge behalten ihre bestehenden Antwortschlüssel.
-    return this.isExam ? `lhundg-${this.mode}-v1:${ids}` : this.config.key;
+    return this.isExam ? `lhundg-${this.mode}-v1:${this.examStorageId()}` : this.config.key;
   }
 
   /** @returns {string} Kompatibler Metadatenschlüssel einschließlich MG-Sondername. */
   getMetaKey() {
-    const ids = this.questions.map(question => question.id).join('-');  // Identifiziert dieselbe konkrete Fragenfolge wie die zugehörigen Antworten.
     const mode = this.mode === 'mgexam' ? 'exam' : this.mode;           // Behält den historischen MG-Namen exam für bereits gespeicherte Sitzungen bei.
 
     // Prüfungsmetadaten bleiben folgenbezogen, Katalogmetadaten bleiben modusbezogen.
-    return this.isExam ? `lhundg-${mode}-meta-v2:${ids}` : `lhundg-meta-${this.mode}-v2`;
+    return this.isExam ? `lhundg-${mode}-meta-v2:${this.examStorageId()}` : `lhundg-meta-${this.mode}-v2`;
   }
 
   /** @returns {object} Validierte Metadaten oder ein leerer Ausgangszustand. */
@@ -136,6 +162,7 @@ window.LHUNDG_TRAINER.Session = class Session {
       bookmarks,
       checked: new Map(),
       finished: this.isExam && meta.finished === true,
+      timedOut: Boolean(this.timeLimit && meta.finished === true && meta.timedOut === true),
       ...this.restoreDisplayState(meta),
       items: this.questions,
       search: '',
@@ -272,7 +299,8 @@ window.LHUNDG_TRAINER.Session = class Session {
       checked: Object.fromEntries(this.state.checked),
       position: this.state.items[this.state.index]?.uid,
       view: this.state.view,
-      finished: this.state.finished
+      finished: this.state.finished,
+      ...(this.deadline === null ? {} : { deadline: this.deadline, timedOut: this.state.timedOut })
     });
   }
 

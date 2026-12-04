@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="styles/magazine.css?v=79">
   <link rel="stylesheet" href="styles/learning-overview.css?v=88">
   <link rel="stylesheet" href="styles/learning-identity.css?v=73">
-  <link rel="stylesheet" href="styles/workspace.css?v=81">
+  <link rel="stylesheet" href="styles/workspace.css?v=89">
 
   <link rel="stylesheet" href="styles/foundations.css?v=62">
 
@@ -140,6 +140,15 @@
         </aside>
       <div class="workspace">
           <div class="workspace-toolbar">
+            <!-- BLOCK START: Prüfungszeit -->
+            <div id="examClock" class="exam-clock" role="timer" aria-live="off" hidden>
+              Restzeit <span id="examClockValue"></span>
+            </div>
+            <p id="examClockNotice" class="visually-hidden" role="status"></p>
+            <button id="examClockResult" class="text-button" type="button" hidden>
+              Zeit abgelaufen · Zur Auswertung
+            </button>
+            <!-- BLOCK END: Prüfungszeit -->
             <!-- BLOCK START: Mobile Filtersteuerung -->
             <button class="workspace-panel-toggle" type="button" data-mobile-toggle aria-controls="learningFilters"
               aria-expanded="false" hidden><span>Suche &amp; Filter</span><span id="filterToggleSummary">Alle Fragen</span></button>
@@ -260,7 +269,7 @@
   <script src="scripts/ui/include.js?v=1" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
   <script src="scripts/ui/shared.js?v=67" defer></script>
-  <script src="scripts/ui/modal.js?v=67" defer></script>
+  <script src="scripts/ui/modal.js?v=89" defer></script>
   <script src="scripts/ui/story.js?v=63" defer></script>
   <script src="scripts/ui/toast-item.js?v=67" defer></script>
   <script src="scripts/ui/toasts.js?v=38" defer></script>
@@ -270,8 +279,8 @@
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
   <script src="scripts/ui/release.js?v=88" defer></script>
   <script src="scripts/ui/page-tools.js?v=70" defer></script>
-  <script src="scripts/ui/learner-panel.js?v=88" defer></script>
-  <script src="scripts/ui/common.js?v=64" defer></script>
+  <script src="scripts/ui/learner-panel.js?v=89" defer></script>
+  <script src="scripts/ui/common.js?v=89" defer></script>
   <script src="scripts/learning/data.js?v=72" defer></script>
   <script src="scripts/learning/essen.js?v=33" defer></script>
   <script src="scripts/learning/sources.js?v=33" defer></script>
@@ -280,18 +289,18 @@
   <script src="scripts/learning/regional-packs.js?v=3" defer></script>
   <script src="scripts/learning/regional-catalogues.js?v=4" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
-  <script src="scripts/learning/session.js?v=87" defer></script>
+  <script src="scripts/learning/session.js?v=89" defer></script>
   <script src="scripts/learning/explanations.js?v=82" defer></script>
   <script src="scripts/learning/question-feedback.js?v=81" defer></script>
-  <script src="scripts/learning/question-view.js?v=85" defer></script>
+  <script src="scripts/learning/question-view.js?v=89" defer></script>
   <script src="scripts/learning/filter-view.js?v=84" defer></script>
   <script src="scripts/learning/insights.js?v=63" defer></script>
   <script src="scripts/learning/review.js?v=76" defer></script>
   <script src="scripts/learning/learning-view.js?v=88" defer></script>
-  <script src="scripts/learning/results.js?v=75" defer></script>
+  <script src="scripts/learning/results.js?v=89" defer></script>
   <script src="scripts/learning/progress.js?v=75" defer></script>
   <script src="scripts/learning/keyboard.js?v=40" defer></script>
-  <script src="scripts/learning/controller.js?v=88" defer></script>
+  <script src="scripts/learning/controller.js?v=89" defer></script>
   <script src="scripts/learning/foundations.js?v=43" defer></script>
   <script src="scripts/learning/app.js?v=64" defer></script>
   <script src="scripts/learning/workspace-tools.js?v=67" defer></script>

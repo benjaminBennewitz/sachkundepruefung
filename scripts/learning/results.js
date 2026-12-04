@@ -32,17 +32,56 @@ window.LHUNDG_TRAINER.Results = class Results {
   /** @param {boolean} [intermediate=false] Nur vollständig beantwortete Fragen werten. @returns {Promise<void>} Abschluss. */
   async evaluate(intermediate = false) {
     const chosen = this.questionsToEvaluate(intermediate);                // Für die angeforderte Zwischen- oder Gesamtauswertung relevante Fragen.
-    const accepted = await this.confirmCompletion(chosen, intermediate);  // Freigabe zum Abschluss; bei offenen Prüfungsfragen ist eine Bestätigung erforderlich.
+    const runningTimedExam = this.session.timeLimit && !this.state.finished;
+    if (runningTimedExam && this.session.examTimeExpired()) return this.finishOnTimeout();
+    if (runningTimedExam && this.finishConfirmation) return;
 
-    // Eine abgelehnte Abschlussbestätigung verändert weder Prüfungszustand noch Bewertungen.
-    if (!accepted) return;
+    const confirmation = runningTimedExam ? new AbortController() : null;
+    this.finishConfirmation = confirmation;
+    let accepted;
+    try {
+      accepted = await this.confirmCompletion(chosen, intermediate, confirmation?.signal);
+    } finally {
+      if (this.finishConfirmation === confirmation) this.finishConfirmation = null;
+    }
+    if (!accepted || (runningTimedExam && this.state.finished)) return;
+    if (runningTimedExam && this.session.examTimeExpired()) return this.finishOnTimeout();
 
+    this.completeEvaluation(chosen, intermediate);
+  }
+
+  /** Schließt den offenen Versuch bei Fristende unabhängig von einer laufenden Bestätigungsfrage. */
+  finishOnTimeout() {
+    if (this.state.finished) return;
+    this.finishConfirmation?.abort();
+    this.state.timedOut = true;
+    this.completeEvaluation(this.session.questions, false, true);
+  }
+
+  /** Zeigt einen bereits wegen Zeitablaufs abgeschlossenen Versuch ohne erneuten Abschluss. */
+  restoreTimedResult() {
+    this.render(this.calculate(this.session.questions), false);
+    this.dom.get('result').hidden = false;
+  }
+
+  /**
+   * Verwendet für manuellen und zeitbedingten Abschluss dieselbe Wertung.
+   * @param {SachkundeQuestion[]} chosen Auswahl.
+   * @param {boolean} intermediate Zwischenstand.
+   * @param {boolean} [expired=false] Abschluss durch Fristablauf.
+   */
+  completeEvaluation(chosen, intermediate, expired = false) {
+    if (this.session.timeLimit && !intermediate && !this.state.finished) this.onTimedFinish?.(expired);
     this.markEvaluated(chosen);  // Markiert die ausgewählten Antworten als geprüft und sichert den gegebenenfalls abgeschlossenen Test.
 
     const score = this.calculate(chosen);  // Berechnetes Gesamtergebnis einschließlich gegebenenfalls separater Prüfungsteile.
 
     this.render(score, intermediate);  // Baut die Ergebnisübersicht aus der gerade berechneten Gesamt- und Teilwertung auf.
-    this.show();                       // Macht die fertige Auswertung sichtbar und führt Fokus und Lesebereich dorthin.
+    if (expired) {
+      this.dom.get('result').hidden = false;
+      return;
+    }
+    this.show();
 
     // Der optionale Unterstützungshinweis erscheint nur nach einer Gesamtauswertung mit vorhandenen Antworten.
     if (!intermediate && this.state.answers.size) {
@@ -59,8 +98,13 @@ window.LHUNDG_TRAINER.Results = class Results {
       this.core.complete(question, this.state.answers.get(question.id))
     );
   }
-  /** @param {SachkundeQuestion[]} chosen Auswahl. @param {boolean} intermediate Zwischenstand. @returns {Promise<boolean>} Freigabe. */
-  async confirmCompletion(chosen, intermediate) {
+  /**
+   * @param {SachkundeQuestion[]} chosen Auswahl.
+   * @param {boolean} intermediate Zwischenstand.
+   * @param {AbortSignal} [signal] Schließt die offene Frage bei Fristablauf.
+   * @returns {Promise<boolean>} Freigabe.
+   */
+  async confirmCompletion(chosen, intermediate, signal) {
     // Zwischenstände, Lernkataloge und bereits abgeschlossene Tests benötigen keine Abschlusswarnung.
     if (intermediate || !this.session.isExam || this.state.finished) return true;
 
@@ -76,7 +120,8 @@ window.LHUNDG_TRAINER.Results = class Results {
       title: 'Test jetzt auswerten?',
       message: `Noch ${open} Fragen sind offen oder unvollständig und werden als falsch gewertet.`,
       confirmLabel: 'Jetzt auswerten',
-      cancelLabel: 'Weiter beantworten'
+      cancelLabel: 'Weiter beantworten',
+      signal
     });
   }
 

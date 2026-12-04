@@ -139,6 +139,27 @@
     gap: 8px;
   }
 
+  .exam-clock {
+    width: fit-content;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: .85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exam-clock > span {
+    margin-inline-start: .4em;
+    font-weight: 750;
+  }
+
+  .exam-clock[data-critical] {
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+
   .workspace-panel-toggle {
     display: flex;
     align-items: center;

@@ -279,6 +279,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     input.type = mapKey ? 'radio' : 'checkbox';
     input.value = token;
     input.checked = this.state.answers.get(question.id)?.has(token) || false;
+    input.disabled = Boolean(this.session.timeLimit && this.state.finished);
 
     // Eine Zuordnungsposition bekommt eine eigene Radiogruppe mit eindeutiger zugänglicher Beschriftung.
     if (mapKey) {
@@ -308,7 +309,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     );
 
     // Im laufenden Test bleibt die Einzelprüfung verborgen; im Lernmodus folgt sie der Feedback-Einstellung.
-    check.hidden = this.session.isExam ? !this.state.finished : !this.state.instant;
+    check.hidden = this.session.isExam ? !this.state.finished || Boolean(this.session.timeLimit) : !this.state.instant;
     actions.append(check);
 
     return actions;
@@ -346,6 +347,10 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** Übernimmt die Auswahl, verwirft ihre alte Bewertung und aktualisiert die sichtbare Karte. */
   changeAnswer(question, input, mapKey) {
+    if (this.session.timeLimit && (this.state.finished || this.session.examTimeExpired())) {
+      input.checked = this.state.answers.get(question.id)?.has(input.value) || false;
+      return;
+    }
     const selected = new Set(this.state.answers.get(question.id) || []);  // Arbeitskopie der bisherigen Antwort; der alte Zustand wird nicht direkt verändert.
 
     // Bei Radioantworten wird nur die bisherige Auswahl derselben Zuordnungsposition ersetzt.
@@ -370,7 +375,6 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   clearMappingSelection(selected, mapKey) {
     // Prüft die bisherigen Tokens, um nur die ersetzte Zuordnungsposition freizugeben.
     for (const value of selected) {
-
       // Die Antworten anderer Zuordnungspositionen bleiben unverändert.
       if (value.startsWith(`${mapKey}:`)) selected.delete(value);
     }

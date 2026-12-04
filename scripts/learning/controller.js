@@ -13,6 +13,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.dom = window.LHUNDG_TRAINER.dom;                               // Vorhandene sichere Helfer zum Erzeugen und Auffinden von DOM-Elementen.
     this.results = new window.LHUNDG_TRAINER.Results(session, view);    // Auswertung und Ergebnisdarstellung für diese Sitzung.
     this.progress = new window.LHUNDG_TRAINER.Progress(session, view);  // Import und Export der Kataloglernstände.
+    if (session.timeLimit) this.timer = new ExamTimer(session, this.results, this.dom);
     this.keyboard = new window.LHUNDG_TRAINER.Keyboard(view);           // Tastatursteuerung mit denselben Navigationsaktionen wie die Oberfläche.
   }
 
@@ -27,6 +28,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.bindTools();                   // Verbindet Auswertung, Rücksetzen und Lernstandsicherungen mit der Oberfläche.
     this.keyboard.bind();               // Ergänzt TV-Tasten und die gesonderte Navigation in den Fragenrastern.
     this.view.initialize();             // Baut Filter, Fragenübersicht und die gespeicherte Lernposition auf.
+    this.timer?.start();
     this.session.showStorageWarning();  // Meldet beim Wiederherstellen bereits erkannte Speicherprobleme.
     this.handleRequestedTool();         // Fokussiert ein per URL angefordertes Werkzeug, ohne es automatisch auszuführen.
   }
@@ -193,6 +195,13 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     // Abbrechen lässt Antworten, Bewertungen und Merkliste unverändert.
     if (!accepted) return;
 
+    if (this.session.timeLimit) {
+      const url = new URL(location.href);
+      url.searchParams.delete('attempt');
+      location.assign(url);
+      return;
+    }
+
     this.session.reset();  // Leert nur den aktuellen Lernbereich; andere Kataloge bleiben erhalten.
     this.dom.get('result').hidden = true;
     this.session.persist();                                                                  // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
@@ -261,3 +270,71 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.dom.get(button).focus();
   }
 };
+
+/** Zeigt die Frist des aktiven Prüfungsversuchs und meldet genau einen Ablauf. */
+class ExamTimer {
+  /**
+   * @param {TrainerSession} session Aktiver Prüfungsversuch.
+   * @param {Results} results Bestehende Prüfungswertung.
+   * @param {object} dom DOM-Helfer des Trainers.
+   */
+  constructor(session, results, dom) {
+    this.session = session;
+    this.results = results;
+    this.clock = dom.get('examClock');
+    this.value = dom.get('examClockValue');
+    this.notice = dom.get('examClockNotice');
+    this.resultButton = dom.get('examClockResult');
+    this.resultButton.addEventListener('click', () => this.results.show());
+    this.results.onTimedFinish = expired => this.stop(expired);
+  }
+
+  /** Bindet die Uhr einmal und gleicht sie nach Sichtbarkeitswechseln oder Navigation ab. */
+  start() {
+    if (this.started) return;
+    this.started = true;
+    if (this.session.state.finished) {
+      if (this.session.state.timedOut) {
+        this.stop(true);
+        this.results.restoreTimedResult();
+      }
+      return;
+    }
+    this.session.startExamClock();
+    this.lifecycle = new AbortController();
+    const options = { signal: this.lifecycle.signal };
+    window.addEventListener('pageshow', this.tick, options);
+    window.addEventListener('pagehide', () => clearTimeout(this.timeout), options);
+    document.addEventListener('visibilitychange', this.tick, options);
+    this.clock.hidden = false;
+    this.tick();
+  }
+
+  /** Leitet die Anzeige immer aus dem Endzeitpunkt ab, auch nach verzögerten Aufrufen. */
+  tick = () => {
+    clearTimeout(this.timeout);
+    if (!this.lifecycle || this.session.state.finished) return;
+
+    const remaining = this.session.deadline - Date.now();
+    if (remaining <= 0) {
+      this.results.finishOnTimeout();
+      return;
+    }
+    const seconds = Math.ceil(remaining / 1000);
+    const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+    this.value.textContent = `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
+    this.clock.toggleAttribute('data-critical', seconds <= 60);
+    this.timeout = setTimeout(this.tick, remaining - (seconds - 1) * 1000);
+  };
+
+  /** @param {boolean} expired Ob die Frist abgelaufen ist. */
+  stop(expired) {
+    clearTimeout(this.timeout);
+    this.lifecycle?.abort();
+    this.lifecycle = null;
+    this.clock.hidden = true;
+    if (!expired) return;
+    this.notice.textContent = 'Die Prüfungszeit ist abgelaufen. Deine Auswertung ist verfügbar.';
+    this.resultButton.hidden = false;
+  }
+}

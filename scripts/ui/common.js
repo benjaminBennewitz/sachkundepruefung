@@ -21,6 +21,7 @@
    * @param {string} [options.confirmLabel] Text der bestätigenden Aktion.
    * @param {string} [options.cancelLabel] Text der abbrechenden Aktion.
    * @param {boolean} [options.danger] Kennzeichnung einer löschenden Aktion.
+   * @param {AbortSignal} [options.signal] Optionaler Abbruch von außen.
    * @returns {Promise<boolean>} Ob ausdrücklich bestätigt wurde.
    */
   async function confirm(options) {
@@ -38,11 +39,13 @@
     message,
     confirmLabel = 'Bestätigen',
     cancelLabel = 'Abbrechen',
-    danger = false
+    danger = false,
+    signal
   }) {
     return {
       title,
       message,
+      signal,
       actions: [
         { label: cancelLabel, value: 'cancel', autofocus: true },
         { label: confirmLabel, value: 'confirm', primary: true, danger }
