@@ -138,6 +138,7 @@
     return /^lhundg-answers-(all-v1|mg-v1|v1|rhein97-v1|koeln-v1|kammer197-v1)$/.test(base) ||
       /^lhundg-meta-(all|mg|legacy203|rhein97|koeln|kammer197)-v2$/.test(base) ||
       /^lhundg-(?:answers-regional-[a-z0-9-]+-v1|meta-regional-[a-z0-9-]+-v2)$/.test(base) ||
+      /^lhundg-exam-result-v1:[a-z0-9-]+$/.test(base) ||
       ['lhundg-overview-v1', 'lhundg-instant-feedback-v2', 'lhundg-foundations-dismissed-v1'].includes(base);
   }
 

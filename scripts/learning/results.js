@@ -71,10 +71,12 @@ window.LHUNDG_TRAINER.Results = class Results {
    * @param {boolean} [expired=false] Abschluss durch Fristablauf.
    */
   completeEvaluation(chosen, intermediate, expired = false) {
-    if (this.session.timeLimit && !intermediate && !this.state.finished) this.onTimedFinish?.(expired);
-    this.markEvaluated(chosen);  // Markiert die ausgewählten Antworten als geprüft und sichert den gegebenenfalls abgeschlossenen Test.
-
-    const score = this.calculate(chosen);  // Berechnetes Gesamtergebnis einschließlich gegebenenfalls separater Prüfungsteile.
+    const score = this.calculate(chosen);
+    if (this.session.isExam && !intermediate && !this.state.finished) {
+      this.onTimedFinish?.(expired);
+      window.LHUNDG_TRAINER.ExamHistory?.record(this.session, score);
+    }
+    this.markEvaluated(chosen);  // Sichert den gegebenenfalls abgeschlossenen Test samt Bewertungen.
 
     this.render(score, intermediate);  // Baut die Ergebnisübersicht aus der gerade berechneten Gesamt- und Teilwertung auf.
     if (expired) {
@@ -214,6 +216,7 @@ window.LHUNDG_TRAINER.Results = class Results {
       );
     }
     result.append(this.createActions(score.wrong.some(question => this.state.checked.has(question.id))));
+    if (!intermediate) window.LHUNDG_TRAINER.ExamHistory?.append(result, this.session);
   }
 
   /** @param {object} score Ergebnis. @returns {HTMLElement} Gesamtstatistik. */

@@ -157,3 +157,39 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
   }
   assert(!html.includes('scripts/learning/data.js'));
 });
+
+test('Testabschlüsse speichern Quote und Bewertung getrennt nach Person und Testprofil', () => {
+  const env = setup();
+  env.scope.LHUNDG_LEARNERS = {
+    current: () => ({ id: 'regional-test' }),
+    key: (base, id) => `test:${id}:${base}`
+  };
+  const mg = session(env, '?mode=mgexam');
+  const kammer = session(env, '?mode=exam11');
+  const { ExamHistory } = env.trainer;
+  ExamHistory.record(mg, { correct: 106, total: 119 });
+  ExamHistory.record(mg, { correct: 114, total: 119 });
+  ExamHistory.record(kammer, { correct: 26, total: 30 });
+  const result = ExamHistory.read(mg);
+  assert.equal(result.length, 3);
+  assert.equal(result.filter(row => row.mode === 'mgexam').length, 2);
+  assert.equal(result.find(row => row.mode === 'mgexam').passed, true);
+  assert.equal(result.find(row => row.mode === 'exam11').passed, null);
+  mg.learnerId = 'zweite-person';
+  assert.equal(ExamHistory.read(mg).length, 0);
+});
+
+test('Nur der erste vollständige Testabschluss ergänzt den Verlauf', () => {
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'insights', 'results']);
+  const exam = session(env, '?mode=mgexam');
+  for (const q of exam.questions.slice(0, 110)) exam.state.answers.set(q.id, new Set(q.correct));
+  const results = new env.trainer.Results(exam, { render() {} });
+  results.render = () => {};
+  results.show = () => {};
+  results.completeEvaluation(exam.questions, false);
+  results.completeEvaluation(exam.questions, false);
+  const history = env.trainer.ExamHistory.read(exam);
+  assert.equal(history.length, 1);
+  assert.equal(history[0].correct, 110);
+  assert.equal(history[0].total, 119);
+});

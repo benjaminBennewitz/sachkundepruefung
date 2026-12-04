@@ -24,6 +24,7 @@
    05   Fehlersammlung und Modusauswahl
    06   Visuelle Rangordnung von Informationen und Aktionen
    07   Zuordnungsbilder und ergänzendes Wissen
+   08   Testergebnisse und Lernkurve
    ========================================================================== */
 
 /* ===========================================================================
@@ -845,6 +846,7 @@ screen and (max-height: 719px) {
 
 /* ===========================================================================
    07   Zuordnungsbilder und ergänzendes Wissen
+   08   Testergebnisse und Lernkurve
    ========================================================================== */
 
 @media screen {
@@ -906,4 +908,69 @@ screen and (max-height: 719px) {
   .learning-page .question-card--mapping-visual :is(.mapping-row, input) {
     scroll-margin-block-start: calc(var(--mapping-image-cap) + 24px);
   }
+}
+
+
+/* ===========================================================================
+   08   Testergebnisse und Lernkurve
+   ========================================================================== */
+
+.exam-history {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 20px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+}
+
+.exam-history-profile {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.exam-history :is(p, ol) {
+  margin-block: 8px 0;
+}
+
+.exam-history summary {
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.exam-history-curve {
+  margin-block: 12px;
+  max-width: 420px;
+}
+
+.exam-history-curve svg {
+  display: block;
+  width: 100%;
+  border-block: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.exam-history-curve polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.exam-history-curve circle {
+  fill: currentColor;
+}
+
+.exam-history-axis {
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.exam-history-list li {
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.exam-history-list li > :is(time, strong, span) {
+  display: inline-block;
+  margin-inline-end: 10px;
 }
