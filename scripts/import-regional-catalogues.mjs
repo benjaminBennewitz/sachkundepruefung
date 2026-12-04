@@ -149,7 +149,29 @@ export function compileCatalogues(packs, base = readCatalogueBase()) {
       return { id: question.id, sourceId, sourcePage };
     });
   }
+  result.allQuestionIds = extendAllPool(base, result);
   return result;
+}
+
+/**
+ * Ergänzt die bisherige Reihenfolge um regional belegte Fragen mit neuer Signatur.
+ * @param {object} base Bestehender Fragenbestand mit dem bisherigen Gesamtpool.
+ * @param {object} regional Zusammengeführte regionale Fragen und Katalogreferenzen.
+ * @returns {number[]} Stabile Fragen-IDs für den erweiterten Gesamtpool.
+ */
+function extendAllPool(base, regional) {
+  const originalPool = base.LHUNDG_DATA?.allPool ?? [];
+  const byId = new Map([...base.LHUNDG_QUESTIONS, ...regional.questions].map(question => [question.id, question]));
+  const known = new Set(originalPool.map(signature));
+  const allQuestionIds = originalPool.map(question => question.id);
+  for (const { id } of Object.values(regional.catalogues).flat()) {
+    const key = signature(byId.get(id));
+    if (known.has(key)) continue;
+    known.add(key);
+    allQuestionIds.push(id);
+  }
+
+  return allQuestionIds;
 }
 
 /** @param {string[]} files Eingabedateien, optional mit --check-only. @returns {void} Kein Rückgabewert. */

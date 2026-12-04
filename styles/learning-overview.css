@@ -112,9 +112,16 @@
     font-size: .95rem;
   }
 
+  .catalogue-scroll {
+    max-block-size: var(--catalogue-visible-height, none);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+
   .catalogue-grid {
+    --catalogue-columns: 3;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--catalogue-columns), minmax(0, 1fr));
     gap: 18px;
   }
 
@@ -332,7 +339,7 @@
 
 @media screen and (max-width: 999px) {
   .catalogue-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --catalogue-columns: 2;
   }
 
   .learning-story {
@@ -352,7 +359,10 @@
     gap: 16px;
   }
 
-  .catalogue-grid,
+  .catalogue-grid {
+    --catalogue-columns: 1;
+  }
+
   .learning-story {
     grid-template-columns: minmax(0, 1fr);
   }

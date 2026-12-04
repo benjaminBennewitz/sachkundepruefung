@@ -38,7 +38,11 @@ window.LHUNDG_TRAINER.Session = class Session {
     const summary = this.read('localStorage', 'lhundg-overview-v1');
     const profile = this.profiles[summary?.mode];
     if (!summary || summary.version !== 1 || !Object.hasOwn(this.profiles, summary.mode) ||
-      Number.isInteger(profile.examCount) || summary.total !== window.LHUNDG_DATA[profile.pool].length) return 'all';
+      Number.isInteger(profile.examCount)) return 'all';
+    const currentCount = window.LHUNDG_DATA[profile.pool].length;
+    const previousAllPool = summary.mode === 'all' && Number.isInteger(summary.total) &&
+      summary.total > 0 && summary.total < currentCount;
+    if (summary.total !== currentCount && !previousAllPool) return 'all';
 
     /* Die URL behält die wiederhergestellte Wahl auch nach Werkzeugaktionen und beim Neuladen. */
     this.params.set('mode', summary.mode);

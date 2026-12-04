@@ -11,6 +11,32 @@
   const root = document.getElementById('learningOverview');
   if (!root) return;
   const cards = [...document.querySelectorAll('[data-catalogue-mode]')];
+  const grid = document.getElementById('catalogueGrid');
+
+  /** Begrenzt die Scrollfläche auf drei vollständige Reihen in der aktuellen Spaltenzahl. */
+  function sizeCatalogueScroll() {
+    const scroll = grid.parentElement;
+    const columns = Number(getComputedStyle(grid).getPropertyValue('--catalogue-columns'));
+    const visibleCards = columns * 3;
+    if (!columns || cards.length <= visibleCards) {
+      scroll.style.removeProperty('--catalogue-visible-height');
+      scroll.removeAttribute('tabindex');
+      return;
+    }
+
+    const gridTop = grid.getBoundingClientRect().top;
+    const lastCard = cards[visibleCards - 1].getBoundingClientRect();
+    const height = `${Math.ceil(lastCard.bottom - gridTop)}px`;
+    scroll.style.setProperty('--catalogue-visible-height', height);
+    scroll.tabIndex = 0;
+  }
+
+  if (grid && typeof ResizeObserver === 'function') {
+    sizeCatalogueScroll();
+    const resize = new ResizeObserver(sizeCatalogueScroll);
+    resize.observe(grid);
+    cards.forEach(card => resize.observe(card));
+  }
 
   /**
    * Verwirft fremde Kataloge und widersprüchliche oder veraltete Zähler.
@@ -20,7 +46,10 @@
   function catalogue(value) {
     if (!value || value.version !== 1) return null;
     const card = cards.find(item => item.dataset.catalogueMode === value.mode);
-    if (!card || value.total !== Number(card.dataset.questionCount)) return null;
+    if (!card || !Number.isInteger(value.total) || value.total < 1) return null;
+    const count = Number(card.dataset.questionCount);
+    const previousAllPool = value.mode === 'all' && value.total < count;
+    if (value.total !== count && !previousAllPool) return null;
     const fields = ['total', 'answered', 'checked', 'correct', 'wrong', 'bookmarked'];
     if (!fields.every(name => Number.isInteger(value[name]) && value[name] >= 0 && value[name] <= value.total)) return null;
     if (value.correct + value.wrong !== value.checked || value.checked > value.answered) return null;
@@ -60,7 +89,7 @@
       for (const [field, label] of [['answered', 'Beantwortet'], ['correct', 'Richtig geprüft'],
         ['wrong', 'Zum Wiederholen'], ['bookmarked', 'Gemerkt']]) {
         const item = node('div', '');
-        const value = card ? (field === 'answered' ? `${summary.answered} / ${summary.total}` : String(summary[field])) : '—';
+        const value = card ? (field === 'answered' ? `${summary.answered} / ${card.dataset.questionCount}` : String(summary[field])) : '—';
         item.append(node('dt', label), node('dd', value));
         values.append(item);
       }
@@ -88,7 +117,7 @@
       `Zuletzt: ${card.querySelector('h3').textContent}` : 'Dein Lernüberblick';
     for (const name of ['answered', 'correct', 'wrong', 'bookmarked']) {
       root.querySelector(`[data-overview=${name}]`).textContent = card ?
-        (name === 'answered' ? `${summary.answered} / ${summary.total}` : summary[name]) : '—';
+        (name === 'answered' ? `${summary.answered} / ${card.dataset.questionCount}` : summary[name]) : '—';
     }
     root.querySelector('[data-overview-note]').textContent = card ?
       (summary.checked ? `${summary.checked} Fragen geprüft · ${Math.round(summary.correct / summary.checked * 100)} % davon richtig.` :

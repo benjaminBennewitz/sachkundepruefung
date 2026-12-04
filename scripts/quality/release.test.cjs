@@ -71,13 +71,13 @@ test('Gesehene aktuelle Version öffnet beim nächsten Seitenaufruf keinen Dialo
 });
 
 test('Ein neues Release überschreibt denselben Schlüssel statt weitere Schlüssel anzulegen', async () => {
-  const f = fixture('2026.11.16');
+  const f = fixture('2026.11.20');
   const pending = f.ui.bindRelease(f.modal);
-  assert.equal(f.values.get(key), '2026.11.16');
+  assert.equal(f.values.get(key), '2026.11.20');
   f.close('close');
   await pending;
   assert.equal(f.values.size, 1);
-  assert.notEqual(f.values.get(key), '2026.11.16');
+  assert.equal(f.values.get(key), '2026.12.04');
   assert.deepEqual(f.writes.map(([name]) => name), [key]);
 });
 
@@ -152,11 +152,14 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
   const f = fixture();
   const pending = f.ui.bindRelease(f.modal);
   const entries = f.opened[0].content.children;
-  assert.equal(entries.length, 3);
+  assert.equal(entries.length, 4);
   assert(entries.every(entry => entry.tag === 'details' && entry.children[0].tag === 'summary'));
   assert.equal(entries[0].open, true);
   assert(entries.slice(1).every(entry => entry.open === false));
-  assert.match(nodes(entries[0]).map(node => node.text).join(' '), /Meine Fehler/);
+  const currentText = nodes(entries[0]).map(node => node.text).join(' ');
+  for (const text of ['Bonn', 'StädteRegion Aachen', 'Leverkusen', 'Köln (Mai 2019)', 'Rhein-Sieg-Kreis',
+    'Rhein-Kreis Neuss', '750 Fragen', '350 Fragen']) assert(currentText.includes(text));
+  assert.match(nodes(entries[1]).map(node => node.text).join(' '), /Meine Fehler/);
   const historyText = nodes(entries.at(-1)).map(node => node.text).join(' ');
   for (const text of ['2026.11.17', 'Design-Refactoring', 'Naturfarben', 'Magazinformat', 'eigenständiger Lernbereich']) {
     assert(historyText.includes(text));

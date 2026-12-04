@@ -40,6 +40,12 @@ Eine Frage zählt als geteilt, wenn dieselbe ID bereits im bisherigen Bestand li
 in mehreren der sechs regionalen Kataloge vorkommt. Die 708 Katalogpositionen
 verwenden 348 neu gespeicherte Fragen sowie Referenzen auf den bisherigen Bestand.
 
+„Alle Quellen“ zeigt 750 Fragen. Der Import ergänzt den bisherigen 400er-Pool um
+350 Fragen oder Varianten anhand derselben Signatur wie beim Katalogvergleich. Darunter
+sind zwei Fragen aus dem vorhandenen Datenbestand, die zuvor nur in Einzelkatalogen
+lagen. Die bisherigen 400 Positionen und ihre IDs bleiben für gespeicherte Lernstände
+erhalten. Prüfungsprofile erhalten weiterhin ihre bestehenden Fragenpools.
+
 Die Kreisjägerschaft Essen und die Hunde-Uni-Ruhr in Mülheim sind Fundstellen für die frühere,
 bereits im Trainer abgebildete Kölner Fragenfassung. Die Fundstellen sind keine Belege für
 einen eigenen amtlichen Essen- oder Mülheim-Katalog. Heinsberg bleibt eine Vereinsquelle.

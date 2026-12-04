@@ -26,7 +26,7 @@
    * @returns {void} Kein Rückgabewert.
    */
   function register() {
-    const { questions = [], catalogues = {} } = window.LHUNDG_REGIONAL_PACKS || {};
+    const { questions = [], catalogues = {}, allQuestionIds = [] } = window.LHUNDG_REGIONAL_PACKS || {};
     const byId = new Map([...(window.LHUNDG_QUESTIONS || []), ...questions].map(question => [question.id, question]));
     const select = document.getElementById('modeSelect');
     const grid = document.getElementById('catalogueGrid');
@@ -67,6 +67,29 @@
       option.textContent = `${edition.title} · ${entries.length} Fragen`;
       select.append(option);
     }
+
+    if (allQuestionIds.length) updateAllPool(allQuestionIds, byId, select, grid);
+  }
+
+  /**
+   * Nutzt dieselbe Liste für den Lernpool und die Anzahl auf der Startseite.
+   * @param {number[]} ids Vorbereitete Gesamtpool-IDs einschließlich bisheriger Reihenfolge.
+   * @param {Map<number, object>} byId Verfügbare Fragen im Lernbereich.
+   * @param {HTMLSelectElement|null} select Optionale Katalogauswahl auf der Lernseite.
+   * @param {HTMLElement|null} grid Optionale Lernkatalogkarten auf der Startseite.
+   * @returns {void} Aktualisiert vorhandene Ansichten.
+   */
+  function updateAllPool(ids, byId, select, grid) {
+    if (select && ids.every(id => byId.has(id))) {
+      window.LHUNDG_DATA.allPool = ids.map(id => byId.get(id));
+      const option = select.querySelector('option[value="all"]');
+      if (option) option.textContent = `Alle Quellen · ${ids.length} Fragen`;
+    }
+
+    const card = grid?.querySelector('[data-catalogue-mode="all"]');
+    if (!card) return;
+    card.dataset.questionCount = ids.length;
+    card.querySelector('.catalogue-count strong').textContent = ids.length;
   }
 
   /**

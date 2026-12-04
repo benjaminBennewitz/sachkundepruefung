@@ -92,12 +92,13 @@ test('Eine lokale Übersicht enthält nur Zähler; unveränderte Anzeige schreib
 /**
  * Öffnet das echte Startseitenmodul mit einem kontrollierten, lokalen Speicherstand.
  * @param {object|null} saved Ungeprüfte Übersicht.
+ * @param {number} [count=400] Aktuelle Größe der statischen Katalogkarte.
  * @returns {object} Angezeigte Werte und Rückruf für geänderte Speicherdaten.
  */
-function overview(saved) {
+function overview(saved, count = 400) {
   const nodes = {};
   const events = {};
-  const card = { dataset: { catalogueMode: 'all', questionCount: '400' },
+  const card = { dataset: { catalogueMode: 'all', questionCount: String(count) },
     querySelector: selector => selector === 'h3' ? { textContent: 'Alle Quellen' } :
       { getAttribute: () => 'lernen.html?mode=all' } };
   const scope = {
@@ -131,13 +132,21 @@ test('Der Überblick zeigt nur den zuletzt verwendeten Katalog und reagiert auf 
   assert.equal(view.nodes['[data-overview=correct]'].textContent, '—');
 });
 
+test('Der Überblick zeigt den bisherigen Lernstand mit der aktualisierten Kataloggröße', () => {
+  const view = overview({ version: 1, mode: 'all', total: 400, answered: 10, checked: 8, correct: 6, wrong: 2, bookmarked: 3 }, 750);
+  assert.equal(view.nodes['[data-overview=answered]'].textContent, '10 / 750');
+  assert.equal(view.nodes['[data-overview=correct]'].textContent, 6);
+  assert.equal(view.nodes['[data-overview-continue]'].href, 'lernen.html?mode=all');
+});
+
 test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Profilen', () => {
-  const env = setup();
+  const env = environment(['data', 'essen', 'core', 'profiles', 'regional-packs']);
   const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
   const cards = [...html.matchAll(/data-catalogue-mode="([^"]+)" data-question-count="(\d+)"/g)];
   assert.equal(cards.length, Object.values(env.trainer.profiles).filter(profile => profile.key).length);
   for (const [, mode, count] of cards) {
-    assert.equal(Number(count), env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool].length);
+    const ids = mode === 'all' ? env.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds : null;
+    assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
   }
   const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>(\d+)<\/strong>/g)];
   assert.equal(tests.length, 4);

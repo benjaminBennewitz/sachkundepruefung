@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
-import { compileCatalogues, readCatalogueBase } from '../import-regional-catalogues.mjs';
+import { compileCatalogues, readCatalogueBase, signature } from '../import-regional-catalogues.mjs';
 import { projectRoot } from '../config.mjs';
 import { checkQuestions } from './data-rules.mjs';
 import fixtures from './learning-fixtures.cjs';
@@ -85,7 +85,7 @@ test('Echte Laufzeit registriert eine vollständige Ausgabe nur als Lernprofil',
   const compiled = compileCatalogues([{
     id: 'koeln-2019', permission: 'Interne Testfreigabe', entries
   }], actual);
-  const select = { items: [], append(value) { this.items.push(value); } };
+  const select = { items: [], append(value) { this.items.push(value); }, querySelector: () => null };
   env.scope.document = {
     getElementById: name => name === 'modeSelect' ? select : null,
     createElement: () => ({})
@@ -110,7 +110,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   } = readCatalogueBase();
   const scope = { window: {} };
   vm.runInNewContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-packs.js'), 'utf8'), scope);
-  const { questions, catalogues } = fixtures.plain(scope.window.LHUNDG_REGIONAL_PACKS);
+  const { questions, catalogues, allQuestionIds } = fixtures.plain(scope.window.LHUNDG_REGIONAL_PACKS);
   const expectedSections = {
     'koeln-2019': [58, 49, 16],
     'bonn-historisch': [58, 48, 10],
@@ -144,6 +144,19 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   }
 
   assert(questions.every(question => used.has(question.id)));
+  const baseIds = readCatalogueBase().LHUNDG_POOLS.allPool;
+  const added = allQuestionIds.slice(baseIds.length);
+  assert.deepEqual(allQuestionIds.slice(0, baseIds.length), baseIds);
+  assert.equal(allQuestionIds.length, 750);
+  assert.equal(new Set(allQuestionIds).size, allQuestionIds.length);
+  const known = new Set(baseIds.map(id => signature(byId.get(id))));
+  for (const id of added) {
+    assert(used.has(id));
+    const key = signature(byId.get(id));
+    assert(!known.has(key), `Doppelte Signatur im Gesamtpool: ${id}`);
+    known.add(key);
+  }
+  assert([...used].every(id => known.has(signature(byId.get(id)))));
   const lookup = (slug, sourceId) => byId.get(catalogues[slug].find(entry => entry.sourceId === sourceId).id);
   assert.deepEqual(lookup('koeln-2019', 'A1').correct, ['A', 'B', 'C']);
   assert.deepEqual(lookup('bonn-historisch', 'A2').correct, ['A:1', 'B:6', 'C:3', 'D:4', 'E:2', 'F:5']);

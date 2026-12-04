@@ -10,6 +10,16 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.04',
+    date: '4. Dezember 2026',
+    title: 'Sechs neue Lernkataloge für NRW.',
+    message: 'Du kannst jetzt mit sechs weiteren regionalen Fragenkatalogen lernen oder sie im Gesamtpool üben.',
+    features: [
+      ['Regionale Kataloge einzeln auswählen.', 'Bonn, StädteRegion Aachen, Leverkusen, Köln (Mai 2019), Rhein-Sieg-Kreis und Rhein-Kreis Neuss findest du in der Katalogauswahl. Jede Fassung zeigt ihre eigenen Fragennummern und Lösungen.'],
+      ['750 Fragen unter „Alle Quellen“.', '350 Fragen und Fassungsvarianten ergänzen den bisherigen Gesamtpool. Bei der Erweiterung überspringen wir identische Fragen. Dein bisheriger Lernstand bleibt erhalten.'],
+      ['Kataloge und Quellen schnell finden.', 'Auf der Startseite siehst du die ersten drei Kartenreihen. Weitere Kataloge findest du beim Scrollen. Die Quellenseite führt zu den Originalunterlagen.']
+    ]
+  }, {
     version: '2026.11.20',
     date: '20. November 2026',
     title: 'Fehler gezielt wiederholen.',

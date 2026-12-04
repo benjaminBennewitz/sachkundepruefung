@@ -16,7 +16,7 @@ window.LHUNDG_TRAINER = {
       pool: 'allPool',
       title: 'Alle Quellen',
       key: 'lhundg-answers-all-v1',
-      description: '400 Fragen und Quellenvarianten. Kammerfragen nach § 11 ergänzen den bisherigen Basispool.'
+      description: 'Fragen aus den regionalen Katalogen, dem Basispool und dem §-11-Katalog der Tierärztekammern.'
     },
     // Bisheriger §-3-Basispool, ohne Behauptung eines unveröffentlichten MG-Originalkatalogs.
     mg: {
