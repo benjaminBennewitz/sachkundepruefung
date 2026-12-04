@@ -85,7 +85,8 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    * @returns {boolean} Ob alle aktiven Filter auf diese Frage zutreffen.
    */
   matches(question) {
-    const text = `${question.sourceId} ${question.prompt} ${Object.values(question.answers).join(' ')}`;  // Gesucht wird auch in Antworttexten.
+    const sourceId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
+    const text = `${sourceId} ${question.prompt} ${Object.values(question.answers).join(' ')}`;  // Gesucht wird auch in Antworttexten.
     const search = !this.state.search || text.toLocaleLowerCase('de').includes(this.state.search);        // Unveränderte deutsche Kleinschreibung.
     const category = this.state.category === 'all' || question.category === this.state.category;          // Thema grenzt die gleiche Trefferfolge ein.
 

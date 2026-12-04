@@ -66,6 +66,8 @@ test('Löschen der ersten Person entfernt ihre alten Lernschlüssel und schützt
   first.state.answers.set(1, new Set(['A']));
   first.persist();
   save(env.scope.localStorage, 'lhundg-overview-v1', { answered: 1 });
+  save(env.scope.localStorage, 'lhundg-answers-regional-rhein-sieg-v1', { 21: ['A'] });
+  save(env.scope.localStorage, 'lhundg-meta-regional-rhein-sieg-v2', { bookmarks: [21] });
   save(env.scope.localStorage, 'lhundg-theme-v1', 'dark');
   save(env.scope.localStorage, 'lhundg-accessibility-v1', { zoom: 125 });
   save(env.scope.localStorage, 'lhundg-release-seen', '2026.11.17.2');
@@ -74,6 +76,8 @@ test('Löschen der ersten Person entfernt ihre alten Lernschlüssel und schützt
   assert.equal(people.list().length, 0);
   assert.equal(env.scope.localStorage.getItem('lhundg-answers-all-v1'), null);
   assert.equal(env.scope.localStorage.getItem('lhundg-overview-v1'), null);
+  assert.equal(env.scope.localStorage.getItem('lhundg-answers-regional-rhein-sieg-v1'), null);
+  assert.equal(env.scope.localStorage.getItem('lhundg-meta-regional-rhein-sieg-v2'), null);
   assert.equal(env.scope.sessionStorage.getItem('lhundg-exam-meta-v2:1-2'), null);
   assert.equal(JSON.parse(env.scope.localStorage.getItem('lhundg-theme-v1')), 'dark');
   assert(env.scope.localStorage.getItem('lhundg-accessibility-v1'));

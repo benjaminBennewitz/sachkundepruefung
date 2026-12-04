@@ -65,10 +65,12 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
     // Erzeugt für jede Frage ihren Direktverweis mit Position und nachvollziehbarer Herkunft.
     this.session.questions.forEach((question, index) => {
-      const label = numbered ? String(index + 1) : question.sourceId;                                       // Sichtbare laufende Nummer oder Originalnummer des Einzelkatalogs.
+      const originalId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
+      const label = numbered ? String(index + 1) : originalId;                                       // Sichtbare laufende Nummer oder Originalnummer des Einzelkatalogs.
       const button = this.dom.button(label, 'nav-q', () => this.goTo(question.id, { keepFilters: true }));  // Direktnavigation zur zugehörigen stabilen Frage-ID.
 
-      button.title = `${question.source} · Originalfrage ${question.sourceId}`;
+      const source = this.session.config?.regionalSource?.label ?? question.source;
+      button.title = `${source} · Originalfrage ${originalId}`;
       this.navButtons.set(question.id, button);
       fragment.append(button);
     });
@@ -134,7 +136,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     const bookmarked = this.state.bookmarks.has(question.id);                                           // Aktuelle Merkliste des geöffneten Lernbereichs.
     const status = checked ? (right ? 'richtig' : 'falsch') : (answered ? 'beantwortet' : 'offen');     // Geprüfte Antworten zeigen richtig/falsch, sonst nur beantwortet/offen.
     // Screenreader-Beschriftung mit Status, Merker und Originalherkunft.
-    const label = `Frage ${button.textContent}, ${status}${bookmarked ? ', gemerkt' : ''}, ${question.source} ${question.sourceId}`;
+    const label = `Frage ${button.textContent}, ${status}${bookmarked ? ', gemerkt' : ''}, ${button.title}`;
 
     button.classList.toggle('answered', answered);
     button.classList.toggle('correct', checked && right);

@@ -104,6 +104,7 @@ run([
   '--test',
   'scripts/quality/core.test.cjs',
   'scripts/quality/session.test.cjs',
+  'scripts/quality/regional-catalogues.test.mjs',
   'scripts/quality/learners.test.cjs',
   'scripts/quality/learner-deletion.test.cjs',
   'scripts/quality/filters.test.cjs',

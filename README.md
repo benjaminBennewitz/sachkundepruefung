@@ -40,6 +40,13 @@ der HTML-Inhalt selbst bleibt dabei unangetastet.
 Ein Skript-Unterordner enthält mindestens drei fachlich zusammengehörige Dateien.
 Der nicht mehr benötigte Seitenordner und der alte einmalige Strukturmigrator sind entfernt.
 
+## Regionale Lernkataloge
+
+Die Quellenübersicht verlinkt die veröffentlichten Vorlagen und sechs befüllte regionale Lernkataloge. Zusätzliche Fragen und Bilder werden
+erst nach Klärung ihrer Nutzungsgrundlage übernommen. Der Sammelimport erwartet vollständige,
+bereits geprüfte JSON-Kataloge und erzeugt keine Testsimulationen. Details:
+[Regionale Kataloge importieren](docs/REGIONALE_KATALOGE.md).
+
 ## Lokal entwickeln und prüfen
 
 Die Werkzeuge benötigen Node.js ab Version 20. Die Website benötigt einen modernen Browser

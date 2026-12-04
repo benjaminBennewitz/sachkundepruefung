@@ -51,7 +51,8 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const number = this.session.questions.indexOf(question) + 1;                                      // Position in der aktuellen Test- oder Katalogreihenfolge, nicht die Originalnummer.
     const bookmark = this.dom.button('', 'bookmark', () => this.toggleBookmark(question, bookmark));  // Merkschalter, der nur den aktuellen Lernbereich verändert.
 
-    bookmark.setAttribute('aria-label', `Frage ${question.sourceId} merken`);
+    const sourceId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
+    bookmark.setAttribute('aria-label', `Frage ${sourceId} merken`);
     this.updateBookmark(question, bookmark);                                                          // Gleicht Sternsymbol und aria-pressed mit dem aktuellen Merkzustand ab.
 
     header.append(
@@ -75,15 +76,18 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** @param {SachkundeQuestion} question Frage. @returns {HTMLElement} Herkunft und Originalverweis. */
   createSource(question) {
-    const source = window.LHUNDG_SOURCES[question.sourceKey];                           // Metadaten der tatsächlich verwendeten Quellfassung.
+    const edition = this.session.config?.catalogueEntries?.[question.id];
+    const source = edition ? this.session.config.regionalSource : window.LHUNDG_SOURCES[question.sourceKey];                           // Metadaten der tatsächlich verwendeten Quellfassung.
     const provenance = this.dom.node('div', undefined, 'question-source');              // Gemeinsamer Bereich für Quellenname und nachvollziehbaren Herkunftslink.
     const kind = question.example ? 'Beispielfrage' : 'Originalfrage';                  // Eigene Beispiele werden ausdrücklich von Originalfragen unterschieden.
-    const page = question.sourcePage ? ` · Vorlagenseite ${question.sourcePage}` : '';  // Optionale Vorlagenseite; ohne Angabe wird kein Seitenzusatz erfunden.
+    const sourceId = edition?.sourceId ?? question.sourceId;
+    const sourcePage = edition ? edition.sourcePage : question.sourcePage;
+    const page = sourcePage ? ` · Vorlagenseite ${sourcePage}` : '';  // Optionale Vorlagenseite; ohne Angabe wird kein Seitenzusatz erfunden.
 
     provenance.append(
-      this.dom.node('span', `${source.label} · ${kind} ${question.sourceId}${page} · ${question.category}`)
+      this.dom.node('span', `${source.label} · ${kind} ${sourceId}${page} · ${question.category}`)
     );
-    provenance.append(this.createSourceLink(question, question.sourceUrl || source.page));
+    provenance.append(this.createSourceLink(question, edition ? source.page : question.sourceUrl || source.page));
 
     return provenance;
   }
@@ -135,7 +139,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     return [
       question.example &&
         'Eigene Beispielfrage – geschätztes, nicht verbindliches Beispiel. Keine Essener Originalfrage.',
-      question.referenceOnly &&
+      question.referenceOnly && !this.session.config.regionalSource &&
         'Dieser Lernbereich nutzt den bereitgestellten Kölner Übungsbogen; Lösungen gelten nur für diese Fassung. Bochum empfiehlt den öffentlichen Kölner Katalog zur Themenvorbereitung. Veröffentlichte Fassungen können von diesem Übungsbogen abweichen. Keine Nachbildung der Bochumer Prüfung.',
       question.note
     ];
