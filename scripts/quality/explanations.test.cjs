@@ -18,7 +18,7 @@ function setup(query = '') {
   const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'explanations', 'question-feedback', 'foundations']);
   const current = session(env, query);
   const fields = {
-    '.status-pill': {}, '.question-check': {}, '.feedback': {},
+    '.status-pill': {}, '.question-check': {}, '.feedback': {}, '.answer-solution': {},
     '.question-explanation': { hidden: true, open: false }
   };
   const classes = new Set();
@@ -51,7 +51,7 @@ test('Antwortänderung verwirft und schließt den bisherigen Lernhinweis', () =>
   env.current.state.checked.set(question.id, env.current.signature(question));
   env.feedback.update(question, env.card);
   assert.equal(env.classes.has('wrong'), true);
-  assert.match(env.fields['.feedback'].textContent, /Lösung laut Quelle:\nB:/);
+  assert.match(env.fields['.answer-solution'].textContent, /Lösung laut Quelle:\nB:/);
   env.fields['.question-explanation'].open = true;
   env.current.state.checked.delete(question.id);
   env.feedback.update(question, env.card);
@@ -125,7 +125,7 @@ test('Problematische Schlüssel werden als Katalogtreffer eingeordnet und verrat
   assert.equal(env.fields['.question-explanation'].hidden, true);
   env.current.state.finished = true;
   env.feedback.update(question, env.card);
-  assert.match(env.fields['.feedback'].textContent, /Kataloghinweis/);
+  assert.match(env.fields['.answer-solution'].textContent, /Kataloghinweis/);
   assert.equal(env.fields['.question-explanation'].hidden, false);
 });
 

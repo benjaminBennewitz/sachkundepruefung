@@ -79,13 +79,34 @@ window.LHUNDG_TRAINER.Session = class Session {
     const knownIds = ids.every(id => byId.has(id));                                     // Jede ID gehört tatsächlich zum ausgewählten Fragenpool.
 
     // Nur eine vollständige, eindeutige und zum Pool gehörende ID-Folge wird unverändert wiederhergestellt.
-    if (correctCount && uniqueIds && knownIds) {
+    const groups = this.config.requiredQuestionGroups || [];
+    const includesRequiredGroups = groups.every(group => group.some(id => ids.includes(id)));
+
+    if (correctCount && uniqueIds && knownIds && includesRequiredGroups) {
       const attempt = this.params.get('attempt') || '';
       if (this.timeLimit && /^[a-z0-9-]{8,80}$/u.test(attempt)) this.attempt = attempt;
       return ids.map(id => byId.get(id));
     }
 
-    return window.LHUNDG_CORE.randomQuestions(pool, this.config.examCount);
+    return this.drawExamQuestions(pool, byId, groups);
+  }
+
+  /**
+   * Zieht optionale Pflichtgruppen und füllt die übrigen Positionen zufällig ohne Wiederholung.
+   * @param {SachkundeQuestion[]} pool Verfügbare Fragen des Profils.
+   * @param {Map<number, SachkundeQuestion>} byId Zugriff auf Fragen nach ID.
+   * @param {number[][]} groups Optionale Gruppen, die je mindestens einmal vorkommen sollen.
+   * @returns {SachkundeQuestion[]} Zufällige Folge im konfigurierten Testumfang.
+   */
+  drawExamQuestions(pool, byId, groups) {
+    const { randomQuestions } = window.LHUNDG_CORE;
+    const count = this.config.examCount;
+    if (!groups.length) return randomQuestions(pool, count);
+
+    const required = new Set(groups.map(group => randomQuestions(group, 1)[0]));
+    const other = pool.filter(question => !required.has(question.id));
+    const selected = [...Array.from(required, id => byId.get(id)), ...randomQuestions(other, count - required.size)];
+    return randomQuestions(selected, count);
   }
 
   /** Hält die konkrete Testfolge für Reload und Wiederherstellung in der URL fest. */

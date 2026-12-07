@@ -188,6 +188,7 @@
         return;
       }
 
+      this.element.classList.toggle('details-closing', !opening);
       this.animate(from, this.targetHeight(opening));  // Misst beide nativen Zustände ohne feste oder geschätzte Maximalhöhe.
     }
 
@@ -234,7 +235,7 @@
       this.animation = null;
       animation?.cancel();
       this.element.open = this.targetOpen;
-      this.element.classList.remove('details-animating');
+      this.element.classList.remove('details-animating', 'details-closing');
     }
   }
 

@@ -111,10 +111,11 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     if (notice.hidden) return;
     const example = Boolean(this.session.config.sections);
     const link = this.dom.node('a', 'Grundlage und Annahmen');
-    link.href = example ? 'gut-zu-wissen.html#essen-beispiel' : 'gut-zu-wissen.html#simulation';
+    const { examInfo, examNotice } = this.session.config;
+    link.href = examInfo || (example ? 'gut-zu-wissen.html#essen-beispiel' : 'gut-zu-wissen.html#simulation');
     notice.replaceChildren(
       this.dom.node('strong', this.session.config.title + ' · '),
-      document.createTextNode('Unverbindliche, geschätzte Prüfungssimulation. ' +
+      document.createTextNode(examNotice ? examNotice + ' ' : 'Unverbindliche, geschätzte Prüfungssimulation. ' +
         (example ? 'Mit gekennzeichneten eigenen Beispielfragen. ' : 'Eigene Auswahl und angenäherte Prüfungssituation. ')),
       link
     );
@@ -324,7 +325,7 @@ class ExamTimer {
     const seconds = Math.ceil(remaining / 1000);
     const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
     this.value.textContent = `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
-    this.clock.toggleAttribute('data-critical', seconds <= 60);
+    this.clock.toggleAttribute('data-critical', seconds <= (this.session.config.clockWarningSeconds ?? 60));
     this.timeout = setTimeout(this.tick, remaining - (seconds - 1) * 1000);
   };
 

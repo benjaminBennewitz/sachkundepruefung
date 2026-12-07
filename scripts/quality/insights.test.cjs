@@ -140,21 +140,23 @@ test('Der Überblick zeigt den bisherigen Lernstand mit der aktualisierten Katal
 });
 
 test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Profilen', () => {
-  const env = environment(['data', 'essen', 'core', 'profiles', 'regional-packs', 'regional-catalogues']);
+  const env = environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs']);
+  const select = { append() {}, querySelector: () => null };
+  env.scope.document = {
+    getElementById: name => ['modeSelect', 'testSelect'].includes(name) ? select : null,
+    createElement: () => ({})
+  };
+  vm.runInContext(readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'), env.context);
   const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
   const cards = [...html.matchAll(/data-catalogue-mode="([^"]+)" data-question-count="(\d+)"/g)];
-  assert.equal(cards.length, Object.values(env.trainer.profiles).filter(profile => profile.key).length);
+  assert.equal(cards.length, Object.values(env.trainer.profiles).filter(profile => profile.key && !profile.regionalSource).length);
   for (const [, mode, count] of cards) {
     const ids = mode === 'all' ? env.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds : null;
     assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
   }
   const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>(\d+)<\/strong>/g)];
-  assert.equal(tests.length, 7);
-  const regionalExams = Object.values(env.scope.LHUNDG_REGIONAL_EDITIONS).map(edition => edition.exam);
-  for (const [, mode, count] of tests) {
-    const profile = regionalExams.find(exam => exam?.mode === mode) ?? env.trainer.profiles[mode];
-    assert.equal(Number(count), profile.examCount);
-  }
+  assert.equal(tests.length, Object.values(env.trainer.profiles).filter(profile => profile.examCount).length);
+  for (const [, mode, count] of tests) assert.equal(Number(count), env.trainer.profiles[mode].examCount);
   assert.doesNotMatch(html, /<script[^>]+src="scripts\/learning\/data\.js/u);
   assert.match(html, /data-question-script="scripts\/learning\/data\.js/u);
 });

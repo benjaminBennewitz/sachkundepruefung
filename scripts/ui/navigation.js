@@ -14,11 +14,11 @@
 function bindHeaderNavigation() {
   const header = document.querySelector('.site-header');
   const navigation = header?.querySelector('.header-nav');
-  const tools = header?.querySelector('.header-tools');
-  if (!header || !navigation || !tools) return;
+  const actions = header?.querySelector('.header-actions');
+  const tools = actions?.querySelector('.header-utilities');
+  if (!header || !navigation || !actions || !tools) return;
 
   const viewport = window.matchMedia('(max-width: 800px)');
-  const support = tools.querySelector('[data-open-support]');
   const project = header.querySelector('.header-project');
   const panel = document.createElement('div');
   const toggle = document.createElement('button');
@@ -26,9 +26,7 @@ function bindHeaderNavigation() {
   const topbar = document.createElement('div');
   const title = document.createElement('h2');
   const close = document.createElement('button');
-  const supportHome = document.createComment('Position der Unterstützung im Desktop-Header');
   const projectHome = document.createComment('Position der Projekthinweise im Desktop-Header');
-  support?.before(supportHome);
   project?.before(projectHome);
   panel.id = 'header-navigation-panel';
   panel.className = 'header-navigation-panel';
@@ -49,7 +47,7 @@ function bindHeaderNavigation() {
   overlay.append(topbar);
   document.body.append(overlay);
   header.append(panel, toggle);
-  panel.append(navigation, tools);
+  panel.append(navigation);
 
   /**
    * Öffnet das native Menü mit Fokusbegrenzung oder stellt Header und Scrollen wieder her.
@@ -72,7 +70,7 @@ function bindHeaderNavigation() {
       close.focus({ preventScroll: true });
     } else {
       if (overlay.open) overlay.close();
-      header.insertBefore(panel, toggle);
+      header.insertBefore(panel, viewport.matches ? toggle : actions);
       if (restoreFocus) toggle.focus({ preventScroll: true });
     }
   }
@@ -85,10 +83,10 @@ function bindHeaderNavigation() {
     const activeElement = document.activeElement;
     header.classList.toggle('has-mobile-navigation', viewport.matches);
     if (viewport.matches) {
-      if (support) header.insertBefore(support, toggle);
+      panel.append(tools);
       if (project) panel.append(project);
     } else {
-      if (support) supportHome.after(support);
+      actions.prepend(tools);
       if (project) projectHome.after(project);
     }
     setExpanded(false);

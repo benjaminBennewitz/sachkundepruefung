@@ -8,6 +8,61 @@
 'use strict';
 
 (() => {
+  const headerSettings = `
+      <button class="icon-button" type="button" aria-label="Über PayPal unterstützen" data-open-support><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Über PayPal unterstützen</span></button>
+    <div class="header-display-tools" role="group" aria-label="Darstellung">
+      <button class="icon-button" type="button" aria-label="Farbschema wechseln" id="themeToggle" data-display-setting><svg class="theme-sun"
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+        </svg><svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Farbschema wechseln</span></button><button class="icon-button"
+        type="button" data-display-setting data-open-accessibility aria-label="Barrierefreiheit einstellen" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="4" r="2" />
+          <path d="M4 8h16m-8 0v6m0 0-4 7m4-7 4 7M8 8l1 6m7-6-1 6" />
+        </svg><span class="tool-tip" aria-hidden="true">Barrierefreiheit</span></button>
+    </div>
+  `;
+
+  /**
+   * Ergänzt die gemeinsamen Bedienelemente und übernimmt die vorhandenen Lernstandswerkzeuge.
+   * @param {HTMLElement} header Geladenes Header-Fragment.
+   * @returns {HTMLElement|null} Werkzeuggruppe für lokale Trainer-Controls.
+   */
+  function prepareHeaderActions(header) {
+    const tools = header.querySelector('.header-utilities') || header.querySelector('.header-tools');
+    if (!tools) return null;
+    let actions = header.querySelector('.header-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'header-tools header-actions';
+      tools.before(actions);
+      tools.className = 'header-utilities';
+      tools.setAttribute('aria-label', 'Werkzeuge');
+      actions.append(tools);
+    }
+
+    /* Auch bei einer älteren HTML-Vorlage bleiben die Einstellungen eindeutig. */
+    for (const old of actions.querySelectorAll('.header-display-tools, [data-open-support], #themeToggle, [data-open-accessibility]')) {
+      old.remove();
+    }
+    const settings = document.createElement('template');
+    settings.innerHTML = headerSettings;
+    tools.append(settings.content.firstElementChild);
+    actions.append(settings.content.firstElementChild);
+    return tools;
+  }
+
   /**
    * Erhält die direkten Lernstandswerkzeuge und kennzeichnet den aktuellen Navigationslink.
    * @param {HTMLElement} slot Kopfbereich der aktuellen Seite.
@@ -16,8 +71,8 @@
    */
   function prepareHeader(slot, header) {
     const localTools = slot.querySelector('.header-tools');
-    if (localTools) {
-      const tools = header.querySelector('.header-tools');
+    const tools = prepareHeaderActions(header);
+    if (localTools && tools) {
       for (const link of tools.querySelectorAll('a[href^="lernen.html?action="]')) link.remove();
       tools.prepend(...localTools.children);
     }
@@ -40,6 +95,7 @@
     try {
       const response = await fetch(path, {
         mode: 'same-origin',
+        cache: slot.tagName === 'HEADER' ? 'no-cache' : 'default',
         credentials: 'same-origin',
         signal: AbortSignal.timeout(8000)
       });

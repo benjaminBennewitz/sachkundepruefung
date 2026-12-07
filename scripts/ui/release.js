@@ -10,6 +10,18 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.07.2',
+    date: '7. Dezember 2026',
+    title: 'Neue Hundebilder und mehr Überblick über deinen Lernfortschritt.',
+    message: 'Beim Lernen kannst du Merkmale direkt am Bild einblenden. Auf der Startseite findest du jetzt deine Katalogstände und Testverläufe.',
+    features: [
+      ['Zwölf neu gezeichnete Aufgabenbilder.', 'Die Illustrationen für Köln, Rhein-Erft und Rhein-Sieg sind jetzt als skalierbare SVGs eingebunden. Auch beim Vergrößern bleiben die Linien scharf.'],
+      ['Körpersprache Schritt für Schritt erkennen.', 'Über „Merkmale anzeigen“ am Bild markieren Kreise nacheinander zum Beispiel Ohren, Lefzen und Rute. Die Erklärung steht am Desktop neben dem Bild und auf dem Handy darunter.'],
+      ['Testversuche vergleichen.', 'Auf der Startseite siehst du pro Testreihe dein letztes Ergebnis, deinen Bestwert und bei mehreren Versuchen deinen Verlauf.'],
+      ['Alle begonnenen Lernkataloge im Blick.', 'Die Startseite zeigt den Fortschritt für jeden begonnenen Katalog deines Profils. Von jeder Karte kannst du direkt weiterlernen.'],
+      ['Kreis Minden-Lübbecke jetzt im Trainer.', 'Der regionale Lernkatalog und die Übungssimulation sind verfügbar. Die Simulation umfasst 50 Fragen, von denen mindestens 35 vollständig richtig beantwortet werden müssen.']
+    ]
+  }, {
     version: '2026.12.07',
     date: '7. Dezember 2026',
     title: 'Neue Aachen-Simulation und sieben neu illustrierte Hundeposen.',

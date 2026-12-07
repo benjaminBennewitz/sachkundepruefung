@@ -55,6 +55,27 @@
     'heinsberg-verein': { title: 'Heinsberg · Vereinsfassung', count: 115, scope: '§ 3 und § 10; keine bestätigte amtliche Prüfungsfassung' }
   };
 
+  /** Geprüfte Fragen-IDs aus bestehenden Quellkatalogen, nach Thema geordnet. */
+  const recklinghausenTopics = {
+    biologie: [
+      1065, 2073, 1009, 2088, 1048, 2101, 3094, 3097, 3127, 3140,
+      3115, 3118, 3135, 3137, 3142, 3152, 3154, 3179
+    ],
+    koerpersprache: [
+      1268405881, 2003, 3935932129, 790371873, 3006, 3016, 3026, 3065, 3075, 3086,
+      3088, 3121, 3126, 3167, 3131, 3080
+    ],
+    sozialverhalten: [
+      351816361, 2680600804, 2021, 1044304107, 2027, 2032, 1054, 1064, 2047, 3001,
+      3033, 3043, 3107, 3062, 3141, 3143, 3162, 3166, 3011, 3109,
+      3122, 3139, 3029, 3044, 3068, 3117, 3153, 3190
+    ],
+    recht: [
+      2107, 3389489200, 1990014422, 1590325920, 4225498140, 3060, 3174, 3194, 3064, 3083,
+      3120
+    ],
+  };
+
   window.LHUNDG_REGIONAL_EDITIONS = editions;
 
   /**
@@ -105,6 +126,7 @@
       select.append(option);
     }
 
+    if (select) registerRecklinghausenExam(byId);
     if (allQuestionIds.length) updateAllPool(allQuestionIds, byId, select, grid);
   }
 
@@ -146,6 +168,38 @@
     option.value = mode;
     option.textContent = `${edition.scope} · ${edition.title} · ${settings.examCount} Fragen`;
     document.getElementById('testSelect').append(option);
+  }
+
+  /**
+   * Registriert die Recklinghäuser Übung aus vorhandenen Fragen mit ihrem jeweils eigenen Quellenverweis.
+   * @param {Map<number, object>} byId Vorhandene und freigegebene Fragen.
+   * @returns {void} Eigener Prüfungspool ohne neuen Lernkatalog.
+   */
+  function registerRecklinghausenExam(byId) {
+    const pool = 'exam-recklinghausen';
+    const groupIds = Object.values(recklinghausenTopics);
+    const ids = groupIds.flat();
+    if (new Set(ids).size !== ids.length || ids.some(id => !byId.has(id))) return;
+    const pictureIds = recklinghausenTopics.koerpersprache.filter(id => byId.get(id).images.length);
+    if (!pictureIds.length) return;
+    window.LHUNDG_DATA[pool] = ids.map(id => byId.get(id));
+    registerExam({
+      title: 'Kreis Recklinghausen',
+      scope: '§ 3, § 10 und § 11',
+      exam: {
+        mode: 'recklinghausenexam',
+        examCount: 60,
+        passCount: 36,
+        durationMinutes: 60,
+        clockWarningSeconds: 300,
+        learningMode: 'all',
+        requiredQuestionGroups: [recklinghausenTopics.biologie, pictureIds, recklinghausenTopics.sozialverhalten,
+          recklinghausenTopics.recht],
+        examInfo: 'hundewissen.html#ort-recklinghausen',
+        examNotice: 'Unverbindliche Übungssimulation. Der Kreis bestätigt 60 Fragen, 60 Minuten und mindestens 36 richtige Antworten. Zufallsauswahl aus vorhandenen Lernfragen und Wertung ohne Teilpunkte sind Regeln des Trainers.',
+        description: 'Unverbindliche Übungssimulation. Bestätigt sind 60 Fragen, 60 Minuten und die Bestehensgrenze von 36 richtigen Antworten (60 %). Die Übung zieht aus vorhandenen Lernfragen aller vier Themenbereiche und wertet nur vollständige Lösungen. Die Reihenfolge und Themenverteilung variieren.'
+      }
+    }, pool, ids.length);
   }
 
   /**

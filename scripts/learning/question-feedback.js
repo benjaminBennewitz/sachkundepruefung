@@ -7,6 +7,8 @@
  */
 
 window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
+  static nextOverlayId = 0;
+
   /** @param {TrainerSession} session Bestehende Sitzung als einzige Zustandsquelle. */
   constructor(session) {
     this.session = session;
@@ -34,21 +36,43 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     if (!features?.length) return image;
     const figure = this.dom.node('figure', undefined, 'feature-figure');
     const plate = this.dom.node('div', undefined, 'feature-plate');
-    const details = this.dom.node('details', undefined, 'question-help feature-details');
-    const summary = this.dom.node('summary', 'Merkmale anzeigen', 'secondary');
+    const frame = this.dom.node('div', undefined, 'feature-frame');
+    const toggle = this.dom.node('button', 'Merkmale anzeigen', 'question-help feature-toggle');
+    const panel = this.dom.node('div', undefined, 'feature-panel');
     const list = this.dom.node('ol', undefined, 'feature-list');
+    const markers = [];
     const ns = 'http://www.w3.org/2000/svg';
     const overlay = document.createElementNS(ns, 'svg');
     overlay.setAttribute('viewBox', '0 0 100 100');
     overlay.setAttribute('preserveAspectRatio', 'none');
     overlay.setAttribute('aria-hidden', 'true');
+    const definitions = document.createElementNS(ns, 'defs');
+    overlay.append(definitions);
+    const overlayId = QuestionFeedback.nextOverlayId++;
     features.forEach(([x, y, rx, ry, description], index) => {
       const marker = document.createElementNS(ns, 'g');
       const ellipse = document.createElementNS(ns, 'ellipse');
       const outline = document.createElementNS(ns, 'ellipse');
-      for (const shape of [outline, ellipse]) {
-        Object.entries({ cx: x, cy: y, rx, ry, pathLength: 100, 'vector-effect': 'non-scaling-stroke' })
+      const mask = document.createElementNS(ns, 'mask');
+      const reveal = document.createElementNS(ns, 'ellipse');
+      const maskId = `feature-mask-${overlayId}-${index}`;
+      mask.id = maskId;
+      mask.setAttribute('maskUnits', 'userSpaceOnUse');
+      Object.entries({ x: 0, y: 0, width: 100, height: 100 })
+        .forEach(([name, value]) => mask.setAttribute(name, value));
+      mask.append(reveal);
+      definitions.append(mask);
+
+      for (const shape of [outline, ellipse, reveal]) {
+        Object.entries({ cx: x, cy: y, rx, ry })
           .forEach(([name, value]) => shape.setAttribute(name, value));
+      }
+      /* Nur die skalierende Maske erhält Striche; die sichtbaren Konturen bleiben durchgehend. */
+      reveal.setAttribute('class', 'feature-reveal');
+      reveal.setAttribute('pathLength', '100');
+      for (const shape of [outline, ellipse]) {
+        shape.setAttribute('vector-effect', 'non-scaling-stroke');
+        shape.setAttribute('mask', `url(#${maskId})`);
         marker.append(shape);
       }
       outline.setAttribute('class', 'feature-outline');
@@ -56,19 +80,45 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       number.setAttribute('x', Math.max(4, x - rx));
       number.setAttribute('y', Math.max(8, y - ry + 1));
       number.textContent = String(index + 1);
+      markers.push([reveal, number]);
       marker.append(number);
       overlay.append(marker);
       list.append(this.dom.node('li', description));
     });
-    details.hidden = this.session.isExam && !this.state.finished;
-    details.append(summary, list);
-    details.addEventListener('toggle', () => {
-      summary.firstChild.nodeValue = details.open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
+    panel.id = `feature-panel-${overlayId}`;
+    panel.setAttribute('inert', '');
+    toggle.type = 'button';
+    toggle.hidden = this.session.isExam && !this.state.finished;
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.textContent = open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('inert', !open);
+      if (open) this.drawMarkers(markers);
     });
     plate.append(image, overlay);
-    figure.append(plate, details);
-    window.LHUNDG_UI_PARTS.bindDetails(figure);
+    frame.append(plate, toggle);
+    panel.append(list);
+    figure.append(frame, panel);
     return figure;
+  }
+
+  /** @param {Array<[SVGEllipseElement, SVGTextElement]>} markers Masken und Nummern der Merkmalliste. */
+  drawMarkers(markers) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const duration = 360;
+    markers.forEach(([marker, number], index) => {
+      [...marker.getAnimations(), ...number.getAnimations()].forEach(animation => animation.cancel());
+      marker.animate(
+        [{ strokeDasharray: '100 100', strokeDashoffset: '100' },
+          { strokeDasharray: '100 100', strokeDashoffset: '0' }],
+        { duration, delay: index * duration, easing: 'ease-out', fill: 'backwards' }
+      );
+      number.animate([{ opacity: 0 }, { opacity: 1 }],
+        { duration: 150, delay: (index + 1) * duration, fill: 'backwards' });
+    });
   }
 
   /**
@@ -175,6 +225,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     const check = card.querySelector('.question-check');
     /* Bestehender Rückmeldebereich für die geprüfte Auswahl. */
     const feedback = card.querySelector('.feedback');
+    const solution = card.querySelector('.answer-solution');
 
     const hideNotes = this.session.isExam && !this.state.finished;
     for (const help of card.querySelectorAll('.question-help')) help.hidden = hideNotes;
@@ -195,10 +246,11 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       details.hidden = !checked;
       if (!checked) details.open = false;
     }
+    const hasSolution = checked && (!right || Boolean(window.LHUNDG_EXPLANATIONS[question.uid]?.caution));
     feedback.hidden = !checked;
-    /* Nur ausdrücklich geprüfte Antworten erhalten einen sichtbaren Lösungstext. */
-
-    if (checked) feedback.textContent = this.feedbackText(question, selected, right);
+    if (checked) feedback.textContent = right ? 'Richtig!' : 'Falsch.';
+    solution.hidden = !hasSolution;
+    if (hasSolution) solution.textContent = this.feedbackText(question, selected, right);
   }
 
   /**

@@ -21,12 +21,11 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   /** @param {SachkundeQuestion} question Frage. @returns {HTMLElement} Vollständige Fragenkarte. */
   render(question) {
     const card = this.dom.node('article', undefined, 'question-card');  // Neue Fragenkarte, auf die Status, Antworten und Fokusziel bezogen werden.
-    const feedback = this.dom.node('div', undefined, 'feedback');       // Zugänglicher Rückmeldebereich; Inhalte erscheinen erst nach ausdrücklicher Prüfung.
+    const solution = this.dom.node('p', undefined, 'answer-solution');
 
     card.id = `q-${question.id}`;
     card.classList.toggle('question-card--mapping-visual', question.type === 'mapping' && question.requiresVisual);
     card.setAttribute('aria-labelledby', `prompt-${question.id}`);
-    feedback.setAttribute('role', 'status');
 
     card.append(this.createHeader(question), this.createPrompt(question), this.createSource(question));
     this.appendNotes(card, question);  // Ergänzt Prüfungsteil sowie die für diese Frage geltenden Herkunftshinweise.
@@ -37,7 +36,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     // Zuordnungsbegriffe erscheinen nur bei Fragen mit einem erklärenden Zielverzeichnis.
     if (question.mappingTargets) card.append(this.createMappingContext(question));
 
-    card.append(this.createFieldset(question), this.createActions(question, card), feedback);
+    card.append(this.createFieldset(question), this.createActions(question, card), solution);
     const explanation = this.feedback.createExplanation(question);
     if (explanation) card.append(explanation);
     this.update(question, card);  // Bringt Status, Prüfbutton und Rückmeldung der bestehenden Karte auf denselben Stand.
@@ -187,16 +186,20 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     return context;
   }
 
-  /** @param {SachkundeQuestion} question Frage. @returns {HTMLFieldSetElement} Antwortbereich. */
-  createFieldset(question) {
-    const fieldset = this.dom.node('fieldset');  // Semantische Gruppierung aller Antworten mit gemeinsamer Anleitung.
-
-    // Zuordnungen und Mehrfachauswahl benötigen unterschiedliche Bedienhinweise.
-    const instruction = question.type === 'mapping'
+  /** @param {SachkundeQuestion} question Frage. @returns {string} Anleitung für den Antworttyp. */
+  answerInstruction(question) {
+    return question.type === 'mapping'
       ? 'Ordne jeder Position einen Begriff oder eine Abbildung zu.'
       : 'Eine oder mehrere Antworten können richtig sein.';
+  }
 
-    fieldset.append(this.dom.node('legend', instruction), this.createAnswerGrid(question));
+  /** @param {SachkundeQuestion} question Frage. @returns {HTMLFieldSetElement} Antwortbereich. */
+  createFieldset(question) {
+    const fieldset = this.dom.node('fieldset');
+    fieldset.append(
+      this.dom.node('legend', this.answerInstruction(question), 'visually-hidden'),
+      this.createAnswerGrid(question)
+    );
 
     return fieldset;
   }
@@ -308,7 +311,13 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
     // Im laufenden Test bleibt die Einzelprüfung verborgen; im Lernmodus folgt sie der Feedback-Einstellung.
     check.hidden = this.session.isExam ? !this.state.finished || Boolean(this.session.timeLimit) : !this.state.instant;
-    actions.append(check);
+    const copy = this.dom.node('div', undefined, 'question-action-copy');
+    const feedback = this.dom.node('span', undefined, 'feedback');
+    const hint = this.dom.node('span', this.answerInstruction(question), 'question-answer-hint');
+    feedback.setAttribute('role', 'status');
+    hint.setAttribute('aria-hidden', 'true');
+    copy.append(feedback, hint);
+    actions.append(copy, check);
 
     return actions;
   }

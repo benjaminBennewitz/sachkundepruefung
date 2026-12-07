@@ -27,8 +27,14 @@ function fixture(pathname) {
     getAttribute: () => href,
     setAttribute: (name, value) => { attributes[href] = [name, value]; }
   });
+  const settings = [{ name: 'support' }, { name: 'display' }];
+  const actions = {
+    querySelectorAll: () => [],
+    append(node) { this.display = node; }
+  };
   const controls = {
     querySelectorAll: () => [oldLink],
+    append(node) { this.support = node; },
     prepend(...children) { this.inserted = children; }
   };
   const slots = ['header', 'footer'].map(name => ({
@@ -41,7 +47,7 @@ function fixture(pathname) {
   }));
   const fragments = ['header', 'footer'].map(name => ({
     matches: selector => selector === `${name}.site-${name}`,
-    querySelector: () => controls,
+    querySelector: selector => selector === '.header-actions' ? actions : controls,
     querySelectorAll: () => [link('./'), link('lernen.html#trainer')],
     childNodes: [name]
   }));
@@ -52,7 +58,14 @@ function fixture(pathname) {
     querySelectorAll: () => slots,
     createElement: () => ({
       content: {},
-      set innerHTML(value) { this.content.firstElementChild = fragments[value]; }
+      set innerHTML(value) {
+        if (typeof value === 'string') {
+          const pending = [...settings];
+          Object.defineProperty(this.content, 'firstElementChild', { get: () => pending.shift() });
+        } else {
+          this.content.firstElementChild = fragments[value];
+        }
+      }
     })
   };
   runInNewContext(script, {
@@ -60,12 +73,12 @@ function fixture(pathname) {
     URL, AbortSignal, console: { error: message => errors.push(message) },
     fetch: path => new Promise(resolve => requests.set(path, resolve))
   });
-  return { window, requests, slots, controls, attributes, oldLink, localControl, errors };
+  return { window, requests, slots, controls, attributes, oldLink, localControl, errors, actions };
 }
 
 test('Beide Fragmente starten parallel; der Lerntrainer behält seine Originalcontrols', async () => {
   const layout = fixture('/nrw/lernen.html?mode=mg#trainer');
-  const { requests, window, slots, attributes, controls, oldLink, localControl } = layout;
+  const { requests, window, slots, attributes, controls, oldLink, localControl, actions } = layout;
   assert.deepEqual([...requests.keys()], ['templates/site-header.html', 'templates/site-footer.html']);
   requests.get('templates/site-footer.html')({ ok: true, text: async () => 1 });
   requests.get('templates/site-header.html')({ ok: true, text: async () => 0 });
@@ -73,6 +86,8 @@ test('Beide Fragmente starten parallel; der Lerntrainer behält seine Originalco
   assert.deepEqual(slots.map(slot => slot.content[0]), ['header', 'footer']);
   assert.deepEqual(attributes, { 'lernen.html#trainer': ['aria-current', 'page'] });
   assert.equal(controls.inserted[0], localControl);
+  assert.equal(controls.support.name, 'support');
+  assert.equal(actions.display.name, 'display');
   assert.equal(oldLink.removed, true);
 });
 

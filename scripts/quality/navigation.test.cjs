@@ -38,6 +38,7 @@ function setup() {
       this.children.splice(index, 0, node);
       node.parent = this;
     }
+    prepend(node) { this.insertBefore(node, this.children[0]); }
     before(node) { this.parent.insertBefore(node, this); }
     after(node) { this.parent.insertBefore(node, this.parent.children[this.parent.children.indexOf(this) + 1]); }
     matches(selector) {
@@ -66,13 +67,18 @@ function setup() {
   const project = new Node('div', 'header-project');
   const navigation = new Node('nav', 'header-nav');
   navigation.append(new Node('a'));
-  const tools = new Node('div', 'header-tools');
+  const actions = new Node('div', 'header-actions');
+  const tools = new Node('div', 'header-utilities');
   const support = new Node('button');
   support.support = true;
   const theme = new Node('button');
-  tools.append(theme, support);
+  const accessibility = new Node('button');
+  const display = new Node('div', 'header-display-tools');
+  display.append(theme, accessibility);
+  tools.append(support);
+  actions.append(tools, display);
   brand.append(project);
-  header.append(brand, navigation, tools);
+  header.append(brand, navigation, actions);
   document = {
     activeElement: null, listeners: {}, body: new Node('body'), documentElement: new Node('html'),
     querySelector: () => header,
@@ -84,7 +90,7 @@ function setup() {
   const scope = { document, window: { matchMedia: () => viewport } };
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/shared.js'), 'utf8'), scope);
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/navigation.js'), 'utf8'), scope);
-  return { header, brand, project, navigation, tools, support, theme, document, viewport,
+  return { header, brand, project, navigation, tools, support, theme, accessibility, display, actions, document, viewport,
     panel: header.querySelector('.header-navigation-panel'), toggle: header.querySelector('.icon-button header-menu-toggle'),
     overlay: document.body.querySelector('.mobile-navigation-overlay'),
     close: document.body.querySelector('.mobile-navigation-close'), Node };
@@ -93,7 +99,9 @@ function setup() {
 test('Mobil öffnet die Originalnavigation als nativen Dialog mit eigenem Schließen-Button', () => {
   const ui = setup();
   assert.equal(ui.panel.hidden, true);
-  assert.equal(ui.support.parent, ui.header);
+  assert.equal(ui.display.parent, ui.actions);
+  assert.equal(ui.actions.parent, ui.header);
+  assert.equal(ui.support.parent, ui.tools);
   assert.equal(ui.project.parent, ui.panel);
   ui.toggle.listeners.click();
   assert.equal(ui.overlay.open, true);
@@ -128,7 +136,8 @@ test('Schließen-Taste und Seitennavigation schließen den Dialog ohne Werkzeugk
   ui.navigation.listeners.click({ target: new ui.Node('a') });
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.toggle.getAttribute('aria-expanded'), 'false');
-  assert.equal(ui.theme.parent, ui.tools);
+  assert.equal(ui.theme.parent, ui.display);
+  assert.equal(ui.accessibility.parent, ui.display);
 });
 
 test('Desktop schließt den Dialog, entsperrt die Seite und erhält die Originalelemente zurück', () => {
@@ -139,6 +148,9 @@ test('Desktop schließt den Dialog, entsperrt die Seite und erhält die Original
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.panel.hidden, false);
   assert.equal(ui.support.parent, ui.tools);
+  assert.equal(ui.display.parent, ui.actions);
+  assert.equal(ui.tools.parent, ui.actions);
+  assert(ui.header.children.indexOf(ui.panel) < ui.header.children.indexOf(ui.actions));
   assert.equal(ui.project.parent, ui.brand);
   assert.equal(ui.document.documentElement.classList.contains('navigation-open'), false);
   assert.equal(ui.document.activeElement, ui.navigation.querySelector('a'));
@@ -146,7 +158,7 @@ test('Desktop schließt den Dialog, entsperrt die Seite und erhält die Original
   ui.viewport.matches = true;
   ui.viewport.change();
   assert.equal(ui.panel.hidden, true);
-  assert.equal(ui.document.activeElement, ui.toggle);
+  assert.equal(ui.document.activeElement, ui.theme);
 });
 
 test('Ein verspätetes natives close-Ereignis schließt ein erneut geöffnetes Menü nicht', () => {

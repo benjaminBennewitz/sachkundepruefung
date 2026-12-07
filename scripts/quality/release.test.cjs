@@ -51,7 +51,7 @@ test('Release wird sofort eingereiht und erst nach dem Schließen als gesehen ge
   const f = fixture();
   const pending = f.ui.bindRelease(f.modal);
   assert.equal(f.opened.length, 1);
-  assert.equal(f.opened[0].content.children[0].children[1].children.filter(node => node.tag === 'section').length, 3);
+  assert.equal(f.opened[0].content.children[0].children[1].children.filter(node => node.tag === 'section').length, 5);
   assert.equal(f.writes.length, 0);
   f.close('close');
   await pending;
@@ -71,13 +71,14 @@ test('Gesehene aktuelle Version öffnet beim nächsten Seitenaufruf keinen Dialo
 });
 
 test('Ein neues Release überschreibt denselben Schlüssel statt weitere Schlüssel anzulegen', async () => {
-  const f = fixture('2026.12.04');
+  const f = fixture('2026.12.07');
   const pending = f.ui.bindRelease(f.modal);
-  assert.equal(f.values.get(key), '2026.12.04');
+  assert.equal(f.opened.length, 1);
+  assert.equal(f.values.get(key), '2026.12.07');
   f.close('close');
   await pending;
   assert.equal(f.values.size, 1);
-  assert.equal(f.values.get(key), '2026.12.07');
+  assert.equal(f.values.get(key), '2026.12.07.2');
   assert.deepEqual(f.writes.map(([name]) => name), [key]);
 });
 
@@ -152,18 +153,21 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
   const f = fixture();
   const pending = f.ui.bindRelease(f.modal);
   const entries = f.opened[0].content.children;
-  assert.equal(entries.length, 6);
+  assert.equal(entries.length, 7);
   assert(entries.every(entry => entry.tag === 'details' && entry.children[0].tag === 'summary'));
   assert.equal(entries[0].open, true);
   assert(entries.slice(1).every(entry => entry.open === false));
   const currentText = nodes(entries[0]).map(node => node.text).join(' ');
-  for (const text of ['Aachener Lernkatalog', '35 vollständig richtigen Antworten', 'Single-Choice-Fragen']) assert(currentText.includes(text));
-  const rbkText = nodes(entries[1]).map(node => node.text).join(' ');
+  for (const text of ['Zwölf neu gezeichnete Aufgabenbilder', 'Merkmale anzeigen', 'Testversuche vergleichen',
+    'Alle begonnenen Lernkataloge', 'Minden-Lübbecke']) assert(currentText.includes(text));
+  const aachenText = nodes(entries[1]).map(node => node.text).join(' ');
+  for (const text of ['Aachener Lernkatalog', '35 vollständig richtigen Antworten', 'Single-Choice-Fragen']) assert(aachenText.includes(text));
+  const rbkText = nodes(entries[2]).map(node => node.text).join(' ');
   for (const text of ['Rheinisch-Bergischen Kreis', '27 von 38 Fragen', 'keine Teilpunkte']) assert(rbkText.includes(text));
-  const previousText = nodes(entries[2]).map(node => node.text).join(' ');
+  const previousText = nodes(entries[3]).map(node => node.text).join(' ');
   for (const text of ['Bonn', 'StädteRegion Aachen', 'Leverkusen', 'Köln (Mai 2019)', 'Rhein-Sieg-Kreis',
     'Rhein-Kreis Neuss', '750 Fragen', '350 Fragen']) assert(previousText.includes(text));
-  assert.match(nodes(entries[3]).map(node => node.text).join(' '), /Meine Fehler/);
+  assert.match(nodes(entries[4]).map(node => node.text).join(' '), /Meine Fehler/);
   const historyText = nodes(entries.at(-1)).map(node => node.text).join(' ');
   for (const text of ['2026.11.17', 'Design-Refactoring', 'Naturfarben', 'Magazinformat', 'eigenständiger Lernbereich']) {
     assert(historyText.includes(text));
