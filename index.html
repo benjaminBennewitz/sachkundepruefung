@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="styles/page-tools.css?v=70">
   <link rel="stylesheet" href="styles/learner-profiles.css?v=64">
   <link rel="stylesheet" href="styles/magazine.css?v=79">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=93">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=94">
 
 
   <link rel="stylesheet" href="styles/foundations.css?v=62">
@@ -88,8 +88,8 @@
         <button class="secondary" type="button" data-open-learners aria-haspopup="dialog">Profil anlegen / wechseln</button>
       </div>
       <!-- BLOCK END: Lokale Personenprofile -->
-      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=76"
-        data-core-script="scripts/learning/core.js?v=34">
+      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=79"
+        data-core-script="scripts/learning/core.js?v=35">
         <div class="overview-heading"><div><p class="eyebrow">01 / Dein Lernplatz</p>
           <h2 id="trainerTitle" data-overview-title>Dein Lernüberblick</h2></div>
           <a class="primary button" href="lernen.html" data-overview-continue>Weiterlernen ↗</a></div>
@@ -123,39 +123,48 @@
     <!-- BLOCK START: Direkte Katalog- und Testauswahl -->
     <section id="kataloge" class="catalogue-section wrap" aria-labelledby="cataloguesTitle">
       <div class="catalogue-heading"><div><p class="eyebrow">02 / Wähle deinen Einstieg</p>
-        <h2 id="cataloguesTitle">Dein Katalog.<br>Dein Tempo.</h2></div>
+        <h2 id="cataloguesTitle">Kataloge nach Themen</h2></div>
         <p>Viele Fragen vermitteln gemeinsames Grundwissen für §§ 3, 10 und 11. Welcher Nachweis und welcher Katalog
           zu dir passen, klärst du mit deiner Prüfstelle. <a href="hundewissen.html#sachkunde">Unterschiede verstehen</a> ·
           <a href="hundewissen.html#vorbereitung">Weg zur Haltungserlaubnis</a></p></div>
-      <div class="catalogue-scroll" role="region" aria-label="Fragenkataloge">
-        <div class="catalogue-grid" id="catalogueGrid">
-          <article class="catalogue-card" data-catalogue-mode="all" data-question-count="747">
-            <p class="catalogue-count"><strong>747</strong> Fragen</p>
-            <h3>Alle Quellen</h3><p>Der Gesamtpool mit Quellenvarianten und eigenem Lernstand.</p>
-            <a href="lernen.html?mode=all" data-catalogue-start>Katalog öffnen <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="catalogue-card" data-catalogue-mode="mg" data-question-count="398">
-            <p class="catalogue-count"><strong>398</strong> Fragen</p>
-            <h3>Basispool</h3><p>Grundwissen für die Sachkunde nach §§ 3, 10 und 11 aus den ursprünglichen Katalogen; viele Inhalte überschneiden sich mit dem Kammerkatalog.</p>
-            <a href="lernen.html?mode=mg" data-catalogue-start>Katalog öffnen <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="catalogue-card" data-catalogue-mode="koeln" data-question-count="115">
-            <p class="catalogue-count"><strong>115</strong> Fragen</p>
-            <h3>Köln · A / B / C</h3><p>Bereitgestellter Übungsbogen mit seinen Originalnummern.</p>
-            <a href="lernen.html?mode=koeln" data-catalogue-start>Katalog öffnen <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="catalogue-card" data-catalogue-mode="rhein97" data-question-count="97">
-            <p class="catalogue-count"><strong>97</strong> Fragen</p>
-            <h3>Rhein-Erft · 97</h3><p>Zugesandte Fassung mit eigenem Lösungsschlüssel.</p>
-            <a href="lernen.html?mode=rhein97" data-catalogue-start>Katalog öffnen <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="catalogue-card" data-catalogue-mode="legacy203" data-question-count="203">
-            <p class="catalogue-count"><strong>203</strong> Fragen</p>
-            <h3>Rhein-Erft · 203</h3><p>Veröffentlichter Katalog, getrennt von der 97er-Fassung.</p>
-            <a href="lernen.html?mode=legacy203" data-catalogue-start>Katalog öffnen <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
+      <div class="catalogue-grid" id="catalogueGrid">
+        <article class="catalogue-card" data-catalogue-mode="all" data-question-count="747">
+          <p class="catalogue-count"><strong>747</strong> Fragen</p>
+          <h3>Alle Fragen</h3><p>Übe mit dem gesamten Fragenpool oder wähle im Trainer ein Thema.</p>
+          <a href="lernen.html?mode=all#trainer" data-catalogue-start>Lernen starten <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="catalogue-card" data-catalogue-topic="Verhalten">
+          <p class="catalogue-count"><strong>264</strong> Fragen</p>
+          <h3>Verhalten</h3><p>Körpersprache, Sozialverhalten und Signale bei Begegnungen.</p>
+          <a href="lernen.html?mode=all&amp;thema=Verhalten#trainer" data-catalogue-start aria-label="Verhalten üben">Thema üben <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="catalogue-card" data-catalogue-topic="Erziehung">
+          <p class="catalogue-count"><strong>176</strong> Fragen</p>
+          <h3>Erziehung</h3><p>Lernverhalten, Rückruf und Belohnung im Training.</p>
+          <a href="lernen.html?mode=all&amp;thema=Erziehung#trainer" data-catalogue-start aria-label="Erziehung üben">Thema üben <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="catalogue-card" data-catalogue-topic="Haltung und Pflege">
+          <p class="catalogue-count"><strong>223</strong> Fragen</p>
+          <h3>Haltung und Pflege</h3><p>Welpenkauf, Aufzucht, Pflege und Zusammenleben im Alltag.</p>
+          <a href="lernen.html?mode=all&amp;thema=Haltung+und+Pflege#trainer" data-catalogue-start aria-label="Haltung und Pflege üben">Thema üben <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="catalogue-card" data-catalogue-topic="Gesundheit">
+          <p class="catalogue-count"><strong>205</strong> Fragen</p>
+          <h3>Gesundheit</h3><p>Anzeichen von Erkrankungen und Grundlagen der Vorsorge.</p>
+          <a href="lernen.html?mode=all&amp;thema=Gesundheit#trainer" data-catalogue-start aria-label="Gesundheit üben">Thema üben <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="catalogue-card" data-catalogue-topic="Recht">
+          <p class="catalogue-count"><strong>157</strong> Fragen</p>
+          <h3>Recht</h3><p>Pflichten in der Öffentlichkeit und das Landeshundegesetz NRW.</p>
+          <a href="lernen.html?mode=all&amp;thema=Recht#trainer" data-catalogue-start aria-label="Recht üben">Thema üben <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="catalogue-card" data-catalogue-topic="Schaubilder">
+          <p class="catalogue-count"><strong>28</strong> Fragen</p>
+          <h3>Schaubilder</h3><p>Körperhaltungen und Ausdruckssignale in Bildaufgaben lesen.</p>
+          <a href="lernen.html?mode=all&amp;thema=Schaubilder#trainer" data-catalogue-start aria-label="Schaubilder üben">Thema üben <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
+      <p class="microcopy">Die Themenkataloge sind Lernbereiche des Trainers. Fragen können in mehreren Themen vorkommen.</p>
       <p class="microcopy">Der Kammerkatalog und die darauf beruhenden Übungen sind vorübergehend nicht verfügbar. <a href="quellen.html#kammern">Originalquellen der Tierärztekammern</a> · <a href="quellen.html#regionale-kataloge">Weitere regionale Kataloge</a></p>
       <div class="test-launcher" aria-labelledby="quickTestsTitle">
         <div><h3 id="quickTestsTitle">Lieber einen Probelauf?</h3>
@@ -212,7 +221,7 @@
         </details>
         <details name="trainer-faq">
           <summary>Welche Fragen passen zu § 3, § 10 oder § 11 LHundG NRW?</summary>
-          <p>Die Lernbereiche bleiben nach Quellen getrennt: Rhein-Erft enthält Fragen für § 3 / § 10,
+          <p>Der gemeinsame Fragenpool bündelt Lernstoff zu Haltung, Verhalten, Gesundheit und Recht. Der Rhein-Erft-Katalog enthält Fragen für § 3 / § 10,
             der Katalog der Tierärztekammern ist für große Hunde nach § 11 vorgesehen. Welche Bescheinigung und
             Prüfung du brauchst, klärst du bei deiner zuständigen Stelle.
             <a href="gut-zu-wissen.html#testreihen">Die Testreihen und ihre Unterschiede</a>.
@@ -271,12 +280,12 @@
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
   <script src="scripts/ui/learner-state.js?v=93" defer></script>
-  <script src="scripts/learning/regional-packs.js?v=7" defer></script>
-  <script src="scripts/learning/regional-catalogues.js?v=8" defer></script>
-  <script src="scripts/learning/profiles.js?v=89" defer></script>
+  <script src="scripts/learning/regional-packs.js?v=9" defer></script>
+  <script src="scripts/learning/regional-catalogues.js?v=9" defer></script>
+  <script src="scripts/learning/profiles.js?v=90" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
   <script src="scripts/learning/insights.js?v=96" defer></script>
-  <script src="scripts/ui/learning-overview.js?v=92" defer></script>
+  <script src="scripts/ui/learning-overview.js?v=94" defer></script>
   <script src="scripts/ui/learning-entry.js?v=55" defer></script>
   <script src="scripts/ui/include.js?v=3" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>

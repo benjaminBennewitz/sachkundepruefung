@@ -113,12 +113,6 @@
     font-size: .95rem;
   }
 
-  .catalogue-scroll {
-    max-block-size: var(--catalogue-visible-height, none);
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
-
   .catalogue-grid {
     --catalogue-columns: 3;
     display: grid;

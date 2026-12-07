@@ -61,8 +61,19 @@ window.LHUNDG_TRAINER.Session = class Session {
   selectQuestions() {
     const pool = window.LHUNDG_DATA[this.config.pool];  // Unveränderter Fragenpool des ausgewählten Profils.
 
-    // Lernkataloge verwenden ihren vollständigen Pool und benötigen keine zufällige Prüfungsfolge.
-    if (!this.isExam) return pool;
+    if (!this.isExam) {
+      if (this.mode !== 'all') return pool;
+      const given = this.params.get('run') || '';
+      this.learningRun = /^[a-z0-9-]{8,80}$/iu.test(given)
+        ? given
+        : window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+      if (given !== this.learningRun) {
+        const url = new URL(location.href);
+        url.searchParams.set('run', this.learningRun);
+        history.replaceState(null, '', url);
+      }
+      return window.LHUNDG_CORE.shuffledForRun(pool, this.learningRun);
+    }
 
     const questions = this.restoreExamQuestions(pool);  // Wiederhergestellte oder neu gezogene Prüfungsfolge.
     this.updateExamUrl(questions);                      // Hält Testfolge und Versuch für Reload und Wiederherstellung in der URL fest.
@@ -176,6 +187,11 @@ window.LHUNDG_TRAINER.Session = class Session {
   restoreState() {
     const meta = this.readMeta();                                                         // Validierte Metadaten des aktuellen Katalogs oder Tests.
     const answers = window.LHUNDG_CORE.validAnswers(this.readAnswers(), this.questions);  // Gegen den aktiven Pool bereinigte Antwortmengen.
+    const requestedTopic = !this.isExam && this.params.get('thema');
+    const topicQuestions = requestedTopic && this.questions.filter(question =>
+      window.LHUNDG_CORE.learningTopics(question).includes(requestedTopic));
+    const sameTopicRun = meta.learningRun === this.learningRun && meta.learningTopic === requestedTopic;
+    const savedTopicPosition = !this.learningRun || sameTopicRun ? meta.position : null;
     const bookmarks = new Set(this.validBookmarks(meta.bookmarks));                       // Nur bekannte Frage-IDs werden als Merkliste wiederhergestellt.
 
     return {
@@ -188,7 +204,10 @@ window.LHUNDG_TRAINER.Session = class Session {
       items: this.questions,
       search: '',
       status: 'all',
-      category: 'all'
+      category: topicQuestions?.length ? requestedTopic : 'all',
+      ...(topicQuestions?.length ? {
+        index: Math.max(0, topicQuestions.findIndex(question => question.uid === savedTopicPosition))
+      } : {})
     };
   }
 
@@ -319,6 +338,7 @@ window.LHUNDG_TRAINER.Session = class Session {
       bookmarks: [...this.state.bookmarks],
       checked: Object.fromEntries(this.state.checked),
       position: this.state.items[this.state.index]?.uid,
+      ...(this.learningRun ? { learningRun: this.learningRun, learningTopic: this.state.category } : {}),
       view: this.state.view,
       finished: this.state.finished,
       ...(this.deadline === null ? {} : { deadline: this.deadline, timedOut: this.state.timedOut })

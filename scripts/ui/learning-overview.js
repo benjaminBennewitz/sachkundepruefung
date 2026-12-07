@@ -11,36 +11,10 @@
   const root = document.getElementById('learningOverview');
   if (!root) return;
   const cards = [...document.querySelectorAll('[data-catalogue-mode]')];
-  const grid = document.getElementById('catalogueGrid');
   const progressGrid = document.getElementById('catalogueProgressGrid');
   const fallback = document.getElementById('catalogueProgressFallback');
   let questionScripts;
   let progressRevision = 0;
-
-  /** Begrenzt die Scrollfläche auf drei vollständige Reihen in der aktuellen Spaltenzahl. */
-  function sizeCatalogueScroll() {
-    const scroll = grid.parentElement;
-    const columns = Number(getComputedStyle(grid).getPropertyValue('--catalogue-columns'));
-    const visibleCards = columns * 3;
-    if (!columns || cards.length <= visibleCards) {
-      scroll.style.removeProperty('--catalogue-visible-height');
-      scroll.removeAttribute('tabindex');
-      return;
-    }
-
-    const gridTop = grid.getBoundingClientRect().top;
-    const lastCard = cards[visibleCards - 1].getBoundingClientRect();
-    const height = `${Math.ceil(lastCard.bottom - gridTop)}px`;
-    scroll.style.setProperty('--catalogue-visible-height', height);
-    scroll.tabIndex = 0;
-  }
-
-  if (grid && typeof ResizeObserver === 'function') {
-    sizeCatalogueScroll();
-    const resize = new ResizeObserver(sizeCatalogueScroll);
-    resize.observe(grid);
-    cards.forEach(card => resize.observe(card));
-  }
 
   /**
    * Verwirft fremde Kataloge und widersprüchliche oder veraltete Zähler.

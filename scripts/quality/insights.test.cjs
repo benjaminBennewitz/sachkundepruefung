@@ -149,10 +149,20 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
   vm.runInContext(readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'), env.context);
   const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
   const cards = [...html.matchAll(/data-catalogue-mode="([^"]+)" data-question-count="(\d+)"/g)];
-  assert.equal(cards.length, Object.values(env.trainer.profiles).filter(profile => profile.key && !profile.regionalSource).length);
+  assert.deepEqual(cards.map(([, mode]) => mode), ['all']);
   for (const [, mode, count] of cards) {
     const ids = mode === 'all' ? env.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds : null;
     assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
+  }
+  const topicCards = [...html.matchAll(/data-catalogue-topic="([^"]+)">[\s\S]*?<strong>(\d+)<\/strong>[\s\S]*?href="([^"]+)"/g)];
+  const pool = env.scope.LHUNDG_DATA.allPool;
+  const topics = new Set(pool.flatMap(env.scope.LHUNDG_CORE.learningTopics));
+  assert.deepEqual(new Set(topicCards.map(([, topic]) => topic)), topics);
+  for (const [, topic, count, href] of topicCards) {
+    const url = new URL(href.replace('&amp;', '&'), 'https://example.test');
+    assert.equal(url.searchParams.get('thema'), topic);
+    assert.equal(url.searchParams.get('mode'), 'all');
+    assert.equal(Number(count), pool.filter(question => env.scope.LHUNDG_CORE.learningTopics(question).includes(topic)).length);
   }
   const expectedScopes = {
     exam34: 'para3and10', mgexam: 'para3', essenexam: 'para3',

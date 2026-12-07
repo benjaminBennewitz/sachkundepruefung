@@ -47,7 +47,8 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   /** @param {SachkundeQuestion} question Frage. @returns {HTMLElement} Nummer, Status und Merken. */
   createHeader(question) {
     const header = this.dom.node('div', undefined, 'question-card-head');                             // Kopfzeile für Fragenummer, Status und Merkschalter.
-    const number = this.session.questions.indexOf(question) + 1;                                      // Position in der aktuellen Test- oder Katalogreihenfolge, nicht die Originalnummer.
+    const visible = this.session.isExam ? this.session.questions : this.state.items ?? this.session.questions;
+    const number = visible.indexOf(question) + 1;                                      // Position in der aktuellen Test- oder Katalogreihenfolge, nicht die Originalnummer.
     const bookmark = this.dom.button('', 'bookmark', () => this.toggleBookmark(question, bookmark));  // Merkschalter, der nur den aktuellen Lernbereich verändert.
 
     const sourceId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
@@ -55,7 +56,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     this.updateBookmark(question, bookmark);                                                          // Gleicht Sternsymbol und aria-pressed mit dem aktuellen Merkzustand ab.
 
     header.append(
-      this.dom.node('p', `FRAGE ${number} / ${this.session.questions.length}`, 'question-number'),
+      this.dom.node('p', `FRAGE ${number} / ${visible.length}`, 'question-number'),
       this.dom.node('span', '', 'status-pill'),
       bookmark
     );
@@ -78,7 +79,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const edition = this.session.config?.catalogueEntries?.[question.id];
     const source = edition ? this.session.config.regionalSource : window.LHUNDG_SOURCES[question.sourceKey];                           // Metadaten der tatsächlich verwendeten Quellfassung.
     const provenance = this.dom.node('div', undefined, 'question-source');              // Gemeinsamer Bereich für Quellenname und nachvollziehbaren Herkunftslink.
-    const kind = question.example ? 'Beispielfrage' : 'Originalfrage';                  // Eigene Beispiele werden ausdrücklich von Originalfragen unterschieden.
+    const kind = question.example ? 'Beispielfrage' : question.reworded ? 'Neu formulierte Übungsfrage zu' : 'Originalfrage';                  // Eigene Beispiele werden ausdrücklich von Originalfragen unterschieden.
     const sourceId = edition?.sourceId ?? question.sourceId;
     const sourcePage = edition ? edition.sourcePage : question.sourcePage;
     const page = sourcePage ? ` · Vorlagenseite ${sourcePage}` : '';  // Optionale Vorlagenseite; ohne Angabe wird kein Seitenzusatz erfunden.
@@ -216,7 +217,11 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
       for (const key of question.mappingKeys) grid.append(this.createMappingRow(question, key));
     } else {
       // Erstellt zu jedem angebotenen Antwortbuchstaben eine eigenständige Checkbox-Option.
-      for (const letter of question.options) {
+      const run = this.session.learningRun || (this.session.isExam && this.session.examStorageId());
+      const options = run
+        ? window.LHUNDG_CORE.shuffledForRun(question.options, `${run}:${question.id}`)
+        : question.options;
+      for (const letter of options) {
         grid.append(this.createOption(question, letter, question.answers[letter]));
       }
     }

@@ -47,6 +47,8 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     const { state, config, isExam } = this.session;  // Ansicht, Profiltexte und Testsperre des aktuellen Modus.
 
     this.dom.get('modeSelect').value = this.activeCatalogue();
+    const legacyProfiles = document.getElementById('legacyLearningProfiles');
+    if (legacyProfiles) legacyProfiles.hidden = isExam || this.session.mode === 'all';
     this.dom.get('modeTitle').textContent = config.title;
     this.dom.get('viewSelect').value = state.view;
     this.dom.get('instantFeedback').disabled = isExam;

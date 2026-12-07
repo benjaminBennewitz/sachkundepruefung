@@ -6,8 +6,54 @@
  * @author Benjamin Bennewitz [B²]
  */
 const { test } = require('node:test');
+
+test('Themen-Direktlinks behalten den gemeinsamen Lernstand und setzen keine Prüfungsfilter', () => {
+  const fixtures = require('./learning-fixtures.cjs');
+  const assert = require('node:assert/strict');
+  const env = fixtures.environment();
+  const topic = fixtures.session(env, '?mode=all&run=beispiel-eins&thema=Verhalten');
+  const all = fixtures.session(env, '?mode=all&run=beispiel-eins');
+  const exam = fixtures.session(env, '?mode=exam34&thema=Verhalten');
+  assert.equal(topic.state.category, 'Verhalten');
+  assert.equal(topic.answerKey, all.answerKey);
+  assert.equal(topic.questions.length, all.questions.length);
+  assert.equal(exam.state.category, 'all');
+  assert.equal(fixtures.session(env, '?mode=all&thema=Unbekannt').state.category, 'all');
+});
+
+test('Gesamtpool mischt pro Lauf und behält die Reihenfolge beim Fortsetzen', () => {
+  const fixtures = require('./learning-fixtures.cjs');
+  const env = fixtures.environment();
+  const first = fixtures.session(env, '?mode=all&run=beispiel-eins');
+  const resumed = fixtures.session(env, '?mode=all&run=beispiel-eins');
+  const next = fixtures.session(env, '?mode=all&run=beispiel-zwei');
+  const ids = value => Array.from(value.questions, question => question.id);
+  require('node:assert/strict').deepEqual(ids(first), ids(resumed));
+  require('node:assert/strict').notDeepEqual(ids(first), ids(next));
+  require('node:assert/strict').deepEqual([...ids(first)].sort(), [...ids(next)].sort());
+});
 const assert = require('node:assert/strict');
 const { environment, session, save, plain } = require('./learning-fixtures.cjs');
+
+test('Ein neuer Themenstart erbt keine Position aus einem anderen gemeinsamen Lernlauf', () => {
+  const env = environment();
+  const links = 'mode=all&thema=Verhalten';
+  const uid = 'legacy-1';
+  const old = session(env, links + '&run=alter-lauf');
+  const topic = question => env.scope.LHUNDG_CORE.learningTopics(question).includes('Verhalten');
+  const stateQuestions = old.questions.filter(topic);
+  old.state.items = stateQuestions;
+  old.state.index = stateQuestions.findIndex(question => question.uid === uid);
+  assert(old.state.index >= 0);
+  old.persist();
+
+  const current = session(env, links + '&run=neuer-lauf');
+  const same = session(env, links + '&run=alter-lauf');
+  assert.equal(current.state.index, 0);
+  assert.equal(same.questions.filter(topic)[same.state.index].uid, uid);
+  assert.equal(current.metaKey, old.metaKey);
+  assert.equal(current.answerKey, old.answerKey);
+});
 
 test('Alle Kataloge behalten ihre Antwort- und Metadatenschlüssel', () => {
   const env = environment();  // Frischer VM-Kontext mit getrennten Speicherersatzobjekten je Test.

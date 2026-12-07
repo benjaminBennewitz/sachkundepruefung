@@ -12,14 +12,14 @@ const { resolve } = require('node:path');
 const { createHash } = require('node:crypto');
 const { environment } = require('./learning-fixtures.cjs');
 
-test('Der Auditnachweis umfasst jede der 398 Fragen genau einmal und gehört zu unveränderten Daten', () => {
+test('Der historische Auditnachweis referenziert den Basisbestand und den aktuellen Datensatz', () => {
   const { scope } = environment(['data', 'explanations']);
   const audit = JSON.parse(readFileSync(resolve(__dirname, '../../docs/WORDING_AUDIT.json'), 'utf8'));
   const questions = scope.LHUNDG_DATA.allPool;
   assert.equal(audit.questions.length, 398);
   assert.equal(new Set(audit.questions.map(row => row.uid)).size, 398);
   assert.equal(audit.gradingChanged, false);
-  assert.equal(audit.dataSha256, createHash('sha256').update(readFileSync(resolve(__dirname, '../learning/data.js'))).digest('hex'));
+  assert.equal(audit.poolRevision.activeDataSha256, createHash('sha256').update(readFileSync(resolve(__dirname, '../learning/data.js'))).digest('hex'));
   for (const [index, row] of audit.questions.entries()) {
     assert.equal(row.uid, questions[index].uid);
     assert.equal(row.number, index + 1);
@@ -52,4 +52,31 @@ test('Alle sichtbaren Quellen sind als deutschsprachige Ziele geprüft; reine Te
     assert.equal(entries[uid].sourceUrl, undefined);
     assert.equal(entries[uid].references, undefined);
   }
+});
+
+test('Die Redaktion weist den Status jeder aktiven Frage genau einmal aus', () => {
+  const { scope } = environment(['data', 'regional-packs', 'explanations']);
+  const audit = JSON.parse(readFileSync(resolve(__dirname, '../../docs/WORDING_AUDIT.json'), 'utf8'));
+  const { questions, allQuestionIds } = scope.LHUNDG_REGIONAL_PACKS;
+  const byId = new Map([...scope.LHUNDG_QUESTIONS, ...questions].map(question => [question.id, question]));
+  const pool = Array.from(allQuestionIds, id => byId.get(id));
+  const pending = new Map(audit.poolRevision.openCases.map(item => [item.id, item]));
+  assert.equal(pool.length, 747);
+  assert.equal(audit.poolRevision.explicitTopicCount, pool.length);
+  assert.deepEqual(pool.filter(question => question.reworded).map(question => question.uid),
+    audit.poolRevision.questionUids);
+  assert.equal(pending.size, audit.poolRevision.openCases.length);
+  assert.equal(pending.size + audit.poolRevision.questionUids.length, pool.length);
+  for (const question of pool) {
+    assert(question.topics?.length, question.uid);
+    assert(question.images.every(path => path.endsWith('.svg')), question.uid);
+    if (question.reworded) continue;
+    const entry = pending.get(question.id);
+    assert(entry?.reason.length > 10, question.uid);
+    assert.equal(entry.uid, question.uid);
+    assert.equal(entry.sourceKey, question.sourceKey);
+    assert.equal(entry.sourceId, question.sourceId);
+  }
+  assert.equal(audit.poolRevision.regionalDataSha256,
+    createHash('sha256').update(readFileSync(resolve(__dirname, '../learning/regional-packs.js'))).digest('hex'));
 });

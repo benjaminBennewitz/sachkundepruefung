@@ -5,6 +5,24 @@ StädteRegion Aachen, Leverkusen, Köln (Mai 2019), Rhein-Kreis Neuss und Bonn s
 Heinsberger Vereinsfassung. Die frühere Köln-Fassung bleibt einschließlich Lernstand
 erhalten. Sechs freigegebene Fassungen sind im Lernmodus direkt auswählbar.
 
+## Themenkataloge des Trainers
+
+Die Startseite bietet „Alle Fragen“, Verhalten, Erziehung, Haltung und Pflege,
+Gesundheit, Recht und Schaubilder an. Alle Themen greifen auf denselben Lernstand zu.
+Eine Frage kann mehreren Themen zugeordnet sein. Die Schaubilder sind zusätzlich
+nach ihrem fachlichen Inhalt einsortiert.
+
+Die Einteilung greift Begriffe aus den dokumentierten
+[Paderborner Sachgebieten](PADERBORN_PRUEFUNG.md#sachgebiete-in-der-beh%C3%B6rdlichen-bezeichnung)
+und den [Recklinghäuser Themen](RECKLINGHAUSEN.md#auswahl-und-bewertung-im-trainer) auf.
+Körpersprache und Sozialverhalten erscheinen unter Verhalten, Lernverhalten unter
+Erziehung. Welpenkauf und Aufzucht gehören zu Haltung und Pflege. Fragen zur
+Öffentlichkeit oder zu Hund und Mensch sind ihrem konkreten Inhalt zugeordnet.
+Allgemeines Recht und Fragen zum LHundG NRW sind gemeinsam unter Recht auffindbar.
+Die Startseitenkataloge bilden die Themen des Trainers ab. Die in den
+Prüfungsprofilen hinterlegte Auswahl und Wertung richtet sich weiterhin nach
+dem jeweiligen dokumentierten Stand.
+
 ## Abgleich vom 3. Dezember 2026
 
 Der Abgleich erfasst Frage- und Lösungsnummern in den über die Quellenübersicht verlinkten Vorlagen.

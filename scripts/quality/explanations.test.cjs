@@ -15,8 +15,8 @@ const { environment, session } = require('./learning-fixtures.cjs');
  * @returns {object} Sitzung, Feedback und zugängliche Kartenfelder.
  */
 function setup(query = '') {
-  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'explanations', 'question-feedback', 'foundations']);
-  const current = session(env, query);
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'regional-packs', 'explanations', 'question-feedback', 'foundations']);
+  const current = session(env, query || '?mode=mg');
   const fields = {
     '.status-pill': {}, '.question-check': {}, '.feedback': {}, '.answer-solution': {},
     '.question-explanation': { hidden: true, open: false }
@@ -77,10 +77,10 @@ test('Alle Erklärungen sind an vorhandene Original-UIDs gebunden und ändern ke
   const env = setup();
   const before = JSON.stringify(env.scope.LHUNDG_QUESTIONS);
   const entries = Object.entries(env.scope.LHUNDG_EXPLANATIONS);
-  assert.equal(entries.length, 220);
+  const known = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions];
   for (const [uid, entry] of entries) {
-    const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === uid);
-    assert.ok(['legacy203', 'rhein97', 'koeln', 'kammer197'].includes(question?.sourceKey));
+    const question = known.find(item => item.uid === uid);
+    assert.ok(question, uid);
     assert.ok(entry.text.length > 0);
     if (entry.extra && !question.requiresVisual) assert.ok(entry.sourceUrl || entry.references?.length, `Zusatzwissen ohne Quelle: ${uid}`);
     if (entry.sourceUrl) assert.equal(new URL(entry.sourceUrl).protocol, 'https:');
@@ -328,15 +328,16 @@ function paragraphText(paragraph) {
 
 test('Jede neu formulierte Auswahl stimmt vollständig mit dem eigenen Katalogschlüssel überein', () => {
   const env = setup();
+  const known = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions];
   for (const [uid, entry] of Object.entries(env.scope.LHUNDG_EXPLANATIONS)) {
-    const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === uid);
+    const question = known.find(item => item.uid === uid);
     if (question.type === 'mapping') {
       for (const pair of question.correct) assert(entry.text.includes(pair.replace(':', ' → ')), uid);
       continue;
     }
     const introduction = entry.text.match(/^Kreuze [^.]+\./u)?.[0];
     assert(introduction, uid);
-    assert.deepEqual(introduction.match(/\b[A-F]\b/gu), Array.from(question.correct), uid);
+    assert.deepEqual(introduction.match(/\b[A-H]\b/gu), Array.from(question.correct), uid);
   }
 });
 

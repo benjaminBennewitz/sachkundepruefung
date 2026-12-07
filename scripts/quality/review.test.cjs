@@ -74,6 +74,11 @@ function setup(mode = '') {
   env.scope.document = { createElement: tag => new Node(tag), createElementNS: (_, tag) => new Node(tag), createDocumentFragment: () => new Node('fragment'),
     getElementById: id => { if (!controls.has(id)) controls.set(id, new Node('div')); return controls.get(id); } };
   const session = fixtures.session(env, mode);
+  if (!mode) {
+    // Die Fachbeispiele dieser Tests beziehen sich auf feste Nummern des Basispools.
+    session.questions = env.scope.LHUNDG_DATA.allPool;
+    session.state.items = session.questions;
+  }
   const view = { session, state: session.state, dom: env.trainer.dom, navButtons: new Map(), pageSize: () => 1,
     render() { this.review.update(); }, updateOverview() {},
     applyFilters(options) { this.filters.apply(options); } };
@@ -98,6 +103,24 @@ function draft(env, question, values) {
   env.review.practice.state.checked.delete(question.id);
   env.review.practice.persist();
 }
+
+test('Bildfilter nummeriert Karten und Fragenübersicht innerhalb der sichtbaren Fragen', () => {
+  const env = setup('?mode=all&thema=Schaubilder&run=schaubilder');
+  const { session, view } = env;
+  for (const question of session.questions) view.navButtons.set(question.id, new Node('button'));
+  view.filters.apply();
+
+  const visible = session.state.items;
+  assert(visible.length > 1 && visible.length < session.questions.length);
+  assert(visible.every(question => question.requiresVisual));
+  assert.equal(Array.from(view.navButtons.values()).filter(button => !button.hidden).length, visible.length);
+  for (const [index, question] of visible.entries()) {
+    assert.equal(view.navButtons.get(question.id).textContent, String(index + 1));
+  }
+  assert.equal(view.cards.render(visible[0]).querySelector('.question-number').textContent, `FRAGE 1 / ${visible.length}`);
+  assert.equal(view.cards.render(visible.at(-1)).querySelector('.question-number').textContent,
+    `FRAGE ${visible.length} / ${visible.length}`);
+});
 
 test('Meine Fehler enthält nur vollständige, gültig falsch geprüfte Antworten und keine offenen Fragen', () => {
   const env = setup();

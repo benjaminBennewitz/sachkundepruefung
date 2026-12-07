@@ -19,7 +19,7 @@ window.LHUNDG_TRAINER = {
     // Gesamtpool mit Quellenvarianten und eigenem dauerhaftem Lernstand.
     all: {
       pool: 'allPool',
-      title: 'Alle Quellen',
+      title: 'Alle Fragen',
       key: 'lhundg-answers-all-v1',
       description: 'Fragen aus den regionalen Katalogen und dem Basispool.'
     },

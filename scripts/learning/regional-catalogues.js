@@ -103,15 +103,6 @@
       if (select && edition.exam) registerExam(edition, pool, entries.length, provenance);
       if (edition.examOnly) continue;
 
-      const card = document.getElementById(pool);
-      if (card) {
-        const link = document.createElement('a');
-        link.href = `lernen.html?mode=${pool}#trainer`;
-        link.textContent = 'Im Trainer lernen →';
-        card.append(link);
-      }
-
-      if (grid) grid.append(createCard(edition, pool, entries.length));
       if (!select) continue;
 
       window.LHUNDG_TRAINER.profiles[pool] = {
@@ -217,43 +208,13 @@
     if (select && ids.every(id => byId.has(id))) {
       window.LHUNDG_DATA.allPool = ids.map(id => byId.get(id));
       const option = select.querySelector('option[value="all"]');
-      if (option) option.textContent = `Alle Quellen · ${ids.length} Fragen`;
+      if (option) option.textContent = `Alle Fragen · ${ids.length} Fragen`;
     }
 
     const card = grid?.querySelector('[data-catalogue-mode="all"]');
     if (!card) return;
     card.dataset.questionCount = ids.length;
     card.querySelector('.catalogue-count strong').textContent = ids.length;
-  }
-
-  /**
-   * Erstellt eine Lernkatalogkarte für die Startseite, bevor der Lernüberblick initialisiert wird.
-   * @param {object} edition Anzeigeinformationen.
-   * @param {string} pool Stabile Katalogkennung.
-   * @param {number} count Aktive Fragen.
-   * @returns {HTMLElement} Karte für den Lernbereich, nicht für die Testauswahl.
-   */
-  function createCard(edition, pool, count) {
-    const card = document.createElement('article');
-    const total = document.createElement('p');
-    const number = document.createElement('strong');
-    const heading = document.createElement('h3');
-    const description = document.createElement('p');
-    const link = document.createElement('a');
-
-    card.className = 'catalogue-card';
-    card.dataset.catalogueMode = pool;
-    card.dataset.questionCount = count;
-    total.className = 'catalogue-count';
-    number.textContent = count;
-    total.append(number, ' Fragen');
-    heading.textContent = edition.title;
-    description.textContent = edition.scope;
-    link.href = `lernen.html?mode=${pool}#trainer`;
-    link.setAttribute('data-catalogue-start', '');
-    link.textContent = 'Katalog öffnen ↗';
-    card.append(total, heading, description, link);
-    return card;
   }
 
   if (typeof document !== 'undefined') register();

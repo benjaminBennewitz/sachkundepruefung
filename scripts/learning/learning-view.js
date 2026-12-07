@@ -22,6 +22,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
   initialize() {
     this.observeHeader();                 // Hält den benötigten Platz des Headers im responsiven Lernlayout aktuell.
     this.populateCategories();            // Baut die Themenauswahl aus dem tatsächlich geladenen Katalog auf.
+    this.dom.get('categoryFilter').value = this.state.category;
     this.createNavigation();              // Erzeugt direkte Fragenverweise, ohne alle Fragenkarten in das DOM zu laden.
     this.applyFilters({ reset: false });  // Stellt die gespeicherte Lernposition dar, ohne wieder am Anfang zu beginnen.
   }
@@ -46,7 +47,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
   /** Ergänzt vorhandene Themenauswahl um die Kategorien des aktiven Katalogs. */
   populateCategories() {
-    const categories = [...new Set(this.session.questions.map(question => question.category))];  // Einmalige Themen des aktiven Katalogs, anschließend deutsch sortiert.
+    const categories = [...new Set(this.session.questions.flatMap(window.LHUNDG_CORE.learningTopics))];  // Einmalige Themen des aktiven Katalogs, anschließend deutsch sortiert.
 
     categories.sort((first, second) => first.localeCompare(second, 'de'));
     // Erzeugt genau eine Auswahloption pro bereits dedupliziertem Thema.

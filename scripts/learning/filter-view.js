@@ -46,7 +46,17 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
   setFilter(field, value) {
     this.view.review?.stop();
     this.state[field] = value;
+    if (field === 'category') this.syncTopicUrl();
     this.apply();  // Die Trefferfolge wird immer aus dem aktuellen Gesamtzustand gebildet.
+  }
+
+  /** Aktualisiert den teilbaren Einstieg in das aktuelle Thema. */
+  syncTopicUrl() {
+    if (this.session.isExam || !this.session.params || typeof location === 'undefined') return;
+    const url = new URL(location.href);
+    if (this.state.category === 'all') url.searchParams.delete('thema');
+    else url.searchParams.set('thema', this.state.category);
+    history.replaceState(null, '', url);
   }
 
   /**
@@ -88,7 +98,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     const sourceId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
     const text = `${sourceId} ${question.prompt} ${Object.values(question.answers).join(' ')}`;  // Gesucht wird auch in Antworttexten.
     const search = !this.state.search || text.toLocaleLowerCase('de').includes(this.state.search);        // Unveränderte deutsche Kleinschreibung.
-    const category = this.state.category === 'all' || question.category === this.state.category;          // Thema grenzt die gleiche Trefferfolge ein.
+    const category = this.state.category === 'all' || window.LHUNDG_CORE.learningTopics(question).includes(this.state.category);          // Thema grenzt die gleiche Trefferfolge ein.
 
     return search && category && this.matchesStatus(question);
   }
@@ -165,6 +175,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     this.state.search = '';
     this.state.status = 'all';
     this.state.category = 'all';
+    this.syncTopicUrl();
     this.dom.get('search').value = '';
     this.dom.get('statusFilter').value = 'all';
     this.dom.get('categoryFilter').value = 'all';
@@ -192,7 +203,9 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
   updateSummary() {
     const active = Boolean(this.state.search || this.state.status !== 'all' || this.state.category !== 'all');  // Mindestens eine Einschränkung ist gesetzt.
 
-    this.dom.get('filterToggleSummary').textContent = active ? `${this.state.items.length} Treffer · aktiv` : 'Alle Fragen';
+    const topic = this.state.category === 'all' ? '' : this.state.category;
+    this.dom.get('filterToggleSummary').textContent = topic ? `${topic} · ${this.state.items.length}` :
+      active ? `${this.state.items.length} Treffer · aktiv` : 'Alle Fragen';
     this.dom.get('clearFilters').hidden = !active;
     this.dom.get('filterResults').hidden = !active;
     this.dom.get('matchCount').hidden = !active;
@@ -214,7 +227,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    */
   updateCollectionHeading() {
     const bookmarked = this.state.status === 'bookmarked';  // Gilt auch bei zusätzlicher Suche oder Themeneinschränkung.
-    const title = this.session.config.title;  // Unveränderte Bezeichnung des aktiven Katalogs oder Testprofils.
+    const title = this.state.category === 'all' ? this.session.config.title : this.state.category;
 
     const errors = this.state.status === 'wrong';
     this.dom.get('modeTitle').textContent = bookmarked ? `Merkliste · ${title}` : errors ? `Meine Fehler · ${title}` : title;
@@ -237,6 +250,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     if (this.state.status === 'bookmarked')
       return `${count} von ${this.state.bookmarks.size} gemerkten Fragen passen zu deinen Filtern.`;
 
+    if (this.state.category !== 'all') return `${this.state.category} · ${count} ${count === 1 ? 'Frage' : 'Fragen'}`;
     return `${count} von ${this.session.questions.length} Fragen passen zu deinen Filtern.`;
   }
 
@@ -246,10 +260,14 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    * @returns {void} Kein Rückgabewert.
    */
   updateNavigation() {
-    const ids = new Set(this.state.items.map(question => question.id));  // Einmalige Menge aller erreichbaren Treffer-IDs.
+    const positions = new Map(this.state.items.map((question, index) => [question.id, index + 1]));
+    const renumber = !this.session.isExam && ['all', 'mg'].includes(this.session.mode);
 
     // Ausgeblendete Rasterbuttons dürfen auch per Tastatur nicht angesteuert werden.
-    for (const [id, button] of this.view.navButtons) button.hidden = !ids.has(id);
+    for (const [id, button] of this.view.navButtons) {
+      button.hidden = !positions.has(id);
+      if (renumber && !button.hidden) button.textContent = String(positions.get(id));
+    }
   }
 
   /**

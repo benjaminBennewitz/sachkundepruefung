@@ -7,14 +7,59 @@
  */
 
 window.LHUNDG_EXPLANATIONS = {
+  "r97-3": {
+    "text": "Kreuze C an. Der entscheidende Schritt ist das Anleinen vor dem Vorbeilaufen. Eine Zusicherung, der Hund beiße nicht, gibt dem Jogger keinen verlässlichen Abstand."
+  },
+  "koeln-a24": {
+    "text": "Kreuze C an. Der entscheidende Schritt ist das Anleinen vor dem Vorbeilaufen. Eine Zusicherung, der Hund beiße nicht, gibt dem Jogger keinen verlässlichen Abstand."
+  },
+  "r97-16": {
+    "text": "Kreuze B an. Die Reihenfolge entscheidet: Erst die Leine befestigen, dann aussteigen lassen. Nach dem Öffnen kann der Hund bereits aus dem Wagen springen."
+  },
+  "r97-20": {
+    "text": "Kreuze C an. Die Reaktion des Fußgängers gehört zur Aufgabe. Anleinen macht die Begegnung für ihn berechenbarer. Eine Fußübung allein bietet keine gleichwertige Sicherung."
+  },
+  "koeln-a27": {
+    "text": "Kreuze C an. Die Reaktion des Fußgängers gehört zur Aufgabe. Anleinen macht die Begegnung für ihn berechenbarer. Eine Fußübung allein bietet keine gleichwertige Sicherung."
+  },
+  "r97-21": {
+    "text": "Kreuze A, B und C an. Der Katalog lässt hier mehrere Antworten zu. Eine Drohung und sichtbare Angst schließen sich in dieser Zeichnung nicht aus. A bezeichnet das beobachtete aggressive Verhalten und trifft keine dauerhafte Aussage über den Hund."
+  },
+  "r97-25": {
+    "text": "Kreuze C an. Die andere Person hat ihren Hund bereits hochgenommen. Die Lösung verbindet deshalb zwei Schritte: den eigenen Hund anleinen und mit Abstand vorbeigehen."
+  },
+  "r97-51": {
+    "text": "Kreuze B an. Der starre Blick auf den näher kommenden Hund ist Teil des Signals. Der Bogen wertet die Haltung als möglichen Auftakt zu einer spielerischen oder ernsthaften Aktion."
+  },
+  "r97-54": {
+    "text": "Kreuze A, B und D an. Die gesuchten Belohnungsformen sind Berührung, Stimme und Futter. Ob Streicheln tatsächlich belohnt, hängt davon ab, ob der Hund es in diesem Moment angenehm findet."
+  },
+  "r97-81": {
+    "text": "Kreuze A, C und D an. Die Aufgabe fragt nach möglichen Reaktionen auf Bedrohung. Je nach Ausweichmöglichkeit können Flucht oder Gegenwehr vorkommen. Urinieren ist als weitere mögliche Reaktion aufgeführt."
+  },
+  "r97-82": {
+    "text": "Kreuze A, B und C an. Die drei Hinweise betreffen beide Seiten der Beziehung: Der Hund sucht Orientierung, sein Mensch handelt freundlich und verlässlich, und beide spielen so, dass die Situation kontrollierbar bleibt."
+  },
+  "koeln-a22": {
+    "text": "Kreuze C an. Die Leine des anderen Hundes ist ein Grund, den eigenen Hund vor der Begegnung zu sichern. Vorbeigehen mit Abstand erhält auch dem angeleinten Hund Raum."
+  },
+  "koeln-a30": {
+    "text": "Kreuze A und C an. Gefragt sind verlässlicher Umgang und regelmäßiger Kontakt. Geduld, Lob und Konsequenz lassen sich miteinander verbinden."
+  },
+  "koeln-a47": {
+    "text": "Kreuze A, B und D an. Die drei passenden Antworten dienen im Alltag dazu, den Hund in eine ruhige Position zu bringen, etwas ausgeben zu lassen oder ihn zurückzurufen."
+  },
+  "koeln-a48": {
+    "text": "Kreuze B an. Die kurze Zeitspanne ist hier die Vorgabe des Katalogs. Für das Lernprinzip zählt, dass die Belohnung erkennbar auf genau das Verhalten folgt, das du fördern willst."
+  },
   "legacy-2": {
     "text": "Kreuze B an. In C ist „nur“ das entscheidende Wort: Rassen unterscheiden sich zwar im Aussehen, aber auch in ihren Veranlagungen. C schließt diese weiteren Unterschiede aus und ist deshalb falsch. B nennt sie ausdrücklich. Aus der Größe allein lässt sich dagegen nicht ableiten, ob ein Hund etwa kinderfreundlich ist."
   },
   "legacy-3": {
-    "text": "Kreuze A, B und D an. Knurren und hochgezogene Lefzen sind Warnungen: Dem Hund wird der Kontakt zu viel. Werden diese Warnungen übergangen, kann er schnappen oder beißen. C ist wegen „uneingeschränkt Narrenfreiheit“ falsch: Auch Kinder und Welpen können solche Abwehrreaktionen auslösen."
+    "text": "Kreuze A, B und D an. Knurren und angehobene Lefzen sind hier frühe Warnzeichen. Nimmt das Bedrängen kein Ende, kann der Hund deutlicher abwehren. Gib Kind und Hund Gelegenheit, Abstand zu gewinnen."
   },
   "legacy-4": {
-    "text": "Kreuze B an. Gesucht ist hier die Welpenzeit bis zum Ende der Sozialisationsphase, also ungefähr bis zur 12.–16. Woche. Die Säugezeit in D endet früher. Geschlechtsreife und erster Geburtstag in C und A sind andere Entwicklungsgrenzen."
+    "text": "Kreuze B an. Die Wochenzahl bezeichnet in diesem Bogen eine frühe empfindliche Lernphase. Der Übergang verläuft individuell. Auch danach kann ein Hund weiterhin neue Menschen, Tiere und Reize kennenlernen."
   },
   "legacy-6": {
     "text": "Kreuze C an. Der Hund wirkt aufgerichtet und nach vorn orientiert; dazu kommt das drohende Maul. Diese Kombination steht hier für sicheres Drohen. Vergleiche das Gesamtbild, statt nur auf Ohren oder Rute zu schauen."
@@ -33,10 +78,10 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B an. Anschreien kann den Stress erhöhen und den Kampf weiter anheizen. Überlies das „nicht“ in C nicht: Dort steht, dass Schreien gar keinen Einfluss habe. Das ist etwas anderes als B. A und D behaupten, die Hunde würden durch das Schreien aufhören."
   },
   "legacy-9": {
-    "text": "Kreuze B und D an. B nennt Schmerzen als mögliches Risiko, D mögliche Schäden durch ständige Rucke. A und C sind falsch, weil sie Leinenrucke als „notwendig“ darstellen. Hier wird also nach den Risiken gefragt, nicht danach, ob ein Ruck kurzfristig eine Reaktion auslösen kann."
+    "text": "Kreuze B und D an. Ein Leinenruck kann akut wehtun. Wiederholte Belastung kann den Hals schädigen. Lockere Leinenführung lässt sich ohne dieses Mittel einüben."
   },
   "legacy-10": {
-    "text": "Kreuze B und D an. Angst schließt Beißen nicht aus: Ein bedrängter Hund kann sich wehren. Deshalb ist ein Maulkorb auch bei ängstlichen Hunden möglich. B meint die schrittweise Gewöhnung daran. „Auf keinen Fall“ in A und „sowieso keinen“ in C schließen das zu pauschal aus."
+    "text": "Kreuze B und D an. Ein bedrängter Hund kann aus Angst beißen. Ein geeigneter Maulkorb kann zur Sicherung beitragen, wenn der Hund vorher schrittweise an ihn gewöhnt wurde."
   },
   "legacy-11": {
     "text": "Kreuze D an. „Welpenschutz“ bedeutet hier keinen Schutzbrief, der erwachsene Hunde vom Beißen abhält. Gemeint ist, dass unterwürfiges und beschwichtigendes Verhalten einen Konflikt entschärfen kann. A, B und C versprechen dagegen Schutz oder Narrenfreiheit allein aufgrund des Alters."
@@ -45,7 +90,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an: Jagdverhalten und das Leben in einer sozialen Gruppe gehören zu den gesuchten Grundveranlagungen. B klingt wegen des Zusammenlebens mit Menschen zunächst plausibel, behauptet aber zusätzlich völlige Abhängigkeit und Unfähigkeit zur Nahrungssuche. Dieser zweite Teil macht B falsch. D behauptet ein ständiges Suchen nach toten Tieren."
   },
   "legacy-15": {
-    "text": "Kreuze A an. Gesucht sind Hilfsmittel zum Führen und Sichern, die nicht würgen. „Ggf.“ bedeutet: Ein Kopfhalfter kommt bei Bedarf hinzu, nicht bei jedem Hund. B, C und D setzen dagegen auf unangenehme Reize oder Druck. A ist keine Aufforderung, mit den genannten Hilfsmitteln zu rucken.",
+    "text": "Kreuze A an. Die gesuchte Ausrüstung dient dem Führen und Sichern. Ein Kopfhalfter kommt bei Bedarf ergänzend hinzu und muss passend und sanft eingesetzt werden.",
     "caution": "Vergleich: Im 97er-Bogen zählt Originalfrage 58 Leinenruck mit. Hier wird nach sinnvollen Hilfsmitteln gefragt; dort nach Tadel. Die Schlüssel nicht vermischen."
   },
   "legacy-16": {
@@ -55,16 +100,16 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B an. Der Hund duckt sich und knurrt bereits. Das weitere Annähern der Hand kann er deshalb als Bedrohung erleben. In A macht „muss früher geschlagen worden sein“ eine bloße Vermutung zur Gewissheit. Die beschriebene Situation reicht auch nicht für die Diagnose „grundsätzlich verhaltensgestört“ in C."
   },
   "legacy-24": {
-    "text": "Kreuze A und B an. Positive Erfahrungen helfen dem Welpen, sich mit seiner Umwelt vertraut zu machen. Wichtig sind schon in der Frage die Wörter „entspannt und positiv“. C ist wegen „gar keine Reize“ falsch. D behauptet fälschlich, die Entwicklung sei unabhängig von solchen Erfahrungen."
+    "text": "Kreuze A und B an. Die Aufgabe verbindet frühe Lernerfahrungen mit der Entwicklung des Welpen. Reize sollen so dosiert sein, dass der Hund sie verarbeiten kann und sich dabei sicher fühlt."
   },
   "legacy-25": {
-    "text": "Kreuze B, C und D an. A ist keine Freikarte fürs Auslaufgebiet: „immer spielen lassen“ übergeht, ob der andere Hund überhaupt Kontakt möchte. B verlangt eine Absprache, C schützt andere vor Belästigung und Gefahr. D berücksichtigt die Verwicklungsgefahr beim Spiel mit Leinen."
+    "text": "Kreuze B, C und D an. A ist keine Freikarte fürs Auslaufgebiet: „Kontakt immer zulassen“ übergeht, ob der andere Hund überhaupt Kontakt möchte. B verlangt eine Absprache, C schützt andere vor Belästigung und Gefahr. D berücksichtigt die Verwicklungsgefahr beim Spiel mit Leinen."
   },
   "legacy-26": {
     "text": "Kreuze D an. Der Hund macht sich klein: Kopf und Rute sind tief, die Ohren zurückgelegt und die Beine gebeugt. Das steht in dieser Zeichnung für Unterwürfigkeit. Eine entspannte oder selbstbewusst drohende Haltung würde anders aussehen."
   },
   "legacy-28": {
-    "text": "Kreuze A, B und D an. Kinder können Warnsignale übersehen oder Dinge tun, die dem Hund unangenehm sind. D meint, dass man das Verhalten beider nicht sicher vorhersagen kann. C scheitert an „keine Probleme“ und „immer gut“: Gemeinsame Spielfreude garantiert keinen problemlosen Kontakt."
+    "text": "Kreuze A, B und D an. Kinder und Hunde können beide ein Spiel anders erleben als das Gegenüber. Wer aufmerksam beaufsichtigt, kann Pausen ermöglichen, bevor der Hund durch Abwehr Abstand schaffen muss."
   },
   "legacy-30": {
     "text": "Kreuze A, C und D an. A unterscheidet Waldwege vom übrigen Wald: Freilauf auf Wegen ist nicht dasselbe wie Freilauf überall. Zusätzliche Leinenpflichten sind zu beachten. C verlangt einen sicheren Rückruf, D Rücksicht auf Wald, Wild und andere Menschen. B ist wegen „keinen Schaden“ falsch: Auch kurzes Abseitslaufen kann Folgen haben.",
@@ -80,13 +125,13 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-31": {
-    "text": "Kreuze A, B und D an. Beim Imponieren macht der Hund sich groß und steif, trägt die Rute hoch und kann kurz und eng wedeln. Dieses Wedeln bedeutet also nicht automatisch Freundlichkeit. In A steht „am Gegner vorbei“: Gemeint ist kein direktes Anstarren. Angelegte Ohren in C passen nicht zur gesuchten Haltung."
+    "text": "Kreuze A, B und D an. Beim Imponieren macht der Hund sich groß und steif, trägt die Rute hoch und kann kurz und eng wedeln. Dieses Wedeln bedeutet also nicht automatisch Freundlichkeit. In A geht der Blick „am Artgenossen vorbei“: Gemeint ist kein direktes Anstarren. Angelegte Ohren in C passen nicht zur gesuchten Haltung."
   },
   "legacy-33": {
-    "text": "Kreuze C an. Gefragt ist ausdrücklich nach „unbeaufsichtigt“. Weder Vertrautheit noch ein kleiner Hund machen Aufsicht überflüssig. A enthält außerdem das falsche Versprechen „nie beißen“. „Es kann immer zu kritischen Situationen kommen“ in C bedeutet: Ein Risiko bleibt möglich, nicht dass ständig etwas passieren muss."
+    "text": "Kreuze C an. Die Vertrautheit mit einem Kind ersetzt keine Aufsicht. Das gilt auch bei einem kleinen Hund."
   },
   "legacy-34": {
-    "text": "Kreuze B und C an. Das Schlüsselwort in B ist „ausschließlich“: Nur im Garten fehlt dem Welpen Erfahrung mit dem Alltag im Haus. C ergänzt, wie diese Erfahrungen trotzdem möglich sind. Die Antworten widersprechen sich also nicht. D macht aus dem Thema ein pauschales Draußen-Verbot."
+    "text": "Kreuze B und C an. Die entscheidende Einschränkung ist die ausschließliche Unterbringung im Garten. Positive Kontakte und häusliche Alltagsreize brauchen dort gezielte Gelegenheiten."
   },
   "legacy-35": {
     "text": "Kreuze A, B und C an. Gesucht sind die Vorteile des Chips: Kennzeichnung, Lesbarkeit nach ISO-Standard und ein kleinerer Eingriff als eine Tätowierung. Das „immer sicher“ in A ist stark verkürzt: Zur tatsächlichen Zuordnung müssen die Chipnummer und die Halterdaten zusammengeführt werden. Trotzdem zählt A hier mit.",
@@ -98,7 +143,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-36": {
-    "text": "Kreuze A, C und D an. Der Hund kann den Schreck mit dem Geräusch, der Umgebung oder anderen Dingen verbinden. Genau darin liegen die genannten Risiken. B ist wegen „keine Risiken“ falsch. Dass ein Wurf Verhalten unterbrechen kann, macht ihn nicht risikofrei."
+    "text": "Kreuze A, C und D an. Ein Hund kann den Schreck an einen Reiz koppeln, der zeitgleich aufgetreten ist. Darum kann sich sein Verhalten auch gegenüber anderen Geräuschen oder in anderen Begegnungen verändern."
   },
   "legacy-40": {
     "text": "Kreuze B und D an. B nennt die Ansteckungsgefahr für Menschen. D betrifft die rechtliche Bedeutung des Impfschutzes und Reisevorschriften. A behauptet eine allgemeine gesetzliche Impfpflicht; das ist nicht dasselbe wie eine Impfanforderung für bestimmte Reisen. C ist mit „überhaupt nicht mehr“ zu weitgehend.",
@@ -132,7 +177,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, B und D an. Gesucht sind Zeit, eine sorgfältig geprüfte Herkunft und langfristig passende Lebensumstände. C klingt praktisch, verlangt mit „unbedingt einen Garten“ aber etwas, das für Stubenreinheit nicht zwingend nötig ist."
   },
   "legacy-51": {
-    "text": "Kreuze C an. Wichtig ist die Kombination aus „angespannter Körperhaltung“ und „fixiert“. Damit ist kein lockerer Blickkontakt gemeint, sondern ein offensives Drohsignal. Das unterscheidet die Frage auch vom Blick am anderen Hund vorbei beim Imponieren."
+    "text": "Kreuze C an. Wichtig sind der angespannte Körper und der starr auf das Gegenüber gerichtete Blick. Damit ist kein lockerer Blickkontakt gemeint, sondern ein offensives Drohsignal. Das unterscheidet die Frage auch vom Blick am anderen Hund vorbei beim Imponieren."
   },
   "legacy-52": {
     "text": "Kreuze A, B und C an. Mehrere Hunde bedeuten mehr Aufwand und Kosten; bei Schwierigkeiten sind auch getrennte Spaziergänge nötig. D ist wegen „nur erwünschte Verhaltensweisen“ falsch: Hunde können sich ebenso unerwünschtes Verhalten abschauen. „Doppelt“ soll hier den zusätzlichen Aufwand verdeutlichen."
@@ -144,7 +189,13 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Auffällige Angst oder Abwehr und eine nicht gezeigte Mutterhündin sind die gesuchten Warnzeichen. Eine Ahnentafel in B ist ein Abstammungsnachweis. Sie gibt es tatsächlich, aber ihr Fehlen allein bedeutet nicht, dass ein Welpe aus schlechter Haltung stammt."
   },
   "legacy-55": {
-    "text": "Kreuze C und D an. Entscheidend ist die Sicherung des Hundes, nicht ein bestimmter Platz im Auto. Deshalb ist B mit „immer im Kofferraum“ falsch. D nennt eine befestigte Transportbox als mögliche Sicherung; eine lose Box wäre damit nicht gemeint."
+    "text": "Kreuze C und D an. Bei einer Bremsung muss die Sicherung verhindern, dass Hund oder Box nach vorne geschleudert werden. Der Einbauort allein sagt noch nichts über die wirksame Befestigung aus.",
+    "references": [
+      {
+        "label": "§ 22 StVO · Sicherung bei der Fahrt",
+        "url": "https://www.gesetze-im-internet.de/stvo_2013/__22.html"
+      }
+    ]
   },
   "legacy-56": {
     "text": "Kreuze C an. Drohen und Unsicherheit können zusammen auftreten. Die aufrechte Rute allein macht daraus kein sicheres Drohen. Die Quelle ordnet die gesamte Zeichnung als unsicher und erregt ein. Nutze den Bildvergleich unten: Einzelne Ohren- oder Rutenmerkmale reichen hier zum Unterscheiden nicht aus.",
@@ -163,11 +214,11 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B und D an. Offenheit auch über Nachteile und viele Alltagserfahrungen für die Welpen sind die gesuchten Merkmale. Eine saubere Anlage allein macht A nicht richtig: Dort werden Kontakte zu Besuchern gerade begrenzt. Ständig verfügbare Welpen in C sind ebenfalls kein Qualitätsnachweis."
   },
   "legacy-58": {
-    "text": "Kreuze A und B an. Ein fremder Hund muss nicht begrüßt werden. Wer Kontakt möchte, fragt vorher den Halter. C und D überspringen diese Absprache; auch „vorsichtig“ oder „ganz kurz“ macht ungefragtes Streicheln nicht richtig."
+    "text": "Kreuze A und B an. Der Hund braucht keinen Kontakt zu einer unbekannten Person. Wer sich trotzdem nähern möchte, spricht zuerst seine Bezugsperson an und respektiert Abstand."
   },
   "legacy-59": {
-    "text": "Kreuze A und B an. „Blockieren“ meint hier ein drohendes Davorstellen. B erklärt die mögliche Folge, wenn der Hund sich dadurch bedroht fühlt. D klingt wegen des Wortes „kann“ plausibel, wird aber nicht akzeptiert. Für diese Frage musst du zwischen Verhalten stoppen und einem Hund verständlich ein anderes Verhalten beibringen unterscheiden.",
-    "caution": "D wird nicht akzeptiert, obwohl dort nur „kann“ steht. Das lässt sich nicht als Fehler durch ein absolutes Wort erklären. Hier gilt A und B."
+    "text": "Kreuze A und B an. Eine körperliche Sperre kann eine Handlung abbrechen. Sie zeigt dem Hund dabei noch keine erwünschte Alternative. Eine bedrohliche Körperhaltung kann Verunsicherung auslösen.",
+    "caution": "D bleibt nach dem Schlüssel falsch. Den Weg zu versperren vermittelt dem Hund für sich genommen keine verständliche Regel für künftiges Verhalten."
   },
   "legacy-62": {
     "text": "Kreuze C und D an. Vertrauen entsteht hier durch verlässlichen Umgang ohne Einschüchterung und durch schöne gemeinsame Erlebnisse. „Immer auf seinem Platz“ in A und „hinter einem gehen“ in B beschreiben Positionen des Hundes, aber keine vertrauensvolle Beziehung."
@@ -179,13 +230,13 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Belohnendes Training und passende Beschäftigung sind die gesuchten Grundlagen. B verlangt „immer hinter einem“, D die Bestrafung von „jedem“ unerwünschten Verhalten. Diese absoluten Vorgaben machen die Antworten falsch; Konsequenz ist nicht mit ständigem Bestrafen gleichzusetzen."
   },
   "legacy-68": {
-    "text": "Kreuze A und C an. Frühe Erfahrungen prägen den Umgang mit späteren Situationen; in dieser Zeit entwickelt sich das Gehirn besonders schnell. B bestreitet diese besondere Bedeutung. D ist wegen „unwiederbringlich“ falsch: Eine Bindung ist nicht für das gesamte Leben unveränderlich festgelegt."
+    "text": "Kreuze A und C an. Frühe Erfahrungen können über die Welpenzeit hinauswirken. Der Welpe lernt durch Kontakte und Reize in seinem Tempo und kann auch später weitere Erfahrungen erwerben."
   },
   "legacy-69": {
-    "text": "Kreuze C und D an. Kupieren heißt, Ohren oder Rute operativ zu kürzen. C nennt das Verbot, D eine eng begrenzte Ausnahme für die Rute jagdlich geführter Hunde. Das widerspricht sich nicht: Grundregel und Ausnahme gehören zusammen. B ist falsch, weil auch junge Welpen Schmerzen empfinden.",
+    "text": "Kreuze C und D an. Der Gesetzesgrundsatz untersagt das Amputieren von Körperteilen. Bei jagdlich zu führenden Hunden gibt es eine enge Ausnahme für einen unerlässlichen Eingriff, wenn keine tierärztlichen Bedenken entgegenstehen. Eine tierärztliche Indikation ist ein gesonderter Ausnahmegrund.",
     "references": [
       {
-        "label": "Fachliche Quelle",
+        "label": "§ 6 TierSchG · Eingriffe an Tieren",
         "url": "https://www.gesetze-im-internet.de/tierschg/__6.html"
       }
     ]
@@ -194,7 +245,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B und C an. Schlechte Konzentration, Unruhe oder plötzlich mühsames Reagieren können auf Stress hinweisen. Gefragt ist nach solchen Hinweisen. A schließt mit „immer gerne“ und „keinen negativen Stress“ Stress beim Training vollständig aus und ist deshalb falsch. D beschreibt dagegen freudiges Mitmachen."
   },
   "legacy-72": {
-    "text": "Kreuze B, C und D an. Fehlendes Training, zu langsames Tempo, Ablenkung oder Angst erklären das Ziehen konkret. A deutet es pauschal als Machtkampf mit dem Halter. Ein Hund, der irgendwohin möchte, beweist damit aber keine Dominanz. Deshalb bleibt A hier falsch.",
+    "text": "Kreuze B, C und D an. Fehlende Übung, unterschiedliches Tempo, Ablenkung und Angst können Zug an der Leine erklären. Daraus lässt sich keine Rangordnung ableiten.",
     "caution": "Vergleich: Die andere Frage zum „zur Dominanz neigenden Hund“ setzt ein Rangordnungsmodell voraus. Diese Frage sucht dagegen Ursachen des Ziehens. Hier gilt B, C und D."
   },
   "legacy-74": {
@@ -210,19 +261,19 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A an. Der Katalog wertet die Rückenlage mit angewinkelten Beinen als ängstlich und unterwürfig. B ist der Stolperstein: Ein gezeigter Bauch bedeutet nicht automatisch „Bitte streicheln“. Lies das Bild hier als Unterwerfungsgeste."
   },
   "legacy-78": {
-    "text": "Kreuze A und C an. Die Formulierung ist sperrig: Gemeint ist der Unterschied zwischen gelernten Wortsignalen und dem Verstehen ganzer menschlicher Erklärungen. C erklärt diesen Unterschied. A zählt im Schlüssel trotzdem mit und darf hier nicht als „Hunde können überhaupt nichts aus Worten lernen“ verstanden werden."
+    "text": "Kreuze A und C an. Ein gelerntes Wort kann dem Hund eine Handlung anzeigen. Das erklärt den Unterschied zwischen einem trainierten Signal und dem Verstehen einer ausführlichen menschlichen Begründung."
   },
   "legacy-79": {
-    "text": "Kreuze A, C und D an. A und C nennen Folgen eines ungesicherten Transports. Achte bei D auf „kann“: Dort steht nicht, dass der Fahrer automatisch bei jedem Unfall eine Teilschuld bekommt. Eine zusätzliche Verantwortung kann Folgen der fehlenden Sicherung betreffen. Das heißt nicht automatisch Teilschuld an jedem Auffahrunfall. Auch wenn ein anderer auffährt, zählt D in dieser Frage mit.",
+    "text": "Kreuze A, C und D an. Bei Unfall und Vollbremsung kann ein ungesicherter Hund schwer verletzt werden und die Menschen im Fahrzeug gefährden. Ob ein Verstoß eine Mithaftung begründet, hängt vom konkreten Fall ab.",
     "references": [
       {
-        "label": "Fachliche Quelle",
-        "url": "https://www.gesetze-im-internet.de/bgb/__254.html"
+        "label": "§ 22 StVO · Sicherung bei der Fahrt",
+        "url": "https://www.gesetze-im-internet.de/stvo_2013/__22.html"
       }
     ]
   },
   "legacy-80": {
-    "text": "Kreuze A und B an. Spielaufforderungen, lockeres Mitmachen und wechselnde Rollen sind die gesuchten Zeichen. C zeigt dagegen Bedrängen und Abwehr. D ist falsch: „Keine offenen Wunden“ reicht nicht als Beweis für Spiel. In B steht außerdem „in der Regel“, nicht „bei jedem Spiel zwingend“."
+    "text": "Kreuze A und B an. Spielaufforderungen, lockeres Mitmachen und wechselnde Rollen sind die gesuchten Zeichen. C zeigt dagegen Bedrängen und Abwehr. D ist falsch: Das Ausbleiben offener Wunden reicht nicht als Beweis für Spiel. Die Rollen oder Positionen wechseln meistens, bei einzelnen Spielphasen können sie gleich bleiben."
   },
   "legacy-81": {
     "text": "Kreuze C und D an. Das entscheidende Wort in der Frage ist „immer“. Eine Kastration senkt Aggression nicht zuverlässig bei jedem Rüden. C unterscheidet hormonellen Einfluss und erlerntes Verhalten; D begrenzt die mögliche Wirkung auf hormonell bedingtes Verhalten. Du sollst hier keine Hormone messen, sondern diese Einschränkung erkennen. B wird im Schlüssel nicht akzeptiert.",
@@ -234,7 +285,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-82": {
-    "text": "Kreuze A an. Anspringen ist „nicht unbedingt“ aggressiv, soll aber wegen möglicher Belästigung oder Gefahr trainiert werden. B erklärt es pauschal zu Aggression. C und D legen sich ebenso pauschal auf Spiel oder Zuneigung fest. Genau diese eindeutige Absicht lässt sich aus der Beschreibung nicht ableiten."
+    "text": "Kreuze A an. Aus dem Anspringen allein lässt sich weder Aggression noch Spielfreude ablesen. Ein trainiertes Alternativverhalten kann andere Menschen vor unangenehmen oder gefährlichen Kontakten schützen."
   },
   "legacy-86": {
     "text": "Kreuze A, B und C an. Gefragt ist, welche Gesten Hunde zur Beschwichtigung einsetzen „können“. Naselecken, Pföteln und Kopfabwenden gehören dazu. Ein starrer Blick nach vorn in D ist das Gegenbeispiel. Du musst nicht behaupten, dass jede dieser Gesten in jeder Situation Beschwichtigung bedeutet."
@@ -243,10 +294,10 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Das Kopfhalfter soll sanftes Lenken ermöglichen und den Kraftaufwand verringern. B behauptet, es gebe überhaupt keine Vorteile. D setzt einen angeblich „notwendigen Leinenruck“ voraus. Beides passt nicht zu den gesuchten Vorteilen einer sanften Anwendung."
   },
   "legacy-90": {
-    "text": "Kreuze A, C und D an. Die Frage lautet nach den Gefahren, nicht nach einer kurzfristigen Wirkung. B beschreibt nur, dass sich Verhalten unterbrechen lässt, und beantwortet damit die Frage nicht. Angst, Stress und unerwünschte Verknüpfungen in A, C und D sind dagegen Risiken."
+    "text": "Kreuze A, C und D an. Ein Hund kann den Schreck an einen Reiz koppeln, der zeitgleich aufgetreten ist. Darum kann sich sein Verhalten auch gegenüber anderen Geräuschen oder in anderen Begegnungen verändern."
   },
   "legacy-92": {
-    "text": "Kreuze B und C an. A bedeutet nicht langsames Gewöhnen: Dort wird eine Situation mit „sehr viel Angst“ immer wieder aufgesucht. B verbindet Vermeidung mit fachlicher Hilfe. D ist falsch, weil nur gefragt wird, ob der Alltag des Menschen gestört ist. Auch das Leiden des Hundes zählt, selbst wenn der Auslöser selten vorkommt."
+    "text": "Kreuze B und C an. Ein ängstlicher Hund soll aufnahmefähig bleiben und eine Rückzugsmöglichkeit haben. Bei starker oder wiederkehrender Angst kann fachliche Hilfe die Ursachen und geeignete Trainingsschritte klären."
   },
   "legacy-94": {
     "text": "Kreuze A, B und D an. Gefragt ist ausdrücklich nach einem Besuch trotz gesundem Eindruck. Impfstatus prüfen, die Praxis kennenlernen und einen gesunden Ausgangszustand kennen sind die genannten Gründe. C lehnt den Besuch pauschal als unnötig ab und lässt diese Gründe außer Acht."
@@ -267,19 +318,19 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze C an. Der Hund wird angeleint, damit er weder Kinder noch Ball verfolgt. A verwechselt ein Auslaufgebiet mit einem Vorrecht gegenüber anderen Menschen. B verweist auf die Versicherung, statt den Schaden zu verhindern. D ist wegen „nur große Hunde“ falsch: Auch kleine Hunde können stören oder verletzen."
   },
   "legacy-103": {
-    "text": "Kreuze A, B und C an. Gemeint ist geübtes, positiv erlebtes Anfassen: Es stärkt Vertrauen und erleichtert Pflege. D behauptet, Unterordnung ersetze das Üben und der Hund lasse sich dann „überall problemlos“ anfassen. Genau diese automatische Verknüpfung wird nicht akzeptiert."
+    "text": "Kreuze A, B und C an. Angenehm aufgebaute Berührungen können das Bürsten und die Kontrolle von Pfoten oder Fell erleichtern. Übe kurze Schritte und unterbrich, wenn der Hund ausweicht."
   },
   "legacy-107": {
     "text": "Kreuze A, C und D an. Beobachten, Abstand halten und rechtzeitig eingreifen sind die gesuchten Sicherungen. B verspricht wegen des Maulkorbs, der Hund könne Kinder nicht verletzen. Das stimmt so nicht: Er kann zum Beispiel ein Kind umstoßen. Deshalb erlaubt ein Maulkorb keinen unbeaufsichtigten Kontakt."
   },
   "legacy-108": {
-    "text": "Kreuze alle vier Antworten an: A, B, C und D. „Angebracht“ bedeutet hier sinnvoll oder geboten, nicht ausschließlich gesetzlich vorgeschrieben. Auch ein Gebiet mit viel Wild zählt deshalb mit. Die Frage verlangt keine Auswahl nur der Orte, an denen für jeden Hund dieselbe gesetzliche Pflicht gilt."
+    "text": "Kreuze A, B, C und D an. Die Aufgabe fragt nach sinnvollem Anleinen im Alltag. Je nach Ort kann zusätzlich eine gesetzliche, kommunale oder durch den Betreiber geltende Regel bestehen."
   },
   "legacy-109": {
-    "text": "Kreuze B, C und D an. Leinen können sich verheddern und Ausweichen verhindern; dadurch können Unsicherheit und Konflikte entstehen. A klingt ähnlich, behauptet aber, Hunde fühlten sich „grundsätzlich stärker“. Der Katalog akzeptiert diese pauschale Erklärung hier nicht."
+    "text": "Kreuze B, C und D an. Zwei Leinen können sich verheddern und den Hunden die Möglichkeit zum Ausweichen nehmen. Deshalb sollten die Menschen vor dem Kontakt klären, was für beide Hunde gerade passt."
   },
   "legacy-110": {
-    "text": "Kreuze A, C und D an. Erfahrungen mit Kindern, deren Rücksichtnahme und das Toben beeinflussen den Kontakt. B ist wegen „immer“ falsch: Die Zugehörigkeit zur eigenen Familie garantiert keinen entspannten Umgang. Auch das Alter kann deshalb eine Rolle spielen."
+    "text": "Kreuze A, C und D an. Frühere Erfahrungen mit Kindern können den Kontakt erleichtern. Alter, Verhalten und Bewegungsweise eines konkreten Kindes spielen trotzdem eine Rolle."
   },
   "legacy-112": {
     "text": "Kreuze D an. Entscheidend sind positive Kontakte zu Kindern verschiedener Altersstufen. A schirmt den Welpen ab, C lässt nur ein einziges Kind genügen. Bei B wird bloßes Ertragen ohne Gegenwehr mit einem guten Erlebnis verwechselt. „Er wehrt sich nicht“ heißt noch nicht „Er fühlt sich wohl“."
@@ -288,16 +339,22 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und D an. Der Gegenstand kann dem Hund wichtig sein; frühere Strafen können die Abwehr zusätzlich verstärken. A nennt das Lernen des Abgebens über Belohnung. B und C deuten Verteidigen dagegen als Beweis einer Rangordnung. Diese Deutung wird hier nicht verlangt."
   },
   "legacy-119": {
-    "text": "Kreuze B, C und D an. Alle drei beginnen damit, den eigenen Hund zu sichern und den fremden Hund nicht zu bedrängen. C erlaubt Kontakt erst nach Absprache. A ist wegen „immer zu dem anderen Hund“ falsch: Dass der eigene Hund nicht beißt, ersetzt die Zustimmung des anderen Halters nicht."
+    "text": "Kreuze B, C und D an. Die drei gewerteten Möglichkeiten beginnen mit Kontrolle über den eigenen Hund. Eine Annäherung kommt erst nach Absprache und bei voraussichtlich ruhiger Begegnung infrage."
   },
   "legacy-120": {
-    "text": "Kreuze A und B an. A erklärt den Nutzen der Versicherung, B nennt eine Versicherungspflicht in NRW. C macht daraus eine allgemeine Regel „ohne Versicherung nie Freilauf“. Das ist nicht dasselbe und wird nicht akzeptiert. Eine mögliche hohe Schadenssumme widerlegt außerdem die Verharmlosung in D."
+    "text": "Kreuze A und B an. Bei großen Hunden zählt nach § 11 die erreichte Widerristhöhe oder das Gewicht im ausgewachsenen Zustand. Daneben regelt das Gesetz die Versicherung für Hunde nach § 3 und § 10.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
   },
   "legacy-122": {
-    "text": "Kreuze B an. Der eigene Rüde bleibt deine Verantwortung: heranrufen, anleinen und erst bei sicherem Abstand wieder freigeben. A und C schieben die Verantwortung allein auf den Halter der Hündin. D verspricht außerhalb der Stehtage einen Kontakt „ohne aufzupassen“."
+    "text": "Kreuze B an. Die Maßnahme betrifft den eigenen Rüden. Nimm ihn an die Leine und gib ihn erst wieder frei, wenn er der Hündin sicher nicht nachläuft."
   },
   "legacy-127": {
-    "text": "Kreuze A an. Die Futtermenge soll zum Bedarf passen und eine schlanke Figur erhalten. B behauptet, „alle“ Hunde würden von selbst nur den Bedarf fressen. C und D benutzen Hunger als Erziehungsmittel. Beides ist nicht die gesuchte bedarfsgerechte Fütterung."
+    "text": "Kreuze A an. Das Ziel der Frage ist die passende Körperkondition eines ausgewachsenen Hundes. Bei Wachstum oder verändertem Gesundheitszustand muss die Futtermenge neu beurteilt werden."
   },
   "legacy-129": {
     "text": "Kreuze B und C an. Unverständliche oder launische Strafen machen das Verhalten des Menschen für den Hund unberechenbar. Auch kleine Handlungen können einen sensiblen Hund stark verunsichern. A behauptet einen Schutz durch die bisher gute Beziehung. D begrenzt das Risiko mit „nur“ auf ohnehin ängstliche Hunde."
@@ -321,7 +378,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, B und D an. Verändertes Verhalten, häufigerer Urinabsatz und blutiger Ausfluss sind die gesuchten Anzeichen. Die Frage fragt nach erkennbaren Hinweisen, nicht nur nach dem bekanntesten Merkmal. Deshalb reicht D allein nicht. Durchfall in C gehört hier nicht zur Lösung."
   },
   "legacy-138": {
-    "text": "Kreuze B und D an. Strafen können Vertrauen schädigen und bei Bedrohungsgefühl Abwehr auslösen. Gefragt ist, was passieren „kann“. A verspricht dagegen schnelles, zuverlässiges Lernen. C behauptet „nichts Schlimmes“ und sogar Freude an den Übungen; das übergeht die genannten Risiken."
+    "text": "Kreuze B und D an. Harte oder unverständliche Strafe kann Unsicherheit und Abwehr auslösen. Sie vermittelt nicht automatisch, welche Alternative beim nächsten Mal erwünscht ist."
   },
   "legacy-140": {
     "text": "Kreuze C an. Entscheidend ist die Veränderung: Ein sonst aktiver Hund verhält sich plötzlich anders. Das soll abgeklärt werden. D schiebt den Besuch hinaus, bis auch das Lieblingsfutter verweigert wird. Ein weiterhin fressender Hund ist aber nicht automatisch gesund."
@@ -333,7 +390,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B und C an. Hunde können auch später lernen; frühes Üben verhindert aber, dass sich unerwünschte Gewohnheiten erst festigen. A behauptet „nichts mehr lernen“ ab einem Jahr. D verschiebt den Beginn der Erziehung pauschal auf dieses Alter. Beide Grenzen sind falsch."
   },
   "legacy-144": {
-    "text": "Kreuze B und C an. Gesucht sind Krankheiten, gegen die Hunde geimpft werden können und die auch Menschen betreffen: Tollwut und Leptospirose. A verneint solche Krankheiten vollständig. D ist wegen „immer nur eine Spezies“ falsch; Erreger können auch zwischen Tierarten übertragen werden."
+    "text": "Kreuze B und C an. Tollwut und Leptospirose zählen hier als Erkrankungen, die Hunde und Menschen betreffen können. Eine Impfung des Hundes und Schutzmaßnahmen für Menschen sind unterschiedliche Dinge."
   },
   "legacy-145": {
     "text": "Kreuze A und B an. Der Katalog sucht Folgen ohne direktes Einschüchtern: Aufmerksamkeit bleibt aus oder das gewünschte Ziel wird nicht erreicht. C ist wegen „nie mit seinem Besitzer“ falsch; diese Garantie gibt es nicht. D wird ebenfalls nicht akzeptiert: Nackenschütteln ist hier keine passende Methode."
@@ -348,10 +405,16 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und D an. Zahnprobleme können Schmerzen verursachen und erst spät auffallen. Deshalb geht es um regelmäßige Kontrolle. B wartet auf Maulgeruch und lässt selbst dann Handeln offen. C verspricht gesunde Zähne allein durch Kauen. Beide lassen mögliche Erkrankungen zu leicht außer Acht."
   },
   "legacy-153": {
-    "text": "Kreuze B und C an. Alleinbleiben wird schrittweise aufgebaut: erst sehr kurz, dann länger. B beschreibt diese Schritte, C fasst das Prinzip zusammen. A verbietet jedes kurze Alleinsein im ersten Halbjahr. D behauptet, Hunde könnten es von selbst. Beides passt nicht zum gesuchten Übungsaufbau."
+    "text": "Kreuze B und C an. Wenn der Hund in einer sehr kurzen Abwesenheit entspannt bleibt, kann die Dauer allmählich zunehmen. Ein zu großer Sprung kann die bisherige Gewöhnung überfordern."
   },
   "legacy-154": {
-    "text": "Kreuze A und C an. Häufiges Kratzen und schwarze Krümel im Fell sind die gesuchten Hinweise auf Flöhe. B ist wegen „kann keine Flöhe haben“ falsch: Baden schließt einen Befall nicht aus. D behauptet mit „nur“ zu Unrecht, solche Hinweise seien ausschließlich durch einen aufwendigen tierärztlichen Test feststellbar."
+    "text": "Kreuze A und C an. Dunkle Krümel im Fell können Flohkot sein. Ob gekämmte Krümel tatsächlich darauf hindeuten, lässt sich an der rotbraunen Verfärbung auf feuchtem Papier erkennen.",
+    "references": [
+      {
+        "label": "ESCCAP · Flohbefall erkennen",
+        "url": "https://www.esccap.de/wie-stelle-ich-fest-ob-mein-tier-floehe-hat/"
+      }
+    ]
   },
   "legacy-157": {
     "text": "Kreuze B und C an. Der Katalog deutet den scheinbar schuldbewussten Blick als Angst oder Beschwichtigung, nicht als menschliche Moral. C erklärt also, warum es trotzdem so aussehen kann. A und D schreiben dem Hund das gesuchte schlechte Gewissen zu und zählen nicht mit."
@@ -427,17 +490,23 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Es geht sowohl um mögliche Erkrankungen als auch um die bisherigen Erfahrungen des Hundes. B verspricht mit „in jedem Fall“, jeder Hund werde sich passend eingewöhnen. D reduziert alles auf Impfung und Entwurmung. Beide Antworten lassen wichtige mögliche Schwierigkeiten aus."
   },
   "legacy-174": {
-    "text": "Kreuze B und C an. Die Ausbildung ist rechtlich begrenzt; gewünschter Trainingserfolg rechtfertigt nicht jede Methode. B nennt den Schutz vor Schmerzen, Leiden und Schäden. C nennt das Verbot schmerzhafter Mittel. D ist wegen „nicht rechtlich bindend“ falsch: Vorschriften sind mehr als Empfehlungen.",
+    "text": "Kreuze B und C an. § 2 Abs. 5 der Tierschutz-Hundeverordnung erfasst Stachelhalsbänder und andere für den Hund schmerzhafte Mittel beim Ausbilden, Erziehen oder Trainieren.",
     "caution": "Vergleich: Der 97er-Bogen zählt in Originalfrage 58 Leinenruck und Schnauzengriff mit. Das ist ein Katalogwiderspruch; es ändert die hier richtige Auswahl B und C nicht.",
     "references": [
       {
-        "label": "TierSchHuV: § 2 Absatz 5",
+        "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
       }
     ]
   },
   "legacy-175": {
-    "text": "Kreuze A, B und D an. Hündin und Welpen brauchen passende Unterbringung, Rückzug, Sozialkontakte und Umweltreize. D zählt ausdrücklich mit: Der Katalog nennt Auslauf ab fünf Wochen. C ist wegen „jede Hündin in allen Belangen“ falsch; die Verantwortung des Halters entfällt nicht."
+    "text": "Kreuze A, B und D an. Die Hündin muss sich vom Wurf zurückziehen können. Für in Räumen aufgezogene Welpen verlangt die Verordnung ab fünf Wochen mindestens einmal täglich angemessen langen Auslauf im Freien.",
+    "references": [
+      {
+        "label": "§ 3 TierSchHuV · Anforderungen an das Züchten",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__3.html"
+      }
+    ]
   },
   "legacy-177": {
     "text": "Kreuze A und D an. Gefragt ist, wann eine erfolgreiche Bedeckung möglich ist. A nennt die Stehtage, D einen möglichen Verlauf des Deckakts. B ist falsch: Auch bei der ersten Läufigkeit kann eine Hündin tragend werden. C beschränkt die Möglichkeit mit „nur direkt zu Beginn“ auf die falsche Phase."
@@ -452,7 +521,13 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-179": {
-    "text": "Kreuze A, B und D an. Alle drei betreffen Vorsorge: Parasitenkontrolle und Impfungen. C ist wegen „nur nötig, wenn es dem Hund schlecht geht“ falsch. Ein Tierarztbesuch dient also nicht ausschließlich der Behandlung bereits erkennbarer Beschwerden."
+    "text": "Kreuze A, B und D an. Die sinnvolle Vorsorge gegen Würmer, Flöhe und Zecken richtet sich nach dem individuellen Risiko. Die Praxis kann die Auswahl und Abstände an Haltung, Auslauf und Reisen anpassen.",
+    "references": [
+      {
+        "label": "ESCCAP · Parasitenvorsorge nach Risiko",
+        "url": "https://www.esccap.de/parasiten/basisvorsorge/"
+      }
+    ]
   },
   "legacy-180": {
     "text": "Kreuze A, C und D an. Gesucht sind mögliche sinnvolle Impfungen und ihr Schutz vor Erkrankungen, nicht nur Reisevorgaben. B ist deshalb wegen „nur … ins Ausland“ falsch. Die Altersangaben in A sind die hier verlangte Testantwort, kein individueller Impfplan für jeden Hund."
@@ -517,13 +592,13 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B, C und D an. Große Größen- und Kraftunterschiede können schon im Spiel zu Verletzungen führen und die Partnersuche erschweren. A behauptet „alles immer unter sich regeln“ und verlangt vollständiges Heraushalten. Genau diese pauschale Freigabe ist falsch."
   },
   "legacy-188": {
-    "text": "Kreuze A und D an. Gesucht sind ein entspannter Ausgangspunkt fürs Training und Hilfe bei belastender Angst. C meint regelmäßiges Konfrontieren ohne einen solchen Übungsaufbau. B betrachtet nur den Alltag des Menschen. Ob der Hund leidet, ist aber ebenfalls entscheidend."
+    "text": "Kreuze A und D an. Ein ängstlicher Hund soll aufnahmefähig bleiben und eine Rückzugsmöglichkeit haben. Bei starker oder wiederkehrender Angst kann fachliche Hilfe die Ursachen und geeignete Trainingsschritte klären."
   },
   "legacy-191": {
     "text": "Kreuze B, C und D an. Die Antworten nennen mögliche Folgen: eingeschleppte Erreger und eine erneute Abgabe bei unpassender Vermittlung. Das Wort „können“ in der Frage ist wichtig. A schließt mit „in keinem Fall“ jedes Problem aus und ist deshalb falsch."
   },
   "legacy-192": {
-    "text": "Kreuze B, C und D an. Strafen können dem Vertrauen schaden oder mit zufällig gleichzeitig auftretenden Reizen verknüpft werden. A verspricht, korrektes Timing verhindere Nebenwirkungen sicher. Der Hund kann aber auch dann etwas anderes verknüpfen, als der Mensch beabsichtigt."
+    "text": "Kreuze B, C und D an. Ein Hund kann den Schreck an einen Reiz koppeln, der zeitgleich aufgetreten ist. Darum kann sich sein Verhalten auch gegenüber anderen Geräuschen oder in anderen Begegnungen verändern."
   },
   "legacy-193": {
     "text": "Kreuze B, C und D an. Die Lösungen setzen auf ruhige Begrüßung und Belohnung eines anderen Verhaltens. Bei D ist der Zeitpunkt entscheidend: Sitz wird verlangt, bevor der Hund anspringt. A deutet die schon in der Frage genannte Freude als Machtanspruch um und verlangt Bestrafung."
@@ -545,19 +620,19 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-199": {
-    "text": "Kreuze A an: eine Einzelperson führt nur einen gefährlichen Hund gleichzeitig. B ist der Stolperstein. Auch eine gemeinsame bestandene Verhaltensprüfung macht aus dieser Vorgabe keine Erlaubnis, mehrere gefährliche Hunde zugleich zu führen.",
+    "text": "Kreuze A an. § 5 Abs. 4 untersagt das gleichzeitige Führen mehrerer gefährlicher Hunde durch eine Person. Ein bestandener Verhaltenstest ändert diese Vorgabe nicht.",
     "references": [
       {
-        "label": "LHundG NRW: einschlägige Umgangs- und Erlaubnispflichten",
+        "label": "Landeshundegesetz NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
   },
   "legacy-201": {
-    "text": "Kreuze B und C an. Haltungserlaubnis oder Kopie mitführen und die Leinenpflicht auf öffentlichen Gehwegen beachten: Das sind die gesuchten Aussagen. A macht die NRW-Erlaubnis pauschal deutschlandweit gültig. D behauptet ausgerechnet für das Treppenhaus eine Ausnahme von der Leinenpflicht und ist falsch.",
+    "text": "Kreuze B und C an. § 5 regelt das Mitführen der Erlaubnis und die Vorgaben zum Führen. In einem Mehrfamilienhaus werden auch gemeinschaftlich genutzte Zugänge und Treppenhäuser erfasst.",
     "references": [
       {
-        "label": "LHundG NRW: einschlägige Umgangs- und Erlaubnispflichten",
+        "label": "Landeshundegesetz NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
@@ -572,7 +647,13 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-2": {
-    "text": "Kreuze B an. Die Gültigkeit hängt von den Angaben zum verwendeten Impfstoff ab. „Drei Jahre“ in C kann für einen Impfstoff zutreffen, ist aber keine allgemeine feste Antwort. Auch ein pauschales halbes Jahr in A passt nicht."
+    "text": "Kreuze B an. Entscheidend ist der Gültigkeitszeitraum des tatsächlich verwendeten Impfstoffs. Bei der Erstimpfung kommen die gesetzlichen Voraussetzungen zum Beginn des wirksamen Schutzes hinzu.",
+    "references": [
+      {
+        "label": "§ 1 Tollwut-Verordnung · Wirksamer Impfschutz",
+        "url": "https://www.gesetze-im-internet.de/tollwv_1991/__1.html"
+      }
+    ]
   },
   "r97-5": {
     "text": "Kreuze A und C an. Achtung, Stolperstelle im Katalog: A nennt die bekannte frühe Sozialisationsphase. Der Original-Lösungsteil verlangt zusätzlich C, also den 6.–9. Monat. Der verlinkte VDH-Ratgeber beschreibt die frühe Sozialisierungsphase ab der 4. bis zur 12.–14. Woche, begründet aber nicht die zusätzliche Monatsgrenze in C. Für diese Frage musst du C trotzdem mit auswählen.",
@@ -598,7 +679,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B und C an. B erklärt die fehlende Möglichkeit auszuweichen. C zählt in diesem älteren Bogen zusätzlich als Rückhalt durch die Bezugsperson. Diese zweite Erklärung wird in anderen Fragen nicht pauschal akzeptiert. Für diese konkrete Aufgabe sind dennoch beide Antworten erforderlich."
   },
   "r97-11": {
-    "text": "Kreuze B an. Der Katalog sucht viele gute Erfahrungen mit Menschen, Hunden und Umwelt. A und C begrenzen diese Erfahrungen durch Abschirmung beziehungsweise überwiegende Zwingerhaltung. „In allen Situationen gut zurechtkommen“ in B beschreibt das Trainingsziel, nicht eine Garantie; B bleibt die verlangte Antwort."
+    "text": "Kreuze B an. Die frühe Gewöhnung nutzt verträgliche Eindrücke. Eine kurze positive Begegnung, aus der sich der Welpe zurückziehen darf, ist für die Übung aussagekräftiger als möglichst viele Reize gleichzeitig."
   },
   "r97-13": {
     "text": "Die verlangte Zuordnung lautet A → 2, B → 5, C → 3, D → 1 und E → 4. Vergleiche vor allem die Stellung der Rute zum Hinterkörper. Die stark eingeklemmte Rute in Bild 5 ist der deutlichste Unterschied. Die Bilder 2 bis 5 zeigen nur Ausschnitte: Ohren oder Kopf kannst du dort nicht zum Vergleichen heranziehen.",
@@ -630,7 +711,7 @@ window.LHUNDG_EXPLANATIONS = {
     }
   },
   "r97-14": {
-    "text": "Kreuze alle fünf Antworten an: A, B, C, D und E. „Wichtig“ meint hier nicht nur Vorschriften direkt zur Hundehaltung. Auch Schäden, Straftaten, Lärm und Tierschutz können den Halter betreffen. Deshalb zählen Zivil-, Straf- und Umweltrecht ebenfalls mit.",
+    "text": "Kreuze A, B, C, D und E an. Die Frage nennt mehrere Rechtsbereiche. Zivilrecht betrifft etwa Ersatzansprüche nach einem Schaden. Ordnungsrecht regelt unter anderem Pflichten beim Führen im öffentlichen Raum.",
     "extra": {
       "title": "Zusatzwissen: Wofür die Rechtsgebiete wichtig sind",
       "items": [
@@ -683,16 +764,16 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze D an. Das Lob muss direkt zum gerade gezeigten Verhalten passen. Nach der Heimkehr streicheln oder später das Lieblingsfutter geben ist für diese Aufgabe zu spät. B tut gar nichts und zeigt dem Hund deshalb nicht die gesuchte positive Rückmeldung."
   },
   "r97-17": {
-    "text": "Kreuze A und C an. Der Bogen nennt zwei Wege: über die Muttermilch und über Wurmeier aus Kot. Achte darauf, beide auszuwählen. B verwechselt den Kontakt zu Menschen mit den hier gesuchten Infektionswegen.",
+    "text": "Kreuze A und C an. Welpen können sich bereits bei der Mutter mit Spulwürmern anstecken. Wurmeier aus verunreinigter Umgebung sind ein weiterer Weg. Die Praxis stimmt die Vorsorge auf das Alter ab.",
     "references": [
       {
-        "label": "ESCCAP: Würmer bei Hunden und Übertragungswege",
-        "url": "https://www.esccap.de/parasiten/wuermer/wuermer-bei-hunden/"
+        "label": "ESCCAP · Wurmvorsorge bei Welpen",
+        "url": "https://www.esccap.de/hundewelpen-richtig-entwurmen/"
       }
     ]
   },
   "r97-22": {
-    "text": "Kreuze B an: Die Aussage „keine Rückzugsmöglichkeit“ stimmt nicht. Auch ein Hund, der gern bei seiner Familie ist, braucht Ruhe und Abstand. Die zweite Hälfte der Aussage macht die erste also nicht richtig. C verlagert die grundsätzliche Frage fälschlich auf die Rasse."
+    "text": "Kreuze B an. Ein Rückzugsplatz erfüllt ein anderes Bedürfnis als gemeinsamer Familienalltag. Der Hund soll sich von sich aus für einen ruhigen Ort entscheiden können."
   },
   "r97-23": {
     "text": "Kreuze A und D an. Der Bogen nennt falsche Erziehung als Ursache und Ausbildung als Möglichkeit, Aggression zu kontrollieren. B ist wegen „ausschließlich ererbt“ falsch. In C steht „völlig unterdrückt“: Kontrolle ist nicht dasselbe wie das vollständige Verschwinden einer Veranlagung."
@@ -744,7 +825,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Der Bogen verlangt „autoritär“ zusammen mit „konsequent“. Für diese Auswahl kannst du dir klare, verlässliche Regeln merken. „Autoritär“ wird nicht näher erklärt und kann nach Einschüchterung klingen. Der Lösungsschlüssel erlaubt dadurch aber keine Schläge oder anderen schmerzhaften Methoden. B und D werden nicht mitgezählt."
   },
   "r97-30": {
-    "text": "Kreuze A, B und C an. Isolation, falsche Ausbildung und Kettenhaltung sind die gesuchten möglichen Ursachen. D behauptet mit „stets bereits angeboren“, die Entwicklung sei immer schon von Geburt an festgelegt. Damit blendet D die Einflüsse von Haltung und Erziehung aus."
+    "text": "Kreuze A, B und C an. Fehlende soziale Erfahrung und ungeeignete Haltungs- oder Trainingsbedingungen können Probleme begünstigen. Entscheidend ist, erst den konkreten Auslöser zu erkennen und dann die Umgebung und den Umgang anzupassen."
   },
   "r97-32": {
     "text": "Kreuze A an. Hier ist A die einzige Antwort mit einem geeigneten Werkzeug und vorsichtigem Entfernen. Öl in B und Zusammendrücken in C sind nicht die Lösung. Das Wort „herausdrehen“ ist ungenau: Bei einer Pinzette wird gerade herausgezogen, bei speziellen Werkzeugen richtet sich die Bewegung nach deren Anleitung. Für den Bogen bleibt A richtig.",
@@ -772,7 +853,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-38": {
-    "text": "Kreuze B an. Gefragt ist nach einer allgemeinen Bewertung. Anleinen ist je nach Situation richtig, aber A macht daraus „immer richtig“. Das ist weiter als eine Pflicht oder eine Sicherheitsmaßnahme in bestimmten Situationen. C erklärt es pauschal für falsch und ist ebenso unpassend."
+    "text": "Kreuze B an. Anleinen ist eine Maßnahme für die jeweilige Begegnung. Sie kann Rücksicht erleichtern, selbst wenn an dem Ort keine allgemeine Leinenpflicht gilt."
   },
   "r97-40": {
     "text": "Kreuze A, C, D und E an. Der Bogen zählt die üblichen großen Vertreter von Riesenschnauzer, Schäferhund und Golden Retriever über die Größen- oder Gewichtsgrenze mit. Beim American Staffordshire Terrier folgt die Pflicht aus der gesetzlichen Rasseeinstufung. Der Westhighland-Terrier in B gehört hier nicht zu diesen Gruppen.",
@@ -787,19 +868,19 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze D an. Ein Hund kann Signale über verschiedene Wahrnehmungswege lernen. A, B und C schränken das jeweils durch „nur“ auf einen einzigen Weg ein. „Alles zusammen“ bedeutet hier: Diese Wege können genutzt werden, nicht dass jedes Kommando zwingend gleichzeitig über alle eingeübt werden muss."
   },
   "r97-42": {
-    "text": "Kreuze B an. Entscheidend ist „frühestens“: Gesucht ist die untere Altersgrenze, nicht das in jedem Einzelfall beste Abgabealter. Deshalb ist die achte Woche gemeint. Zwölf Wochen können später liegen, beantworten aber die Frage nach der frühesten Abgabe nicht.",
+    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
     "references": [
       {
-        "label": "TierSchHuV: § 2 Absatz 4",
+        "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
       }
     ]
   },
   "r97-43": {
-    "text": "Kreuze A an: 8 m² ohne die Hundehütte. Der Bogen geht beim Rottweiler von der mittleren Größenstufe mit mehr als 50 bis 65 cm Widerristhöhe aus. Das ist der Grund für die Zahl; nicht jede Hunderasse erhält pauschal dieselbe Mindestfläche. Entscheidend für die tatsächliche Zuordnung ist die Körpergröße.",
+    "text": "Kreuze A an. Für die Auswahl zählt die angegebene Widerristhöhe. Aus der Rassebezeichnung allein lässt sich der Flächenwert nicht ablesen. § 6 enthält außerdem Sonderregeln, etwa bei regelmäßiger längerer Zeit außerhalb des Zwingers.",
     "references": [
       {
-        "label": "TierSchHuV: § 6 Anforderungen an die Zwingerhaltung",
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
       }
     ]
@@ -851,7 +932,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, B und D an. Ruhig bleiben, etwas ausgeben und zurückkommen sind die gesuchten Grundkommandos. Pfötchengeben oder Türöffnen können ebenfalls erlernt werden, gehören hier aber nicht zur nötigen Grundkontrolle. Gefragt ist nicht, was ein Hund alles lernen kann."
   },
   "r97-67": {
-    "text": "Kreuze A an. „Normal“ heißt hier: Aggression gehört grundsätzlich zum möglichen Verhalten eines Hundes. Es heißt nicht, dass jeder Hund ständig aggressiv ist oder dass gefährliches Verhalten geduldet werden soll. B bestreitet dagegen, dass solche Verhaltensweisen zum Verhaltensspektrum gehören."
+    "text": "Kreuze A an. Drohen und Abwehr gehören zum Verhaltensrepertoire. Sobald ein Verhalten Menschen oder Tiere gefährdet oder wiederholt eskaliert, muss der Einzelfall eingeordnet werden."
   },
   "r97-75": {
     "text": "Kreuze D an. Entscheidend sind zwei Bedingungen zusammen: gegen Tollwut geimpft und zuverlässig gehorsam. B nennt nur die Impfung und ist deshalb unvollständig. A lässt die vom Bogen gesuchte Ausnahme gar nicht zu; C behauptet keinerlei Einschränkungen. Die Frage betrifft ausdrücklich den Tollwutsperrbezirk.",
@@ -881,7 +962,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und D an. Erfahrungen im Welpenalter helfen bei späteren Situationen und unterstützen die Entwicklung. B schiebt Umweltkontakte pauschal um fünf Monate hinaus. C behauptet nur eine Verschlechterung durch solche Erfahrungen. Gemeint sind passende Erfahrungen, nicht möglichst starke Reize um jeden Preis."
   },
   "r97-83": {
-    "text": "Kreuze D an. Die Frage fragt ausdrücklich nach „unbeaufsichtigt“. Bekannte Kinder, die eigene Familie oder geringe Körpergröße ersetzen keine Aufsicht. A verspricht sogar, ein Familienmitglied werde „nie“ verletzt. Das ist der entscheidende Fehler dieser Antwort."
+    "text": "Kreuze D an. Entscheidend ist, ob jemand Hund und Kind beaufsichtigt. Bekannte Kinder, die eigene Familie oder geringe Körpergröße ersetzen keine Aufsicht. A verspricht sogar, ein Hund werde Familienmitglieder niemals beißen. Das ist der entscheidende Fehler dieser Antwort."
   },
   "r97-87": {
     "text": "Kreuze A und C an. A widerspricht der Behauptung: Lernen bleibt lebenslang möglich. C erklärt den Vorteil frühen Übens. B setzt eine falsche Grenze von einem Jahr, D schiebt den Erziehungsbeginn ebenfalls auf später. „Früh leichter“ bedeutet nicht „später unmöglich“."
@@ -922,7 +1003,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-a8": {
-    "text": "Kreuze A und C an. Diese Zeichnung zeigt den Kopf mit aufgerichteten, nach vorn gerichteten Ohren und drohendem Maul. Der Katalog zählt dafür „aggressiv“ und „droht“. Der Unterschied zur vorherigen Zeichnung ist die Ausrichtung der Ohren. Dort wird stattdessen A und B verlangt.",
+    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten.",
     "comparisons": [
       {
         "uid": "koeln-a7",
@@ -960,7 +1041,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze C an. Der Bogen verlangt, den Kontakt zunächst zu unterbinden und Abstand zu erbitten. A ist mit „in jedem Fall“ zu weitgehend. B zieht den Hund ohne Absprache weg. Dass C hier richtig ist, bedeutet nicht, dass jeder freiwillige, abgesprochene Streichelkontakt verboten wäre."
   },
   "koeln-a33": {
-    "text": "Kreuze B an. Die Spielunterbrechung folgt sofort auf das zu feste Beißen. So wird der Zusammenhang für den Welpen erkennbar: Zu festes Beißen beendet das Spiel. A behauptet, Lernen sei gar nicht möglich. C ersetzt die konkrete Folge durch eine sprachliche Erklärung."
+    "text": "Kreuze B an. Die Unterbrechung folgt auf das zu heftige Schnappen, damit der Welpe die Folge seinem Verhalten zuordnen kann. Dafür ist keine körperliche Strafe nötig."
   },
   "koeln-a36": {
     "text": "Kreuze C an. Dieser Bogen verlangt „gar nicht“ als Antwort und stellt Kastration damit nicht als allgemeine Methode gegen Aggression dar. Die Formulierung ist zu pauschal für eine sichere Vorhersage beim einzelnen Hund. Für diese Aufgabe musst du trotzdem C wählen, nicht eine möglicherweise passende Wirkung im Einzelfall ergänzen."
@@ -969,7 +1050,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Der ältere Bogen verlangt die Kombination „autoritär“ und „konsequent“, ohne „autoritär“ näher zu erklären. Lies das hier als klare, verlässliche Regeln. Die Wortwahl kann strenger klingen als andere Erziehungsfragen; sie ändert aber nicht deren Lösungsschlüssel. B und D werden in dieser Aufgabe nicht akzeptiert."
   },
   "koeln-a45": {
-    "text": "Kreuze C an. Entscheidend ist „heftig“: Der Bogen will das Verhalten nicht einfach hinnehmen. „Maßregeln“ bleibt ungenau; als konkrete verständliche Reaktion passt das sofortige Unterbrechen des Spiels. Das Wort allein ist keine Aufforderung zu Schlägen. A und B akzeptieren das heftige Schnappen und zählen deshalb nicht."
+    "text": "Kreuze C an. Der Schlüssel erwartet, das heftige Schnappen zu begrenzen. Eine verständliche Reaktion ist, das Spiel direkt zu unterbrechen."
   },
   "koeln-a46": {
     "text": "Kreuze A, B und D an. Dieser ältere Bogen zählt Abbruchwort, Auf-den-Platz-Schicken und Wegnehmen des Spielzeugs als Antworten. Schläge in C und gestrichener Spaziergang in E gehören nicht dazu. Wähle die hier verlangten Reaktionen; der Begriff „bestrafen“ macht nicht jede beliebige Strafmaßnahme richtig."
@@ -981,10 +1062,10 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze C an. „Hierarchie“ ist das vom älteren Bogen verlangte Ordnungsmodell: Es gibt klare Regeln und Zuständigkeiten. Demokratie und Anarchie sind hier die Gegenbegriffe. Für die Auswahl musst du dieses Modell erkennen; daraus folgt keine Aufforderung, den Hund körperlich zu unterwerfen."
   },
   "koeln-a53": {
-    "text": "Kreuze A an. „Normal“ bedeutet in dieser Frage, dass aggressive Verhaltensweisen zum möglichen Verhalten von Hunden gehören. Es bedeutet weder ständig aggressiv noch ungefährlich. B würde diese Verhaltensweisen grundsätzlich als unnormal einordnen und ist deshalb nicht die Lösung."
+    "text": "Kreuze A an. Drohen und Abwehr gehören zum Verhaltensrepertoire. Sobald ein Verhalten Menschen oder Tiere gefährdet oder wiederholt eskaliert, muss der Einzelfall eingeordnet werden."
   },
   "koeln-a56": {
-    "text": "Kreuze A und B an. Weil keine weitere Körpersprache beschrieben wird, zählt der Katalog zwei mögliche Bedeutungen: Bauchkontakt suchen oder Unterwürfigkeit. Das unterscheidet diese offene Situationsfrage von einer konkreten Zeichnung, die nur Unterwürfigkeit zeigen soll. A ist hier möglich, nicht für jeden auf dem Rücken liegenden Hund automatisch richtig."
+    "text": "Kreuze A und B an. Die Lage allein unterscheidet Entspannung und Unterordnung nicht. Achte zusätzlich auf Körperspannung, Kopf und Reaktion auf Annäherung, bevor du den Hund berührst."
   },
   "koeln-a58": {
     "text": "Kreuze B und C an. Kurze, gleichbleibende Signale sind die gesuchte Grundlage: Dieselbe Übung soll denselben Ausdruck haben. A baut das Signal in wechselnde Wortsätze ein und erschwert damit seine Erkennung. Gefragt ist nach gut unterscheidbaren Kommandos, nicht nach der Fähigkeit, einzelne Wörter überhaupt zu hören."
@@ -1000,16 +1081,16 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b3": {
-    "text": "Kreuze B an. „Frühestens“ fragt nach der unteren Abgabegrenze, nicht nach dem idealen Termin für jeden Welpen. Gemeint sind acht Wochen. C nennt einen späteren Zeitpunkt und beantwortet deshalb die Frage nach der frühesten Abgabe nicht; A liegt zu früh.",
+    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
     "references": [
       {
-        "label": "TierSchHuV: § 2 Absatz 4",
+        "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
       }
     ]
   },
   "koeln-b6": {
-    "text": "Kreuze B an: Die Aussage stimmt nicht. Gern bei der Familie zu sein und einen Rückzugsort zu brauchen schließen sich nicht aus. Überlies deshalb „keine Rückzugsmöglichkeit“ nicht. Die Rasse in C hebt dieses Bedürfnis nicht auf."
+    "text": "Kreuze B an. Ein Rückzugsplatz erfüllt ein anderes Bedürfnis als gemeinsamer Familienalltag. Der Hund soll sich von sich aus für einen ruhigen Ort entscheiden können."
   },
   "koeln-b10": {
     "text": "Kreuze A an. Der Bogen erwartet mehr als bloße kurze Löserunden: mehrfachen Auslauf und Bewegung. Die konkrete Vorgabe mit zwanzig Minuten steht nur in A. Sie ist die Testantwort, kein allgemeiner gesetzlicher Trainingsplan. B bietet nur einen Ausgang, C nur Gelegenheiten zum Lösen.",
@@ -1021,10 +1102,10 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b11": {
-    "text": "Kreuze A an: 8 m² ohne Hundehütte. Dahinter steht die für einen üblichen Rottweiler angesetzte Größenstufe über 50 bis 65 cm Widerristhöhe. Die Mindestfläche richtet sich nach der tatsächlichen Größe, nicht allein nach dem Rassenamen. Für die vorgegebene Auswahl bleibt A richtig.",
+    "text": "Kreuze A an. Für die Auswahl zählt die angegebene Widerristhöhe. Aus der Rassebezeichnung allein lässt sich der Flächenwert nicht ablesen. § 6 enthält außerdem Sonderregeln, etwa bei regelmäßiger längerer Zeit außerhalb des Zwingers.",
     "references": [
       {
-        "label": "TierSchHuV: § 6 Anforderungen an die Zwingerhaltung",
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
       }
     ]
@@ -1048,10 +1129,16 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b26": {
-    "text": "Kreuze A und C an. „Ausbruchsicher“ betrifft beide Richtungen: Der Hund darf weder darüber gelangen noch sich darunter durchgraben. A allein lässt die Unterseite leicht vergessen. Stacheldraht in B ist nicht die gefragte Voraussetzung für eine sichere Einzäunung."
+    "text": "Kreuze A und C an. Ausbruchsicherung betrifft die Oberkante ebenso wie den Boden. Die nötige Ausführung richtet sich danach, was der individuelle Hund überwinden kann."
   },
   "koeln-b27": {
-    "text": "Kreuze A an: mindestens einmal täglich. Entscheidend ist „mindestens“; bei Verschmutzung kann häufigeres Reinigen nötig sein. Wöchentlich oder monatlich sind die zu langen Abstände, von denen sich der Katalog abgrenzt."
+    "text": "Kreuze A an. § 8 regelt sowohl die Wasserversorgung am gewöhnlichen Aufenthaltsort als auch dessen Sauberkeit. Kot muss täglich entfernt werden.",
+    "references": [
+      {
+        "label": "§ 8 TierSchHuV · Fütterung und Pflege",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__8.html"
+      }
+    ]
   },
   "koeln-b34": {
     "text": "Kreuze A an. Die Antwort nennt ein Werkzeug und vorsichtiges Entfernen. Öl in B und Zusammendrücken in C sind falsch. „Herausdrehen“ ist als allgemeine Anleitung ungenau: Mit einer Pinzette wird gerade herausgezogen; spezielle Werkzeuge werden nach ihrer Anleitung benutzt. In diesem Bogen bleibt trotzdem A die Lösung.",
@@ -1123,7 +1210,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c1": {
-    "text": "Kreuze A, B, C, D und E an. Die fünf genannten Rechtsgebiete können Halter betreffen. F wirkt ebenfalls wichtig, wird hier aber nicht gezählt: Kommunale Regelungen sind kein eigenes Rechtsgebiet auf derselben Ebene, sondern etwa Teil des Ordnungsrechts. Unangekreuzt lassen heißt also nicht, örtliche Regeln zu ignorieren."
+    "text": "Kreuze A, B, C, D und E an. Die Aufgaben fragen nach mehreren Rechtsbereichen. Örtliche Vorschriften können dazugehören, decken aber zum Beispiel bundesweit geltendes Haftungs- und Tierschutzrecht nicht ab."
   },
   "koeln-c4": {
     "text": "Kreuze D an. Die gesuchte Ausnahme verbindet Impfschutz und zuverlässigen Gehorsam. B lässt die zweite Bedingung weg. A schließt die Ausnahme aus, C bestreitet alle Einschränkungen. Es geht nur um die Regel zum Tollwutsperrbezirk, nicht um eine Befreiung von jeder sonstigen Leinenpflicht.",
@@ -1135,7 +1222,13 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c5": {
-    "text": "Kreuze B an. Die Gültigkeit richtet sich nach dem verwendeten Impfstoff. „Drei Jahre“ in C kann passen, gilt aber nicht automatisch für jedes Präparat. Der entscheidende Unterschied ist deshalb die Herstellerangabe, nicht eine einzelne pauschale Jahreszahl."
+    "text": "Kreuze B an. Entscheidend ist der Gültigkeitszeitraum des tatsächlich verwendeten Impfstoffs. Bei der Erstimpfung kommen die gesetzlichen Voraussetzungen zum Beginn des wirksamen Schutzes hinzu.",
+    "references": [
+      {
+        "label": "§ 1 Tollwut-Verordnung · Wirksamer Impfschutz",
+        "url": "https://www.gesetze-im-internet.de/tollwv_1991/__1.html"
+      }
+    ]
   },
   "koeln-c6": {
     "text": "Kreuze C an. Der Katalog grenzt unkontrolliertes Wildhetzen vom bloßen Freilauf ab. Einen Weg zu verlassen oder ohne Leine neben dem Halter zu laufen erfüllt die gesuchte Beschreibung nicht. C nennt den relevanten Fall verkürzt; weitere gesetzliche Voraussetzungen bleiben erforderlich.",
@@ -1147,19 +1240,19 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c8": {
-    "text": "Kreuze B und C an. Die Frage nennt nicht nur eine Haltungserlaubnis, sondern zusätzlich ein besonderes privates oder öffentliches Interesse. Diese Kombination gehört hier zu den Rassen nach § 3 LHundG NRW. Der Rottweiler in A steht dagegen in § 10: Erlaubnispflicht allein macht A deshalb nicht richtig.",
+    "text": "Kreuze B und C an. § 4 Abs. 2 verlangt für den hier erfassten Fall ein besonderes privates oder ein öffentliches Interesse. Allein eine Pflicht zur Haltungserlaubnis, etwa für einen Rottweiler nach § 10, beantwortet diese zusätzliche Frage noch nicht.",
     "references": [
       {
-        "label": "LHundG NRW: § 3 Absatz 2, § 4 Absätze 1–2 und § 10 Absatz 1",
+        "label": "Landeshundegesetz NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
   },
   "koeln-c9": {
-    "text": "Kreuze C an. Entscheidend ist der Unterschied zwischen einer Einstufung wegen der Rasse und einer festgestellten Gefährlichkeit im Einzelfall. Die hier gesuchte Befreiungsmöglichkeit betrifft die Rasseeinstufung. Für Hunde nach § 3 Absatz 3 ist sie nicht vorgesehen. Deshalb sind A und B nicht die gesuchte Antwort auf „nie“.",
+    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens.",
     "references": [
       {
-        "label": "LHundG NRW: einschlägige Umgangs- und Erlaubnispflichten",
+        "label": "Landeshundegesetz NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
@@ -1174,15 +1267,11 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-97": {
-    "text": "Kreuze D an. Der entscheidende Ausdruck ist „artgerechte Haltung“: Wie ein Hund versorgt, untergebracht und beschäftigt werden muss, konkretisiert die Tierschutz-Hundeverordnung. Das Landeshundegesetz NRW in C regelt dagegen vor allem Gefahrenabwehr und die Voraussetzungen zum Halten bestimmter Hunde, einschließlich nötiger Erlaubnisse. Merkhilfe für diese Auswahl: artgerechte Haltung → D; Haltungserlaubnis nach LHundG NRW → C.",
+    "text": "Kreuze D an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
     "references": [
       {
-        "label": "TierSchHuV: § 2 – Anforderungen an die Haltung",
-        "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
-      },
-      {
-        "label": "LHundG NRW: insbesondere §§ 1 und 4",
-        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
       }
     ]
   },
@@ -1196,15 +1285,774 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-88": {
-    "text": "Die verlangte Zuordnung lautet 1 → C, 2 → A und 3 → B. Spielaufforderung → C: Vorderkörper tief, Vorderbeine nach vorn ausgestreckt, Hinterkörper hoch. Aufmerksamkeit → A: aufrechter Körper sowie nach oben und vorn gerichteter Kopf und Ohren. Drohung → B: steifere Körperhaltung, deutlich vorgestreckter Kopf und eine nach hinten gestreckte Rute. Vergleiche diese Kombinationen; die Stellung eines einzelnen Körperteils reicht allein nicht."
+    "text": "Die Zuordnung lautet 1 → C, 2 → A und 3 → B. In C ist der Vorderkörper abgesenkt, der Hinterkörper angehoben. In A steht der Hund aufrecht mit nach vorn gerichtetem Kopf. In B stechen die gestreckte Rute und der vorgereckte Kopf hervor."
   },
   "r97-92": {
-    "text": "Die verlangte Zuordnung lautet 1 → C, 2 → B und 3 → A. Angst/Demut → C: Der Hund duckt sich, hält den Kopf tief und zieht die Rute ein. Ruhe/Entspannung → B: Er sitzt aufrecht, mit geöffnetem Maul und ohne starke Duckhaltung. Unterwürfigkeit → A: Er liegt auf dem Rücken und zeigt den Bauch. Der Katalog ordnet die Zeichnungen so zu; die Rückenlage ist nicht automatisch eine Aufforderung zum Streicheln."
+    "text": "Die Zuordnung lautet 1 → C, 2 → B und 3 → A. In C machen der tiefe Kopf und die eingezogene Rute den Körper klein. Für B zählt die aufrechte Sitzhaltung. In A liegt der Hund auf dem Rücken. Die Körperlage allein ist keine Einladung zum Kraulen."
   },
   "koeln-a2": {
-    "text": "Die verlangte Zuordnung lautet A → 1, B → 6, C → 3, D → 4, E → 2 und F → 5. Bild 1 wirkt aufrecht und aufmerksam. Bild 6 ist stark geduckt, mit tiefem Kopf und eingezogener Rute. Bild 3 zeigt die Spielverbeugung: vorne tief, hinten hoch. Bild 4 zeigt ruhiges Sitzen. Bild 2 wirkt angespannt, mit vorgestrecktem Kopf und fast waagerechter Rute. Bild 5 zeigt die Rückenlage, die der Katalog als unterwürfig wertet. „Körperteile“ in der Frage ist ungenau; du ordnest hier Körperhaltungen zu."
+    "text": "Die verlangte Zuordnung lautet A → 1, B → 6, C → 3, D → 4, E → 2 und F → 5. Bild 1 wirkt aufrecht und aufmerksam. Bild 6 ist stark geduckt, mit tiefem Kopf und eingezogener Rute. Bild 3 zeigt die Spielverbeugung: vorne tief, hinten hoch. Bild 4 zeigt ruhiges Sitzen. Bild 2 wirkt angespannt, mit vorgestrecktem Kopf und fast waagerechter Rute. Bild 5 zeigt die Rückenlage, die der Katalog als unterwürfig wertet. Vergleiche bei der Zuordnung jeweils die gesamte Körperhaltung."
   },
   "koeln-a3": {
     "text": "Die verlangte Zuordnung lautet A → 3, B → 1 und C → 2. Bild 3 → ängstlich: Die Ohren liegen nach hinten zurück. Bild 1 → aufmerksam: Die Ohren stehen aufrecht und der Kopf ist nach vorn ausgerichtet. Bild 2 → drohend: Maul geöffnet, Zähne sichtbar und Lefzen hochgezogen. Das sind die im Bogen gesuchten Unterschiede der Zeichnungen, keine vollständige Beurteilung eines echten Hundes allein nach einem Kopfmerkmal."
+  },
+  "regional-q-8488d8026d1f13f2bd7ab7da": {
+    "text": "Kreuze A, B und D an. Knurren und angehobene Lefzen sind hier frühe Warnzeichen. Nimmt das Bedrängen kein Ende, kann der Hund deutlicher abwehren. Gib Kind und Hund Gelegenheit, Abstand zu gewinnen."
+  },
+  "legacy-19": {
+    "text": "Kreuze A und C an. Die frühe Gewöhnung nutzt verträgliche Eindrücke. Eine kurze positive Begegnung, aus der sich der Welpe zurückziehen darf, ist für die Übung aussagekräftiger als möglichst viele Reize gleichzeitig."
+  },
+  "regional-q-9ce6c7a817a107d456e286ce": {
+    "text": "Kreuze B an. Die frühe Gewöhnung nutzt verträgliche Eindrücke. Eine kurze positive Begegnung, aus der sich der Welpe zurückziehen darf, ist für die Übung aussagekräftiger als möglichst viele Reize gleichzeitig."
+  },
+  "regional-q-e7ee48ae6fd4a567bb129785": {
+    "text": "Kreuze B an. Die frühe Gewöhnung nutzt verträgliche Eindrücke. Eine kurze positive Begegnung, aus der sich der Welpe zurückziehen darf, ist für die Übung aussagekräftiger als möglichst viele Reize gleichzeitig."
+  },
+  "regional-q-0d07e1f7bfd883b843237349": {
+    "text": "Kreuze A, B und D an. Kinder und Hunde können beide ein Spiel anders erleben als das Gegenüber. Wer aufmerksam beaufsichtigt, kann Pausen ermöglichen, bevor der Hund durch Abwehr Abstand schaffen muss."
+  },
+  "legacy-50": {
+    "text": "Kreuze B an. Das Verbot betrifft das Führen vom Kraftfahrzeug aus im öffentlichen Verkehr. Die Vorschrift behandelt das Führen vom Fahrrad gesondert.",
+    "references": [
+      {
+        "label": "§ 28 StVO · Tiere im Straßenverkehr",
+        "url": "https://www.gesetze-im-internet.de/stvo_2013/__28.html"
+      }
+    ]
+  },
+  "regional-q-521c38ca333324f1a764d59c": {
+    "text": "Kreuze A an. Das Verbot betrifft das Führen vom Kraftfahrzeug aus im öffentlichen Verkehr. Die Vorschrift behandelt das Führen vom Fahrrad gesondert.",
+    "references": [
+      {
+        "label": "§ 28 StVO · Tiere im Straßenverkehr",
+        "url": "https://www.gesetze-im-internet.de/stvo_2013/__28.html"
+      }
+    ]
+  },
+  "legacy-64": {
+    "text": "Kreuze D an. Die Ausnahme betrifft eine vorübergehende Anbindung während einer begleiteten Tätigkeit, für die der Hund ausgebildet ist oder wird. Die Verordnung nennt dafür Bedingungen zur gegen Aufdrehen gesicherten Anbindung von mindestens drei Metern und zur schonenden Ausrüstung.",
+    "references": [
+      {
+        "label": "§ 7 TierSchHuV · Anbindehaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__7.html"
+      }
+    ]
+  },
+  "regional-q-f96e52a3f8b8a462b2cbea68": {
+    "text": "Kreuze C und D an. Der Gesetzesgrundsatz untersagt das Amputieren von Körperteilen. Bei jagdlich zu führenden Hunden gibt es eine enge Ausnahme für einen unerlässlichen Eingriff, wenn keine tierärztlichen Bedenken entgegenstehen. Eine tierärztliche Indikation ist ein gesonderter Ausnahmegrund.",
+    "references": [
+      {
+        "label": "§ 6 TierSchG · Eingriffe an Tieren",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__6.html"
+      }
+    ]
+  },
+  "legacy-83": {
+    "text": "Kreuze B und D an. Die Mindestfläche richtet sich unter anderem nach der Widerristhöhe und nach der Zahl und Zusammensetzung der im Zwinger gehaltenen Hunde. Die Verordnung regelt zusätzlich die Beschaffenheit der Einfriedung und des Bodens.",
+    "references": [
+      {
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
+      }
+    ]
+  },
+  "regional-q-6e59e79ce3c0387676fcb770": {
+    "text": "Kreuze B an. Die Mindestfläche richtet sich unter anderem nach der Widerristhöhe und nach der Zahl und Zusammensetzung der im Zwinger gehaltenen Hunde. Die Verordnung regelt zusätzlich die Beschaffenheit der Einfriedung und des Bodens.",
+    "references": [
+      {
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
+      }
+    ]
+  },
+  "legacy-106": {
+    "text": "Kreuze B an. Die Lösung behandelt das Vorbeigehen. Beim Anleinen kann dein Hund nicht unvermittelt zu den spielenden Kindern laufen."
+  },
+  "regional-q-b9cec4040805f5721e545450": {
+    "text": "Kreuze C und D an. Bei großen Hunden zählt nach § 11 die erreichte Widerristhöhe oder das Gewicht im ausgewachsenen Zustand. Daneben regelt das Gesetz die Versicherung für Hunde nach § 3 und § 10.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "legacy-136": {
+    "text": "Kreuze A an. Eine unmittelbare Bestätigung macht dem Hund die Zuordnung zur eben gezeigten Handlung leichter. Der Zahlenwert dient in dieser Fassung als Trainingsrichtwert."
+  },
+  "legacy-164": {
+    "text": "Kreuze A, B und D an. Eine unmittelbare Bestätigung macht dem Hund die Zuordnung zur eben gezeigten Handlung leichter. Der Zahlenwert dient in dieser Fassung als Trainingsrichtwert."
+  },
+  "regional-q-7d59ddcf0f969afc06aa3eec": {
+    "text": "Kreuze B und D an. Harte oder unverständliche Strafe kann Unsicherheit und Abwehr auslösen. Sie vermittelt nicht automatisch, welche Alternative beim nächsten Mal erwünscht ist."
+  },
+  "legacy-142": {
+    "text": "Kreuze A und C an. Zwei Tage mit starkem Durchfall und Erbrechen sind Anlass zur tierärztlichen Abklärung. In der Praxis wird auch beurteilt, wie der Hund Flüssigkeit wieder aufnehmen kann."
+  },
+  "r97-28": {
+    "text": "Kreuze A an. § 5 Abs. 4 untersagt das gleichzeitige Führen mehrerer gefährlicher Hunde durch eine Person. Ein bestandener Verhaltenstest ändert diese Vorgabe nicht.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "legacy-200": {
+    "text": "Kreuze A, C und D an. Unterbringung, Versicherung und Chipnachweis sind eigene Voraussetzungen des Erlaubnisverfahrens. Die Auswahl der Aufgabe ist kein vollständiger Antrag. § 4 nennt auch Anforderungen an die antragstellende Person.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-d6810d52765d28c2d00730ff": {
+    "text": "Kreuze A, B und C an. Unterbringung, Versicherung und Chipnachweis sind eigene Voraussetzungen des Erlaubnisverfahrens. Die Auswahl der Aufgabe ist kein vollständiger Antrag. § 4 nennt auch Anforderungen an die antragstellende Person.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-e6c104e3a2b31197e64a48cf": {
+    "text": "Kreuze D an. Entscheidend ist der Gültigkeitszeitraum des tatsächlich verwendeten Impfstoffs. Bei der Erstimpfung kommen die gesetzlichen Voraussetzungen zum Beginn des wirksamen Schutzes hinzu.",
+    "references": [
+      {
+        "label": "§ 1 Tollwut-Verordnung · Wirksamer Impfschutz",
+        "url": "https://www.gesetze-im-internet.de/tollwv_1991/__1.html"
+      }
+    ]
+  },
+  "r97-10": {
+    "text": "Kreuze A an. § 3 Nr. 11 TierSchG setzt dem Einsatz von Geräten, die mittels direkter Stromeinwirkung Verhalten erzwingen oder die Bewegungsfähigkeit erheblich einschränken, eine gesetzliche Grenze.",
+    "references": [
+      {
+        "label": "§ 3 TierSchG · Verbotene Handlungen",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__3.html"
+      }
+    ]
+  },
+  "koeln-b46": {
+    "text": "Kreuze A an. § 3 Nr. 11 TierSchG setzt dem Einsatz von Geräten, die mittels direkter Stromeinwirkung Verhalten erzwingen oder die Bewegungsfähigkeit erheblich einschränken, eine gesetzliche Grenze.",
+    "references": [
+      {
+        "label": "§ 3 TierSchG · Verbotene Handlungen",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__3.html"
+      }
+    ]
+  },
+  "regional-q-a19d898873083803672e65cf": {
+    "text": "Kreuze A an. § 3 Nr. 11 TierSchG setzt dem Einsatz von Geräten, die mittels direkter Stromeinwirkung Verhalten erzwingen oder die Bewegungsfähigkeit erheblich einschränken, eine gesetzliche Grenze.",
+    "references": [
+      {
+        "label": "§ 3 TierSchG · Verbotene Handlungen",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__3.html"
+      }
+    ]
+  },
+  "regional-q-81a98c44fcf61a7183abae59": {
+    "text": "Kreuze A an. § 3 Nr. 11 TierSchG setzt dem Einsatz von Geräten, die mittels direkter Stromeinwirkung Verhalten erzwingen oder die Bewegungsfähigkeit erheblich einschränken, eine gesetzliche Grenze.",
+    "references": [
+      {
+        "label": "§ 3 TierSchG · Verbotene Handlungen",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__3.html"
+      }
+    ]
+  },
+  "regional-q-b5930914ea2956424e8564ef": {
+    "text": "Kreuze B an. Ein Rückzugsplatz erfüllt ein anderes Bedürfnis als gemeinsamer Familienalltag. Der Hund soll sich von sich aus für einen ruhigen Ort entscheiden können."
+  },
+  "regional-q-9c5ce42e2d1965694089d704": {
+    "text": "Kreuze B an. Ein Rückzugsplatz erfüllt ein anderes Bedürfnis als gemeinsamer Familienalltag. Der Hund soll sich von sich aus für einen ruhigen Ort entscheiden können."
+  },
+  "regional-q-d0a51dcc73100109a6dafe72": {
+    "text": "Kreuze B an. Ein Rückzugsplatz erfüllt ein anderes Bedürfnis als gemeinsamer Familienalltag. Der Hund soll sich von sich aus für einen ruhigen Ort entscheiden können."
+  },
+  "regional-q-794a2c106b071e175a2fa8ef": {
+    "text": "Kreuze A, B und C an. Fehlende soziale Erfahrung und ungeeignete Haltungs- oder Trainingsbedingungen können Probleme begünstigen. Entscheidend ist, erst den konkreten Auslöser zu erkennen und dann die Umgebung und den Umgang anzupassen."
+  },
+  "regional-q-776140776ed2dec2dc53fa3f": {
+    "text": "Kreuze A, B und C an. Fehlende soziale Erfahrung und ungeeignete Haltungs- oder Trainingsbedingungen können Probleme begünstigen. Entscheidend ist, erst den konkreten Auslöser zu erkennen und dann die Umgebung und den Umgang anzupassen."
+  },
+  "regional-q-c15beff8477b6dc81e173353": {
+    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
+    "references": [
+      {
+        "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
+      }
+    ]
+  },
+  "regional-q-3075fb18c73bc62709295d02": {
+    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
+    "references": [
+      {
+        "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
+      }
+    ]
+  },
+  "regional-q-f0026a5c09cbe2b1998f70ef": {
+    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
+    "references": [
+      {
+        "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
+      }
+    ]
+  },
+  "r97-65": {
+    "text": "Kreuze B an. Der Dingo ist ein verwilderter Haushundtyp. Der Katalog fragt nach der Wildtierart, aus deren Abstammungslinie der Haushund hervorging."
+  },
+  "regional-q-838104967de5aa83dc456941": {
+    "text": "Kreuze B an. Der Dingo ist ein verwilderter Haushundtyp. Der Katalog fragt nach der Wildtierart, aus deren Abstammungslinie der Haushund hervorging."
+  },
+  "regional-q-ca74ee691904ad4da1282a37": {
+    "text": "Kreuze B an. Der Dingo ist ein verwilderter Haushundtyp. Der Katalog fragt nach der Wildtierart, aus deren Abstammungslinie der Haushund hervorging."
+  },
+  "regional-q-0baddcd5483f45e89c7abd0f": {
+    "text": "Kreuze A an. Drohen und Abwehr gehören zum Verhaltensrepertoire. Sobald ein Verhalten Menschen oder Tiere gefährdet oder wiederholt eskaliert, muss der Einzelfall eingeordnet werden."
+  },
+  "regional-q-992fc8f7ccbc8999d65d6502": {
+    "text": "Kreuze A und C an. Drohen und Abwehr gehören zum Verhaltensrepertoire. Sobald ein Verhalten Menschen oder Tiere gefährdet oder wiederholt eskaliert, muss der Einzelfall eingeordnet werden."
+  },
+  "koeln-c2": {
+    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
+    "references": [
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
+      }
+    ]
+  },
+  "regional-q-ee7c87383a408b8b0697db72": {
+    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
+    "references": [
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
+      }
+    ]
+  },
+  "regional-q-3de6e5ca681ebdd70aafd341": {
+    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
+    "references": [
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
+      }
+    ]
+  },
+  "regional-q-062dae5983f78bb5d30a9cd8": {
+    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
+    "references": [
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
+      }
+    ]
+  },
+  "regional-q-868c3c01d927c75348a6ca13": {
+    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
+    "references": [
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
+      }
+    ]
+  },
+  "regional-q-0774cb7f17aa5a1f528945f9": {
+    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+  },
+  "regional-q-b1bad35b665ce9173d92729d": {
+    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+  },
+  "regional-q-f0bae70dae7440f7f89a7463": {
+    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+  },
+  "regional-q-85078318b865048eca56d741": {
+    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+  },
+  "regional-q-87304f8cb933f606a8016bb8": {
+    "text": "Kreuze C an. Die Unterbrechung folgt auf das zu heftige Schnappen, damit der Welpe die Folge seinem Verhalten zuordnen kann. Dafür ist keine körperliche Strafe nötig."
+  },
+  "regional-q-3619031277c5f22afac3b61e": {
+    "text": "Kreuze B an. Die Unterbrechung folgt auf das zu heftige Schnappen, damit der Welpe die Folge seinem Verhalten zuordnen kann. Dafür ist keine körperliche Strafe nötig."
+  },
+  "regional-q-05600aa11ad7a802a387e4ae": {
+    "text": "Kreuze A und C an. Die Unterbrechung folgt auf das zu heftige Schnappen, damit der Welpe die Folge seinem Verhalten zuordnen kann. Dafür ist keine körperliche Strafe nötig."
+  },
+  "regional-q-987924197b243f027a7d5b92": {
+    "text": "Kreuze C an. Der Schlüssel erwartet, das heftige Schnappen zu begrenzen. Eine verständliche Reaktion ist, das Spiel direkt zu unterbrechen."
+  },
+  "regional-q-7d809fbeaa9c643ae3bbabc0": {
+    "text": "Kreuze A und B an. Die Lage allein unterscheidet Entspannung und Unterordnung nicht. Achte zusätzlich auf Körperspannung, Kopf und Reaktion auf Annäherung, bevor du den Hund berührst."
+  },
+  "regional-q-05d03fe7b03d501d97682fa1": {
+    "text": "Kreuze A und B an. Die Lage allein unterscheidet Entspannung und Unterordnung nicht. Achte zusätzlich auf Körperspannung, Kopf und Reaktion auf Annäherung, bevor du den Hund berührst."
+  },
+  "regional-q-311fa3c7a19629dee7a3a91d": {
+    "text": "Kreuze A und C an. Ausbruchsicherung betrifft die Oberkante ebenso wie den Boden. Die nötige Ausführung richtet sich danach, was der individuelle Hund überwinden kann."
+  },
+  "koeln-b31": {
+    "text": "Kreuze B an. § 8 regelt sowohl die Wasserversorgung am gewöhnlichen Aufenthaltsort als auch dessen Sauberkeit. Kot muss täglich entfernt werden.",
+    "references": [
+      {
+        "label": "§ 8 TierSchHuV · Fütterung und Pflege",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__8.html"
+      }
+    ]
+  },
+  "regional-q-dc195930eb5e997b7dc5dabc": {
+    "text": "Kreuze A an. § 8 regelt sowohl die Wasserversorgung am gewöhnlichen Aufenthaltsort als auch dessen Sauberkeit. Kot muss täglich entfernt werden.",
+    "references": [
+      {
+        "label": "§ 8 TierSchHuV · Fütterung und Pflege",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__8.html"
+      }
+    ]
+  },
+  "koeln-b33": {
+    "text": "Kreuze B an. Ein geeignetes Flohmittel wird nach Tierart und Situation ausgewählt. Eier, Larven und Puppen können im Umfeld liegen, deshalb gehört bei einem Befall auch die Umgebung in die Abklärung.",
+    "references": [
+      {
+        "label": "ESCCAP · Flöhe bei Hunden",
+        "url": "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/"
+      }
+    ]
+  },
+  "regional-q-94ad058ceacc15cad570e303": {
+    "text": "Kreuze B an. Ein geeignetes Flohmittel wird nach Tierart und Situation ausgewählt. Eier, Larven und Puppen können im Umfeld liegen, deshalb gehört bei einem Befall auch die Umgebung in die Abklärung.",
+    "references": [
+      {
+        "label": "ESCCAP · Flöhe bei Hunden",
+        "url": "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/"
+      }
+    ]
+  },
+  "regional-q-c73fc41a52fc240552e7146c": {
+    "text": "Kreuze B an. Ein geeignetes Flohmittel wird nach Tierart und Situation ausgewählt. Eier, Larven und Puppen können im Umfeld liegen, deshalb gehört bei einem Befall auch die Umgebung in die Abklärung.",
+    "references": [
+      {
+        "label": "ESCCAP · Flöhe bei Hunden",
+        "url": "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/"
+      }
+    ]
+  },
+  "regional-q-30200a264dcb12557e522a63": {
+    "text": "Kreuze B an. Ein geeignetes Flohmittel wird nach Tierart und Situation ausgewählt. Eier, Larven und Puppen können im Umfeld liegen, deshalb gehört bei einem Befall auch die Umgebung in die Abklärung.",
+    "references": [
+      {
+        "label": "ESCCAP · Flöhe bei Hunden",
+        "url": "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/"
+      }
+    ]
+  },
+  "regional-q-ce33e02929633ee40c83d97f": {
+    "text": "Kreuze B an. Ein geeignetes Flohmittel wird nach Tierart und Situation ausgewählt. Eier, Larven und Puppen können im Umfeld liegen, deshalb gehört bei einem Befall auch die Umgebung in die Abklärung.",
+    "references": [
+      {
+        "label": "ESCCAP · Flöhe bei Hunden",
+        "url": "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/"
+      }
+    ]
+  },
+  "regional-q-ae0c9979be1952d19f8212a1": {
+    "text": "Kreuze B an. Ein geeignetes Flohmittel wird nach Tierart und Situation ausgewählt. Eier, Larven und Puppen können im Umfeld liegen, deshalb gehört bei einem Befall auch die Umgebung in die Abklärung.",
+    "references": [
+      {
+        "label": "ESCCAP · Flöhe bei Hunden",
+        "url": "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/"
+      }
+    ]
+  },
+  "regional-q-0901a5a5496e2242b830168a": {
+    "text": "Kreuze A, B, C, D und E an. Die Aufgaben fragen nach mehreren Rechtsbereichen. Örtliche Vorschriften können dazugehören, decken aber zum Beispiel bundesweit geltendes Haftungs- und Tierschutzrecht nicht ab."
+  },
+  "koeln-c7": {
+    "text": "Kreuze B an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-acc0c81ffd3201aed1a2ac06": {
+    "text": "Kreuze B an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-b0e7ceb44a4b5646d798ab40": {
+    "text": "Kreuze B und C an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-9986b52a24528beb6c1c5b67": {
+    "text": "Kreuze B an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-e857c350626a773cc630abec": {
+    "text": "Kreuze B an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-f29ce5d9b67bb8a18f3b5887": {
+    "text": "Kreuze B und C an. § 4 Abs. 2 verlangt für den hier erfassten Fall ein besonderes privates oder ein öffentliches Interesse. Allein eine Pflicht zur Haltungserlaubnis, etwa für einen Rottweiler nach § 10, beantwortet diese zusätzliche Frage noch nicht.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-6bec741badf8689bf7340d60": {
+    "text": "Kreuze B an. § 4 Abs. 2 verlangt für den hier erfassten Fall ein besonderes privates oder ein öffentliches Interesse. Allein eine Pflicht zur Haltungserlaubnis, etwa für einen Rottweiler nach § 10, beantwortet diese zusätzliche Frage noch nicht.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-fc0cd63bc79b3df6e4d7b101": {
+    "text": "Kreuze B an. § 4 Abs. 2 verlangt für den hier erfassten Fall ein besonderes privates oder ein öffentliches Interesse. Allein eine Pflicht zur Haltungserlaubnis, etwa für einen Rottweiler nach § 10, beantwortet diese zusätzliche Frage noch nicht.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-c58c76e2c78d9d86fdd12b73": {
+    "text": "Kreuze B an. § 4 Abs. 2 verlangt für den hier erfassten Fall ein besonderes privates oder ein öffentliches Interesse. Allein eine Pflicht zur Haltungserlaubnis, etwa für einen Rottweiler nach § 10, beantwortet diese zusätzliche Frage noch nicht.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-e5fb0d8e64e8424bb3d8a680": {
+    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-2fb8f255ac04e8211ad75707": {
+    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-e793272dcfb3621e7f4263ca": {
+    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-82cef76b736d1d25f8ae660f": {
+    "text": "Kreuze A, B und C an. Wegsehen oder kurz über die Nase lecken können deeskalierend wirken. Ein starr gehaltener Blick kann die Begegnung dagegen angespannter machen."
+  },
+  "regional-q-db78f5f317fd55d2b4875844": {
+    "text": "Kreuze A und D an. Wegsehen oder kurz über die Nase lecken können deeskalierend wirken. Ein starr gehaltener Blick kann die Begegnung dagegen angespannter machen."
+  },
+  "regional-q-a231e7bd3fece4995d2bb323": {
+    "text": "Kreuze D an. Der Bogen ordnet das Auflegen des Kopfs als Imponiergeste ein. Die weitere Körperhaltung und die Reaktion des anderen Hundes helfen, die konkrete Begegnung zu verstehen."
+  },
+  "regional-q-e7acc2b7b255e335a0d6fac4": {
+    "text": "Kreuze D an. Der Bogen ordnet das Auflegen des Kopfs als Imponiergeste ein. Die weitere Körperhaltung und die Reaktion des anderen Hundes helfen, die konkrete Begegnung zu verstehen."
+  },
+  "regional-q-1be5ca4949f01dafa2022193": {
+    "text": "Kreuze B, C und D an. Ein gleichbleibendes Signal hilft dem Hund, dieselbe Übung wiederzuerkennen. Lautstärke ersetzt weder Verständlichkeit noch kleinschrittige Übung."
+  },
+  "regional-q-a140b5f528686bd5a6a3b267": {
+    "text": "Kreuze C an. § 3 unterscheidet die gesetzlich erfassten Rassen und Kreuzungen von der behördlichen Feststellung im Einzelfall. Bei Letzterer kommt es auf konkrete Voraussetzungen und die amtstierärztliche Begutachtung an.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-0a82aedc95ec33237c605a2f": {
+    "text": "Kreuze A und C an. § 3 unterscheidet die gesetzlich erfassten Rassen und Kreuzungen von der behördlichen Feststellung im Einzelfall. Bei Letzterer kommt es auf konkrete Voraussetzungen und die amtstierärztliche Begutachtung an.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-33762ea5b04f70ebdebc6e7d": {
+    "text": "Kreuze C an. Anleinen mit Abstand schützt die Möglichkeit der anderen Person, ihren Hund vorbeizuführen. Ein Rückruf allein verhindert eine spontane Annäherung weniger zuverlässig."
+  },
+  "regional-q-61eec940e471dbce3a4f4f06": {
+    "text": "Kreuze C an. Anleinen mit Abstand schützt die Möglichkeit der anderen Person, ihren Hund vorbeizuführen. Ein Rückruf allein verhindert eine spontane Annäherung weniger zuverlässig."
+  },
+  "regional-q-088c92314bdb550722fdd32a": {
+    "text": "Kreuze C an. Anleinen mit Abstand schützt die Möglichkeit der anderen Person, ihren Hund vorbeizuführen. Ein Rückruf allein verhindert eine spontane Annäherung weniger zuverlässig."
+  },
+  "regional-q-cc71ea5fae336aad494d56b0": {
+    "text": "Kreuze B an. Beim Öffnen der Tür kann der Hund direkt aus dem Wagen herausspringen. Darum wird die Leine vor dem Aussteigen befestigt."
+  },
+  "regional-q-9605776845ad9d24e14fdbc7": {
+    "text": "Kreuze B an. Beim Öffnen der Tür kann der Hund direkt aus dem Wagen herausspringen. Darum wird die Leine vor dem Aussteigen befestigt."
+  },
+  "regional-q-a87d7146d61dfd606efd88fc": {
+    "text": "Kreuze C an. Die ängstliche Person soll in ihrem Tempo vorbeigehen können. Mit Leine und Abstand bleibt für sie erkennbar, dass der Hund nicht zu ihr herankommt."
+  },
+  "regional-q-58cad95ff1d70a993377578b": {
+    "text": "Kreuze C an. Die ängstliche Person soll in ihrem Tempo vorbeigehen können. Mit Leine und Abstand bleibt für sie erkennbar, dass der Hund nicht zu ihr herankommt."
+  },
+  "regional-q-b89941ad9a8c3c662ec3603e": {
+    "text": "Kreuze C an. Die ängstliche Person soll in ihrem Tempo vorbeigehen können. Mit Leine und Abstand bleibt für sie erkennbar, dass der Hund nicht zu ihr herankommt."
+  },
+  "regional-q-d0e91e71c73ddaf0745f79c7": {
+    "text": "Kreuze C an. Die ängstliche Person soll in ihrem Tempo vorbeigehen können. Mit Leine und Abstand bleibt für sie erkennbar, dass der Hund nicht zu ihr herankommt."
+  },
+  "regional-q-3cb09e194a4b7e7c6fcde0e9": {
+    "text": "Kreuze A an. Die Bezeichnung Alleinfuttermittel ist hier entscheidend. Eine passend bemessene Tagesration soll die Versorgung decken. Zusatzfutter ist für diesen Zweck nicht grundsätzlich erforderlich."
+  },
+  "regional-q-3bb11ef6e3e4daa1e09b6637": {
+    "text": "Kreuze A an. Die Bezeichnung Alleinfuttermittel ist hier entscheidend. Eine passend bemessene Tagesration soll die Versorgung decken. Zusatzfutter ist für diesen Zweck nicht grundsätzlich erforderlich."
+  },
+  "regional-q-2d75b2ff8af06e6f7397bc95": {
+    "text": "Kreuze A an. § 5 Abs. 4 verlangt das vollendete 18. Lebensjahr und weitere Eignungsvoraussetzungen. § 10 verwendet diese Vorgaben auch für das Führen der dort genannten Hunde.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-d3a3ac2ef25117e0c2ce369f": {
+    "text": "Kreuze A an. § 7 Abs. 3 verlangt ein Führungszeugnis zur Vorlage bei der Behörde. Ein Identitätsnachweis oder eine private Bestätigung ersetzt es nicht.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-06795ef7a1c74fe255df0b31": {
+    "text": "Kreuze B und C an. Ein Verstoß kann nach § 18 als Ordnungswidrigkeit verfolgt werden. Wann die zuständige Stelle das Halten untersagen kann oder muss, regelt § 12.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-b2e594d6f2737ddd8d572d09": {
+    "text": "Kreuze B an. Zuruf und die Anspannung der Menschen können zusätzliche Erregung erzeugen. Das ist der hier gefragte mögliche Effekt, unabhängig davon, was die Hunde im Detail wahrnehmen."
+  },
+  "regional-q-ffcaad54c40c4b64ef570fc9": {
+    "text": "Kreuze A und D an. Wenn der Ort zum Signal für die Übung geworden ist, wiederholt der Hund das Verhalten dort leichter. Üben in wechselnden sicheren Umgebungen hilft, das gewünschte Signal unabhängiger vom Ort zu machen."
+  },
+  "regional-q-3eaa26a594af79ada15b3b65": {
+    "text": "Kreuze B, C und D an. Ein geeigneter Ort allein genügt nicht. Der Kontakt braucht Einverständnis beider Menschen und Hunde, die sich beim Spiel ausweichen können."
+  },
+  "regional-q-48d1ff8d49ab77d6d840993f": {
+    "text": "Kreuze C an. Der Hund bleibt beim Passieren an der Leine. Eine Zusicherung, dass er nicht beißt, gibt dem Jogger keinen verlässlichen Abstand."
+  },
+  "regional-q-8a77bde174a85071aacf2f72": {
+    "text": "Kreuze C an. Der Hund bleibt beim Passieren an der Leine. Eine Zusicherung, dass er nicht beißt, gibt dem Jogger keinen verlässlichen Abstand."
+  },
+  "regional-q-ecde98bdfa38797221ad4824": {
+    "text": "Kreuze C an. Die andere Person hat ihren Hund bereits hochgenommen. Sorge dafür, dass dein Hund beim Vorbeigehen an der Leine bleibt und die andere Person genug Raum hat."
+  },
+  "regional-q-78ae299b8f9c962ed8706249": {
+    "text": "Kreuze B und D an. Auch wenn der Hund Pferde kennt, kann das Pferd erschrecken. Leine den Hund rechtzeitig an und lass Pferd und Reiter vorbeiziehen."
+  },
+  "regional-q-1b9cd616cb88b0ba0ee7a1f1": {
+    "text": "Kreuze A an. Der typische Übertragungsweg ist virushaltiger Speichel bei einem Biss. Ein konkreter Tollwutverdacht muss amtlich beziehungsweise tierärztlich abgeklärt werden.",
+    "references": [
+      {
+        "label": "Robert Koch-Institut · Tollwut",
+        "url": "https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/T/Tollwut/Tollwut.html"
+      }
+    ]
+  },
+  "regional-q-812bd9bc548c2ff1946d0fae": {
+    "text": "Kreuze B an. Vor einer privaten Übernahme muss die konkrete Erlaubnisfrage geklärt sein. Ein geeignetes Tierheim kann nach Absprache eine geregelte Aufnahme ermöglichen.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-1284f476dc6127d859e72c93": {
+    "text": "Kreuze A und B an. Vor einer privaten Übernahme muss die konkrete Erlaubnisfrage geklärt sein. Ein geeignetes Tierheim kann nach Absprache eine geregelte Aufnahme ermöglichen.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-3b5ddaf8822269740ab39529": {
+    "text": "Kreuze A an. Vor einer privaten Übernahme muss die konkrete Erlaubnisfrage geklärt sein. Ein geeignetes Tierheim kann nach Absprache eine geregelte Aufnahme ermöglichen.",
+    "references": [
+      {
+        "label": "Landeshundegesetz NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "regional-q-57ca951e431befabd6e6566b": {
+    "text": "Kreuze A an. Genau 65 cm liegen noch in der Stufe über 50 bis einschließlich 65 cm. § 6 enthält außerdem eine eigene Ausnahme für Hunde, die regelmäßig den überwiegenden Teil des Tages außerhalb des Zwingers verbringen.",
+    "references": [
+      {
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
+      }
+    ]
+  },
+  "regional-q-3f87ebd9dc000a3301917f73": {
+    "text": "Kreuze A an. Die Zecke wird mit einem geeigneten Instrument möglichst hautnah erfasst und gleichmäßig abgezogen. Öl und Zusammendrücken sind keine geeigneten Alternativen.",
+    "references": [
+      {
+        "label": "ESCCAP · Zecken beim Hund",
+        "url": "https://www.esccap.de/parasiten/zecken/zecken-beim-hund/"
+      }
+    ]
+  },
+  "regional-q-bb1da8f70ce276a4cea38f1c": {
+    "text": "Kreuze B und C an. Diese Fassung erwartet Ohren und Rute. Nackenhaar und Augen können in einer konkreten Situation ebenfalls Informationen geben. Der Katalog begrenzt hier die erwartete Auswahl."
+  },
+  "regional-q-a5c99d1f19114a9a24c73257": {
+    "text": "Kreuze A, B und D an. Welche Zuwendung als Bestätigung wirkt, hängt davon ab, was der Hund in diesem Moment angenehm findet. Ein kurzes Stimmensignal lässt sich besonders unmittelbar einsetzen."
+  },
+  "legacy-63": {
+    "text": "Kreuze B an. Die Wochenzahl bezeichnet in diesem Bogen eine frühe empfindliche Lernphase. Der Übergang verläuft individuell. Auch danach kann ein Hund weiterhin neue Menschen, Tiere und Reize kennenlernen."
+  },
+  "regional-q-8903cc2386a6b90999298559": {
+    "text": "Kreuze A, C und D an. Bei Unfall und Vollbremsung kann ein ungesicherter Hund schwer verletzt werden und die Menschen im Fahrzeug gefährden. Ob ein Verstoß eine Mithaftung begründet, hängt vom konkreten Fall ab.",
+    "references": [
+      {
+        "label": "§ 22 StVO · Sicherung bei der Fahrt",
+        "url": "https://www.gesetze-im-internet.de/stvo_2013/__22.html"
+      }
+    ]
+  },
+  "legacy-104": {
+    "text": "Kreuze B an. Bei der Frage zur eigenen Hundehaltung ist die Halterperson gefragt. Örtliche Vorschriften können auch die Person verpflichten, die den Hund gerade ausführt."
+  },
+  "r97-91": {
+    "text": "Kreuze B an. Bei der Frage zur eigenen Hundehaltung ist die Halterperson gefragt. Örtliche Vorschriften können auch die Person verpflichten, die den Hund gerade ausführt."
+  },
+  "koeln-b5": {
+    "text": "Kreuze A und C an. Welpen können sich bereits bei der Mutter mit Spulwürmern anstecken. Wurmeier aus verunreinigter Umgebung sind ein weiterer Weg. Die Praxis stimmt die Vorsorge auf das Alter ab.",
+    "references": [
+      {
+        "label": "ESCCAP · Wurmvorsorge bei Welpen",
+        "url": "https://www.esccap.de/hundewelpen-richtig-entwurmen/"
+      }
+    ]
+  },
+  "regional-q-63c6b5abc9672dccde68f03e": {
+    "text": "Kreuze A und C an. Welpen können sich bereits bei der Mutter mit Spulwürmern anstecken. Wurmeier aus verunreinigter Umgebung sind ein weiterer Weg. Die Praxis stimmt die Vorsorge auf das Alter ab.",
+    "references": [
+      {
+        "label": "ESCCAP · Wurmvorsorge bei Welpen",
+        "url": "https://www.esccap.de/hundewelpen-richtig-entwurmen/"
+      }
+    ]
+  },
+  "regional-q-52b29ef96c4a7003b51ba36d": {
+    "text": "Kreuze A an. Für die Auswahl zählt die angegebene Widerristhöhe. Aus der Rassebezeichnung allein lässt sich der Flächenwert nicht ablesen. § 6 enthält außerdem Sonderregeln, etwa bei regelmäßiger längerer Zeit außerhalb des Zwingers.",
+    "references": [
+      {
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
+      }
+    ]
+  },
+  "r97-73": {
+    "text": "Kreuze A, B und C an. Die sinnvolle Wurmvorsorge richtet sich nach dem individuellen Risiko. Tierärztlich abgestimmte Kotuntersuchungen oder Wurmkuren sind mögliche Bausteine.",
+    "references": [
+      {
+        "label": "ESCCAP · Parasitenvorsorge nach Risiko",
+        "url": "https://www.esccap.de/parasiten/basisvorsorge/"
+      }
+    ]
+  },
+  "koeln-b19": {
+    "text": "Kreuze A, B und C an. Die sinnvolle Wurmvorsorge richtet sich nach dem individuellen Risiko. Tierärztlich abgestimmte Kotuntersuchungen oder Wurmkuren sind mögliche Bausteine.",
+    "references": [
+      {
+        "label": "ESCCAP · Parasitenvorsorge nach Risiko",
+        "url": "https://www.esccap.de/parasiten/basisvorsorge/"
+      }
+    ]
+  },
+  "regional-q-0598ced5d0502c544e7c0c65": {
+    "text": "Kreuze A, B und C an. Die sinnvolle Wurmvorsorge richtet sich nach dem individuellen Risiko. Tierärztlich abgestimmte Kotuntersuchungen oder Wurmkuren sind mögliche Bausteine.",
+    "references": [
+      {
+        "label": "ESCCAP · Parasitenvorsorge nach Risiko",
+        "url": "https://www.esccap.de/parasiten/basisvorsorge/"
+      }
+    ]
+  },
+  "regional-q-9ebc8129f979e1f40798056c": {
+    "text": "Kreuze A, B, C und E an. Die sinnvolle Wurmvorsorge richtet sich nach dem individuellen Risiko. Tierärztlich abgestimmte Kotuntersuchungen oder Wurmkuren sind mögliche Bausteine.",
+    "references": [
+      {
+        "label": "ESCCAP · Parasitenvorsorge nach Risiko",
+        "url": "https://www.esccap.de/parasiten/basisvorsorge/"
+      }
+    ]
+  },
+  "regional-q-34451001ff72eaa11e71a8b4": {
+    "text": "Kreuze A, B und C an. Die sinnvolle Wurmvorsorge richtet sich nach dem individuellen Risiko. Tierärztlich abgestimmte Kotuntersuchungen oder Wurmkuren sind mögliche Bausteine.",
+    "references": [
+      {
+        "label": "ESCCAP · Parasitenvorsorge nach Risiko",
+        "url": "https://www.esccap.de/parasiten/basisvorsorge/"
+      }
+    ]
+  },
+  "regional-q-99431fea339434eecf024656": {
+    "text": "Die Zuordnung lautet A → 1, B → 5, C → 3, D → 4 und E → 2. In 5 ist der Körper klein und die Rute eingezogen. In 3 liegt die Brust tief, der Hinterkörper bleibt oben. Vergleiche für 1, 2 und 4 den Winkel von Kopf, Rücken und Rute."
+  },
+  "regional-q-85f690719a1bbe6aee71bb4c": {
+    "text": "Die Zuordnung lautet A → 2, B → 4, C → 3 und D → 1. In 2 verläuft die Rute eher waagerecht nach hinten. In 4 liegt sie dicht am Hinterkörper, in 3 hängt sie tiefer und lockerer, in 1 ist sie angehoben."
+  },
+  "regional-q-4d4a1aebc731564333808c3e": {
+    "text": "Die Zuordnung lautet A → 1, B → 6, C → 3, D → 4, E → 2 und F → 5. Der abgesenkte Vorderkörper markiert in 3 die Spielaufforderung. In 6 ist der Körper geduckt. In 5 liegt der Hund auf dem Rücken. Vergleiche 1, 2 und 4 im Gesamtbild."
+  },
+  "regional-q-cadaaf695d27788eedf1e3ac": {
+    "text": "Die Zuordnung lautet A → 1, B → 6, C → 3, D → 4, E → 2 und F → 5. Vergleiche die Nummern direkt an den Figuren. Das drohende Vorstrecken in 2 und die Spielaufforderung mit abgesenkter Brust in 3 unterscheiden sich im Zusammenspiel der Körperteile."
   }
 };

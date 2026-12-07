@@ -54,14 +54,15 @@
    * @template T
    * @param {T[]} pool Unverändert bleibender Ausgangskatalog.
    * @param {number} count Gewünschte Anzahl.
+   * @param {Function} [chooseIndex] Auswahlfunktion für einen Tauschpartner.
    * @returns {T[]} Neue Auswahl ohne Veränderung des Originals.
    */
-  function randomQuestions(pool, count) {
+  function randomQuestions(pool, count, chooseIndex = randomInt) {
     const copy = [...pool];  // Eigene Arbeitskopie; der ursprüngliche Pool wird nicht umsortiert.
 
     // Durchläuft die Arbeitskopie rückwärts und tauscht jede Position mit einem gleichverteilten Vorgänger.
     for (let index = copy.length - 1; index > 0; index--) {
-      const target = randomInt(index + 1);  // Gleichverteilter Tauschpartner zwischen Anfang und aktueller Position.
+      const target = chooseIndex(index + 1);  // Gleichverteilter Tauschpartner zwischen Anfang und aktueller Position.
 
       [copy[index], copy[target]] = [copy[target], copy[index]];
     }
@@ -196,10 +197,43 @@
     return [...(answers || [])].sort().join('|');
   }
 
+  /** Mischt Elemente reproduzierbar anhand der Kennung des Lern- oder Testlaufs. */
+  function shuffledForRun(items, key) {
+    let seed = 2166136261;
+    for (const character of key) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619);
+    return randomQuestions(items, items.length, limit => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return Math.floor(seed / 4294967296 * limit);
+    });
+  }
+
+  const topicsBySourceCategory = new Map([
+    ['Verhalten', ['Ausdrucksverhalten Bilder', 'Ausdrucksverhalten Fragen', 'Hundebegegnungen',
+      'Umgang und Verständnis', 'Verhalten und Erziehung']],
+    ['Erziehung', ['Hilfsmittel', 'Probleme - Maßnahmen', 'Probleme - Ursachen und Vorbeugen',
+      'Probleme – Verständnis', 'Strafen', 'Training', 'Verhalten und Erziehung']],
+    ['Haltung und Pflege', ['Aufzucht', 'Geschlechter', 'Gesundheit und Haltung', 'Haltung',
+      'Hund und Kind', 'Hundewahl', 'Rassen']],
+    ['Gesundheit', ['Gesundheit', 'Gesundheit und Haltung', 'Krankheiten']],
+    ['Recht', ['Recht', 'Rechtliches']]
+  ]);
+
+  /** Ordnet Katalogthemen der Lernansicht zu. Bildaufgaben können in beiden Filtern erscheinen. */
+  function learningTopics(question) {
+    const topics = question.topics ? [...question.topics] : [...topicsBySourceCategory]
+      .filter(([, labels]) => labels.includes(question.category))
+      .map(([topic]) => topic);
+    if (!topics.length) topics.push('Weitere Themen');
+    if (question.requiresVisual && question.images?.length) topics.push('Schaubilder');
+    return topics;
+  }
+
   // Gemeinsame Schnittstelle für Browser und Node-Tests.
   const api = {
     exact,
     randomQuestions,
+    shuffledForRun,
+    learningTopics,
     validAnswers,
     answerSignature,
     complete,

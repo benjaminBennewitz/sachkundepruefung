@@ -281,14 +281,14 @@ test('Zuordnungsfragen benötigen jeden zuzuordnenden Begriff, nicht nur ein Bil
   const env = fixtures.environment();
   const source = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === 'r97-88');
   assert.deepEqual(JSON.parse(JSON.stringify(source.mappingLabels)), {
-    1: 'Spielaufforderung', 2: 'Aufmerksamkeit', 3: 'Drohung'
+    1: 'Den anderen zum Spielen auffordern', 2: 'Die Umgebung aufmerksam beobachten', 3: 'Ein Drohsignal zeigen'
   });
   const question = { ...source, mappingLabels: { ...source.mappingLabels } };
   delete question.mappingLabels['2'];
   assert.throws(() => checkQuestions([question], {}, projectRoot), /Fehlender Zuordnungsbegriff r97-88:2/);
   const second = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === 'r97-92');
   assert.deepEqual(JSON.parse(JSON.stringify(second.mappingLabels)), {
-    1: 'Angst, Demut', 2: 'Ruhe, Entspannung', 3: 'Unterwürfigkeit'
+    1: 'Sich aus Angst klein machen und beschwichtigen', 2: 'Gelassen und ohne erkennbare Anspannung ruhen', 3: 'Sich unterwürfig zeigen'
   });
   assert.deepEqual(Array.from(source.correct), ['1:C', '2:A', '3:B']);
   assert.deepEqual(Array.from(second.correct), ['1:C', '2:B', '3:A']);
