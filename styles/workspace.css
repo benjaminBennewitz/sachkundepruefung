@@ -247,7 +247,7 @@
     min-height: 32px;
   }
 
-  .workspace-toolbar :is(.source-note, .filter-results) {
+  .workspace-toolbar :is(.source-note, .filter-results, #exampleNotice) {
     grid-column: 1 / -1;
     margin: 0;
   }

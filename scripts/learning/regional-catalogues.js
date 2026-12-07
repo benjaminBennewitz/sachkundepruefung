@@ -17,6 +17,7 @@
       scope: '§ 3 und § 10',
       exam: {
         mode: 'aachenexam',
+        certificateScope: 'para3',
         examCount: 50,
         passCount: 35,
         learningMode: 'regional-aachen',
@@ -34,6 +35,7 @@
       examOnly: true,
       exam: {
         mode: 'rbkexam',
+        certificateScope: 'para3and10',
         examCount: 38,
         passCount: 27,
         learningMode: 'all',
@@ -46,6 +48,7 @@
       scope: 'LHundG NRW · abgeglichene Auswahl',
       exam: {
         mode: 'mindenexam',
+        certificateScope: 'para3',
         examCount: 50,
         passCount: 35,
         learningMode: 'regional-minden-luebbecke',
@@ -166,7 +169,8 @@
 
     const option = document.createElement('option');
     option.value = mode;
-    option.textContent = `${edition.scope} · ${edition.title} · ${settings.examCount} Fragen`;
+    const category = window.LHUNDG_TRAINER.certificateLabels[settings.certificateScope];
+    option.textContent = `${edition.title} · ${category} · ${settings.examCount} Fragen`;
     document.getElementById('testSelect').append(option);
   }
 
@@ -185,9 +189,9 @@
     window.LHUNDG_DATA[pool] = ids.map(id => byId.get(id));
     registerExam({
       title: 'Kreis Recklinghausen',
-      scope: '§ 3, § 10 und § 11',
       exam: {
         mode: 'recklinghausenexam',
+        certificateScope: 'para3',
         examCount: 60,
         passCount: 36,
         durationMinutes: 60,
@@ -196,7 +200,6 @@
         requiredQuestionGroups: [recklinghausenTopics.biologie, pictureIds, recklinghausenTopics.sozialverhalten,
           recklinghausenTopics.recht],
         examInfo: 'hundewissen.html#ort-recklinghausen',
-        examNotice: 'Unverbindliche Übungssimulation. Der Kreis bestätigt 60 Fragen, 60 Minuten und mindestens 36 richtige Antworten. Zufallsauswahl aus vorhandenen Lernfragen und Wertung ohne Teilpunkte sind Regeln des Trainers.',
         description: 'Unverbindliche Übungssimulation. Bestätigt sind 60 Fragen, 60 Minuten und die Bestehensgrenze von 36 richtigen Antworten (60 %). Die Übung zieht aus vorhandenen Lernfragen aller vier Themenbereiche und wertet nur vollständige Lösungen. Die Reihenfolge und Themenverteilung variieren.'
       }
     }, pool, ids.length);

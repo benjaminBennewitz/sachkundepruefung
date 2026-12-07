@@ -111,12 +111,12 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     if (notice.hidden) return;
     const example = Boolean(this.session.config.sections);
     const link = this.dom.node('a', 'Grundlage und Annahmen');
-    const { examInfo, examNotice } = this.session.config;
+    const { examInfo, certificateScope, title } = this.session.config;
+    const category = window.LHUNDG_TRAINER.certificateLabels[certificateScope];
     link.href = examInfo || (example ? 'gut-zu-wissen.html#essen-beispiel' : 'gut-zu-wissen.html#simulation');
     notice.replaceChildren(
-      this.dom.node('strong', this.session.config.title + ' · '),
-      document.createTextNode(examNotice ? examNotice + ' ' : 'Unverbindliche, geschätzte Prüfungssimulation. ' +
-        (example ? 'Mit gekennzeichneten eigenen Beispielfragen. ' : 'Eigene Auswahl und angenäherte Prüfungssituation. ')),
+      this.dom.node('strong', title + ' · '),
+      document.createTextNode(`${category}. Unverbindliche, geschätzte Prüfungssimulation. `),
       link
     );
   }
@@ -133,7 +133,10 @@ window.LHUNDG_TRAINER.Controller = class Controller {
   updateTestProfile() {
     const profile = this.session.profiles[this.dom.get('testSelect').value];  // Profil, das gerade in der Testauswahl gewählt ist.
 
-    this.dom.get('testDescription').textContent = profile.description;
+    const scopeNote = profile.certificateScope === 'para3'
+      ? ' Ob für § 10 oder § 11 dieselben Bedingungen gelten, ist für dieses Profil nicht bestätigt.'
+      : '';
+    this.dom.get('testDescription').textContent = `${profile.description}${scopeNote}`;
     this.dom.get('startExam').textContent =
       `${this.session.isExam ? 'Neuen Test' : 'Test'} starten · ${profile.examCount} ↗`;
   }

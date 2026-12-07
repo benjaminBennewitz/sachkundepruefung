@@ -154,9 +154,21 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
     const ids = mode === 'all' ? env.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds : null;
     assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
   }
-  const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>(\d+)<\/strong>/g)];
+  const expectedScopes = {
+    exam34: 'para3and10', mgexam: 'para3', exam11: 'para11', essenexam: 'para3',
+    aachenexam: 'para3', recklinghausenexam: 'para3', mindenexam: 'para3', rbkexam: 'para3and10'
+  };
+  const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>[^<]+<\/strong>\s+<span class="test-certificate">([^<]+)<\/span>\s+<span class="test-parameters">([^<]+)<\/span>/g)];
   assert.equal(tests.length, Object.values(env.trainer.profiles).filter(profile => profile.examCount).length);
-  for (const [, mode, count] of tests) assert.equal(Number(count), env.trainer.profiles[mode].examCount);
+  assert.deepEqual(tests.map(([, mode]) => mode).sort(), Object.keys(expectedScopes).sort());
+  for (const [, mode, category, parameters] of tests) {
+    const profile = env.trainer.profiles[mode];
+    assert.equal(profile.certificateScope, expectedScopes[mode]);
+    assert.equal(category, env.trainer.certificateLabels[profile.certificateScope]);
+    assert(parameters.includes(`${profile.examCount} Fragen`));
+    if (profile.passCount) assert(parameters.includes(`ab ${profile.passCount} richtig`));
+    if (profile.durationMinutes) assert(parameters.includes(`${profile.durationMinutes} Minuten`));
+  }
   assert.doesNotMatch(html, /<script[^>]+src="scripts\/learning\/data\.js/u);
   assert.match(html, /data-question-script="scripts\/learning\/data\.js/u);
 });

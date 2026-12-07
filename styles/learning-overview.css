@@ -203,7 +203,7 @@
 
   .test-shortcuts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 12px;
   }
 
@@ -227,8 +227,17 @@
 
   .test-shortcuts strong {
     color: var(--accent);
-    font-size: 1.9rem;
-    line-height: 1;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .test-certificate {
+    color: var(--nav-muted);
+  }
+
+  .test-parameters {
+    align-self: end;
+    font-weight: 650;
   }
 
   .test-launcher a:focus-visible {
@@ -574,5 +583,18 @@
 @media (min-width: 1100px) {
   .exam-overview-breakdown:has(.exam-history-curve) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .test-shortcuts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Bei sehr schmalen Ansichten bleiben Region und Kennzeichnung gut lesbar. */
+@media screen and (max-width: 420px) {
+  .test-shortcuts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -10,6 +10,11 @@
 // examCount bestimmt den Testumfang, passCount die eigene Übungsgrenze; null bedeutet keine Bestehenszusage.
 // sections aktiviert die getrennten Teilwertungen und die ausdrückliche Kennzeichnung des Essen-Beispiels.
 window.LHUNDG_TRAINER = {
+  certificateLabels: Object.freeze({
+    para3: 'Für gefährliche Hunde (§ 3)',
+    para3and10: 'Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10)',
+    para11: 'Für große Hunde (20/40-Regelung, § 11)'
+  }),
   profiles: {
     // Gesamtpool mit Quellenvarianten und eigenem dauerhaftem Lernstand.
     all: {
@@ -55,6 +60,7 @@ window.LHUNDG_TRAINER = {
     },
     // 34 zufällige Rhein-Erft-Fragen; Übungsgrenze 24 vollständig richtige Antworten.
     exam34: {
+      certificateScope: 'para3and10',
       pool: 'legacy203',
       title: 'Rhein-Erft-Test · 34 Fragen',
       key: null,
@@ -64,6 +70,7 @@ window.LHUNDG_TRAINER = {
     },
     // 30 Kammerfragen als Lernquote ohne verbindliche Bestehensgrenze.
     exam11: {
+      certificateScope: 'para11',
       pool: 'kammer197',
       title: '§-11-Übungsrunde · 30 Fragen',
       key: null,
@@ -73,6 +80,7 @@ window.LHUNDG_TRAINER = {
     },
     // Eigenes 50er-Beispiel mit gesonderten Teilgrenzen; keine Essener Originalprüfung.
     essenexam: {
+      certificateScope: 'para3',
       pool: 'essenExamples',
       title: 'Essen · geschätztes Beispiel',
       key: null,
@@ -83,6 +91,7 @@ window.LHUNDG_TRAINER = {
     },
     // 119er-Simulation nach privater Behördenauskunft; kein öffentlich belegter MG-Originalbogen.
     mgexam: {
+      certificateScope: 'para3',
       pool: 'mgPool',
       title: 'Mönchengladbach · 119 Fragen',
       key: null,
