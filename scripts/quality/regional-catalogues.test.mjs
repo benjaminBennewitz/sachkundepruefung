@@ -120,7 +120,8 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
     'rhein-berg': [66, 36, 12],
     leverkusen: []
   };
-  assert.deepEqual(Object.keys(catalogues).sort(), Object.keys(expectedSections).sort());
+  const mindenKeys = JSON.parse(readFileSync(resolve(projectRoot, 'scripts/quality/minden-keys.json'), 'utf8'));
+  assert.deepEqual(Object.keys(catalogues).sort(), [...Object.keys(expectedSections), 'minden-luebbecke'].sort());
   const byId = new Map([...originals, ...questions].map(question => [question.id, question]));
   assert.equal(byId.size, originals.length + questions.length);
   checkQuestions(questions, {}, projectRoot);
@@ -129,7 +130,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   for (const [slug, entries] of Object.entries(catalogues)) {
     assert.equal(entries.length, editions[slug].count);
     assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
-    const numbers = expectedSections[slug].length
+    const numbers = slug === 'minden-luebbecke' ? Object.keys(mindenKeys) : expectedSections[slug].length
       ? expectedSections[slug].flatMap((length, part) =>
         Array.from({ length }, (_, index) => `${'ABC'[part]}${index + 1}`))
       : Array.from({ length: entries.length }, (_, index) => String(index + 1));
@@ -158,12 +159,16 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
     known.add(key);
   }
   const learningIds = Object.entries(catalogues)
-    .filter(([slug]) => !editions[slug].exam)
+    .filter(([slug]) => !editions[slug].examOnly)
     .flatMap(([, entries]) => entries.map(entry => entry.id));
   assert(learningIds.every(id => known.has(signature(byId.get(id)))));
   const rbkOnly = catalogues['rhein-berg'].filter(entry => !learningIds.includes(entry.id));
   assert.deepEqual(rbkOnly.map(entry => entry.sourceId), ['A47', 'A54', 'B16', 'B21', 'C8', 'C11']);
   assert(rbkOnly.every(entry => !allQuestionIds.includes(entry.id)));
+
+  assert.deepEqual(Object.fromEntries(catalogues['minden-luebbecke'].map(({ id, sourceId }) =>
+    [sourceId, byId.get(id).correct])), mindenKeys);
+  assert(catalogues['minden-luebbecke'].every(({ id }) => allQuestionIds.includes(id)));
 
   const rbkKeys = JSON.parse(readFileSync(resolve(projectRoot, 'scripts/quality/rbk-keys.json'), 'utf8'));
   const actualKeys = Object.fromEntries(catalogues['rhein-berg'].map(({ id, sourceId }) =>
@@ -189,7 +194,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
-  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && mode !== 'rbkexam'),
+  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && !['aachenexam', 'rbkexam', 'mindenexam'].includes(mode)),
     Object.keys(before).filter(mode => before[mode].examCount));
   for (const [mode, profile] of Object.entries(before)) assert.deepEqual(fixtures.plain(env.trainer.profiles[mode]), profile);
 
@@ -202,7 +207,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   assert.equal(new Set(first.questions.map(question => question.id)).size, 38);
   assert.equal(pool.length, 114);
   assert.equal(new Set(Object.values(first.config.catalogueEntries).map(entry => entry.sourceId[0])).size, 3);
-  assert.deepEqual(examOptions.map(option => option.value), ['rbkexam']);
+  assert.deepEqual(examOptions.map(option => option.value), ['aachenexam', 'rbkexam', 'mindenexam']);
 
   const ordered = Array.from(pool);
   const multiple = ordered.find(question => question.type === 'multi' && question.correct.length > 1);
@@ -225,4 +230,94 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   assert.equal(restored.state.answers.size, 27);
   assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
   assert.equal(fixtures.session(env, '?mode=all').questions.length, 750);
+});
+
+test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {
+  const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
+  const catalogueOptions = [];
+  const examOptions = [];
+  env.scope.document = {
+    getElementById: name => ({
+      modeSelect: { append: option => catalogueOptions.push(option), querySelector: () => null },
+      testSelect: { append: option => examOptions.push(option) }
+    })[name] ?? null,
+    createElement: () => ({})
+  };
+  vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
+  const study = fixtures.session(env, '?mode=regional-aachen');
+  const generated = fixtures.session(env, '?mode=aachenexam');
+  assert.equal(study.questions.length, 124);
+  assert.equal(study.config.defaultExam, 'aachenexam');
+  assert(study.questions.some(question => question.type === 'mapping'));
+  assert.equal(generated.timeLimit, 0);
+  assert.equal(generated.kind, 'sessionStorage');
+  assert.match(generated.answerKey, /^lhundg-aachenexam-v1:/);
+  assert.equal(generated.config.learningMode, 'regional-aachen');
+  assert.equal(generated.config.catalogueEntries, study.config.catalogueEntries);
+  assert.equal(generated.questions.length, 50);
+  assert.equal(new Set(generated.questions.map(question => question.id)).size, 50);
+  assert(generated.questions.every(question => study.questions.includes(question)));
+  assert(catalogueOptions.some(option => option.value === 'regional-aachen'));
+  assert(examOptions.some(option => option.value === 'aachenexam'));
+
+  const multiple = study.questions.find(question => question.type === 'multi' && question.correct.length > 1);
+  const mapping = study.questions.find(question => question.type === 'mapping');
+  const selectedIds = [multiple, mapping, ...study.questions.filter(question => question !== multiple && question !== mapping)]
+    .slice(0, 50).map(question => question.id);
+  const exam = fixtures.session(env, `?mode=aachenexam&ids=${selectedIds.join(',')}`);
+  const results = new env.trainer.Results(exam, {});
+  for (const question of exam.questions.slice(1, 35)) exam.state.answers.set(question.id, new Set(question.correct));
+  exam.state.answers.set(multiple.id, new Set(multiple.correct.slice(0, -1)));
+  const incomplete = results.calculate(exam.questions);
+  assert.equal(incomplete.correct, 34);
+  assert.equal(results.title(incomplete, false), 'Noch ein bisschen üben.');
+  exam.state.answers.set(multiple.id, new Set(multiple.correct));
+  const complete = results.calculate(exam.questions);
+  assert.equal(complete.correct, 35);
+  assert.equal(results.title(complete, false), 'Übungstest bestanden.');
+});
+
+
+test('Minden-Lübbecke verwendet 50 verschiedene Aufgaben ohne Zeitlimit und besteht ab 35 exakt gelösten Aufgaben', () => {
+  const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
+  env.scope.document = {
+    getElementById: name => ({
+      modeSelect: { append() {}, querySelector: () => null },
+      testSelect: { append() {} }
+    })[name] ?? null,
+    createElement: () => ({})
+  };
+  vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
+  const study = fixtures.session(env, '?mode=regional-minden-luebbecke');
+  const generated = fixtures.session(env, '?mode=mindenexam');
+  assert.equal(study.questions.length, 52);
+  assert(study.questions.some(question => question.type === 'mapping' && question.images.length));
+  assert.equal(generated.timeLimit, 0);
+  assert.equal(generated.kind, 'sessionStorage');
+  assert.match(generated.answerKey, /^lhundg-mindenexam-v1:/);
+  assert.equal(study.config.defaultExam, 'mindenexam');
+  assert.equal(generated.config.learningMode, 'regional-minden-luebbecke');
+  assert.equal(generated.questions.length, 50);
+  assert.equal(new Set(generated.questions.map(question => question.id)).size, 50);
+  assert(generated.questions.every(question => study.questions.includes(question)));
+
+  const multiple = study.questions.find(question => question.type === 'multi' && question.correct.length > 1);
+  const mapping = study.questions.find(question => question.type === 'mapping');
+  const selectedIds = [multiple, mapping, ...study.questions.filter(question => question !== multiple && question !== mapping)]
+    .slice(0, 50).map(question => question.id);
+  const exam = fixtures.session(env, `?mode=mindenexam&ids=${selectedIds.join(',')}`);
+  const results = new env.trainer.Results(exam, {});
+  for (const question of exam.questions.slice(1, 35)) exam.state.answers.set(question.id, new Set(question.correct));
+  exam.state.answers.set(multiple.id, new Set(multiple.correct.slice(0, -1)));
+  const incomplete = results.calculate(exam.questions);
+  assert.equal(incomplete.correct, 34);
+  assert.equal(results.title(incomplete, false), 'Noch ein bisschen üben.');
+  exam.state.answers.set(multiple.id, new Set(multiple.correct));
+  const complete = results.calculate(exam.questions);
+  assert.equal(complete.correct, 35);
+  assert.equal(results.title(complete, false), 'Übungstest bestanden.');
+  for (const question of exam.questions) exam.state.answers.set(question.id, new Set(question.correct));
+  const perfect = results.calculate(exam.questions);
+  assert.equal(perfect.correct, 50);
+  assert.equal(results.title(perfect, false), 'Übungstest bestanden.');
 });

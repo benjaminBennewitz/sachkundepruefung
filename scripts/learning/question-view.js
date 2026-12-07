@@ -126,12 +126,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     // Ein Prüfungsteil wird nur bei einem vorhandenen Abschnitt des Beispielprofils genannt.
     if (section) card.append(this.dom.node('p', `Prüfungsteil: ${section.label}`, 'microcopy'));
 
-    // Übernimmt die anwendbaren Herkunftshinweise in ihrer vorgesehenen Reihenfolge.
-    for (const note of notes) {
-
-      // Nicht zutreffende Beispiel- oder Quellenhinweise werden nicht als leere Absätze eingefügt.
-      if (note) card.append(this.dom.node('p', note, 'source-note'));
-    }
+    this.feedback.appendSourceNotes(card, notes.filter(Boolean));
   }
 
   /** Liefert nur die zur Quelle gehörenden Einordnungen; Beispiele bleiben ausdrücklich erkennbar. */
@@ -141,6 +136,10 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
         'Eigene Beispielfrage – geschätztes, nicht verbindliches Beispiel. Keine Essener Originalfrage.',
       question.referenceOnly && !this.session.config.regionalSource &&
         'Dieser Lernbereich nutzt den bereitgestellten Kölner Übungsbogen; Lösungen gelten nur für diese Fassung. Bochum empfiehlt den öffentlichen Kölner Katalog zur Themenvorbereitung. Veröffentlichte Fassungen können von diesem Übungsbogen abweichen. Keine Nachbildung der Bochumer Prüfung.',
+      question.images.some(source => source.startsWith('assets/questions/') && source.endsWith('.svg')) &&
+        'Eigene Illustration nach der Haltung in der Originalfrage.',
+      question.images.some(source => source.startsWith('assets/sources/') && source.endsWith('.svg')) &&
+        'Vektorfassung der Aufgabenabbildung. Bildnummern und Anordnung entsprechen der Vorlage.',
       question.note
     ];
   }
@@ -148,8 +147,9 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   /** @param {SachkundeQuestion} question Bildfrage. @returns {HTMLElement} Responsiver Bildbereich. */
   createImages(question) {
     const images = this.dom.node('div', undefined, 'question-images');                                      // Gemeinsamer Bereich für alle nötigen Teilabbildungen dieser Frage.
-    question.images.forEach((source, index) => images.append(this.createImage(question, source, index)));   // Erzeugt alle benötigten Teilabbildungen mit einem eindeutigen Alternativtext.
-
+    question.images.forEach((source, index) => images.append(
+      this.feedback.annotateImage(source, this.createImage(question, source, index))
+    ));
     return images;
   }
 

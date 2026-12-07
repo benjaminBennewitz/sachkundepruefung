@@ -134,7 +134,8 @@
    * @returns {boolean} Ob der Schlüssel ausschließlich zum früheren unbenannten Lernstand gehört.
    */
   function legacyKey(base, kind) {
-    if (kind === 'sessionStorage') return /^lhundg-(exam34|mgexam|exam11|essenexam|rbkexam|exam)-(v1|meta-v2):/.test(base);
+    if (kind === 'sessionStorage') return base === 'lhundg-current-exam-v1' ||
+      /^lhundg-(exam34|mgexam|exam11|essenexam|rbkexam|aachenexam|mindenexam|exam)-(v1|meta-v2):/.test(base);
     return /^lhundg-answers-(all-v1|mg-v1|v1|rhein97-v1|koeln-v1|kammer197-v1)$/.test(base) ||
       /^lhundg-meta-(all|mg|legacy203|rhein97|koeln|kammer197)-v2$/.test(base) ||
       /^lhundg-(?:answers-regional-[a-z0-9-]+-v1|meta-regional-[a-z0-9-]+-v2)$/.test(base) ||

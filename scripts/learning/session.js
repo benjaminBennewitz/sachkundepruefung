@@ -225,7 +225,7 @@ window.LHUNDG_TRAINER.Session = class Session {
 
   /** @param {SachkundeQuestion} question Frage. @returns {string} Sortierte Antwortsignatur. */
   signature(question) {
-    return [...(this.state.answers.get(question.id) || [])].sort().join('|');
+    return window.LHUNDG_CORE.answerSignature(this.state.answers.get(question.id));
   }
 
   /**
@@ -302,6 +302,21 @@ window.LHUNDG_TRAINER.Session = class Session {
       finished: this.state.finished,
       ...(this.deadline === null ? {} : { deadline: this.deadline, timedOut: this.state.timedOut })
     });
+    this.rememberExam();
+  }
+
+  /** Merkt den letzten laufenden Test in diesem Tab unter dem aktiven Personenprofil. */
+  rememberExam() {
+    if (!this.isExam) return;
+    const key = 'lhundg-current-exam-v1';
+    if (this.state.finished) {
+      if (this.read('sessionStorage', key)?.metaKey === this.metaKey) this.write('sessionStorage', key, null);
+      return;
+    }
+    const params = new URLSearchParams({ mode: this.mode, ids: this.questions.map(question => question.id).join(',') });
+    if (this.attempt) params.set('attempt', this.attempt);
+    if (this.state.view === 'tv') params.set('tv', '1');
+    this.write('sessionStorage', key, { query: params.toString(), metaKey: this.metaKey });
   }
 
   /** @returns {object} JSON-kompatible Auswahl nach Frage-ID. */

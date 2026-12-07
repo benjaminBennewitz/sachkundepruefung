@@ -21,7 +21,6 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  <link rel="preload" href="templates/site-header.html" as="fetch" crossorigin>
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
   <link rel="stylesheet" href="styles/tokens.css?v=62">
@@ -33,7 +32,7 @@
   <link rel="stylesheet" href="styles/page-tools.css?v=70">
   <link rel="stylesheet" href="styles/learner-profiles.css?v=64">
   <link rel="stylesheet" href="styles/magazine.css?v=79">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=88">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=92">
 
 
   <link rel="stylesheet" href="styles/foundations.css?v=62">
@@ -62,6 +61,7 @@
           mit Sofort-Feedback oder starte einen Übungstest.</p>
         <div class="hero-links">
           <a class="primary button" href="lernen.html#trainer">Jetzt kostenlos üben <span aria-hidden="true">↗</span></a>
+          <a class="secondary button" id="continueExam" hidden>Test fortsetzen ↗</a>
           <a href="#kataloge">Katalog wählen →</a>
           <a href="#geschichte" data-open-story aria-haspopup="dialog">Unsere Geschichte →</a>
         </div>
@@ -88,19 +88,29 @@
         <button class="secondary" type="button" data-open-learners aria-haspopup="dialog">Profil anlegen / wechseln</button>
       </div>
       <!-- BLOCK END: Lokale Personenprofile -->
-      <div id="learningOverview">
+      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=74"
+        data-core-script="scripts/learning/core.js?v=34">
         <div class="overview-heading"><div><p class="eyebrow">01 / Dein Lernplatz</p>
           <h2 id="trainerTitle" data-overview-title>Dein Lernüberblick</h2></div>
           <a class="primary button" href="lernen.html" data-overview-continue>Weiterlernen ↗</a></div>
-        <dl class="overview-kpis">
-          <div><dt>Beantwortet</dt><dd data-overview="answered">—</dd></div>
-          <div><dt>Richtig geprüft</dt><dd data-overview="correct">—</dd></div>
-          <div><dt>Zum Wiederholen</dt><dd data-overview="wrong">—</dd></div>
-          <div><dt>Gemerkt</dt><dd data-overview="bookmarked">—</dd></div>
-        </dl>
-        <p class="overview-note" data-overview-note>Dein Überblick wird beim nächsten Lernen aktualisiert.</p>
+        <div id="catalogueProgressGrid" class="catalogue-progress-grid" hidden></div>
+        <div id="catalogueProgressFallback">
+          <dl class="overview-kpis">
+            <div><dt>Beantwortet</dt><dd data-overview="answered">—</dd></div>
+            <div><dt>Richtig geprüft</dt><dd data-overview="correct">—</dd></div>
+            <div><dt>Zum Wiederholen</dt><dd data-overview="wrong">—</dd></div>
+            <div><dt>Gemerkt</dt><dd data-overview="bookmarked">—</dd></div>
+          </dl>
+          <p class="overview-note" data-overview-note>Dein Überblick wird beim nächsten Lernen aktualisiert.</p>
+        </div>
         <p class="microcopy">Ein Katalog, ein Lernstand. Kein Zusammenzählen überlappender Fragen, keine Prüfungsvorhersage.</p>
       </div>
+      <section id="testergebnisse" class="exam-history" aria-labelledby="overviewExamHistoryTitle">
+        <h3 id="overviewExamHistoryTitle">Testergebnisse</h3>
+        <div id="overviewExamHistory">
+          <p class="microcopy">Hier erscheinen deine abgeschlossenen Übungstests.</p>
+        </div>
+      </section>
     </section>
     <!-- BLOCK END: Persönlicher Lernüberblick -->
     <!-- BLOCK START: Vergleich der lokalen Personenprofile -->
@@ -160,6 +170,8 @@
           <a href="lernen.html?mode=mgexam"><strong>119</strong><span>Mönchengladbach</span></a>
           <a href="lernen.html?mode=exam11"><strong>30</strong><span>§-11-Übung</span></a>
           <a href="lernen.html?mode=essenexam"><strong>50</strong><span>Essen · geschätztes Beispiel</span></a>
+          <a href="lernen.html?mode=aachenexam"><strong>50</strong><span>StädteRegion Aachen</span></a>
+          <a href="lernen.html?mode=mindenexam"><strong>50</strong><span>Kreis Minden-Lübbecke</span></a>
           <a href="lernen.html?mode=rbkexam"><strong>38</strong><span>Rheinisch-Bergischer Kreis</span></a>
         </div>
         <a href="gut-zu-wissen.html#testreihen">Quellen und Bedingungen der Testreihen →</a>
@@ -252,10 +264,13 @@
     <p class="wrap context-note">Der interaktive Trainer benötigt JavaScript. Die <a
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
-  <script src="scripts/ui/learner-state.js?v=90" defer></script>
-  <script src="scripts/learning/regional-packs.js?v=3" defer></script>
-  <script src="scripts/learning/regional-catalogues.js?v=4" defer></script>
-  <script src="scripts/ui/learning-overview.js?v=87" defer></script>
+  <script src="scripts/ui/learner-state.js?v=92" defer></script>
+  <script src="scripts/learning/regional-packs.js?v=5" defer></script>
+  <script src="scripts/learning/regional-catalogues.js?v=6" defer></script>
+  <script src="scripts/learning/profiles.js?v=87" defer></script>
+  <script src="scripts/learning/dom.js?v=33" defer></script>
+  <script src="scripts/learning/insights.js?v=95" defer></script>
+  <script src="scripts/ui/learning-overview.js?v=91" defer></script>
   <script src="scripts/ui/learning-entry.js?v=55" defer></script>
   <script src="scripts/ui/include.js?v=1" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
@@ -268,9 +283,9 @@
   <script src="scripts/ui/navigation.js?v=69" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=88" defer></script>
+  <script src="scripts/ui/release.js?v=89" defer></script>
   <script src="scripts/ui/page-tools.js?v=70" defer></script>
-  <script src="scripts/ui/learner-panel.js?v=89" defer></script>
+  <script src="scripts/ui/learner-panel.js?v=90" defer></script>
   <script src="scripts/ui/common.js?v=89" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>
   <script src="scripts/ui/select-keyboard.js?v=38" defer></script>

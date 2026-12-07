@@ -103,7 +103,7 @@ function overview(saved, count = 400) {
       { getAttribute: () => 'lernen.html?mode=all' } };
   const scope = {
     document: {
-      getElementById: () => ({ querySelector: selector => nodes[selector] ||= {} }),
+      getElementById: id => id === 'learningOverview' ? { querySelector: selector => nodes[selector] ||= {} } : null,
       querySelectorAll: () => [card]
     },
     localStorage: { getItem: () => JSON.stringify(saved) },
@@ -149,13 +149,14 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
     assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
   }
   const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>(\d+)<\/strong>/g)];
-  assert.equal(tests.length, 5);
-  const regionalExam = env.scope.LHUNDG_REGIONAL_EDITIONS['rhein-berg'].exam;
+  assert.equal(tests.length, 7);
+  const regionalExams = Object.values(env.scope.LHUNDG_REGIONAL_EDITIONS).map(edition => edition.exam);
   for (const [, mode, count] of tests) {
-    const profile = mode === regionalExam.mode ? regionalExam : env.trainer.profiles[mode];
+    const profile = regionalExams.find(exam => exam?.mode === mode) ?? env.trainer.profiles[mode];
     assert.equal(Number(count), profile.examCount);
   }
-  assert(!html.includes('scripts/learning/data.js'));
+  assert.doesNotMatch(html, /<script[^>]+src="scripts\/learning\/data\.js/u);
+  assert.match(html, /data-question-script="scripts\/learning\/data\.js/u);
 });
 
 test('Testabschlüsse speichern Quote und Bewertung getrennt nach Person und Testprofil', () => {
@@ -192,4 +193,43 @@ test('Nur der erste vollständige Testabschluss ergänzt den Verlauf', () => {
   assert.equal(history.length, 1);
   assert.equal(history[0].correct, 110);
   assert.equal(history[0].total, 119);
+});
+
+test('Importierte Testabschlüsse behalten ihre Kennung und überschreiben keine vorhandenen Versuche', async () => {
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'progress', 'insights']);
+  const study = session(env, '?mode=all');
+  const progress = new env.trainer.Progress(study, {});
+  const history = env.trainer.ExamHistory;
+  const row = { id: 'demo-rhein-erft-01', mode: 'exam34', total: 34, correct: 24,
+    passed: true, sample: true, time: 1796630400000 };
+  const makeFile = rows => ({
+    size: 1024, text: async () => JSON.stringify({
+      format: 'lhundg-learning', version: 1, catalogues: {}, examHistory: rows
+    })
+  });
+  const result = await progress.readFile(makeFile([row]));
+  assert.equal(result.updates.length, 0);
+  history.merge(study, result.examHistory);
+  history.merge(study, history.validate([{ ...row, correct: 26 }], study.profiles));
+  assert.equal(history.read(study).length, 1);
+  assert.equal(history.read(study)[0].correct, 24);
+  assert.equal(history.read(study)[0].sample, true);
+  await assert.rejects(progress.readFile(makeFile([row, row])), /doppelte Kennungen/);
+  await assert.rejects(progress.readFile(makeFile([{ ...row, correct: 35 }])), /ungültige Testergebnisse/);
+});
+
+
+test('Gespeicherte Katalogstände werten nur weiterhin passende Prüfungen und Fragen', () => {
+  const env = setup();
+  const current = session(env, 'mode=rhein97');
+  const [first, second] = current.questions.filter(question => question.type === 'multi' && question.correct.length);
+  const answers = { [first.id]: first.correct, [second.id]: second.correct, 999999: ['Z'] };
+  const meta = { checked: { [first.id]: env.scope.LHUNDG_CORE.answerSignature(first.correct), [second.id]: 'alt' },
+    bookmarks: [second.id, 999999] };
+  const metrics = env.trainer.Insights.calculateStored('rhein97', current.questions, answers, meta);
+  assert.equal(metrics.answered, 2);
+  assert.equal(metrics.checked, 1);
+  assert.equal(metrics.correct, 1);
+  assert.equal(metrics.bookmarked, 1);
+  assert.equal(env.trainer.Insights.calculateStored('rhein97', current.questions, {}, { bookmarks: [999999] }), null);
 });

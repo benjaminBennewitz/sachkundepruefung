@@ -191,11 +191,17 @@
     return { correct, total: questions.length, required, passed, sections: results };
   }
 
-  // Unveränderte öffentliche Schnittstellen für Browser und Node-Tests.
+  /** @param {Iterable<string>} answers Auswahl einer Frage. @returns {string} Sortierte Signatur. */
+  function answerSignature(answers) {
+    return [...(answers || [])].sort().join('|');
+  }
+
+  // Gemeinsame Schnittstelle für Browser und Node-Tests.
   const api = {
     exact,
     randomQuestions,
     validAnswers,
+    answerSignature,
     complete,
     evaluateSections
   };

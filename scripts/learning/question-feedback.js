@@ -14,6 +14,56 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     this.dom = window.LHUNDG_TRAINER.dom;
   }
 
+  /** Ergänzt bei Prüfungen erst nach Abschluss aufklappbare Quellenhinweise. */
+  appendSourceNotes(card, notes) {
+    if (!notes.length) return;
+    const paragraphs = notes.map(note => this.dom.node('p', note, 'source-note'));
+    if (!this.session.isExam) {
+      card.append(...paragraphs);
+      return;
+    }
+    const details = this.dom.node('details', undefined, 'question-help source-details');
+    details.hidden = !this.state.finished;
+    details.append(this.dom.node('summary', 'Hinweise zur Frage anzeigen'), ...paragraphs);
+    card.append(details);
+  }
+
+  /** Ergänzt beschriftete Markierungen in Bildkoordinaten, die mit der Abbildung skalieren. */
+  annotateImage(source, image) {
+    const features = window.LHUNDG_IMAGE_FEATURES?.[source];
+    if (!features?.length) return image;
+    const figure = this.dom.node('figure', undefined, 'feature-figure');
+    const plate = this.dom.node('div', undefined, 'feature-plate');
+    const details = this.dom.node('details', undefined, 'question-help feature-details');
+    const list = this.dom.node('ol', undefined, 'feature-list');
+    const ns = 'http://www.w3.org/2000/svg';
+    const overlay = document.createElementNS(ns, 'svg');
+    overlay.setAttribute('viewBox', '0 0 100 100');
+    overlay.setAttribute('preserveAspectRatio', 'none');
+    overlay.setAttribute('aria-hidden', 'true');
+    features.forEach(([x, y, rx, ry, description], index) => {
+      const ellipse = document.createElementNS(ns, 'ellipse');
+      const outline = document.createElementNS(ns, 'ellipse');
+      for (const shape of [outline, ellipse]) {
+        Object.entries({ cx: x, cy: y, rx, ry, 'vector-effect': 'non-scaling-stroke' })
+          .forEach(([name, value]) => shape.setAttribute(name, value));
+        overlay.append(shape);
+      }
+      outline.setAttribute('class', 'feature-outline');
+      const number = document.createElementNS(ns, 'text');
+      number.setAttribute('x', Math.max(4, x - rx));
+      number.setAttribute('y', Math.max(8, y - ry + 1));
+      number.textContent = String(index + 1);
+      overlay.append(number);
+      list.append(this.dom.node('li', description));
+    });
+    details.hidden = this.session.isExam && !this.state.finished;
+    details.append(this.dom.node('summary', 'Merkmale anzeigen'), list);
+    plate.append(image, overlay);
+    figure.append(plate, details);
+    return figure;
+  }
+
   /**
    * Erstellt ausschließlich vorhandene, quellbezogene Erklärungen zunächst verborgen.
    * @param {SachkundeQuestion} question Originalfrage.
@@ -82,9 +132,9 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
   }
 
   /**
-   * Zeigt ausschließlich vorhandene Originalbilder als beschrifteten Vergleich nach der Prüfung.
+   * Zeigt Aufgabenabbildungen als beschrifteten Vergleich nach der Prüfung.
    * @param {Array<{uid: string, caption: string}>} comparisons Quellbezogene Vergleichsbilder.
-   * @returns {HTMLElement} Vergleich ohne veränderte oder nachgezeichnete Bildmerkmale.
+   * @returns {HTMLElement} Vergleich mit beschrifteten Aufgabenabbildungen.
    */
   createComparison(comparisons) {
     const group = this.dom.node('div', undefined, 'explanation-comparison');
@@ -95,7 +145,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       const image = this.dom.node('img');
       const source = question.images[0];
       image.src = source;
-      image.alt = `Originalzeichnung zu Frage ${question.sourceId}. ${item.caption}`;
+      image.alt = `Aufgabenabbildung zu Frage ${question.sourceId}. ${item.caption}`;
       image.loading = 'lazy';
       image.decoding = 'async';
       const size = window.LHUNDG_IMAGE_SIZES[source];
@@ -119,6 +169,8 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     /* Bestehender Rückmeldebereich für die geprüfte Auswahl. */
     const feedback = card.querySelector('.feedback');
 
+    const hideNotes = this.session.isExam && !this.state.finished;
+    for (const help of card.querySelectorAll('.question-help')) help.hidden = hideNotes;
     this.updateAnswers(question, card, checked);
     card.classList.toggle('correct', checked && right);
     card.classList.toggle('wrong', checked && !right);

@@ -171,7 +171,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 6,
   "images": [
-    "assets/questions/q006.webp"
+    "assets/questions/q006.svg"
   ],
   "options": [
     "A",
@@ -444,7 +444,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 16,
   "images": [
-    "assets/questions/q016-1.webp"
+    "assets/questions/q016-1.svg"
   ],
   "options": [
     "A",
@@ -720,7 +720,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 26,
   "images": [
-    "assets/questions/q026.webp"
+    "assets/questions/q026.svg"
   ],
   "options": [
     "A",
@@ -1274,7 +1274,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 46,
   "images": [
-    "assets/questions/q046.webp"
+    "assets/questions/q046.svg"
   ],
   "options": [
     "A",
@@ -1545,7 +1545,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 56,
   "images": [
-    "assets/questions/q056.webp"
+    "assets/questions/q056.svg"
   ],
   "options": [
     "A",
@@ -1788,7 +1788,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 65,
   "images": [
-    "assets/questions/q065.webp"
+    "assets/questions/q065.svg"
   ],
   "options": [
     "A",
@@ -2060,7 +2060,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 75,
   "images": [
-    "assets/questions/q075.webp"
+    "assets/questions/q075.svg"
   ],
   "options": [
     "A",
@@ -5904,7 +5904,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "13",
   "images": [
-    "assets/sources/rhein97/13.webp"
+    "assets/sources/rhein97/13.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -6127,7 +6127,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "21",
   "images": [
-    "assets/sources/rhein97/21.webp"
+    "assets/sources/rhein97/21.svg"
   ],
   "options": [
     "A",
@@ -7866,7 +7866,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "88",
   "images": [
-    "assets/sources/rhein97/88.webp"
+    "assets/sources/rhein97/88.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -7979,7 +7979,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "92",
   "images": [
-    "assets/sources/rhein97/92.webp"
+    "assets/sources/rhein97/92.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8179,7 +8179,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A2",
   "images": [
-    "assets/sources/koeln/a2.webp"
+    "assets/sources/koeln/a2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8227,7 +8227,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A3",
   "images": [
-    "assets/sources/koeln/a3.webp"
+    "assets/sources/koeln/a3.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8302,7 +8302,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A5",
   "images": [
-    "assets/sources/koeln/a5.webp"
+    "assets/sources/koeln/a5.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8373,7 +8373,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A7",
   "images": [
-    "assets/sources/koeln/a7.webp"
+    "assets/sources/koeln/a7.svg"
   ],
   "options": [
     "A",
@@ -8403,7 +8403,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A8",
   "images": [
-    "assets/sources/koeln/a8.webp"
+    "assets/sources/koeln/a8.svg"
   ],
   "options": [
     "A",
@@ -11307,7 +11307,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q006.webp"
+    "assets/questions/q006.svg"
   ]
 }, {
   "id": 3016,
@@ -11336,7 +11336,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q016-1.webp"
+    "assets/questions/q016-1.svg"
   ]
 }, {
   "id": 3026,
@@ -11365,7 +11365,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q026.webp"
+    "assets/questions/q026.svg"
   ]
 }, {
   "id": 3046,
@@ -11394,7 +11394,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q046.webp"
+    "assets/questions/q046.svg"
   ]
 }, {
   "id": 3056,
@@ -11423,7 +11423,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q056.webp"
+    "assets/questions/q056.svg"
   ]
 }, {
   "id": 3065,
@@ -11452,7 +11452,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q065.webp"
+    "assets/questions/q065.svg"
   ]
 }, {
   "id": 3075,
@@ -11481,7 +11481,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q075.webp"
+    "assets/questions/q075.svg"
   ]
 }, {
   "id": 3001,
@@ -18302,68 +18302,164 @@ window.LHUNDG_DATA = Object.fromEntries(
 /** @type {Record<string, number[]>} Bildbreite und -höhe zur Vermeidung von Layoutsprüngen. */
 // Bekannte Bildmaße reservieren den benötigten Platz vor dem Laden der Aufgabenabbildungen.
 window.LHUNDG_IMAGE_SIZES = {
-  "assets/questions/q006.webp": [
-    325,
-    182
+  "assets/questions/q006.svg": [
+    509,
+    310
   ],
-  "assets/questions/q026.webp": [
-    293,
-    173
+  "assets/questions/q026.svg": [
+    420,
+    281
   ],
-  "assets/questions/q056.webp": [
-    230,
-    165
+  "assets/questions/q056.svg": [
+    368,
+    347
   ],
-  "assets/questions/q016-1.webp": [
-    350,
-    167
+  "assets/questions/q016-1.svg": [
+    510,
+    262
   ],
-  "assets/questions/q075.webp": [
-    348,
-    132
+  "assets/questions/q075.svg": [
+    515,
+    185
   ],
-  "assets/questions/q046.webp": [
-    320,
-    146
+  "assets/questions/q046.svg": [
+    493,
+    250
   ],
-  "assets/questions/q065.webp": [
-    280,
-    193
+  "assets/questions/q065.svg": [
+    407,
+    340
   ],
-  "assets/sources/koeln/a7.webp": [
+  "assets/sources/koeln/a7.svg": [
     162,
     128
   ],
-  "assets/sources/koeln/a5.webp": [
+  "assets/sources/koeln/a5.svg": [
     527,
     270
   ],
-  "assets/sources/koeln/a2.webp": [
+  "assets/sources/koeln/a2.svg": [
     505,
     318
   ],
-  "assets/sources/koeln/a8.webp": [
+  "assets/sources/koeln/a8.svg": [
     200,
     181
   ],
-  "assets/sources/koeln/a3.webp": [
+  "assets/sources/koeln/a3.svg": [
     556,
     156
   ],
-  "assets/sources/rhein97/88.webp": [
+  "assets/sources/rhein97/88.svg": [
     695,
     175
   ],
-  "assets/sources/rhein97/92.webp": [
+  "assets/sources/rhein97/92.svg": [
     655,
     188
   ],
-  "assets/sources/rhein97/13.webp": [
+  "assets/sources/rhein97/13.svg": [
     480,
     330
   ],
-  "assets/sources/rhein97/21.webp": [
+  "assets/sources/rhein97/21.svg": [
     168,
     160
+  ]
+};
+
+/** Bildmerkmale in Prozent der Abbildungsfläche: Mitte, Radien und sichtbare Beobachtung. */
+window.LHUNDG_IMAGE_FEATURES = {
+  'assets/questions/q006.svg': [
+    [83, 13, 8, 11, 'Ohren: hoch und nach vorn gerichtet.'],
+    [92, 29, 7, 9, 'Lefzen: angehoben, die Zähne werden sichtbar.'],
+    [13, 29, 12, 12, 'Rute: nahezu waagerecht nach hinten gestreckt.']
+  ],
+  'assets/questions/q016-1.svg': [
+    [81, 19, 9, 8, 'Ohren: weit nach hinten gelegt.'],
+    [93, 34, 6, 12, 'Lefzen: Maul geöffnet, Zähne sichtbar.'],
+    [14, 14, 13, 7, 'Rute: gerade und etwa auf Rückenhöhe.']
+  ],
+  'assets/questions/q026.svg': [
+    [79, 45, 10, 10, 'Ohren: rückwärts eng an den Kopf gelegt.'],
+    [91, 67, 8, 12, 'Kopf und Fang: tief unterhalb der Schulter.'],
+    [13, 62, 12, 16, 'Rute: eng nach unten geführt und an die Hinterhand gezogen.']
+  ],
+  'assets/questions/q046.svg': [
+    [74, 31, 10, 9, 'Ohren: nach hinten angelegt.'],
+    [91, 27, 8, 10, 'Fang: bei tiefem Vorderkörper nach vorne und leicht nach oben gestreckt.'],
+    [7, 51, 6, 22, 'Rute: hängt neben der höher stehenden Hinterhand nach unten.']
+  ],
+  'assets/questions/q056.svg': [
+    [77, 29, 8, 14, 'Ohren: deutlich aufgerichtet.'],
+    [91, 43, 7, 9, 'Lefzen: am Fang hochgezogen.'],
+    [14, 21, 12, 18, 'Rute: steil aufgerichtet und gebogen. Die Rute allein erklärt den Ausdruck nicht.']
+  ],
+  'assets/questions/q065.svg': [
+    [80, 14, 8, 11, 'Ohren: aufgerichtet, ohne enges Anlegen.'],
+    [91, 26, 7, 7, 'Fang: geschlossen, ohne sichtbares Zähnefletschen.'],
+    [10, 63, 8, 15, 'Rute: locker nach unten getragen.']
+  ],
+  'assets/questions/q075.svg': [
+    [90, 50, 8, 18, 'Ohren: seitlich nach hinten gelegt.'],
+    [84, 28, 8, 12, 'Fang: geschlossen, Kopf nach oben und hinten gedreht.'],
+    [8, 82, 7, 12, 'Rute: flach am Boden. Beurteile sie zusammen mit der Rückenlage und den angewinkelten Läufen.']
+  ],
+  'assets/sources/koeln/a2.svg': [
+    [47, 43, 43, 29, 'Vergleiche bei den oberen Zeichnungen Beinstellung, Kopf und Rutenhöhe.'],
+    [49, 80, 47, 18, 'Achte weiter unten auf die Rückenlage und auf die Richtung des Schwanzes bei gekrümmter Haltung.']
+  ],
+  'assets/sources/koeln/a3.svg': [
+    [15, 30, 11, 25, 'Bild 1: Die Ohren ragen deutlich nach oben.'],
+    [49, 34, 13, 23, 'Bild 2: Die Maulpartie ist weit geöffnet und die Ohren weisen nach hinten.'],
+    [86, 33, 11, 26, 'Bild 3: Schau besonders auf die eng am Kopf liegenden Ohrkonturen.']
+  ],
+  'assets/sources/koeln/a5.svg': [
+    [42, 16, 8, 13, 'Oben links: Die Rute reicht deutlich über den Rücken.'],
+    [87, 24, 11, 8, 'Oben rechts: Die Rute läuft etwa in Verlängerung des Rückens.'],
+    [65, 75, 31, 23, 'Bei den unteren Bildern lohnt der Vergleich: frei nach unten, dicht am Hinterteil oder unter den Körper gezogen.']
+  ],
+  'assets/sources/koeln/a7.svg': [
+    [62, 24, 21, 19, 'Ohr: nach hinten ausgerichtet.'],
+    [29, 70, 18, 19, 'Lefzen: weit geöffnetes Maul mit sichtbaren Zähnen.']
+  ],
+  'assets/sources/koeln/a8.svg': [
+    [43, 24, 21, 22, 'Ohren: zwei deutlich nach oben gerichtete Ohrspitzen.'],
+    [20, 70, 16, 18, 'Lefzen: hochgezogen, die Zähne werden sichtbar.']
+  ],
+  'assets/sources/rhein97/13.svg': [
+    [42, 15, 8, 12, 'Oben links: Die Rute reicht deutlich über den Rücken.'],
+    [86, 25, 12, 8, 'Oben rechts: Die Rute liegt etwa auf Rückenhöhe.'],
+    [63, 76, 33, 21, 'Unten: Vergleiche locker herabhängende, abgesenkte und eingezogene Ruten.']
+  ],
+  'assets/sources/rhein97/21.svg': [
+    [66, 27, 18, 16, 'Ohr: nach hinten ausgerichtet.'],
+    [29, 71, 18, 18, 'Lefzen: weit geöffnetes Maul mit sichtbaren Zähnen.']
+  ],
+  'assets/sources/rhein97/88.svg': [
+    [16, 40, 14, 31, 'Bild A: Kopf und Vorderkörper im Stand. Achte auf die Ohren.'],
+    [50, 39, 15, 28, 'Bild B: Vergleiche die rückwärts gebeugten Läufe und die waagerechte Rute.'],
+    [84, 39, 14, 30, 'Bild C: Der Vorderkörper liegt merklich tiefer als die Hinterhand.']
+  ],
+  'assets/sources/rhein97/92.svg': [
+    [16, 44, 14, 28, 'Bild A: Der Hund liegt auf dem Rücken.'],
+    [49, 37, 10, 34, 'Bild B: Der Hund sitzt mit erhobenem Kopf.'],
+    [88, 42, 10, 29, 'Bild C: Der Körper ist gekrümmt, Kopf und Rute liegen tief.']
+  ],
+  'assets/questions/regional/aufgabe-030f940fed1344203feb.webp': [
+    [49, 27, 46, 22, 'Vergleiche oben Ohren, Fang und Rutenrichtung.'],
+    [50, 70, 46, 26, 'Vergleiche die Höhe von Vorder- und Hinterkörper und die Rundung des Rückens.']
+  ],
+  'assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.webp': [
+    [42, 15, 9, 12, 'Vergleiche diese steil angehobene Rute mit der waagerechten Rute oben rechts.'],
+    [43, 75, 39, 21, 'Vergleiche unten, ob die Rute frei nach unten hängt oder unter den Körper gezogen wird.']
+  ],
+  'assets/questions/regional/aufgabe-5d465d3fbcf05e973699.webp': [
+    [50, 28, 47, 24, 'Achte bei den oberen Posen auf Ohren, Fang und Rutenhöhe.'],
+    [49, 75, 47, 21, 'Vergleiche unten die Rückenlage, die Sitzhaltung und den gekrümmten Rücken.']
+  ],
+  'assets/questions/regional/aufgabe-ded4884d30fcada7e287.webp': [
+    [41, 15, 9, 12, 'Links oben steht die Rute über dem Rücken. Vergleiche mit der Rute rechts oben.'],
+    [39, 77, 35, 18, 'Unten: Vergleiche eine nach unten getragene und eine eingezogene Rute.']
   ]
 };

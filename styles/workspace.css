@@ -24,7 +24,7 @@
    05   Fehlersammlung und Modusauswahl
    06   Visuelle Rangordnung von Informationen und Aktionen
    07   Zuordnungsbilder und ergänzendes Wissen
-   08   Testergebnisse und Lernkurve
+   08   Merkmale an Aufgabenbildern
    ========================================================================== */
 
 /* ===========================================================================
@@ -846,7 +846,6 @@ screen and (max-height: 719px) {
 
 /* ===========================================================================
    07   Zuordnungsbilder und ergänzendes Wissen
-   08   Testergebnisse und Lernkurve
    ========================================================================== */
 
 @media screen {
@@ -862,6 +861,10 @@ screen and (max-height: 719px) {
   .learning-page .question-card--mapping-visual .question-images img {
     max-height: var(--mapping-image-cap);
     max-width: 100%;
+  }
+
+  .question-card--mapping-visual :is(.mapping-grid, .mapping-row, .mapping-choices, fieldset) {
+    min-inline-size: 0;
   }
 
   /* Rhein-Erft 13 wächst wie Köln A2 von 160 auf 208 px Höhe (30 Prozent).
@@ -895,8 +898,8 @@ screen and (max-height: 719px) {
 
 /* Sehr flache Ansichten behalten den normalen Dokumentfluss, damit das Bild
    nicht den gesamten verfügbaren Antwortbereich überdeckt. */
-@media screen and (min-height: 640px) {
-  .learning-page .question-card--mapping-visual .question-images {
+@media screen and (min-width: 1000px) and (min-height: 720px) {
+  .learning-page .question-card--mapping-visual .question-images:not(:has(details[open])) {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -912,65 +915,70 @@ screen and (max-height: 719px) {
 
 
 /* ===========================================================================
-   08   Testergebnisse und Lernkurve
+   08   Merkmale an Aufgabenbildern
    ========================================================================== */
 
-.exam-history {
-  display: grid;
-  gap: 12px;
-  margin-block-start: 20px;
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--line);
+.feature-figure {
+  min-inline-size: 0;
+  margin: 0;
 }
 
-.exam-history-profile {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+.feature-plate {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
 }
 
-.exam-history :is(p, ol) {
-  margin-block: 8px 0;
-}
-
-.exam-history summary {
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-
-.exam-history-curve {
-  margin-block: 12px;
-  max-width: 420px;
-}
-
-.exam-history-curve svg {
+.feature-plate img {
   display: block;
-  width: 100%;
-  border-block: 1px solid var(--line);
-  color: var(--accent);
 }
 
-.exam-history-curve polyline {
+.feature-plate svg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.feature-figure:has(.feature-details[open]:not([hidden])) .feature-plate svg {
+  display: block;
+}
+
+.feature-plate ellipse {
   fill: none;
-  stroke: currentColor;
+  stroke: #8d2914;
   stroke-width: 2;
 }
 
-.exam-history-curve circle {
-  fill: currentColor;
+.feature-plate .feature-outline {
+  stroke: #fff;
+  stroke-width: 5;
 }
 
-.exam-history-axis {
-  font-size: .75rem;
-  color: var(--muted);
+.feature-plate text {
+  fill: #661f13;
+  stroke: #fff;
+  stroke-width: .8;
+  paint-order: stroke;
+  text-anchor: middle;
+  font: bold 7px system-ui, sans-serif;
 }
 
-.exam-history-list li {
-  padding-block: 8px;
+.feature-details summary,
+.source-details summary {
+  margin-block: 8px;
+  cursor: pointer;
+}
+
+.feature-list {
+  padding-inline-start: 1.4em;
   overflow-wrap: anywhere;
 }
 
-.exam-history-list li > :is(time, strong, span) {
-  display: inline-block;
-  margin-inline-end: 10px;
+@media (max-width: 999px) {
+  .learning-page .question-card--mapping-visual .question-images img {
+    max-height: none;
+  }
 }

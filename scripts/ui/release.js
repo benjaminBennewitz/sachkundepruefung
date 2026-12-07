@@ -10,6 +10,16 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.07',
+    date: '7. Dezember 2026',
+    title: 'Neue Aachen-Simulation und sieben neu illustrierte Hundeposen.',
+    message: 'Der Aachener Lernkatalog hat jetzt auch eine eigene Prüfungssimulation.',
+    features: [
+      ['50 Fragen für Aachen.', 'Mit mindestens 35 vollständig richtigen Antworten bestehst du die Übung. Die Zufallsauswahl aus dem Aachener Lernkatalog ist eine Regel des Trainers.'],
+      ['Weitere örtliche Prüfungsangaben.', 'Unter „Haltung & Recht“ findest du Angaben zu Düren, Paderborn und Münster. In Münster werden ausschließlich Single-Choice-Fragen gestellt.'],
+      ['Sieben neue Einzelillustrationen.', 'Die Hundeposen zur Körpersprache sind als skalierbare Zeichnungen im Trainer hinterlegt.']
+    ]
+  }, {
     version: '2026.12.04.2',
     date: '4. Dezember 2026',
     title: 'Neue Prüfungssimulation für den Rheinisch-Bergischen Kreis.',

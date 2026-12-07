@@ -111,20 +111,24 @@ window.LHUNDG_TRAINER.Results = class Results {
     if (intermediate || !this.session.isExam || this.state.finished) return true;
 
     // Offene und unvollständige Fragen, die beim Abschluss null Punkte erhalten.
-    const open = chosen.filter(
-      question => !this.core.complete(question, this.state.answers.get(question.id))
-    ).length;
+    const open = chosen.flatMap((question, index) =>
+      this.core.complete(question, this.state.answers.get(question.id)) ? [] : [index + 1]
+    );
 
     // Ein vollständig beantworteter Test kann ohne Warnung vor offenen Antworten ausgewertet werden.
-    if (!open) return true;
+    if (!open.length) return true;
 
-    return window.LHUNDG_UI.confirm({
+    const accepted = await window.LHUNDG_UI.confirm({
       title: 'Test jetzt auswerten?',
-      message: `Noch ${open} Fragen sind offen oder unvollständig und werden als falsch gewertet.`,
+      message: open.length === 1
+        ? `Frage ${open[0]} ist offen oder unvollständig und zählt als falsch.`
+        : `${open.length} Fragen sind offen oder unvollständig und zählen als falsch. Fragen: ${open.join(', ')}.`,
       confirmLabel: 'Jetzt auswerten',
-      cancelLabel: 'Weiter beantworten',
+      cancelLabel: 'Zu offener Frage',
       signal
     });
+    if (!accepted && !signal?.aborted) this.view.goTo?.(chosen[open[0] - 1].id);
+    return accepted;
   }
 
   /** @param {SachkundeQuestion[]} chosen Fragen, deren aktuelle Antworten als geprüft markiert werden. */

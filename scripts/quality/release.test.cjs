@@ -77,7 +77,7 @@ test('Ein neues Release überschreibt denselben Schlüssel statt weitere Schlüs
   f.close('close');
   await pending;
   assert.equal(f.values.size, 1);
-  assert.equal(f.values.get(key), '2026.12.04.2');
+  assert.equal(f.values.get(key), '2026.12.07');
   assert.deepEqual(f.writes.map(([name]) => name), [key]);
 });
 
@@ -152,16 +152,18 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
   const f = fixture();
   const pending = f.ui.bindRelease(f.modal);
   const entries = f.opened[0].content.children;
-  assert.equal(entries.length, 5);
+  assert.equal(entries.length, 6);
   assert(entries.every(entry => entry.tag === 'details' && entry.children[0].tag === 'summary'));
   assert.equal(entries[0].open, true);
   assert(entries.slice(1).every(entry => entry.open === false));
   const currentText = nodes(entries[0]).map(node => node.text).join(' ');
-  for (const text of ['Rheinisch-Bergischen Kreis', '27 von 38 Fragen', 'keine Teilpunkte']) assert(currentText.includes(text));
-  const previousText = nodes(entries[1]).map(node => node.text).join(' ');
+  for (const text of ['Aachener Lernkatalog', '35 vollständig richtigen Antworten', 'Single-Choice-Fragen']) assert(currentText.includes(text));
+  const rbkText = nodes(entries[1]).map(node => node.text).join(' ');
+  for (const text of ['Rheinisch-Bergischen Kreis', '27 von 38 Fragen', 'keine Teilpunkte']) assert(rbkText.includes(text));
+  const previousText = nodes(entries[2]).map(node => node.text).join(' ');
   for (const text of ['Bonn', 'StädteRegion Aachen', 'Leverkusen', 'Köln (Mai 2019)', 'Rhein-Sieg-Kreis',
     'Rhein-Kreis Neuss', '750 Fragen', '350 Fragen']) assert(previousText.includes(text));
-  assert.match(nodes(entries[2]).map(node => node.text).join(' '), /Meine Fehler/);
+  assert.match(nodes(entries[3]).map(node => node.text).join(' '), /Meine Fehler/);
   const historyText = nodes(entries.at(-1)).map(node => node.text).join(' ');
   for (const text of ['2026.11.17', 'Design-Refactoring', 'Naturfarben', 'Magazinformat', 'eigenständiger Lernbereich']) {
     assert(historyText.includes(text));

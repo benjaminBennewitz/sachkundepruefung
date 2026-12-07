@@ -24,7 +24,7 @@
       const answers = session.state.answers.get(question.id) || new Set();
       const complete = core.complete(question, answers);
       if (complete) answered += 1;
-      if (complete && session.state.checked.get(question.id) === session.signature(question)) {
+      if (complete && session.state.checked.get(question.id) === core.answerSignature(answers)) {
         checked += 1;
         if (core.exact(answers, question.correct)) correct += 1;
       }
@@ -63,7 +63,19 @@
     }
   }
 
-  trainer.Insights = Object.freeze({ calculate, refresh });
+  /** Berechnet vorhandene, profilgebundene Lernstände ohne eine Trainersitzung zu öffnen. */
+  function calculateStored(mode, questions, answers, meta) {
+    const core = window.LHUNDG_CORE;
+    const state = {
+      answers: core.validAnswers(answers, questions),
+      checked: new Map(questions.map(({ id }) => [id, meta?.checked?.[id]])),
+      bookmarks: new Set(Array.isArray(meta?.bookmarks) ? meta.bookmarks : [])
+    };
+    const summary = calculate({ mode, questions, state });
+    return state.answers.size || summary.bookmarked ? summary : null;
+  }
+
+  trainer.Insights = Object.freeze({ calculate, calculateStored, refresh });
 
   const resultPrefix = 'lhundg-exam-result-v1:';
   const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
@@ -95,8 +107,9 @@
       for (let index = 0; index < storage.length; index++) {
         const key = storage.key(index);
         if (!key?.startsWith(prefix)) continue;
-        const entry = session.read('localStorage', resultPrefix + key.slice(prefix.length));
-        if (validResult(entry, session.profiles)) results.push(entry);
+        let entry;
+        try { entry = JSON.parse(storage.getItem(key)); } catch { continue; }
+        if (validResult(entry, session.profiles)) results.push({ ...entry, id: key.slice(prefix.length) });
       }
       return results.sort((first, second) => first.time - second.time);
     } catch {
@@ -112,35 +125,76 @@
       [true, false, null].includes(row.passed));
   }
 
+  /** Prüft die vollständige Verlaufssicherung vor der Übernahme in die aktive Person. */
+  function validateHistory(rows, profiles) {
+    if (!Array.isArray(rows) || rows.some(row => !validResult(row, profiles) ||
+        typeof row.id !== 'string' || !/^[a-z0-9-]{8,80}$/u.test(row.id) ||
+        (row.sample !== undefined && typeof row.sample !== 'boolean'))) {
+      throw new Error('Die Datei enthält ungültige Testergebnisse.');
+    }
+    if (new Set(rows.map(row => row.id)).size !== rows.length) {
+      throw new Error('Die Datei enthält doppelte Kennungen für Testergebnisse.');
+    }
+    return rows.map(({ id, mode, time, correct, total, passed, sample }) =>
+      ({ id, mode, time, correct, total, passed, ...(sample ? { sample: true } : {}) }));
+  }
+
+  /** Ergänzt Versuche anhand ihrer ursprünglichen Kennung und überspringt vorhandene Einträge. */
+  function mergeHistory(session, rows) {
+    const known = new Set(readHistory(session).map(row => row.id));
+    for (const { id, ...entry } of rows) {
+      if (!known.has(id)) session.write('localStorage', resultPrefix + id, entry);
+    }
+  }
+
   /** @param {object} entry Ergebniszeile. @returns {number} Anteil richtig beantworteter Fragen in Prozent. */
   function percent(entry) {
     return entry.correct / entry.total * 100;
   }
 
-  /** @param {HTMLElement} container Auswertung. @param {TrainerSession} session Aktive Sitzung. */
+  /** Zeigt die Testergebnisse in der Auswertung. */
   function appendHistory(container, session) {
     const dom = trainer.dom;
-    const rows = readHistory(session);
     const history = dom.node('section', undefined, 'exam-history');
     history.setAttribute('aria-labelledby', 'examHistoryHeading');
     const heading = dom.node('h4', 'Testergebnisse');
     heading.id = 'examHistoryHeading';
     history.append(heading);
     container.append(history);
+    renderAttempts(history, session);
+  }
+
+  /** Rendert dieselben Versuche in der Auswertung und im persönlichen Lernüberblick. */
+  function renderAttempts(history, session) {
+    const dom = trainer.dom;
+    const rows = readHistory(session);
     if (!rows.length) {
       history.append(dom.node('p', 'Hier erscheinen deine abgeschlossenen Übungstests.', 'microcopy'));
       return;
     }
 
+    const groups = groupAttempts(rows, session.profiles);
+    const current = session.isExam && groups.some(group => group.key === session.mode)
+      ? session.mode : attemptGroupKey(rows.at(-1));
+    for (const { key, title, attempts, sample } of groups) {
+      appendProfileHistory(history, title + (sample ? ' · Beispielverlauf' : ''), attempts, key === current);
+    }
+  }
+
+  /** Bildet getrennte Gruppen für echte und importierte Beispielversuche. */
+  function groupAttempts(rows, profiles) {
     const groups = new Map();
     for (const row of rows) {
-      if (!groups.has(row.mode)) groups.set(row.mode, []);
-      groups.get(row.mode).push(row);
+      const key = attemptGroupKey(row);
+      if (!groups.has(key)) groups.set(key, { key, title: profiles[row.mode].title, sample: row.sample, attempts: [] });
+      groups.get(key).attempts.push(row);
     }
-    const current = session.isExam && groups.has(session.mode) ? session.mode : rows.at(-1).mode;
-    for (const [mode, attempts] of groups) {
-      appendProfileHistory(history, session.profiles[mode].title, attempts, mode === current);
-    }
+    return [...groups.values()];
+  }
+
+  /** @param {object} row Versuch. @returns {string} Eindeutige Fundstelle der Testreihe. */
+  function attemptGroupKey(row) {
+    return row.sample ? `demo:${row.mode}` : row.mode;
   }
 
   /** @param {HTMLElement} parent Ergebnisverlauf. @param {string} title Testname. @param {object[]} rows Versuche. @param {boolean} open Ausklappzustand. */
@@ -168,7 +222,7 @@
     chart.setAttribute('aria-hidden', 'true');
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 360 112');
-    const points = rows.map((row, index) => [5 + index * 350 / (rows.length - 1), 6 + (100 - percent(row))]);
+    const points = rows.map((row, index) => [rows.length === 1 ? 180 : 5 + index * 350 / (rows.length - 1), 6 + (100 - percent(row))]);
     const line = document.createElementNS(svg.namespaceURI, 'polyline');
     line.setAttribute('points', points.map(point => point.join(',')).join(' '));
     svg.append(line);
@@ -180,7 +234,7 @@
       svg.append(dot);
     }
     chart.append(dom.node('div', '100 %', 'exam-history-axis'), svg, dom.node('div', '0 %', 'exam-history-axis'),
-      dom.node('p', `Letzte ${rows.length} Versuche, von links nach rechts`, 'microcopy'));
+      dom.node('p', rows.length === 1 ? 'Erster Versuch' : `Letzte ${rows.length} Versuche, von links nach rechts`, 'microcopy'));
     return chart;
   }
 
@@ -188,6 +242,13 @@
   function createAttemptTable(rows) {
     const dom = trainer.dom;
     const wrapper = dom.node('details', undefined, 'exam-history-attempts');
+    wrapper.append(dom.node('summary', 'Einzelne Versuche anzeigen'), createAttemptList(rows));
+    return wrapper;
+  }
+
+  /** @param {object[]} rows Versuche in Anzeigereihenfolge. @returns {HTMLOListElement} Zugängliche Einzelwerte. */
+  function createAttemptList(rows) {
+    const dom = trainer.dom;
     const list = dom.node('ol', undefined, 'exam-history-list');
     for (const row of rows) {
       const item = dom.node('li');
@@ -197,9 +258,103 @@
       item.append(date, dom.node('strong', `${row.correct} / ${row.total} · ${Math.round(percent(row))} %`), dom.node('span', status));
       list.append(item);
     }
-    wrapper.append(dom.node('summary', 'Einzelne Versuche anzeigen'), list);
-    return wrapper;
+    return list;
   }
 
-  trainer.ExamHistory = Object.freeze({ record, append: appendHistory, read: readHistory });
+  /** Zeigt den Verlauf der aktiven Person, ohne auf der Startseite Fragenbestände zu laden. */
+  function showOverview(container) {
+    const regional = Object.values(window.LHUNDG_REGIONAL_EDITIONS || {})
+      .filter(edition => edition.exam)
+      .map(({ title, exam }) => [exam.mode, { title, examCount: exam.examCount }]);
+    const profiles = { ...trainer.profiles, ...Object.fromEntries(regional) };
+    const storageKey = base => window.LHUNDG_LEARNERS?.key(base) || base;
+    container.replaceChildren();
+    renderOverview(container, groupAttempts(readHistory({ profiles, storageKey }), profiles));
+  }
+
+  /** Zeigt die Testreihen als Auswahlliste und eine Auswertung mit allen gespeicherten Werten. */
+  function renderOverview(container, groups) {
+    const dom = trainer.dom;
+    if (!groups.length) {
+      container.append(dom.node('p', 'Hier erscheinen deine abgeschlossenen Übungstests.', 'microcopy'));
+      return;
+    }
+
+    groups.sort((first, second) => second.attempts.at(-1).time - first.attempts.at(-1).time);
+    const list = dom.node('ul', undefined, 'exam-overview-tests');
+    list.setAttribute('aria-label', 'Testreihen');
+    const panel = dom.node('section', undefined, 'exam-overview-panel');
+    panel.id = 'overviewExamSelection';
+    panel.setAttribute('aria-labelledby', 'overviewExamSelectionTitle');
+
+    if (groups.length === 1) {
+      container.append(panel);
+      renderOverviewDetails(panel, groups[0]);
+      return;
+    }
+
+    const choices = groups.map(group => {
+      const count = group.attempts.length;
+      const item = dom.node('li');
+      const button = dom.node('button', undefined, 'exam-overview-choice');
+      button.type = 'button';
+      button.setAttribute('aria-controls', panel.id);
+      button.append(
+        dom.node('strong', group.title),
+        dom.node('span', `${count} ${count === 1 ? 'Versuch' : 'Versuche'} · zuletzt ${Math.round(percent(group.attempts.at(-1)))} %`),
+        ...(group.sample ? [dom.node('span', 'Beispielverlauf', 'exam-overview-example')] : [])
+      );
+      button.addEventListener('click', () => select(group, button));
+      item.append(button);
+      list.append(item);
+      return button;
+    });
+
+    function select(group, button) {
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
+      panel.replaceChildren();
+      renderOverviewDetails(panel, group);
+    }
+
+    container.append(list, panel);
+    select(groups[0], choices[0]);
+  }
+
+  /** Rendert Kurve, Kennzahlen und Versuchswerte der gewählten Testreihe. */
+  function renderOverviewDetails(panel, { title, sample, attempts }) {
+    const dom = trainer.dom;
+    const heading = dom.node('h4', title);
+    heading.id = 'overviewExamSelectionTitle';
+    const stats = dom.node('dl', undefined, 'exam-overview-stats');
+    const latest = Math.round(percent(attempts.at(-1)));
+    const best = Math.round(attempts.reduce((highest, row) => Math.max(highest, percent(row)), 0));
+    const change = percent(attempts.at(-1)) - percent(attempts[0]);
+    const values = [['Zuletzt', `${latest} %`], ['Bestwert', `${best} %`]];
+    if (attempts.length > 1) values.push(['Seit dem ersten Versuch', `${pointFormat.format(change)} Prozentpunkte`]);
+    for (const [label, value] of values) {
+      const item = dom.node('div');
+      item.append(dom.node('dt', label), dom.node('dd', value));
+      stats.append(item);
+    }
+    panel.append(heading);
+    if (sample) panel.append(dom.node('p', 'Beispielverlauf', 'exam-overview-example'));
+    const breakdown = dom.node('div', undefined, 'exam-overview-breakdown');
+    const history = dom.node('div', undefined, 'exam-overview-values');
+    history.append(dom.node('h5', 'Einzelne Versuche'), createAttemptList(attempts));
+    if (attempts.length > 1) breakdown.append(createCurve(attempts.slice(-12)));
+    breakdown.append(history);
+    panel.append(stats, breakdown);
+  }
+
+  trainer.ExamHistory = Object.freeze({
+    record, append: appendHistory, read: readHistory, validate: validateHistory, merge: mergeHistory
+  });
+  const overview = typeof document === 'undefined' ? null : document.getElementById('overviewExamHistory');
+  if (overview) {
+    const refresh = () => showOverview(overview);
+    for (const event of ['pageshow', 'lhundg:profile-change', 'lhundg:profile-deleted', 'storage']) {
+      window.addEventListener(event, refresh);
+    }
+    refresh();
+  }
 })(window.LHUNDG_TRAINER);

@@ -49,7 +49,9 @@ erhalten. Prüfungsprofile erhalten weiterhin ihre bestehenden Fragenpools.
 Die Kreisjägerschaft Essen und die Hunde-Uni-Ruhr in Mülheim sind Fundstellen für die frühere,
 bereits im Trainer abgebildete Kölner Fragenfassung. Die Fundstellen sind keine Belege für
 einen eigenen amtlichen Essen- oder Mülheim-Katalog. Heinsberg bleibt eine Vereinsquelle.
-Düren bleibt bis zur Klärung von Fassung und Lösungsschlüssel zurückgestellt.
+Dürens übersandte Fassung und Lösungsschlüssel sind abgeglichen. Die Veröffentlichung
+und eine Simulation bleiben bis zur Freigabe und fachlichen Einordnung zurückgestellt.
+Siehe den Abschnitt „Kreis Düren“.
 
 ## Vollständigen Fragenstand gesammelt importieren
 
@@ -134,3 +136,66 @@ Lernbereich „Alle Quellen“ umfasst weiterhin seinen 750er-Pool. Die Simulati
 verwendet die bestehende Zufallsauswahl ohne festes Themenkontingent und wertet
 27 vollständig richtige von 38 Fragen als bestanden. Die Dauer und eine feste
 Themenverteilung sind in der schriftlichen Auskunft nicht angegeben.
+
+## StädteRegion Aachen
+
+Die schriftliche Behördenauskunft vom 7. Dezember 2026 bestätigt 50 Fragen
+auf einem ausgehändigten Bogen und mindestens 35 vollständig richtige Antworten
+(70 %). Das Amt empfiehlt die veröffentlichte Fragensammlung zur Vorbereitung.
+Sie ist bereits als 124er-Lernkatalog eingebunden. Die neue Simulation
+referenziert dieselben Fragen, Nummern, Abbildungen und Lösungsschlüssel.
+
+Die zufällige Ziehung ohne feste Themenquote und die exakte Wertung ohne
+Teilpunkte sind Regeln der unverbindlichen Simulation. Eine amtliche Auswahl
+ausschließlich aus dem veröffentlichten Bogen und ein Zeitlimit sind nicht
+bestätigt.
+
+## Kreis Düren
+
+Verglichen wurde die per schriftlicher Behördenauskunft vom 7. Dezember 2026
+übermittelte 23-seitige Fassung. Ihr Deckblatt nennt § 3 und § 10 LHundG NRW.
+Der Lösungsteil auf Seiten 21 bis 23 deckt 115 Aufgaben ab (A: 57, B: 48, C: 10).
+A11 entfällt. Alle 115 Lösungen entsprechen dem älteren eingebundenen
+Kölner Bogen, einschließlich aller Zuordnungspaare. Der Textabgleich erfasste
+109 Fragen mit Antwortoptionen, darunter B4 mit den beim PDF-Export separat
+erfassten Optionen G und H sowie die beiden bildgebundenen Einzelfragen
+A7 und A8. A2, A3 und A5 wurden anhand der Bildnummern und sichtbaren Motive
+verglichen. Die textbasierten Zuordnungen A4, A38 und A41 stimmen in Begriffen,
+Zielen und Schlüsseln überein. A7 und A8 haben denselben Fragetext und dieselben
+Optionen, aber verschiedene Bilder und unterschiedliche Lösungen (A/B bzw. A/C).
+
+Ein eigener Lernkatalog und ein Testprofil bleiben bis zur fachlichen
+Einordnung und zur ausdrücklichen Veröffentlichungsfreigabe zurückgestellt.
+Der Abgleich ist keine Aktualisierung der Altfassung. Vor einer Übernahme sind
+insbesondere diese Aufgaben einzuordnen:
+
+| Frage | Befund und amtliche Grundlage |
+| --- | --- |
+| A38, A41, A49, A52 | Ältere Aussagen zu Aggression, Dominanz und Rangordnung brauchen eine verhaltensfachliche Einordnung. |
+| C1 | Kommunale Regelungen können relevant sein. § 15 LHundG NRW lässt örtliche Regelungen mit weitergehenden Vorschriften unberührt. |
+| C2–C3 | Die aktuelle Tierschutz-Hundeverordnung und § 9 LHundG NRW sind maßgeblich. Die Zuchtfrage nennt aus mehreren betroffenen Rassen nur die passende unter den angebotenen Optionen. |
+| C4–C5 | §§ 1 und 8 Tollwut-Verordnung differenzieren nach nachgewiesenem wirksamem Impfschutz, Herstellerangaben und Begleitumständen. Die Antwortoptionen sind verkürzt. |
+| C6 | § 25 Abs. 4 Nr. 2 LJG-NRW stellt zusätzliche Voraussetzungen auf. Der Schlüssel allein gibt den Tatbestand nicht vollständig wieder. |
+| C7–C10 | §§ 3–5, 10 und 11 LHundG NRW regeln Erlaubnis, Befreiung und Kennzeichnung. C8 verkürzt das besondere private bzw. öffentliche Interesse, C10 arbeitet mit Rassebeispielen; bei § 11 zählt die gesetzliche Größen- oder Gewichtsgrenze des ausgewachsenen Hundes. |
+
+Amtliche Normen für den Abgleich:
+
+- [LHundG NRW](https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/)
+- [Tierschutz-Hundeverordnung](https://www.gesetze-im-internet.de/tierschhuv/)
+- [Tollwut-Verordnung](https://www.gesetze-im-internet.de/tollwv_1991/)
+- [Landesjagdgesetz NRW](https://recht.nrw.de/lrgv/gesetz/01042025-landesjagdgesetz-nordrhein-westfalen/)
+
+Eine spätere Simulation könnte 30 Fragen und mindestens 20 vollständig richtige
+Antworten als Modell verwenden. Bestätigt sind 25 bis 30 Aufgaben und höchstens
+zehn Fehler. Der feste Umfang und die exakte Wertung ohne Teilpunkte wären
+eigene Annahmen. Rund 15 Minuten sind ein Erfahrungswert.
+
+## Münster und Paderborn
+
+Münster hat ergänzend zur Auskunft vom 7. Dezember 2026 ausschließlich
+Single-Choice bestätigt. Prüfungsdauer, genaue Kategorien und Fragenpool
+bleiben offen. Die Stadt empfiehlt die Kölner Fragen zur Vorbereitung.
+Paderborn bleibt gemäß `docs/PADERBORN_PRUEFUNG.md` bis zur Klärung von
+Fragenpool und Sachgebietsverteilung ohne Simulation. Eine gemeinsame
+Prüfungssoftware oder ein gemeinsamer Fragenpool ist nicht belegt.
+

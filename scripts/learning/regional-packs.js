@@ -182,7 +182,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.webp"
+        "assets/sources/koeln/a7.svg"
       ]
     },
     {
@@ -213,7 +213,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.webp"
+        "assets/sources/koeln/a8.svg"
       ]
     },
     {
@@ -2499,7 +2499,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.webp"
+        "assets/sources/koeln/a7.svg"
       ]
     },
     {
@@ -2530,7 +2530,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.webp"
+        "assets/sources/koeln/a8.svg"
       ]
     },
     {
@@ -4172,7 +4172,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a2.webp"
+        "assets/sources/koeln/a2.svg"
       ],
       "mappingKeys": [
         "A",
@@ -4300,7 +4300,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.webp"
+        "assets/sources/koeln/a8.svg"
       ]
     },
     {
@@ -6983,7 +6983,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.webp"
+        "assets/sources/koeln/a7.svg"
       ]
     },
     {
@@ -7954,7 +7954,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.webp"
+        "assets/sources/koeln/a7.svg"
       ]
     },
     {
@@ -7985,7 +7985,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.webp"
+        "assets/sources/koeln/a8.svg"
       ]
     },
     {
@@ -13783,6 +13783,268 @@ window.LHUNDG_REGIONAL_PACKS = {
         "id": 3417331066,
         "sourceId": "C10",
         "sourcePage": 19
+      }
+    ],
+    "minden-luebbecke": [
+      {
+        "sourceId": "2",
+        "sourcePage": 1,
+        "id": 2002
+      },
+      {
+        "sourceId": "3",
+        "sourcePage": 1,
+        "id": 2003
+      },
+      {
+        "sourceId": "4",
+        "sourcePage": 2,
+        "id": 2004
+      },
+      {
+        "sourceId": "5",
+        "sourcePage": 2,
+        "id": 2005
+      },
+      {
+        "sourceId": "9",
+        "sourcePage": 3,
+        "id": 2009
+      },
+      {
+        "sourceId": "11",
+        "sourcePage": 3,
+        "id": 1038
+      },
+      {
+        "sourceId": "13",
+        "sourcePage": 3,
+        "id": 2012
+      },
+      {
+        "sourceId": "15",
+        "sourcePage": 3,
+        "id": 1041
+      },
+      {
+        "sourceId": "17",
+        "sourcePage": 4,
+        "id": 2016
+      },
+      {
+        "sourceId": "18",
+        "sourcePage": 4,
+        "id": 2173422547
+      },
+      {
+        "sourceId": "20",
+        "sourcePage": 4,
+        "id": 2019
+      },
+      {
+        "sourceId": "21",
+        "sourcePage": 4,
+        "id": 4150742325
+      },
+      {
+        "sourceId": "22",
+        "sourcePage": 4,
+        "id": 2021
+      },
+      {
+        "sourceId": "23",
+        "sourcePage": 4,
+        "id": 4138954050
+      },
+      {
+        "sourceId": "24",
+        "sourcePage": 4,
+        "id": 2023
+      },
+      {
+        "sourceId": "25",
+        "sourcePage": 5,
+        "id": 1222283030
+      },
+      {
+        "sourceId": "27",
+        "sourcePage": 5,
+        "id": 3775188942
+      },
+      {
+        "sourceId": "28",
+        "sourcePage": 5,
+        "id": 2027
+      },
+      {
+        "sourceId": "30",
+        "sourcePage": 5,
+        "id": 2029
+      },
+      {
+        "sourceId": "33",
+        "sourcePage": 5,
+        "id": 2032
+      },
+      {
+        "sourceId": "34",
+        "sourcePage": 6,
+        "id": 2033
+      },
+      {
+        "sourceId": "39",
+        "sourcePage": 6,
+        "id": 1054
+      },
+      {
+        "sourceId": "40",
+        "sourcePage": 6,
+        "id": 3668241540
+      },
+      {
+        "sourceId": "42",
+        "sourcePage": 7,
+        "id": 834729842
+      },
+      {
+        "sourceId": "44",
+        "sourcePage": 7,
+        "id": 1011
+      },
+      {
+        "sourceId": "47",
+        "sourcePage": 7,
+        "id": 2046
+      },
+      {
+        "sourceId": "48",
+        "sourcePage": 8,
+        "id": 2047
+      },
+      {
+        "sourceId": "50",
+        "sourcePage": 8,
+        "id": 1065
+      },
+      {
+        "sourceId": "53",
+        "sourcePage": 8,
+        "id": 2052
+      },
+      {
+        "sourceId": "54",
+        "sourcePage": 8,
+        "id": 2053
+      },
+      {
+        "sourceId": "59",
+        "sourcePage": 9,
+        "id": 2058
+      },
+      {
+        "sourceId": "64",
+        "sourcePage": 9,
+        "id": 2063
+      },
+      {
+        "sourceId": "66",
+        "sourcePage": 10,
+        "id": 2065
+      },
+      {
+        "sourceId": "67",
+        "sourcePage": 10,
+        "id": 1075933628
+      },
+      {
+        "sourceId": "72",
+        "sourcePage": 10,
+        "id": 2071
+      },
+      {
+        "sourceId": "73",
+        "sourcePage": 10,
+        "id": 2072
+      },
+      {
+        "sourceId": "74",
+        "sourcePage": 11,
+        "id": 2073
+      },
+      {
+        "sourceId": "75",
+        "sourcePage": 11,
+        "id": 2074
+      },
+      {
+        "sourceId": "76",
+        "sourcePage": 11,
+        "id": 1045
+      },
+      {
+        "sourceId": "79",
+        "sourcePage": 11,
+        "id": 2078
+      },
+      {
+        "sourceId": "81",
+        "sourcePage": 11,
+        "id": 1009
+      },
+      {
+        "sourceId": "82",
+        "sourcePage": 11,
+        "id": 2270757397
+      },
+      {
+        "sourceId": "84",
+        "sourcePage": 12,
+        "id": 2083
+      },
+      {
+        "sourceId": "85",
+        "sourcePage": 12,
+        "id": 2084
+      },
+      {
+        "sourceId": "89",
+        "sourcePage": 12,
+        "id": 2088
+      },
+      {
+        "sourceId": "90",
+        "sourcePage": 12,
+        "id": 1048
+      },
+      {
+        "sourceId": "91",
+        "sourcePage": 12,
+        "id": 2090
+      },
+      {
+        "sourceId": "96",
+        "sourcePage": 13,
+        "id": 2095
+      },
+      {
+        "sourceId": "98",
+        "sourcePage": 13,
+        "id": 2097
+      },
+      {
+        "sourceId": "102",
+        "sourcePage": 14,
+        "id": 2101
+      },
+      {
+        "sourceId": "105",
+        "sourcePage": 14,
+        "id": 1129670617
+      },
+      {
+        "sourceId": "108",
+        "sourcePage": 14,
+        "id": 4157432077
       }
     ],
     "rhein-berg": [

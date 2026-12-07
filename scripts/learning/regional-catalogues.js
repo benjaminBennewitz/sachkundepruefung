@@ -2,7 +2,7 @@
 
 /**
  * @file Quellenübersicht und Katalogregistrierung.
- * @description Bindet freigegebene regionale Lernkataloge ohne Prüfungsprofile ein.
+ * @description Bindet regionale Lernkataloge und darauf basierende Prüfungsprofile ein.
  * @author Benjamin Bennewitz [B²]
  */
 (() => {
@@ -11,7 +11,18 @@
   // Stabile IDs trennen Lernstände und bleiben auch bei Änderungen der Anzeige unverändert.
   const editions = {
     'rhein-sieg': { title: 'Rhein-Sieg-Kreis', count: 114, scope: '§ 3' },
-    aachen: { title: 'StädteRegion Aachen', count: 124, scope: '§ 3 und § 10' },
+    aachen: {
+      title: 'StädteRegion Aachen',
+      count: 124,
+      scope: '§ 3 und § 10',
+      exam: {
+        mode: 'aachenexam',
+        examCount: 50,
+        passCount: 35,
+        learningMode: 'regional-aachen',
+        description: 'Unverbindliche Übungssimulation. Das Amt bestätigt 50 Fragen und mindestens 35 vollständig richtige Antworten (70 %). Die Zufallsauswahl aus dem veröffentlichten Aachener Lernkatalog und die Übungswertung ohne Teilpunkte sind eigene Annahmen.'
+      }
+    },
     leverkusen: { title: 'Leverkusen', count: 116, scope: 'Vorbereitung einschließlich § 3' },
     'koeln-2019': { title: 'Köln · Mai 2019', count: 123, scope: '§ 3 und § 10; andere Fassung als der bisherige Köln-Katalog' },
     'rhein-kreis-neuss': { title: 'Rhein-Kreis Neuss', count: 115, scope: '§ 3 und § 10' },
@@ -20,12 +31,25 @@
       title: 'Rheinisch-Bergischer Kreis',
       count: 114,
       scope: '§ 3 und § 10',
+      examOnly: true,
       exam: {
         mode: 'rbkexam',
         examCount: 38,
         passCount: 27,
         learningMode: 'all',
         description: 'Unverbindliche Übungssimulation. Das Veterinäramt bestätigt 38 Fragen und mindestens 27 vollständig richtige Antworten (71,05 %) ohne Teilpunkte. Die Zufallsauswahl aus dem zugesandten Katalog ist eine Regel dieser Lernhilfe.'
+      }
+    },
+    'minden-luebbecke': {
+      title: 'Kreis Minden-Lübbecke',
+      count: 52,
+      scope: 'LHundG NRW · abgeglichene Auswahl',
+      exam: {
+        mode: 'mindenexam',
+        examCount: 50,
+        passCount: 35,
+        learningMode: 'regional-minden-luebbecke',
+        description: 'Unverbindliche Übungssimulation. Der Kreis bestätigt 50 Fragen und mindestens 35 richtige Antworten (70 %). Die Übung zieht zufällig aus 52 abgeglichenen Aufgaben und wertet nur vollständige Lösungen. Sie läuft ohne Zeitlimit.'
       }
     },
     'heinsberg-verein': { title: 'Heinsberg · Vereinsfassung', count: 115, scope: '§ 3 und § 10; keine bestätigte amtliche Prüfungsfassung' }
@@ -51,10 +75,9 @@
 
       if (!entries?.length || (edition.count !== null && entries.length !== edition.count)) continue;
       if (select && entries.some(entry => !byId.has(entry.id))) continue;
-      if (edition.exam) {
-        if (select) registerExam(edition, pool, source, entries, byId);
-        continue;
-      }
+      const provenance = select ? registerPool(edition, pool, source, entries, byId) : null;
+      if (select && edition.exam) registerExam(edition, pool, entries.length, provenance);
+      if (edition.examOnly) continue;
 
       const card = document.getElementById(pool);
       if (card) {
@@ -67,10 +90,10 @@
       if (grid) grid.append(createCard(edition, pool, entries.length));
       if (!select) continue;
 
-      const provenance = registerPool(edition, pool, source, entries, byId);
       window.LHUNDG_TRAINER.profiles[pool] = {
         pool,
         title: edition.title,
+        defaultExam: edition.exam?.mode,
         key: `lhundg-answers-${pool}-v1`,
         description: `${edition.scope}. ${entries.length} Fragen zum Lernen, keine Prüfungssimulation.`,
         ...provenance
@@ -108,15 +131,15 @@
    * Schaltet ein regionales Testprofil mit vollständigem Fragenpool frei.
    * @param {object} edition Angaben zur Vorlage und zur Simulation.
    * @param {string} pool Katalogkennung.
-   * @param {string} source Lokaler Quellenverweis.
-   * @param {object[]} entries Positionen in der Vorlage.
-   * @param {Map<number, object>} byId Verfügbare Fragen.
+   * @param {number} count Anzahl verfügbarer Katalogfragen.
+   * @param {object} provenance Registrierte Herkunftsangaben für den Katalog.
    * @returns {void} Ergänzt ausschließlich die Testauswahl.
    */
-  function registerExam(edition, pool, source, entries, byId) {
+  function registerExam(edition, pool, count, provenance) {
     const { mode, ...settings } = edition.exam;
+    if (count < settings.examCount) return;
     window.LHUNDG_TRAINER.profiles[mode] = {
-      ...settings, pool, title: edition.title, key: null, ...registerPool(edition, pool, source, entries, byId)
+      ...settings, pool, title: edition.title, key: null, ...provenance
     };
 
     const option = document.createElement('option');

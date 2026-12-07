@@ -238,7 +238,7 @@ test('Profilvergleich zeigt echte katalogbezogene Zähler und unbekannte Werte o
       { getAttribute: () => 'lernen.html?mode=all' } };
   const root = { querySelector: selector => values[selector] ||= {} };
   const listeners = {};
-  Object.assign(env.scope, { document: { getElementById: () => root, querySelectorAll: () => [card],
+  Object.assign(env.scope, { document: { getElementById: id => id === 'learningOverview' ? root : null, querySelectorAll: () => [card],
     querySelector: () => grid, createElement: tag => new Element(tag) },
     addEventListener: (name, fn) => { listeners[name] = fn; } });
   vm.runInContext(readFileSync(resolve(__dirname, '../ui/learning-overview.js'), 'utf8'), env.context);

@@ -2,7 +2,7 @@
 
 /**
  * @file Kleiner Lernüberblick auf der Begrüßungsseite.
- * @description Verwendet eine geprüfte lokale Zusammenfassung, ohne Fragenbestände nachzuladen.
+ * @description Zeigt gespeicherte Lernstände der aktiven Person pro Katalog.
  * @author Benjamin Bennewitz [B²]
  */
 'use strict';
@@ -12,6 +12,10 @@
   if (!root) return;
   const cards = [...document.querySelectorAll('[data-catalogue-mode]')];
   const grid = document.getElementById('catalogueGrid');
+  const progressGrid = document.getElementById('catalogueProgressGrid');
+  const fallback = document.getElementById('catalogueProgressFallback');
+  let questionScripts;
+  let progressRevision = 0;
 
   /** Begrenzt die Scrollfläche auf drei vollständige Reihen in der aktuellen Spaltenzahl. */
   function sizeCatalogueScroll() {
@@ -62,6 +66,100 @@
     try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
   }
 
+  /** Liest Antworten und Prüfsignaturen für die tatsächlich genutzten Kataloge. */
+  function readProgress() {
+    const storageKey = base => window.LHUNDG_LEARNERS?.key(base) || base;
+    const read = base => JSON.parse(localStorage.getItem(storageKey(base)));
+    const profiles = window.LHUNDG_TRAINER?.profiles || {};
+    const saved = [];
+    for (const card of cards) {
+      const mode = card.dataset.catalogueMode;
+      const key = profiles[mode]?.key || (mode.startsWith('regional-') ? `lhundg-answers-${mode}-v1` : null);
+      if (!key) continue;
+      try {
+        const meta = read(`lhundg-meta-${mode}-v2`);
+        const answers = read(key) ?? (mode === 'all' && meta?.bookmarks?.length ? read(profiles.mg.key) : null);
+        if (Object.keys(answers || {}).length || meta?.bookmarks?.length) saved.push({ card, mode, answers, meta });
+      } catch {
+        /* Ein beschädigter Eintrag verhindert die Anzeige der anderen Kataloge nicht. */
+      }
+    }
+    return saved;
+  }
+
+  /** Lädt dieselben Katalogdaten und Regeln wie der Trainer erst bei vorhandenen Lernständen. */
+  function loadQuestionScripts() {
+    questionScripts ??= Promise.all([root.dataset.questionScript, root.dataset.coreScript].map(url =>
+      new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.addEventListener('load', resolve, { once: true });
+        script.addEventListener('error', reject, { once: true });
+        document.head.append(script);
+      })
+    ));
+    return questionScripts;
+  }
+
+  /** Ordnet vorhandene Frage-IDs den Katalogen zu, ohne den Trainer zu initialisieren. */
+  function questionsFor(mode, byId) {
+    const packs = window.LHUNDG_REGIONAL_PACKS;
+    const ids = mode === 'all' ? packs?.allQuestionIds :
+      packs?.catalogues[mode.replace(/^regional-/u, '')]?.map(entry => entry.id);
+    return ids?.length ? ids.map(id => byId.get(id)).filter(Boolean) :
+      window.LHUNDG_DATA[window.LHUNDG_TRAINER.profiles[mode]?.pool] || [];
+  }
+
+  /** Zeichnet eine Karte pro belegtem Lernstand. */
+  function progressCard(card, summary) {
+    const dom = window.LHUNDG_TRAINER.dom;
+    const article = dom.node('article', undefined, 'catalogue-progress-card');
+    const title = dom.node('h3', card.querySelector('h3').textContent);
+    const values = dom.node('dl', undefined, 'profile-kpis');
+    const stats = [['Beantwortet', `${summary.answered} / ${summary.total}`],
+      ['Richtig geprüft', summary.correct], ['Zum Wiederholen', summary.wrong], ['Gemerkt', summary.bookmarked]];
+    for (const [label, value] of stats) {
+      const item = dom.node('div');
+      item.append(dom.node('dt', label), dom.node('dd', String(value)));
+      values.append(item);
+    }
+    const link = dom.node('a', 'Weiterlernen ↗');
+    link.href = card.querySelector('[data-catalogue-start]').getAttribute('href');
+    link.setAttribute('aria-label', `${title.textContent} weiterlernen`);
+    article.append(title, values, link);
+    return article;
+  }
+
+  /** Aktualisiert alle Kataloge des aktuellen Profils ohne verspätete fremde Ergebnisse. */
+  async function refreshProgress(last) {
+    if (!progressGrid || !fallback) return;
+    const revision = ++progressRevision;
+    progressGrid.hidden = true;
+    progressGrid.replaceChildren();
+    fallback.hidden = false;
+    const saved = readProgress();
+    if (!saved.length) return;
+    try {
+      await loadQuestionScripts();
+      if (revision !== progressRevision) return;
+      const { questions = [] } = window.LHUNDG_REGIONAL_PACKS || {};
+      const byId = new Map([...window.LHUNDG_QUESTIONS, ...questions].map(question => [question.id, question]));
+      saved.sort((left, right) => Number(right.mode === last?.mode) - Number(left.mode === last?.mode));
+      for (const { card, mode, answers, meta } of saved) {
+        const pool = questionsFor(mode, byId);
+        if (pool.length !== Number(card.dataset.questionCount)) continue;
+        const summary = window.LHUNDG_TRAINER.Insights.calculateStored(mode, pool, answers, meta);
+        if (summary) progressGrid.append(progressCard(card, summary));
+      }
+      if (!progressGrid.childElementCount) return;
+      progressGrid.hidden = false;
+      fallback.hidden = true;
+      root.querySelector('[data-overview-title]').textContent = 'Deine Lernkataloge';
+    } catch {
+      /* Der bisherige Überblick bleibt verfügbar, wenn die Katalogdaten nicht geladen werden. */
+    }
+  }
+
   /** @returns {void} Vergleicht Personen anhand ihres jeweils letzten Katalogs, ohne Erfolge zu erfinden. */
   function compare() {
     const people = window.LHUNDG_LEARNERS;
@@ -108,6 +206,22 @@
     }
   }
 
+  /** Zeigt einen fortsetzbaren Prüfungsversuch der aktuellen Person im selben Tab. */
+  function refreshExamLink() {
+    const link = document.getElementById('continueExam');
+    if (!link) return;
+    link.hidden = true;
+    try {
+      const key = window.LHUNDG_LEARNERS?.key('lhundg-current-exam-v1') || 'lhundg-current-exam-v1';
+      const exam = JSON.parse(sessionStorage.getItem(key));
+      const params = new URLSearchParams(exam?.query);
+      if (!/^[a-z0-9]+exam$|^exam\d+$/u.test(params.get('mode') || '') ||
+          !/^\d+(,\d+)*$/u.test(params.get('ids') || '')) return;
+      link.href = `lernen.html?${params}#trainer`;
+      link.hidden = false;
+    } catch { /* Ohne verfügbaren Tab-Speicher gibt es keinen Fortsetzungslink. */ }
+  }
+
   /** @returns {void} Zeigt den letzten Katalog; fehlende Kennzahlen bleiben ausdrücklich unbekannt. */
   function refresh() {
     let summary;
@@ -126,6 +240,8 @@
     root.querySelector('[data-overview-continue]').href = card ?
       card.querySelector('[data-catalogue-start]').getAttribute('href') :
       (window.LHUNDG_LEARNERS?.current().goal === 'para11' ? 'lernen.html?mode=kammer197' : 'lernen.html');
+    refreshProgress(summary);
+    refreshExamLink();
     compare();
   }
 

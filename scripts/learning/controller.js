@@ -29,6 +29,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.keyboard.bind();               // Ergänzt TV-Tasten und die gesonderte Navigation in den Fragenrastern.
     this.view.initialize();             // Baut Filter, Fragenübersicht und die gespeicherte Lernposition auf.
     this.timer?.start();
+    this.session.rememberExam();
     this.session.showStorageWarning();  // Meldet beim Wiederherstellen bereits erkannte Speicherprobleme.
     this.handleRequestedTool();         // Fokussiert ein per URL angefordertes Werkzeug, ohne es automatisch auszuführen.
   }
@@ -68,7 +69,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
   /** Stellt Testauswahl, Abschlussaktionen und die einmalige Startmeldung ein. */
   configureExamControls() {
     const { mode, isExam } = this.session;                           // Aktiver Modus für Auswahl und Beschriftung der Testaktionen.
-    const defaultTest = mode === 'kammer197' ? 'exam11' : 'exam34';  // Kammerkatalog startet die §-11-Übung, andere Kataloge den 34er-Test.
+    const defaultTest = this.session.config.defaultExam ?? (mode === 'kammer197' ? 'exam11' : 'exam34');
 
     this.dom.get('intermediate').hidden = isExam;
     // Ein laufender Test wird als Simulation abgeschlossen, ein Lernkatalog als Katalog ausgewertet.

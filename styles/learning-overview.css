@@ -22,6 +22,7 @@
    03   Persönlicher Bildabschnitt
    04   Kompakte Kennzahlen im Trainer
    05   Kleine Viewports und Druck
+   06   Testergebnisse und Lernkurve
    ========================================================================== */
 
 /* ===========================================================================
@@ -372,5 +373,206 @@
   .catalogue-card,
   .test-launcher {
     padding: 22px;
+  }
+}
+
+/* ===========================================================================
+   06   Testergebnisse und Lernkurve
+   ========================================================================== */
+
+.exam-history {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 20px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+}
+
+.exam-history-profile {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.exam-history :is(p, ol) {
+  margin-block: 8px 0;
+}
+
+.exam-history summary {
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.exam-history-curve {
+  margin-block: 12px;
+  max-width: 420px;
+}
+
+.exam-history-curve svg {
+  display: block;
+  width: 100%;
+  border-block: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.exam-history-curve polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.exam-history-curve circle {
+  fill: currentColor;
+}
+
+.exam-history-axis {
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.exam-history-list li {
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.exam-history-list li > :is(time, strong, span) {
+  display: inline-block;
+  margin-inline-end: 10px;
+}
+
+#overviewExamHistory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+#overviewExamHistoryTitle {
+  margin: 0;
+}
+
+.exam-history .exam-overview-tests {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exam-overview-choice,
+.exam-overview-panel {
+  min-inline-size: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.exam-overview-choice {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  text-align: start;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.exam-overview-choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.exam-overview-choice span,
+.exam-overview-example {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.exam-overview-panel h4,
+.exam-overview-panel h5 {
+  margin: 0;
+}
+
+.exam-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  gap: 8px;
+  margin-block: 14px;
+}
+
+.exam-overview-stats > div {
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.exam-overview-stats dt {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.exam-overview-stats dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.exam-overview-panel .exam-history-curve {
+  max-width: 520px;
+}
+
+.exam-overview-panel .exam-history-list {
+  padding-inline-start: 1.6em;
+}
+
+.exam-overview-panel .exam-history-list li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  #overviewExamHistory:has(.exam-overview-tests) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.catalogue-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 12px;
+  margin-block: 16px 10px;
+}
+
+.catalogue-progress-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-inline-size: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.catalogue-progress-card :is(h3, dl) {
+  margin: 0;
+}
+
+.catalogue-progress-card a {
+  justify-self: start;
+}
+
+.exam-overview-breakdown {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 14px;
+  align-items: start;
+}
+
+.exam-overview-breakdown .exam-history-curve {
+  margin-block: 0;
+}
+
+@media (min-width: 1100px) {
+  .exam-overview-breakdown:has(.exam-history-curve) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
