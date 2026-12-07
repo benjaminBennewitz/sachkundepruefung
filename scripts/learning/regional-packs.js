@@ -58,7 +58,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/questions/regional/aufgabe-030f940fed1344203feb.webp"
+        "assets/questions/regional/aufgabe-030f940fed1344203feb.svg"
       ],
       "mappingKeys": [
         "A",
@@ -102,7 +102,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.webp"
+        "assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg"
       ],
       "mappingKeys": [
         "A",
@@ -182,7 +182,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.svg"
+        "assets/sources/koeln/a7-v2.svg"
       ]
     },
     {
@@ -213,7 +213,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.svg"
+        "assets/sources/koeln/a8-v2.svg"
       ]
     },
     {
@@ -2499,7 +2499,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.svg"
+        "assets/sources/koeln/a7-v2.svg"
       ]
     },
     {
@@ -2530,7 +2530,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.svg"
+        "assets/sources/koeln/a8-v2.svg"
       ]
     },
     {
@@ -4172,7 +4172,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a2.svg"
+        "assets/sources/koeln/a2-v2.svg"
       ],
       "mappingKeys": [
         "A",
@@ -4219,7 +4219,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/questions/regional/aufgabe-ded4884d30fcada7e287.webp"
+        "assets/questions/regional/aufgabe-ded4884d30fcada7e287.svg"
       ],
       "mappingKeys": [
         "A",
@@ -4300,7 +4300,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.svg"
+        "assets/sources/koeln/a8-v2.svg"
       ]
     },
     {
@@ -6983,7 +6983,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.svg"
+        "assets/sources/koeln/a7-v2.svg"
       ]
     },
     {
@@ -7954,7 +7954,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7.svg"
+        "assets/sources/koeln/a7-v2.svg"
       ]
     },
     {
@@ -7985,7 +7985,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8.svg"
+        "assets/sources/koeln/a8-v2.svg"
       ]
     },
     {

@@ -828,15 +828,19 @@ screen and (max-height: 719px) {
   }
 }
 
-/* Die vollflächigen mobilen Menütasten behalten ihre sichtbaren Flächen. */
+/* Lernstandswerkzeuge treten zurück; Darstellungsoptionen bleiben als eigene Schaltflächen sichtbar. */
 @media screen and (min-width: 801px) {
-  .learning-page .header-tools .icon-button:not([data-open-support]) {
+  .learning-page .header-tools [data-display-setting] {
+    border-color: var(--control-line);
+  }
+
+  .learning-page .header-tools :is(#importTrigger, #exportProgress, #reset) {
     border-color: transparent;
     background: transparent;
     color: var(--muted);
   }
 
-  .learning-page .header-tools .icon-button:not([data-open-support]):hover {
+  .learning-page .header-tools :is(#importTrigger, #exportProgress, #reset):hover {
     border-color: var(--control-line);
     background: var(--nav-panel);
     color: var(--text);
@@ -919,8 +923,18 @@ screen and (max-height: 719px) {
    ========================================================================== */
 
 .feature-figure {
+  display: grid;
+  align-items: start;
+  gap: 12px;
   min-inline-size: 0;
   margin: 0;
+}
+
+@media (min-width: 1000px) {
+  .feature-figure:has(.feature-details:not([hidden])) {
+    grid-template-columns: fit-content(62%) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 32px);
+  }
 }
 
 .feature-plate {
@@ -966,13 +980,83 @@ screen and (max-height: 719px) {
   font: bold 7px system-ui, sans-serif;
 }
 
-.feature-details summary,
+.feature-details {
+  min-inline-size: 0;
+  max-inline-size: 48ch;
+}
+
+.feature-details summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .75em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border-color: var(--control-line);
+  background: var(--accent-bg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.feature-details summary::after {
+  content: '';
+  inline-size: .5em;
+  block-size: .5em;
+  flex: none;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.feature-details[open] summary::after {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.feature-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.feature-details summary:hover {
+  border-color: var(--accent);
+  background: var(--subtle);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .feature-figure:has(.feature-details[open]:not([hidden])) ellipse {
+    stroke-dasharray: 100 100;
+    animation: feature-draw 520ms ease-out both;
+  }
+
+  .feature-figure:has(.feature-details[open]:not([hidden])) .feature-plate text {
+    animation: feature-label 180ms ease-out 200ms both;
+  }
+
+  .feature-figure .feature-plate g:nth-child(2) ellipse {
+    animation-delay: 80ms;
+  }
+
+  .feature-figure .feature-plate g:nth-child(3) ellipse {
+    animation-delay: 160ms;
+  }
+
+  @keyframes feature-draw {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes feature-label {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
 .source-details summary {
   margin-block: 8px;
   cursor: pointer;
 }
 
 .feature-list {
+  margin-block: 10px 0;
   padding-inline-start: 1.4em;
   overflow-wrap: anywhere;
 }

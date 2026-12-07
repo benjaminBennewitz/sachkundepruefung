@@ -35,6 +35,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     const figure = this.dom.node('figure', undefined, 'feature-figure');
     const plate = this.dom.node('div', undefined, 'feature-plate');
     const details = this.dom.node('details', undefined, 'question-help feature-details');
+    const summary = this.dom.node('summary', 'Merkmale anzeigen', 'secondary');
     const list = this.dom.node('ol', undefined, 'feature-list');
     const ns = 'http://www.w3.org/2000/svg';
     const overlay = document.createElementNS(ns, 'svg');
@@ -42,25 +43,31 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     overlay.setAttribute('preserveAspectRatio', 'none');
     overlay.setAttribute('aria-hidden', 'true');
     features.forEach(([x, y, rx, ry, description], index) => {
+      const marker = document.createElementNS(ns, 'g');
       const ellipse = document.createElementNS(ns, 'ellipse');
       const outline = document.createElementNS(ns, 'ellipse');
       for (const shape of [outline, ellipse]) {
-        Object.entries({ cx: x, cy: y, rx, ry, 'vector-effect': 'non-scaling-stroke' })
+        Object.entries({ cx: x, cy: y, rx, ry, pathLength: 100, 'vector-effect': 'non-scaling-stroke' })
           .forEach(([name, value]) => shape.setAttribute(name, value));
-        overlay.append(shape);
+        marker.append(shape);
       }
       outline.setAttribute('class', 'feature-outline');
       const number = document.createElementNS(ns, 'text');
       number.setAttribute('x', Math.max(4, x - rx));
       number.setAttribute('y', Math.max(8, y - ry + 1));
       number.textContent = String(index + 1);
-      overlay.append(number);
+      marker.append(number);
+      overlay.append(marker);
       list.append(this.dom.node('li', description));
     });
     details.hidden = this.session.isExam && !this.state.finished;
-    details.append(this.dom.node('summary', 'Merkmale anzeigen'), list);
+    details.append(summary, list);
+    details.addEventListener('toggle', () => {
+      summary.firstChild.nodeValue = details.open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
+    });
     plate.append(image, overlay);
     figure.append(plate, details);
+    window.LHUNDG_UI_PARTS.bindDetails(figure);
     return figure;
   }
 

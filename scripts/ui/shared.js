@@ -239,13 +239,15 @@
   }
 
   /**
-   * Ergänzt sämtliche vorhandenen nativen Aufklappbereiche ohne zusätzliche Inhaltsvorlagen.
+   * Ergänzt die nativen Aufklappbereiche der Seite oder eines dynamisch gerenderten Bereichs.
    *
+   * @param {Document|HTMLElement} [root] Seite oder neu eingesetzter Bereich.
    * @returns {void} Kein Rückgabewert.
    */
-  function bindDetails() {
-    // Auch verschachtelte Bereiche besitzen jeweils ihren eigenen Summary und Animationszustand.
-    for (const element of document.querySelectorAll('details:not([data-city-dialog])')) new DetailsMotion(element);
+  function bindDetails(root = document) {
+    for (const element of root.querySelectorAll('details:not([data-city-dialog])')) {
+      if (!detailsControllers.has(element)) new DetailsMotion(element);
+    }
   }
 
   // Interne Bausteine werden in stabiler Script-Reihenfolge ergänzt; die öffentliche API entsteht in common.js.

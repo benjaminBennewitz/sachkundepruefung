@@ -70,6 +70,7 @@ function setup(mode = '') {
     'explanations', 'question-feedback', 'question-view', 'filter-view', 'review', 'controller', 'learning-view']);
   const controls = new Map();
   env.scope.clearTimeout = clearTimeout;
+  env.scope.LHUNDG_UI_PARTS = { bindDetails() {} };
   env.scope.document = { createElement: tag => new Node(tag), createElementNS: (_, tag) => new Node(tag), createDocumentFragment: () => new Node('fragment'),
     getElementById: id => { if (!controls.has(id)) controls.set(id, new Node('div')); return controls.get(id); } };
   const session = fixtures.session(env, mode);

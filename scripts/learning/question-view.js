@@ -136,10 +136,8 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
         'Eigene Beispielfrage – geschätztes, nicht verbindliches Beispiel. Keine Essener Originalfrage.',
       question.referenceOnly && !this.session.config.regionalSource &&
         'Dieser Lernbereich nutzt den bereitgestellten Kölner Übungsbogen; Lösungen gelten nur für diese Fassung. Bochum empfiehlt den öffentlichen Kölner Katalog zur Themenvorbereitung. Veröffentlichte Fassungen können von diesem Übungsbogen abweichen. Keine Nachbildung der Bochumer Prüfung.',
-      question.images.some(source => source.startsWith('assets/questions/') && source.endsWith('.svg')) &&
-        'Eigene Illustration nach der Haltung in der Originalfrage.',
-      question.images.some(source => source.startsWith('assets/sources/') && source.endsWith('.svg')) &&
-        'Vektorfassung der Aufgabenabbildung. Bildnummern und Anordnung entsprechen der Vorlage.',
+      question.images.some(source => source.endsWith('.svg')) &&
+        'Eigene Illustration nach der Originalfrage. Beschriftete Teilbilder behalten ihre Nummern oder Buchstaben.',
       question.note
     ];
   }

@@ -5904,7 +5904,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "13",
   "images": [
-    "assets/sources/rhein97/13.svg"
+    "assets/sources/rhein97/13-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -6127,7 +6127,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "21",
   "images": [
-    "assets/sources/rhein97/21.svg"
+    "assets/sources/rhein97/21-v2.svg"
   ],
   "options": [
     "A",
@@ -7866,7 +7866,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "88",
   "images": [
-    "assets/sources/rhein97/88.svg"
+    "assets/sources/rhein97/88-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -7979,7 +7979,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "92",
   "images": [
-    "assets/sources/rhein97/92.svg"
+    "assets/sources/rhein97/92-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8179,7 +8179,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A2",
   "images": [
-    "assets/sources/koeln/a2.svg"
+    "assets/sources/koeln/a2-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8227,7 +8227,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A3",
   "images": [
-    "assets/sources/koeln/a3.svg"
+    "assets/sources/koeln/a3-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8302,7 +8302,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A5",
   "images": [
-    "assets/sources/koeln/a5.svg"
+    "assets/sources/koeln/a5-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -8373,7 +8373,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A7",
   "images": [
-    "assets/sources/koeln/a7.svg"
+    "assets/sources/koeln/a7-v2.svg"
   ],
   "options": [
     "A",
@@ -8403,7 +8403,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A8",
   "images": [
-    "assets/sources/koeln/a8.svg"
+    "assets/sources/koeln/a8-v2.svg"
   ],
   "options": [
     "A",
@@ -18302,6 +18302,9 @@ window.LHUNDG_DATA = Object.fromEntries(
 /** @type {Record<string, number[]>} Bildbreite und -höhe zur Vermeidung von Layoutsprüngen. */
 // Bekannte Bildmaße reservieren den benötigten Platz vor dem Laden der Aufgabenabbildungen.
 window.LHUNDG_IMAGE_SIZES = {
+  "assets/questions/regional/aufgabe-030f940fed1344203feb.svg": [782, 336],
+  "assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg": [510, 286],
+  "assets/questions/regional/aufgabe-ded4884d30fcada7e287.svg": [637, 365],
   "assets/questions/q006.svg": [
     509,
     310
@@ -18330,39 +18333,39 @@ window.LHUNDG_IMAGE_SIZES = {
     407,
     340
   ],
-  "assets/sources/koeln/a7.svg": [
+  "assets/sources/koeln/a7-v2.svg": [
     162,
     128
   ],
-  "assets/sources/koeln/a5.svg": [
+  "assets/sources/koeln/a5-v2.svg": [
     527,
     270
   ],
-  "assets/sources/koeln/a2.svg": [
+  "assets/sources/koeln/a2-v2.svg": [
     505,
     318
   ],
-  "assets/sources/koeln/a8.svg": [
+  "assets/sources/koeln/a8-v2.svg": [
     200,
     181
   ],
-  "assets/sources/koeln/a3.svg": [
+  "assets/sources/koeln/a3-v2.svg": [
     556,
     156
   ],
-  "assets/sources/rhein97/88.svg": [
+  "assets/sources/rhein97/88-v2.svg": [
     695,
     175
   ],
-  "assets/sources/rhein97/92.svg": [
+  "assets/sources/rhein97/92-v2.svg": [
     655,
     188
   ],
-  "assets/sources/rhein97/13.svg": [
+  "assets/sources/rhein97/13-v2.svg": [
     480,
     330
   ],
-  "assets/sources/rhein97/21.svg": [
+  "assets/sources/rhein97/21-v2.svg": [
     168,
     160
   ]
@@ -18405,61 +18408,63 @@ window.LHUNDG_IMAGE_FEATURES = {
     [84, 28, 8, 12, 'Fang: geschlossen, Kopf nach oben und hinten gedreht.'],
     [8, 82, 7, 12, 'Rute: flach am Boden. Beurteile sie zusammen mit der Rückenlage und den angewinkelten Läufen.']
   ],
-  'assets/sources/koeln/a2.svg': [
-    [47, 43, 43, 29, 'Vergleiche bei den oberen Zeichnungen Beinstellung, Kopf und Rutenhöhe.'],
-    [49, 80, 47, 18, 'Achte weiter unten auf die Rückenlage und auf die Richtung des Schwanzes bei gekrümmter Haltung.']
+  'assets/sources/koeln/a2-v2.svg': [
+    [49, 24, 48, 21, 'Vergleiche bei den oberen Zeichnungen Beinstellung, Kopf und Rutenhöhe.'],
+    [49, 75, 47, 19, 'Vergleiche unten Sitzhaltung, Rückenlage und die gekrümmte Körperhaltung.']
   ],
-  'assets/sources/koeln/a3.svg': [
-    [15, 30, 11, 25, 'Bild 1: Die Ohren ragen deutlich nach oben.'],
-    [49, 34, 13, 23, 'Bild 2: Die Maulpartie ist weit geöffnet und die Ohren weisen nach hinten.'],
-    [86, 33, 11, 26, 'Bild 3: Schau besonders auf die eng am Kopf liegenden Ohrkonturen.']
+  'assets/sources/koeln/a3-v2.svg': [
+    [16, 23, 7, 18, 'Bild 1: Die Ohren ragen deutlich nach oben.'],
+    [45, 51, 9, 21, 'Bild 2: Der Fang ist weit geöffnet und die Ohren weisen nach hinten.'],
+    [88, 30, 9, 14, 'Bild 3: Die Ohren liegen eng am Kopf an. Der Fang bleibt geschlossen.']
   ],
-  'assets/sources/koeln/a5.svg': [
-    [42, 16, 8, 13, 'Oben links: Die Rute reicht deutlich über den Rücken.'],
-    [87, 24, 11, 8, 'Oben rechts: Die Rute läuft etwa in Verlängerung des Rückens.'],
-    [65, 75, 31, 23, 'Bei den unteren Bildern lohnt der Vergleich: frei nach unten, dicht am Hinterteil oder unter den Körper gezogen.']
+  'assets/sources/koeln/a5-v2.svg': [
+    [25, 16, 6, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
+    [56, 10, 9, 7, 'Bild 2: Die Rute liegt etwa auf Rückenhöhe.'],
+    [65, 68, 31, 24, 'Vergleiche, wie die abgesenkten und eingezogenen Ruten in den Bildern 3 bis 5 verlaufen.']
   ],
-  'assets/sources/koeln/a7.svg': [
-    [62, 24, 21, 19, 'Ohr: nach hinten ausgerichtet.'],
-    [29, 70, 18, 19, 'Lefzen: weit geöffnetes Maul mit sichtbaren Zähnen.']
+  'assets/sources/koeln/a7-v2.svg': [
+    [66, 27, 19, 12, 'Ohren: deutlich nach hinten ausgerichtet.'],
+    [28, 59, 19, 23, 'Fang: weit geöffnet, mit sichtbaren Zähnen.']
   ],
-  'assets/sources/koeln/a8.svg': [
-    [43, 24, 21, 22, 'Ohren: zwei deutlich nach oben gerichtete Ohrspitzen.'],
-    [20, 70, 16, 18, 'Lefzen: hochgezogen, die Zähne werden sichtbar.']
+  'assets/sources/koeln/a8-v2.svg': [
+    [47, 23, 14, 18, 'Ohren: Zwei Ohrspitzen stehen deutlich nach oben.'],
+    [30, 58, 18, 16, 'Lefzen: angehoben, die Zähne werden sichtbar.']
   ],
-  'assets/sources/rhein97/13.svg': [
-    [42, 15, 8, 12, 'Oben links: Die Rute reicht deutlich über den Rücken.'],
-    [86, 25, 12, 8, 'Oben rechts: Die Rute liegt etwa auf Rückenhöhe.'],
-    [63, 76, 33, 21, 'Unten: Vergleiche locker herabhängende, abgesenkte und eingezogene Ruten.']
+  'assets/sources/rhein97/13-v2.svg': [
+    [25, 16, 6, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
+    [56, 10, 9, 7, 'Bild 2: Die Rute liegt etwa auf Rückenhöhe.'],
+    [65, 68, 31, 24, 'Vergleiche, wie die abgesenkten und eingezogenen Ruten in den Bildern 3 bis 5 verlaufen.']
   ],
-  'assets/sources/rhein97/21.svg': [
-    [66, 27, 18, 16, 'Ohr: nach hinten ausgerichtet.'],
-    [29, 71, 18, 18, 'Lefzen: weit geöffnetes Maul mit sichtbaren Zähnen.']
+  'assets/sources/rhein97/21-v2.svg': [
+    [66, 27, 19, 12, 'Ohren: deutlich nach hinten ausgerichtet.'],
+    [28, 59, 19, 23, 'Fang: weit geöffnet, mit sichtbaren Zähnen.']
   ],
-  'assets/sources/rhein97/88.svg': [
-    [16, 40, 14, 31, 'Bild A: Kopf und Vorderkörper im Stand. Achte auf die Ohren.'],
-    [50, 39, 15, 28, 'Bild B: Vergleiche die rückwärts gebeugten Läufe und die waagerechte Rute.'],
-    [84, 39, 14, 30, 'Bild C: Der Vorderkörper liegt merklich tiefer als die Hinterhand.']
+  'assets/sources/rhein97/88-v2.svg': [
+    [12, 29, 8, 22, 'Bild A: Kopf und Vorderkörper im Stand. Achte auf die Ohren.'],
+    [56, 25, 11, 17, 'Bild B: Die Rute steht waagerecht. Vergleiche auch die gebeugten Läufe.'],
+    [80, 55, 11, 20, 'Bild C: Der Vorderkörper liegt merklich tiefer als die Hinterhand.']
   ],
-  'assets/sources/rhein97/92.svg': [
-    [16, 44, 14, 28, 'Bild A: Der Hund liegt auf dem Rücken.'],
-    [49, 37, 10, 34, 'Bild B: Der Hund sitzt mit erhobenem Kopf.'],
-    [88, 42, 10, 29, 'Bild C: Der Körper ist gekrümmt, Kopf und Rute liegen tief.']
+  'assets/sources/rhein97/92-v2.svg': [
+    [15, 49, 14, 26, 'Bild A: Der Hund liegt auf dem Rücken.'],
+    [55, 24, 7, 22, 'Bild B: Der Hund sitzt mit erhobenem Kopf.'],
+    [84, 44, 13, 28, 'Bild C: Der Körper ist gekrümmt, der Kopf liegt tief und die Rute eng am Körper.']
   ],
-  'assets/questions/regional/aufgabe-030f940fed1344203feb.webp': [
-    [49, 27, 46, 22, 'Vergleiche oben Ohren, Fang und Rutenrichtung.'],
-    [50, 70, 46, 26, 'Vergleiche die Höhe von Vorder- und Hinterkörper und die Rundung des Rückens.']
+  'assets/questions/regional/aufgabe-030f940fed1344203feb.svg': [
+    [49, 24, 48, 21, 'Vergleiche oben Ohren, Fang und Rutenrichtung.'],
+    [33, 74, 31, 22, 'Vergleiche unten die Höhe des Kopfes und die Rundung des Rückens.']
   ],
-  'assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.webp': [
-    [42, 15, 9, 12, 'Vergleiche diese steil angehobene Rute mit der waagerechten Rute oben rechts.'],
-    [43, 75, 39, 21, 'Vergleiche unten, ob die Rute frei nach unten hängt oder unter den Körper gezogen wird.']
+  'assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg': [
+    [38, 16, 7, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
+    [85, 11, 10, 7, 'Bild 2: Die Rute verläuft etwa auf Rückenhöhe.'],
+    [50, 70, 37, 21, 'Vergleiche unten die frei abgesenkte und die eingezogene Rute.']
   ],
   'assets/questions/regional/aufgabe-5d465d3fbcf05e973699.webp': [
     [50, 28, 47, 24, 'Achte bei den oberen Posen auf Ohren, Fang und Rutenhöhe.'],
     [49, 75, 47, 21, 'Vergleiche unten die Rückenlage, die Sitzhaltung und den gekrümmten Rücken.']
   ],
-  'assets/questions/regional/aufgabe-ded4884d30fcada7e287.webp': [
-    [41, 15, 9, 12, 'Links oben steht die Rute über dem Rücken. Vergleiche mit der Rute rechts oben.'],
-    [39, 77, 35, 18, 'Unten: Vergleiche eine nach unten getragene und eine eingezogene Rute.']
+  'assets/questions/regional/aufgabe-ded4884d30fcada7e287.svg': [
+    [38, 16, 7, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
+    [85, 11, 10, 7, 'Bild 2: Die Rute verläuft etwa auf Rückenhöhe.'],
+    [50, 70, 37, 21, 'Vergleiche unten die frei abgesenkte und die eingezogene Rute.']
   ]
 };
