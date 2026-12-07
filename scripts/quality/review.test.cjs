@@ -323,7 +323,7 @@ test('Nur Zuordnungsfragen mit Bild erhalten die fixierbare Bildansicht', () => 
 
 
 test('Alle Testprofile bieten auf der letzten Frage die aktive Auswertung statt Weiter', () => {
-  for (const mode of ['exam34', 'mgexam', 'exam11', 'essenexam']) {
+  for (const mode of ['exam34', 'mgexam', 'essenexam']) {
     const env = setup(`mode=${mode}`);
     const { state, questions } = env.session;
     state.items = questions;

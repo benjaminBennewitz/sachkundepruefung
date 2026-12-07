@@ -1,6 +1,6 @@
 {
   "version": 36,
-  "date": "2026-11-11",
+  "date": "2026-12-07",
   "referenceDate": "2026-11-06",
   "verification": "Lokaler Struktur- und Referenzvergleich; keine erneute PDF- oder Rechtsprüfung.",
   "counts": {
@@ -8,18 +8,16 @@
     "rhein97": 97,
     "koeln": 115,
     "mgPool": 398,
-    "allPool": 400,
-    "kammer197": 197,
+    "allPool": 398,
     "essenExamples": 50
   },
-  "canonicalQuestions": 612,
+  "canonicalQuestions": 415,
   "exampleQuestions": 16,
   "missingKeys": 0,
   "invalidKeys": 0,
   "missingAssets": 0,
   "verifiedOfficialKeys": {
-    "legacy203": 203,
-    "kammer197": 197
+    "legacy203": 203
   },
   "inheritedProvidedKeys": {
     "rhein97": 97,

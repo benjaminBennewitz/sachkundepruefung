@@ -114,7 +114,7 @@ test('Sicherungen sammeln ausschließlich Katalogstände der aktiven Person', ()
   const current = session(env);
   const data = new env.trainer.Progress(current, {}).collectCatalogues();
   assert.deepEqual(plain(data.all.answers), {});
-  assert.equal(Object.keys(data).length, 6);
+  assert.equal(Object.keys(data).length, 5);
 });
 
 test('Umbenennen und Lernzielwechsel erhalten Kennung, Lernstand und alle Kataloge', () => {
@@ -127,7 +127,7 @@ test('Umbenennen und Lernzielwechsel erhalten Kennung, Lernstand und alle Katalo
   assert.equal(env.people.save('B²', 'para3', person.id).id, person.id);
   assert.equal(env.people.current().name, 'B²');
   assert.deepEqual([...session(env).state.answers.get(1)], ['A']);
-  assert.equal(session(env, 'mode=kammer197').questions.length, 197);
+  assert.equal(session(env, 'mode=kammer197').mode, 'all');
 });
 
 test('Ungültige Namen, doppelte Namen, fremde Lernziele und Schlüssel werden abgewiesen', () => {
@@ -252,7 +252,7 @@ test('Profilvergleich zeigt echte katalogbezogene Zähler und unbekannte Werte o
   env.people.select(person.id);
   listeners['lhundg:profile-change']();
   assert.equal(values['[data-overview=correct]'].textContent, '—');
-  assert.equal(values['[data-overview-continue]'].href, 'lernen.html?mode=kammer197');
+  assert.equal(values['[data-overview-continue]'].href, 'lernen.html');
   assert.equal(grid.children[1].dataset.active, 'true');
   env.people.remove(person.id);
   listeners['lhundg:profile-change']();

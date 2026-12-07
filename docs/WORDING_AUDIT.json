@@ -1,13 +1,13 @@
 {
   "date": "2026-11-20",
-  "scope": "400 Fragen des Gesamtpools; individuelle redaktionelle Prüfung von Formulierungen, keine vollständige erneute fachliche oder rechtliche Zertifizierung aller Originalaussagen.",
-  "dataSha256": "49f5dbd26ce8561542bc7a62f85d92df6f746b794ad1637fea48b3fd6fb9ba1b",
+  "scope": "398 aktive Fragen des Gesamtpools; individuelle redaktionelle Prüfung von Formulierungen, keine vollständige erneute fachliche oder rechtliche Zertifizierung aller Originalaussagen.",
+  "dataSha256": "1f0c08ad65c3229cc5df6f882ecc48ad7a65311a4fc8968819978cdd2a455766",
   "gradingChanged": false,
   "counts": {
-    "added": 147,
+    "none": 178,
     "expanded": 1,
-    "existing": 73,
-    "none": 179
+    "added": 146,
+    "existing": 73
   },
   "questions": [
     {
@@ -5657,46 +5657,6 @@
       "action": "existing",
       "signals": {},
       "reason": "Vorhandene Erklärung berücksichtigt; kein zusätzlicher Wortlauthinweis erforderlich."
-    },
-    {
-      "number": 399,
-      "uid": "kammer-173",
-      "sourceId": "173",
-      "reviewed": true,
-      "action": "added",
-      "signals": {
-        "B": [
-          "kann",
-          "kann"
-        ],
-        "C": [
-          "nur",
-          "können",
-          "nicht"
-        ],
-        "D": [
-          "muss",
-          "nur"
-        ]
-      },
-      "reason": "B garantiert mit „in jedem Fall“ die Gewöhnung und verspricht anschließend „alles“ unternehmen zu können. D beschränkt die Vorbereitung mit „nur“ auf Impfung und Entwurmung. Der Schlüssel zählt A und C als weitere Prüfbereiche. Die genannten Risiken sind keine Diagnose jedes Auslandshundes."
-    },
-    {
-      "number": 400,
-      "uid": "kammer-158",
-      "sourceId": "158",
-      "reviewed": true,
-      "action": "none",
-      "signals": {
-        "A": [
-          "können"
-        ],
-        "B": [
-          "müssen"
-        ]
-      },
-      "caution": null,
-      "reason": "Einzeln geprüft; kein zusätzlicher Wortlauthinweis mit ausreichendem Lernwert erforderlich."
     }
   ],
   "explanationRevision": {
@@ -5707,7 +5667,7 @@
   "sourceReview": {
     "date": "2026-11-20",
     "language": "de",
-    "reviewedEntries": 221,
+    "reviewedEntries": 220,
     "policy": "Sichtbare Quellen nur auf Deutsch. Keine Linkpflicht für reine Wortlauterklärungen oder eigene Beobachtungen der Originalzeichnung. Fachliche Zusatzinformationen und konkrete Rechtsbezüge erhalten gezielte Belege.",
     "approvedUrls": [
       "https://recht.nrw.de/lrgv/gesetz/01042025-landesjagdgesetz-nordrhein-westfalen/",

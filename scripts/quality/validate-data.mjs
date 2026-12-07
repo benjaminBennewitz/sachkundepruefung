@@ -36,7 +36,7 @@ function report(counts) {
     missingKeys: 0,
     invalidKeys: 0,
     missingAssets: 0,
-    verifiedOfficialKeys: { legacy203: 203, kammer197: 197 },
+    verifiedOfficialKeys: { legacy203: 203 },
     inheritedProvidedKeys: { rhein97: 97, koeln: 115 },
     correctedLegacyQuestions: [158, 160, 161]
   };

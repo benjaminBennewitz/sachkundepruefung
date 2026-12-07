@@ -29,9 +29,5 @@ window.LHUNDG_SOURCES = {
   koeln: {
     label: 'Stadt Köln · A/B/C',
     page: 'https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen'
-  },
-  kammer197: {
-    label: 'Tierärztekammern · ab 2025 (§ 11)',
-    page: 'https://www.tieraerztekammer-nordrhein.de/tierhalter/sachkundebescheinigung-lhundg/'
   }
 };

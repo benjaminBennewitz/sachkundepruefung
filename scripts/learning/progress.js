@@ -153,6 +153,16 @@ window.LHUNDG_TRAINER.Progress = class Progress {
   validateCatalogue(name, entry, item) {
     this.validateCatalogueShape(item);  // Prüft die erwartete Struktur, bevor Antwortlisten und Merker gelesen werden.
 
+    /* Ältere Gesamtpool-Sicherungen können noch die zwei pausierten Kammerfragen enthalten. */
+    if (name === 'all') {
+      const activeIds = new Set(window.LHUNDG_DATA[entry.pool].map(question => question.id));
+      const pausedIds = new Set([3158, 3173].filter(id => !activeIds.has(id)));
+      item = {
+        answers: Object.fromEntries(Object.entries(item.answers).filter(([id]) => !pausedIds.has(Number(id)))),
+        bookmarks: item.bookmarks.filter(id => !pausedIds.has(id))
+      };
+    }
+
     const pool = window.LHUNDG_DATA[entry.pool];                                                          // Originalkatalog als Referenz für erlaubte Fragen und Antworttokens.
     const answers = this.core.validAnswers(item.answers, pool);                                           // Durch den Bewertungskern bereinigte Antwortauswahl.
     const ids = new Set(pool.map(question => question.id));                                               // Alle im betreffenden Katalog tatsächlich vorhandenen Frage-IDs.
@@ -185,7 +195,7 @@ window.LHUNDG_TRAINER.Progress = class Progress {
       title: 'Lernstand laden?',
       message:
         `Die Datei wird in das aktive Profil „${window.LHUNDG_LEARNERS?.current().name || 'Standard'}“ geladen. ` +
-        (catalogueCount ? 'Bei derselben Katalogfrage ersetzt die importierte Antwort die bisherige. Ihre Bewertungen werden zurückgesetzt. ' : '') +
+        (catalogueCount ? 'Bei derselben Katalogfrage ersetzt die importierte Antwort die bisherige. Ihre Bewertungen werden zurückgesetzt. Pausierte Fragen und Kataloge werden nicht übernommen; bewahre die ursprüngliche Sicherung auf. ' : '') +
         (resultCount ? 'Testergebnisse werden ergänzt. Bereits vorhandene Versuche werden übersprungen.' : ''),
       confirmLabel: 'Laden und zusammenführen'
     });

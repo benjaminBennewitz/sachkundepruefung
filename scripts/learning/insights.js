@@ -78,6 +78,16 @@
   trainer.Insights = Object.freeze({ calculate, calculateStored, refresh });
 
   const resultPrefix = 'lhundg-exam-result-v1:';
+  const pausedExams = Object.freeze({
+    exam11: { examCount: 30, title: '§-11-Übungsrunde · pausiert' },
+    recklinghausenexam: { examCount: 60, title: 'Kreis Recklinghausen · pausiert' }
+  });
+
+  /** Liefert auch Metadaten abgeschlossener, derzeit nicht verfügbarer Tests. */
+  function historyProfile(mode, profiles) {
+    if (Object.hasOwn(profiles, mode)) return profiles[mode];
+    return Object.hasOwn(pausedExams, mode) ? pausedExams[mode] : null;
+  }
   const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
   const pointFormat = new Intl.NumberFormat('de-DE', { signDisplay: 'exceptZero', maximumFractionDigits: 1 });
 
@@ -119,7 +129,7 @@
 
   /** @param {object|null} row Gespeicherter Versuch. @param {object} profiles Bekannte Profile. @returns {boolean} Gültige Daten. */
   function validResult(row, profiles) {
-    return Boolean(row && Object.hasOwn(profiles, row.mode) && profiles[row.mode].examCount === row.total &&
+    return Boolean(row && historyProfile(row.mode, profiles)?.examCount === row.total &&
       Number.isInteger(row.total) && row.total > 0 && Number.isInteger(row.correct) && row.correct >= 0 &&
       row.correct <= row.total && Number.isSafeInteger(row.time) && row.time > 0 && row.time <= 8.64e15 &&
       [true, false, null].includes(row.passed));
@@ -186,7 +196,7 @@
     const groups = new Map();
     for (const row of rows) {
       const key = attemptGroupKey(row);
-      if (!groups.has(key)) groups.set(key, { key, title: profiles[row.mode].title, sample: row.sample, attempts: [] });
+      if (!groups.has(key)) groups.set(key, { key, title: historyProfile(row.mode, profiles).title, sample: row.sample, attempts: [] });
       groups.get(key).attempts.push(row);
     }
     return [...groups.values()];

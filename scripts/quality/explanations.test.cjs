@@ -77,7 +77,7 @@ test('Alle Erklärungen sind an vorhandene Original-UIDs gebunden und ändern ke
   const env = setup();
   const before = JSON.stringify(env.scope.LHUNDG_QUESTIONS);
   const entries = Object.entries(env.scope.LHUNDG_EXPLANATIONS);
-  assert.equal(entries.length, 221);
+  assert.equal(entries.length, 220);
   for (const [uid, entry] of entries) {
     const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === uid);
     assert.ok(['legacy203', 'rhein97', 'koeln', 'kammer197'].includes(question?.sourceKey));
@@ -286,7 +286,7 @@ test('Laufende Prüfung verrät auch durch Antwortfarben keine fehlende Lösung'
 test('Jedes Prüfungsprofil zeigt dieselbe unverbindliche Simulationseinordnung im Lernbereich', () => {
   const env = environment(['data', 'essen', 'core', 'profiles', 'controller']);
   env.scope.document = { createTextNode: text => ({ textContent: text }) };
-  for (const mode of ['exam34', 'exam11', 'mgexam', 'essenexam']) {
+  for (const mode of ['exam34', 'mgexam', 'essenexam']) {
     const notice = { replaceChildren(...nodes) { this.nodes = nodes; } };
     const controller = Object.create(env.trainer.Controller.prototype);
     controller.session = { isExam: true, config: env.trainer.profiles[mode] };

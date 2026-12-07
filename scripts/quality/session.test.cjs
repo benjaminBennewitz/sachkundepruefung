@@ -18,12 +18,11 @@ test('Alle Kataloge behalten ihre Antwort- und Metadatenschlüssel', () => {
     'lhundg-answers-mg-v1',
     'lhundg-answers-v1',
     'lhundg-answers-rhein97-v1',
-    'lhundg-answers-koeln-v1',
-    'lhundg-answers-kammer197-v1'
+    'lhundg-answers-koeln-v1'
   ];
 
   // Jeder Katalog besitzt einen eigenen dauerhaften Antwort- und Metadatenbereich.
-  ['all', 'mg', 'legacy203', 'rhein97', 'koeln', 'kammer197'].forEach((mode, index) => {
+  ['all', 'mg', 'legacy203', 'rhein97', 'koeln'].forEach((mode, index) => {
     const current = session(env, `mode=${mode}`);  // Reales Profil mit seinem unveränderten Speicherschlüssel.
 
     assert.equal(current.answerKey, keys[index]);
@@ -69,7 +68,7 @@ test('Jedes Prüfungsprofil sichert ausschließlich sitzungsbezogen und erhält 
   const env = environment();  // Frischer VM-Kontext mit getrennten Speicherersatzobjekten je Test.
 
   // Alle Prüfungsprofile müssen ihre Auswahl ausschließlich im Sitzungsspeicher ablegen.
-  for (const mode of ['exam34', 'exam11', 'mgexam', 'essenexam']) {
+  for (const mode of ['exam34', 'mgexam', 'essenexam']) {
     const current = session(env, `mode=${mode}`);                          // Reales Profil mit seinem unveränderten Speicherschlüssel.
     const ids = current.questions.map(question => question.id).join(',');  // Die Reihenfolge wird über die URL wiederhergestellt.
     const restored = session(env, `mode=${mode}&ids=${ids}`);              // Zweiter Aufruf derselben Testfolge.
@@ -195,7 +194,7 @@ test('Export schließt Prüfungsdaten aus und nutzt bei Speichersperren den akti
 
   assert.equal(current.storageFailed, true);
   assert.deepEqual(plain(data.legacy203.answers), { 1: ['B'] });
-  assert.deepEqual(Object.keys(data), ['all', 'mg', 'legacy203', 'rhein97', 'koeln', 'kammer197']);
+  assert.deepEqual(Object.keys(data), ['all', 'mg', 'legacy203', 'rhein97', 'koeln']);
 });
 
 test('Katalogauswertung zählt offene Fragen, zeigt Lösungen aber nur für vollständige Antworten', () => {
@@ -294,4 +293,19 @@ test('Simulationen überschreiben keinen Lernkatalog und werden nicht aus Übers
     save(env.scope.localStorage, 'lhundg-overview-v1', value);
     assert.equal(session(env).mode, 'all');
   }
+});
+
+
+test('Ältere Gesamtpool-Sicherungen behalten aktive Antworten trotz pausierter Kammerfragen', () => {
+  const env = environment();
+  const current = session(env, 'mode=all');
+  const progress = new env.trainer.Progress(current, {});
+  const result = progress.validateCatalogue('all', current.config, {
+    answers: { 1: ['A'], 3158: ['B'], 3173: ['C'] }, bookmarks: [1, 3158, 3173]
+  });
+  assert.deepEqual([...result.answers.keys()], [1]);
+  assert.deepEqual(plain(result.bookmarks), [1]);
+  assert.throws(() => progress.validateCatalogue('all', current.config, {
+    answers: { 999999: ['A'] }, bookmarks: []
+  }), /ungültige Antworten oder Fragen/);
 });

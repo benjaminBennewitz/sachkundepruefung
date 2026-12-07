@@ -21,7 +21,7 @@ window.LHUNDG_TRAINER = {
       pool: 'allPool',
       title: 'Alle Quellen',
       key: 'lhundg-answers-all-v1',
-      description: 'Fragen aus den regionalen Katalogen, dem Basispool und dem §-11-Katalog der Tierärztekammern.'
+      description: 'Fragen aus den regionalen Katalogen und dem Basispool.'
     },
     // Bisheriger §-3-Basispool, ohne Behauptung eines unveröffentlichten MG-Originalkatalogs.
     mg: {
@@ -51,13 +51,6 @@ window.LHUNDG_TRAINER = {
       key: 'lhundg-answers-koeln-v1',
       description: '115 aktive Fragen aus dem bereitgestellten Übungsbogen. A11 entfällt im Original.'
     },
-    // Kammerfassung ab 2025 als eigener §-11-Lernkatalog.
-    kammer197: {
-      pool: 'kammer197',
-      title: 'Tierärztekammern · 197 Fragen',
-      key: 'lhundg-answers-kammer197-v1',
-      description: 'Gemeinsamer Katalog ab 2025 für § 11. Ergänzendes Wissen für § 3; kein amtlicher §-3-Prüfungsbogen.'
-    },
     // 34 zufällige Rhein-Erft-Fragen; Übungsgrenze 24 vollständig richtige Antworten.
     exam34: {
       certificateScope: 'para3and10',
@@ -67,16 +60,6 @@ window.LHUNDG_TRAINER = {
       examCount: 34,
       passCount: 24,
       description: 'Unverbindliche, geschätzte Prüfungssimulation. 34 zufällige Fragen aus dem Rhein-Erft-203-Katalog. Übung nach dessen veröffentlichten Eckdaten: mindestens 24 richtig, kein Originalprüfungsbogen.'
-    },
-    // 30 Kammerfragen als Lernquote ohne verbindliche Bestehensgrenze.
-    exam11: {
-      certificateScope: 'para11',
-      pool: 'kammer197',
-      title: '§-11-Übungsrunde · 30 Fragen',
-      key: null,
-      examCount: 30,
-      passCount: null,
-      description: 'Unverbindliche, geschätzte Prüfungssimulation. 30 zufällige Kammerfragen für große Hunde. Lernquote ohne verbindliche Bestehensgrenze; das erforderliche Gespräch und die Entscheidung der prüfenden Stelle werden nicht simuliert.'
     },
     // Eigenes 50er-Beispiel mit gesonderten Teilgrenzen; keine Essener Originalprüfung.
     essenexam: {

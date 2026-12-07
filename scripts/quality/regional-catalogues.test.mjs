@@ -149,7 +149,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   const baseIds = readCatalogueBase().LHUNDG_POOLS.allPool;
   const added = allQuestionIds.slice(baseIds.length);
   assert.deepEqual(allQuestionIds.slice(0, baseIds.length), baseIds);
-  assert.equal(allQuestionIds.length, 750);
+  assert.equal(allQuestionIds.length, 748);
   assert.equal(new Set(allQuestionIds).size, allQuestionIds.length);
   const known = new Set(baseIds.map(id => signature(byId.get(id))));
   for (const id of added) {
@@ -194,7 +194,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
-  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && !['aachenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam'].includes(mode)),
+  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && !['aachenexam', 'rbkexam', 'mindenexam'].includes(mode)),
     Object.keys(before).filter(mode => before[mode].examCount));
   for (const [mode, profile] of Object.entries(before)) assert.deepEqual(fixtures.plain(env.trainer.profiles[mode]), profile);
 
@@ -207,7 +207,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   assert.equal(new Set(first.questions.map(question => question.id)).size, 38);
   assert.equal(pool.length, 114);
   assert.equal(new Set(Object.values(first.config.catalogueEntries).map(entry => entry.sourceId[0])).size, 3);
-  assert.deepEqual(examOptions.map(option => option.value), ['aachenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam']);
+  assert.deepEqual(examOptions.map(option => option.value), ['aachenexam', 'rbkexam', 'mindenexam']);
 
   const ordered = Array.from(pool);
   const multiple = ordered.find(question => question.type === 'multi' && question.correct.length > 1);
@@ -229,7 +229,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   const restored = fixtures.session(env, query);
   assert.equal(restored.state.answers.size, 27);
   assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
-  assert.equal(fixtures.session(env, '?mode=all').questions.length, 750);
+  assert.equal(fixtures.session(env, '?mode=all').questions.length, 748);
 });
 
 test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {
@@ -323,50 +323,18 @@ test('Minden-Lübbecke verwendet 50 verschiedene Aufgaben ohne Zeitlimit und bes
 });
 
 
-test('Recklinghausen zieht alle Themen, behält die Herkunft und bewertet 36 von 60 als bestanden', () => {
-  const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
+test('Pausierte Kammer- und Recklinghausenprofile sind nicht öffentlich verfügbar', () => {
+  const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session']);
   const select = { append() {}, querySelector: () => null };
   env.scope.document = {
     getElementById: name => ['modeSelect', 'testSelect'].includes(name) ? select : null,
     createElement: () => ({})
   };
-  const existing = new Map([...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions].map(q => [q.id, q]));
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
-  const exam = fixtures.session(env, '?mode=recklinghausenexam');
-  const pool = env.scope.LHUNDG_DATA[exam.config.pool];
-  assert.equal(pool.length, 73);
-  assert(pool.every(q => q === existing.get(q.id) && env.scope.LHUNDG_SOURCES[q.sourceKey]));
-  assert.equal(new Set(pool.map(q => q.id)).size, pool.length);
-  assert.equal(exam.config.key, null);
-  assert.equal(exam.timeLimit, 60 * 60_000);
-  assert.equal(exam.config.clockWarningSeconds, 300);
-  assert.equal(exam.kind, 'sessionStorage');
-  assert.match(exam.answerKey, /^lhundg-recklinghausenexam-v1:/);
-  assert.equal(exam.config.requiredQuestionGroups.length, 4);
-  for (let i = 0; i < 10; i++) {
-    const drawn = fixtures.session(env, '?mode=recklinghausenexam');
-    const ids = new Set(drawn.questions.map(q => q.id));
-    assert.equal(ids.size, 60);
-    assert(drawn.questions.some(q => q.images.length));
-    assert(drawn.config.requiredQuestionGroups.every(group => group.some(id => ids.has(id))));
+  for (const mode of ['kammer197', 'exam11', 'recklinghausenexam']) {
+    assert.equal(env.trainer.profiles[mode], undefined);
+    assert.equal(fixtures.session(env, '?mode=' + mode).mode, 'all');
   }
-  const legal = new Set(exam.config.requiredQuestionGroups.at(-1));
-  const invalid = pool.filter(q => !legal.has(q.id)).slice(0, 60);
-  assert.equal(invalid.length, 60);
-  const repaired = fixtures.session(env, '?mode=recklinghausenexam&ids=' + invalid.map(q => q.id).join(','));
-  assert(repaired.questions.some(q => legal.has(q.id)));
-
-  const multi = exam.questions.find(q => q.type === 'multi' && q.correct.length > 1);
-  const others = exam.questions.filter(q => q !== multi);
-  const results = new env.trainer.Results(exam, {});
-  for (const q of others.slice(0, 35)) exam.state.answers.set(q.id, new Set(q.correct));
-  exam.state.answers.set(multi.id, new Set(multi.correct.slice(0, -1)));
-  assert.equal(results.calculate(exam.questions).correct, 35);
-  assert.equal(results.title(results.calculate(exam.questions), false), 'Noch ein bisschen üben.');
-  exam.state.answers.set(multi.id, new Set(multi.correct));
-  assert.equal(results.calculate(exam.questions).correct, 36);
-  assert.equal(results.title(results.calculate(exam.questions), false), 'Übungstest bestanden.');
-  for (const q of exam.questions) exam.state.answers.set(q.id, new Set(q.correct));
-  assert.equal(results.calculate(exam.questions).correct, 60);
-  assert.equal(results.title(results.calculate(exam.questions), false), 'Übungstest bestanden.');
+  assert(!env.scope.LHUNDG_QUESTIONS.some(q => q.sourceKey === 'kammer197'));
+  assert(!Object.values(env.scope.LHUNDG_DATA).flat().some(q => q.sourceKey === 'kammer197'));
 });

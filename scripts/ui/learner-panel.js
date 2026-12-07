@@ -51,7 +51,6 @@
         target.hash = 'trainer';
         const mode = target.searchParams.get('mode');
         if (changed && ['exam34', 'mgexam', 'exam11', 'essenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam'].includes(mode)) target.searchParams.delete('mode');
-        if (!target.searchParams.has('mode') && people.current().goal === 'para11') target.searchParams.set('mode', 'kammer197');
         location.assign(target.href);
       } else {
         refresh();

@@ -1173,9 +1173,6 @@ window.LHUNDG_EXPLANATIONS = {
       }
     ]
   },
-  "kammer-173": {
-    "text": "Kreuze A und C an. Gesundheitliche Untersuchungen und die bisherigen Erfahrungen des Hundes sind beide zu berücksichtigen. B verspricht Anpassung „in jedem Fall“ aus Dankbarkeit. D reduziert die Vorbereitung mit „nur“ auf Impfung und Entwurmung. Diese beiden Versprechen gehen zu weit."
-  },
   "r97-97": {
     "text": "Kreuze D an. Der entscheidende Ausdruck ist „artgerechte Haltung“: Wie ein Hund versorgt, untergebracht und beschäftigt werden muss, konkretisiert die Tierschutz-Hundeverordnung. Das Landeshundegesetz NRW in C regelt dagegen vor allem Gefahrenabwehr und die Voraussetzungen zum Halten bestimmter Hunde, einschließlich nötiger Erlaubnisse. Merkhilfe für diese Auswahl: artgerechte Haltung → D; Haltungserlaubnis nach LHundG NRW → C.",
     "references": [

@@ -58,8 +58,6 @@ window.LHUNDG_TRAINER.Controller = class Controller {
 
     // Im Lernmodus bleibt der ausdrücklich ausgewählte Katalog aktiv.
     if (!isExam) return mode;
-    // Die §-11-Prüfung gehört zum Kammerkatalog.
-    if (mode === 'exam11') return 'kammer197';
     // Der 34er-Test verwendet ausschließlich Rhein-Erft 203.
     if (mode === 'exam34') return 'legacy203';
 
@@ -69,7 +67,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
   /** Stellt Testauswahl, Abschlussaktionen und die einmalige Startmeldung ein. */
   configureExamControls() {
     const { mode, isExam } = this.session;                           // Aktiver Modus für Auswahl und Beschriftung der Testaktionen.
-    const defaultTest = this.session.config.defaultExam ?? (mode === 'kammer197' ? 'exam11' : 'exam34');
+    const defaultTest = this.session.config.defaultExam ?? 'exam34';
 
     this.dom.get('intermediate').hidden = isExam;
     // Ein laufender Test wird als Simulation abgeschlossen, ein Lernkatalog als Katalog ausgewertet.

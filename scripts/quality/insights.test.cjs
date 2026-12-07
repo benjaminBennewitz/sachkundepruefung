@@ -30,7 +30,7 @@ test('Richtig und falsch zählen nur vollständige, ausdrücklich geprüfte Antw
   current.state.bookmarks.add(untested.id);
   current.state.bookmarks.add(999999);
   const result = env.trainer.Insights.calculate(current);
-  assert.equal(result.total, 400);
+  assert.equal(result.total, 398);
   assert.equal(result.answered, 3);
   assert.equal(result.checked, 2);
   assert.equal(result.correct, 1);
@@ -155,8 +155,8 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
     assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
   }
   const expectedScopes = {
-    exam34: 'para3and10', mgexam: 'para3', exam11: 'para11', essenexam: 'para3',
-    aachenexam: 'para3', recklinghausenexam: 'para3', mindenexam: 'para3', rbkexam: 'para3and10'
+    exam34: 'para3and10', mgexam: 'para3', essenexam: 'para3',
+    aachenexam: 'para3', mindenexam: 'para3', rbkexam: 'para3and10'
   };
   const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>[^<]+<\/strong>\s+<span class="test-certificate">([^<]+)<\/span>\s+<span class="test-parameters">([^<]+)<\/span>/g)];
   assert.equal(tests.length, Object.values(env.trainer.profiles).filter(profile => profile.examCount).length);
@@ -180,11 +180,13 @@ test('Testabschlüsse speichern Quote und Bewertung getrennt nach Person und Tes
     key: (base, id) => `test:${id}:${base}`
   };
   const mg = session(env, '?mode=mgexam');
+  env.trainer.profiles['exam11'] = { ...mg.config, examCount: 30, passCount: null };
   const kammer = session(env, '?mode=exam11');
   const { ExamHistory } = env.trainer;
   ExamHistory.record(mg, { correct: 106, total: 119 });
   ExamHistory.record(mg, { correct: 114, total: 119 });
   ExamHistory.record(kammer, { correct: 26, total: 30 });
+  delete env.trainer.profiles.exam11;
   const result = ExamHistory.read(mg);
   assert.equal(result.length, 3);
   assert.equal(result.filter(row => row.mode === 'mgexam').length, 2);
