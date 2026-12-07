@@ -40,11 +40,13 @@ Eine Frage zählt als geteilt, wenn dieselbe ID bereits im bisherigen Bestand li
 in mehreren der sechs regionalen Kataloge vorkommt. Die 708 Katalogpositionen
 verwenden 348 neu gespeicherte Fragen sowie Referenzen auf den bisherigen Bestand.
 
-„Alle Quellen“ zeigt 750 Fragen. Der Import ergänzt den bisherigen 400er-Pool um
+Beim damaligen Import wuchs „Alle Quellen“ auf 750 Fragen. Der Import ergänzte den damaligen 400er-Pool um
 350 Fragen oder Varianten anhand derselben Signatur wie beim Katalogvergleich. Darunter
 sind zwei Fragen aus dem vorhandenen Datenbestand, die zuvor nur in Einzelkatalogen
 lagen. Die bisherigen 400 Positionen und ihre IDs bleiben für gespeicherte Lernstände
-erhalten. Prüfungsprofile erhalten weiterhin ihre bestehenden Fragenpools.
+erhalten. Prüfungsprofile behalten ihre bestehenden Fragenpools. Der aktuelle
+Gesamtpool umfasst nach der [Kammerpause](PRUEFUNGSZUORDNUNG.md#pause-des-kammerkatalogs-und-des-recklinghäuser-testprofils)
+und der Bereinigung einer doppelten Bildaufgabe 747 Fragen.
 
 Die Kreisjägerschaft Essen und die Hunde-Uni-Ruhr in Mülheim sind Fundstellen für die frühere,
 bereits im Trainer abgebildete Kölner Fragenfassung. Die Fundstellen sind keine Belege für
@@ -132,7 +134,7 @@ B36, C9 und C10 (Leerzeichen, Bindestriche oder Punktierung). Insgesamt werden
 | C11 | Antwort C nennt vollständig, wer die Verhaltensprüfung durchführen kann. Der bisherige Rhein-Sieg-Datensatz enthält den Text gekürzt. |
 
 Die sechs Varianten werden für die Prüfungssimulation referenziert. Der
-Lernbereich „Alle Quellen“ umfasst weiterhin seinen 750er-Pool. Die Simulation
+Lernbereich „Alle Quellen“ führt diese sechs prüfungsspezifischen Varianten nicht. Die Simulation
 verwendet die bestehende Zufallsauswahl ohne festes Themenkontingent und wertet
 27 vollständig richtige von 38 Fragen als bestanden. Die Dauer und eine feste
 Themenverteilung sind in der schriftlichen Auskunft nicht angegeben.

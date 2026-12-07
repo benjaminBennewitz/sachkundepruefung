@@ -1,8 +1,51 @@
 # Lernarbeitsplatz und Barrierefreiheit
 
-Stand: 17. November 2026. Die Naturfarben und Magazinlayouts sind in
-`docs/DESIGN_DIRECTION.md` dokumentiert; der versionierte Release-Einstieg in
-`docs/RELEASE_NOTES.md`. Der Fragenbereich und seine Datenhaltung bleiben erhalten.
+Die Gestaltung kombiniert Naturweiß, Salbei und Moosgrün mit Apricot als Akzent.
+Redaktionelle Seiten verwenden responsive Kapitelraster und Bildstrecken.
+Fachliche Grundlagen und Quellenabgleiche stehen in [EDITORIAL_NOTES.md](EDITORIAL_NOTES.md).
+Die Update-Historie wird in `scripts/ui/release.js` gepflegt.
+
+## Gemeinsame Rollen
+
+Die Startseite liegt auf `index.html`, der eigenständige Lernbereich auf
+`lernen.html`. Alle Seiten verwenden die semantischen Rollen aus `tokens.css`.
+Navigation, Footer, Katalogseitenleiste und portierte Select-Menüs besitzen keine
+separate fest eingebaute Dunkelpalette mehr. Light/Dark, hoher Kontrast und
+alternative Statusfarben verwenden dieselbe Vererbung.
+
+| Datei | Verantwortung |
+| --- | --- |
+| `styles/tokens.css` | Farb-, Typografie-, Abstands- und Formrollen |
+| `styles/character.css` | Navigation, Controls, Dialoge und Footer |
+| `styles/editorial-identity.css` | Einstieg, gemeinsame Inhaltsstile, FAQ |
+| `styles/magazine.css` | Redaktionelle Raster, Bildstrecken und Release-Inhalt |
+| `styles/learning-identity.css` | Lernkomponenten und ihre Zustände |
+| `styles/workspace.css` | Lernhöhe, Werkzeugdialoge und kleine Viewports |
+| `styles/accessibility.css` | Textgröße, Kontrast und Statusfarben |
+| `styles/learning-overview.css` | Kennzahlen, Katalogkarten und Bildabschnitt |
+
+## Originalfotos
+
+Alle 15 hochgeladenen Fotos wurden wiederhergestellt. Neun ausgewählte Motive
+werden als lokale WebP-Derivate eingesetzt. Die Dateien wurden verkleinert und
+anhand ihrer EXIF-Orientierung ausgerichtet; der Hintergrund des Strandmotivs wurde zur Entfernung der Personen retuschiert.
+EXIF-Daten werden nicht in die ausgelieferten Derivate übernommen.
+
+| WebP-Datei unter `assets/public/` | Original |
+| --- | --- |
+| `huendin-sonne.webp` | `20160502_125326.jpg` |
+| `huendin-strand.webp` | `20171015_151404.jpg` |
+| `huendin-miteinander.webp` | `20171015_150310.jpg` |
+| `huendin-pfote.webp` | `20180330_215639.jpg` |
+| `huendin-auge.webp` | `IMG-20200124-WA0003.jpg` |
+| `huendin-nase.webp` | `IMG-20200124-WA0008.jpg` |
+| `huendin-draussen.webp` | `FILE33536.JPG` |
+| `huendin-ruhe.webp` | `IMG-20220814-WA0000.jpg` |
+| `zwei-hunde.webp` | `FILE36046.JPG` |
+
+Die beiden alten KI-Platzhalter sind nicht mehr verlinkt. Bestehende lokale
+Kopien bleiben optional im Deployment zulässig. Das Bild der persönlichen
+Entstehungsgeschichte bleibt erhalten.
 
 ## Seiten und Wege
 
@@ -150,8 +193,7 @@ die Navigation kann bei tatsächlichem Platzmangel umbrechen. Vergrößerte Inha
 bleiben weiterhin im freien Dokumentfluss erreichbar.
 
 Die beiden früheren KI-Platzhalter sind auf der Startseite durch Originalfotos
-ersetzt. Die eingesetzten Motive und deren Ableitungen sind in
-`docs/DESIGN_DIRECTION.md` aufgeführt. Das persönliche Geschichtenbild bleibt
+ersetzt. Die eingesetzten Motive und deren Ableitungen stehen im Abschnitt „Originalfotos“. Das persönliche Geschichtenbild bleibt
 unverändert. Alle neuen öffentlichen Dateien sind in der strikten
 Deployment-Dateiliste berücksichtigt.
 Die visuelle Browserprüfung sowie ein praktischer Vergleich der Schriftgrößen
