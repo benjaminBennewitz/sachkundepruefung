@@ -12523,7 +12523,6 @@ window.LHUNDG_DATA = Object.fromEntries(
 window.LHUNDG_IMAGE_SIZES = {
   "assets/questions/regional/aufgabe-030f940fed1344203feb.svg": [782, 336],
   "assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg": [510, 286],
-  "assets/questions/regional/aufgabe-ded4884d30fcada7e287.svg": [637, 365],
   "assets/questions/q006.svg": [
     509,
     310
@@ -12680,10 +12679,5 @@ window.LHUNDG_IMAGE_FEATURES = {
   'assets/questions/regional/aufgabe-5d465d3fbcf05e973699.webp': [
     [50, 28, 47, 24, 'Achte bei den oberen Posen auf Ohren, Fang und Rutenhöhe.'],
     [49, 75, 47, 21, 'Vergleiche unten die Rückenlage, die Sitzhaltung und den gekrümmten Rücken.']
-  ],
-  'assets/questions/regional/aufgabe-ded4884d30fcada7e287.svg': [
-    [38, 16, 7, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
-    [85, 11, 10, 7, 'Bild 2: Die Rute verläuft etwa auf Rückenhöhe.'],
-    [50, 70, 37, 21, 'Vergleiche unten die frei abgesenkte und die eingezogene Rute.']
   ]
 };

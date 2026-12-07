@@ -4219,7 +4219,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/questions/regional/aufgabe-ded4884d30fcada7e287.svg"
+        "assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg"
       ],
       "mappingKeys": [
         "A",
@@ -15163,7 +15163,6 @@ window.LHUNDG_REGIONAL_PACKS = {
     2693442015,
     879029187,
     115440899,
-    1964381782,
     2767003894,
     2543630663,
     4000418423,

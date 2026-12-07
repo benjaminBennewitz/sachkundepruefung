@@ -149,7 +149,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   const baseIds = readCatalogueBase().LHUNDG_POOLS.allPool;
   const added = allQuestionIds.slice(baseIds.length);
   assert.deepEqual(allQuestionIds.slice(0, baseIds.length), baseIds);
-  assert.equal(allQuestionIds.length, 748);
+  assert.equal(allQuestionIds.length, 747);
   assert.equal(new Set(allQuestionIds).size, allQuestionIds.length);
   const known = new Set(baseIds.map(id => signature(byId.get(id))));
   for (const id of added) {
@@ -182,6 +182,22 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   assert.deepEqual(lookup('rhein-berg', 'B16').options, ['A', 'B', 'C']);
   assert.deepEqual(lookup('rhein-berg', 'B16').correct, ['A', 'B']);
   assert.notDeepEqual(lookup('koeln-2019', 'A2').images, lookup('bonn-historisch', 'A2').images);
+});
+
+test('Die Aufgabe zur Rutenhaltung teilt ein Schaubild und erscheint im Gesamtpool einmal', () => {
+  const scope = { window: {} };
+  vm.runInNewContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-packs.js'), 'utf8'), scope);
+  const { questions, catalogues, allQuestionIds } = fixtures.plain(scope.window.LHUNDG_REGIONAL_PACKS);
+  const byId = new Map(questions.map(question => [question.id, question]));
+  const lookup = (slug, sourceId) => byId.get(catalogues[slug].find(entry => entry.sourceId === sourceId).id);
+  const koeln = lookup('koeln-2019', 'A5');
+  for (const slug of ['rhein-sieg', 'rhein-berg']) {
+    const question = lookup(slug, 'A4');
+    assert.deepEqual(question.images, koeln.images);
+    assert.deepEqual(question.correct, koeln.correct);
+    assert(!allQuestionIds.includes(question.id));
+  }
+  assert(allQuestionIds.includes(koeln.id));
 });
 
 test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und Sitzungstrennung', () => {
@@ -229,7 +245,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   const restored = fixtures.session(env, query);
   assert.equal(restored.state.answers.size, 27);
   assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
-  assert.equal(fixtures.session(env, '?mode=all').questions.length, 748);
+  assert.equal(fixtures.session(env, '?mode=all').questions.length, 747);
 });
 
 test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {
