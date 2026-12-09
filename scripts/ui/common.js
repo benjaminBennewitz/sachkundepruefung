@@ -74,6 +74,29 @@
   }
 
   // Die bisherige öffentliche Schnittstelle bleibt für alle Lernmodule und Root-Seiten unverändert.
+  /** Zeigt den Abbruch im Ziel dieser Browsersitzung und bereinigt ggf. die alte Testfolge. */
+  function showExamExit() {
+    const key = 'lhundg-exam-exit-v1';
+    try {
+      const exit = JSON.parse(sessionStorage.getItem(key));
+      if (!exit) return;
+      sessionStorage.removeItem(key);
+      const route = new URL(location.href);
+      route.hash = '';
+      if (exit.pending) {
+        if (route.href === exit.route) return;
+        const { answers, meta, current, metaKey } = exit.pending;
+        sessionStorage.removeItem(answers);
+        sessionStorage.removeItem(meta);
+        if (JSON.parse(sessionStorage.getItem(current))?.metaKey === metaKey) sessionStorage.removeItem(current);
+      }
+      toasts.show('Test abgebrochen. Der Versuch wurde verworfen.', { type: 'warning', key: 'exam-exit' });
+    } catch { /* Wenn der Browserspeicher gesperrt ist, ist keine seitenübergreifende Meldung möglich. */ }
+  }
+
+  showExamExit();
+  window.addEventListener('pageshow', event => { if (event.persisted) showExamExit(); });
+
   window.LHUNDG_UI = Object.freeze({ modal: modal.open.bind(modal), toast: toasts.show.bind(toasts), confirm });
   window.openSupportDialog = support.open.bind(support);
 

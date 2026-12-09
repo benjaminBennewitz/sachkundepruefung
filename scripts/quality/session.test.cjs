@@ -64,11 +64,12 @@ test('Alle Kataloge behalten ihre Antwort- und Metadatenschlüssel', () => {
     'lhundg-answers-mg-v1',
     'lhundg-answers-v1',
     'lhundg-answers-rhein97-v1',
-    'lhundg-answers-koeln-v1'
+    'lhundg-answers-koeln-v1',
+    'lhundg-answers-kammer197-v1'
   ];
 
   // Jeder Katalog besitzt einen eigenen dauerhaften Antwort- und Metadatenbereich.
-  ['all', 'mg', 'legacy203', 'rhein97', 'koeln'].forEach((mode, index) => {
+  ['all', 'mg', 'legacy203', 'rhein97', 'koeln', 'kammer197'].forEach((mode, index) => {
     const current = session(env, `mode=${mode}`);  // Reales Profil mit seinem unveränderten Speicherschlüssel.
 
     assert.equal(current.answerKey, keys[index]);
@@ -240,7 +241,7 @@ test('Export schließt Prüfungsdaten aus und nutzt bei Speichersperren den akti
 
   assert.equal(current.storageFailed, true);
   assert.deepEqual(plain(data.legacy203.answers), { 1: ['B'] });
-  assert.deepEqual(Object.keys(data), ['all', 'mg', 'legacy203', 'rhein97', 'koeln']);
+  assert.deepEqual(Object.keys(data), ['all', 'mg', 'legacy203', 'rhein97', 'koeln', 'kammer197']);
 });
 
 test('Katalogauswertung zählt offene Fragen, zeigt Lösungen aber nur für vollständige Antworten', () => {

@@ -141,25 +141,74 @@
     gap: 8px;
   }
 
+  .pagination-center {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .learning-page .pagination:has(.exam-clock:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .pagination:has(.exam-clock:not([hidden])) #previous {
+    justify-self: start;
+  }
+
+  .pagination:has(.exam-clock:not([hidden])) #next {
+    justify-self: end;
+    overflow-wrap: anywhere;
+  }
+
   .exam-clock {
-    width: fit-content;
-    padding: 4px 10px;
+    min-inline-size: 4.5rem;
+    padding: 3px 8px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: var(--surface);
+    background: var(--accent-bg);
     color: var(--text);
-    font-size: .85rem;
     font-variant-numeric: tabular-nums;
   }
 
-  .exam-clock > span {
-    margin-inline-start: .4em;
+  .pagination .exam-clock-value {
+    color: inherit;
+    font-size: .95rem;
     font-weight: 750;
   }
 
   .exam-clock[data-critical] {
     background: var(--bad-bg);
     color: var(--bad);
+  }
+
+  .exam-start-countdown {
+    box-sizing: border-box;
+    inline-size: min(18rem, calc(100% - 32px));
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+  }
+
+  .exam-start-countdown::backdrop {
+    background: rgb(0 0 0 / 55%);
+  }
+
+  .exam-start-countdown p {
+    margin: 0;
+  }
+
+  #examStartDigit {
+    min-block-size: 1.2em;
+    color: var(--accent);
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
   }
 
   .workspace-panel-toggle {

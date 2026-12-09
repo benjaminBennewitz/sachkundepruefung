@@ -51,6 +51,23 @@ window.LHUNDG_TRAINER = {
       key: 'lhundg-answers-koeln-v1',
       description: '115 aktive Fragen aus dem bereitgestellten Übungsbogen. A11 entfällt im Original.'
     },
+    kammer197: {
+      pool: 'kammer197',
+      title: 'Tierärztekammern · 197 Übungsfragen',
+      key: 'lhundg-answers-kammer197-v1',
+      defaultExam: 'exam11',
+      description: 'Neu formulierte Übungsfragen zur Kammerfassung ab 2025 für große Hunde (§ 11).'
+    },
+    exam11: {
+      certificateScope: 'para11',
+      pool: 'kammer197',
+      title: '§-11-Übungsrunde · 30 Fragen',
+      key: null,
+      examCount: 30,
+      passCount: null,
+      learningMode: 'kammer197',
+      description: 'Unverbindliche Übungsrunde mit 30 zufälligen Fragen aus der neu formulierten Kammerfassung. Die Auswertung zeigt deine Lernquote.'
+    },
     // 34 zufällige Rhein-Erft-Fragen; Übungsgrenze 24 vollständig richtige Antworten.
     exam34: {
       certificateScope: 'para3and10',
@@ -70,7 +87,7 @@ window.LHUNDG_TRAINER = {
       examCount: 50,
       passCount: 38,
       sections: window.LHUNDG_ESSEN_SECTIONS,
-      description: 'Unverbindliche, geschätzte Prüfungssimulation. Unverbindliches, geschätztes Beispiel: 50 Fragen ohne Zeitlimit. Eigene Aufteilung 17 / 17 / 16; 34 vorhandene Katalogfragen und 16 eigene Rechtsfragen. Übungswertung: 1 Punkt nur bei vollständig richtiger Auswahl, keine Teilpunkte. Mindestens 75 % insgesamt UND je Teil; keine Essener Originalprüfung.'
+      description: 'Unverbindliches, geschätztes Beispiel mit 50 Fragen. Die amtliche Zeitvorgabe wurde nicht bestätigt. Die Übung läuft ohne Countdown. Eigene Aufteilung 17 / 17 / 16; 34 vorhandene Katalogfragen und 16 eigene Rechtsfragen. Übungswertung: 1 Punkt nur bei vollständig richtiger Auswahl, keine Teilpunkte. Mindestens 75 % insgesamt UND je Teil; keine Essener Originalprüfung.'
     },
     // 119er-Simulation nach privater Behördenauskunft; kein öffentlich belegter MG-Originalbogen.
     mgexam: {
@@ -80,7 +97,7 @@ window.LHUNDG_TRAINER = {
       key: null,
       examCount: 119,
       passCount: 90,
-      description: '119 zufällige Fragen aus dem Basispool. Unverbindliche, geschätzte Prüfungssimulation nach persönlicher Behördenauskunft: ohne Zeitlimit, Übungsziel 90 richtige Antworten. Keine MG-Originalfragen.'
+      description: '119 zufällige Fragen aus dem Basispool. Unverbindliche, geschätzte Prüfungssimulation nach persönlicher Behördenauskunft: Übungsziel 90 richtige Antworten. Die Übung läuft ohne Countdown. Eine amtliche Zeitvorgabe für diese Eckdaten wurde nicht bestätigt.'
     }
   }
 };

@@ -1,0 +1,153 @@
+/* scripts/quality/regional-exams.test.cjs */
+
+/**
+ * @file Regressionstests zur regionalen Prüfungssteuerung.
+ * @description Prüft Ziehung, Quoten, Herkunft und die Trennung von Lernen und Prüfung.
+ * @author Benjamin Bennewitz [B²]
+ */
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+const fixtures = require('./learning-fixtures.cjs');
+
+const newProfiles = {
+  duesseldorfexam: [34, 24, 0],
+  weselexam: [46, 35, 45, 8],
+  mettmannexam: [36, 27, 45, 7],
+  unnaexam: [45, 35, 60],
+  muensterexam: [46, 35, 0, 8],
+  paderbornexam: [46, 35, 45, 8],
+  duerenexam: [30, 20, 0],
+  koelnexam: [34, 24, 0]
+};
+
+/** @returns {object} Laufzeit mit echten Lernkatalogen und registrierten Prüfungsoptionen. */
+function setup() {
+  const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs',
+    'regional-exams', 'session', 'results']);
+  const examOptions = [];
+  env.scope.document = {
+    getElementById: name => ({
+      modeSelect: { append() {}, querySelector: () => null },
+      testSelect: { append: option => examOptions.push(option.value) }
+    })[name] ?? null,
+    createElement: () => ({})
+  };
+  vm.runInContext(readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'), env.context);
+  return { ...env, examOptions };
+}
+
+/** @returns {number[]} Geordnete Frage-IDs für die Wiederherstellung. */
+function ids(questions) {
+  return Array.from(questions, question => question.id);
+}
+
+test('Regionale Prüfungen registrieren acht eigene Varianten und verändern die Lernpools nicht', () => {
+  const env = setup();
+  const data = env.scope.LHUNDG_DATA;
+  const pool = data.allPool;
+  const before = fixtures.environment(['data', 'regional-packs']);
+  assert.deepEqual(ids(pool), Array.from(before.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds));
+  assert.equal(pool.length, 747);
+  assert.equal(pool.filter(question => question.requiresVisual).length, 28);
+  assert.equal(new Set(env.examOptions).size, env.examOptions.length);
+  assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 16);
+
+  const sources = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions,
+    ...data.essenExamples.filter(question => question.example)];
+  const byId = new Map(sources.map(question => [question.id, question]));
+  for (const [mode, [count, required, minutes, sectionCount]] of Object.entries(newProfiles)) {
+    assert(env.examOptions.includes(mode), mode);
+    const current = fixtures.session(env, '?mode=' + mode);
+    assert.equal(current.config.certificateScope, 'para3', mode);
+    assert.equal(current.questions.length, count, mode);
+    assert.equal(current.config.passCount, required, mode);
+    assert.equal(current.timeLimit, minutes * 60_000, mode);
+    assert.equal(current.kind, 'sessionStorage', mode);
+    assert.equal(new Set(ids(current.questions)).size, count, mode);
+    assert.equal(current.config.sections?.length, sectionCount, mode);
+    for (const question of data[current.config.pool]) {
+      const original = byId.get(question.id);
+      for (const key of ['uid', 'sourceKey', 'sourceId', 'prompt', 'options', 'correct', 'answers', 'images']) {
+        assert.deepEqual(question[key], original[key], `${mode} ${question.id} ${key}`);
+      }
+      assert(question.reworded || question.example);
+      assert(question.images.every(path => path.endsWith('.svg')));
+      if (sectionCount) {
+        assert.equal(question.singleChoice, true);
+        assert.equal(question.correct.length, 1);
+        assert.equal(question.options.length, 4);
+      }
+    }
+  }
+  assert.equal(data.essenExamples.filter(question => question.example).length, 16);
+  assert(!pool.some(question => question.singleChoice || question.examSection));
+  assert(data['exam-dueren'].every(question => question.sourceKey === 'koeln' &&
+    !/^(?:A(?:38|41|49|52)|C\d+)$/u.test(question.sourceId)));
+  assert.deepEqual(ids(data['exam-koeln']), ids(data['exam-duesseldorf']));
+});
+
+test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebietsquote sicher', () => {
+  const env = setup();
+  for (const mode of Object.keys(newProfiles).filter(item => newProfiles[item][3])) {
+    const current = fixtures.session(env, '?mode=' + mode);
+    const { sections, pool, examCount, passCount } = current.config;
+    const queries = current.questions;
+    const link = `?mode=${mode}&ids=${ids(queries).join(',')}`;
+    assert.deepEqual(ids(fixtures.session(env, link).questions), ids(queries), mode);
+    const open = new env.trainer.Results(current, null);
+    assert(!open.calculate(queries).sectionScore.passed);
+    let additional = passCount;
+    for (const section of sections) {
+      const inSection = queries.filter(question => question.examSection === section.id);
+      assert.equal(inSection.length, section.drawCount);
+      for (const question of inSection.slice(0, Math.ceil(section.drawCount / 2))) {
+        current.state.answers.set(question.id, new Set(question.correct));
+        additional--;
+      }
+    }
+    assert(additional > 0);
+    for (const question of queries.filter(item => !current.state.answers.has(item.id)).slice(0, additional)) {
+      current.state.answers.set(question.id, new Set(question.correct));
+    }
+    const scored = open.calculate(queries);
+    assert.equal(scored.correct, passCount);
+    assert(scored.sectionScore.passed);
+    assert.match(open.title(scored, false), /bestanden/);
+
+    /* Trotz genügend richtiger Antworten insgesamt muss ein unterschrittenes Gebiet scheitern. */
+    const weak = sections[0].id;
+    for (const question of queries) {
+      if (question.examSection === weak) current.state.answers.delete(question.id);
+      else current.state.answers.set(question.id, new Set(question.correct));
+    }
+    const failed = open.calculate(queries);
+    assert(failed.correct >= passCount);
+    assert(!failed.sectionScore.passed);
+
+    const other = env.scope.LHUNDG_DATA[pool].filter(question => question.examSection !== weak);
+    assert(other.length >= examCount);
+    const invalid = `?mode=${mode}&ids=${ids(other.slice(0, examCount)).join(',')}`;
+    const redrawn = fixtures.session(env, invalid);
+    assert.equal(redrawn.questions.filter(question => question.examSection === weak).length, sections[0].drawCount);
+  }
+});
+
+test('Fehlergrenzen behandeln offene Fragen als Fehler und bleiben einschließlich der Grenze gültig', () => {
+  const env = setup();
+  for (const mode of ['unnaexam', 'duerenexam']) {
+    const current = fixtures.session(env, '?mode=' + mode);
+    const results = new env.trainer.Results(current, null);
+    const { questions, config, state } = current;
+    questions.slice(0, config.passCount).forEach(question => state.answers.set(question.id, new Set(question.correct)));
+    const passed = results.calculate(questions);
+    assert.equal(passed.wrong.length, 10);
+    assert.match(results.title(passed, false), /bestanden/);
+    state.answers.delete(questions[0].id);
+    const failed = results.calculate(questions);
+    assert.equal(failed.wrong.length, 11);
+    assert.doesNotMatch(results.title(failed, false), /bestanden/);
+  }
+});

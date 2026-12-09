@@ -109,7 +109,7 @@
     )];
 
     // Mehrere Ziele derselben Zuordnungsposition verwerfen die ganze Auswahl dieser Frage.
-    if (hasMappingConflict(question, selected)) return [];
+    if ((question.singleChoice && selected.length > 1) || hasMappingConflict(question, selected)) return [];
 
     return selected;
   }
@@ -156,31 +156,34 @@
    * @param {SachkundeQuestion[]} questions Vollständige Testauswahl mit Abschnittszuordnung.
    * @param {Map<number, Set<string>>} answers Aktuelle Antworten.
    * @param {{id: string, label: string}} section Auszuwertender Prüfungsteil.
+   * @param {number} rate Mindestquote für diesen Teil.
    * @returns {SectionResult} Eigene Übungswertung ohne Teilpunkte.
    */
-  function evaluateSection(questions, answers, section) {
+  function evaluateSection(questions, answers, section, rate) {
     const items = questions.filter(question => question.examSection === section.id);  // Nur Fragen des gerade bewerteten Prüfungsteils.
     // Anzahl vollständig richtiger Antworten in diesem Teil.
     const correct = items.filter(question =>
       exact(answers.get(question.id) || new Set(), question.correct)
     ).length;
-    const required = Math.ceil(items.length * 0.75);                                  // Aufgerundete 75-Prozent-Grenze des tatsächlich vorhandenen Teils.
+    const required = Math.ceil(items.length * rate);                                  // Aufgerundete Mindestzahl für diesen Teil.
     const passed = items.length > 0 && correct >= required;                           // Ein fehlender Teil besteht auch mit rechnerisch null benötigten Punkten nicht.
 
     return { ...section, correct, total: items.length, required, passed };
   }
 
   /**
-   * Jeder Teil und das Gesamtergebnis müssen separat die eigene 75-Prozent-Grenze erreichen.
+   * Prüft die getrennten Mindestgrenzen für Gesamtwertung und Prüfungsteile.
    * @param {SachkundeQuestion[]} questions Vollständige Testauswahl mit Abschnittszuordnung.
    * @param {Map<number, Set<string>>} answers Gewählte Antworten nach Frage-ID.
    * @param {{id: string, label: string}[]} sections Erwartete Prüfungsteile.
+   * @param {number} [sectionRate=0.75] Mindestquote je Prüfungsteil.
+   * @param {number} [passCount] Mindestzahl insgesamt aus dem Prüfungsprofil.
    * @returns {{correct: number, total: number, required: number, passed: boolean, sections: SectionResult[]}} Übungswertung.
    */
-  function evaluateSections(questions, answers, sections) {
-    const results = sections.map(section => evaluateSection(questions, answers, section));  // Einzelwertungen aller erwarteten Prüfungsteile.
+  function evaluateSections(questions, answers, sections, sectionRate = 0.75, passCount) {
+    const results = sections.map(section => evaluateSection(questions, answers, section, sectionRate));  // Einzelwertungen aller erwarteten Prüfungsteile.
     const correct = results.reduce((sum, section) => sum + section.correct, 0);             // Summe der vollständig richtigen Antworten über die bekannten Teile.
-    const required = Math.ceil(questions.length * 0.75);                                    // Zusätzlich zu den Teilgrenzen benötigte Gesamtpunktzahl.
+    const required = passCount ?? Math.ceil(questions.length * 0.75);                       // Zusätzlich zu den Teilgrenzen benötigte Gesamtpunktzahl.
     // Jede Testfrage muss einem erwarteten Prüfungsteil zugeordnet sein.
     const covered = questions.every(question =>
       sections.some(section => section.id === question.examSection)

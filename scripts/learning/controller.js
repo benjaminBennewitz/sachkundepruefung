@@ -13,7 +13,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.dom = window.LHUNDG_TRAINER.dom;                               // Vorhandene sichere Helfer zum Erzeugen und Auffinden von DOM-Elementen.
     this.results = new window.LHUNDG_TRAINER.Results(session, view);    // Auswertung und Ergebnisdarstellung für diese Sitzung.
     this.progress = new window.LHUNDG_TRAINER.Progress(session, view);  // Import und Export der Kataloglernstände.
-    if (session.timeLimit) this.timer = new ExamTimer(session, this.results, this.dom);
+    if (session.isExam) this.timer = new ExamTimer(session, this.results, this.dom);
     this.keyboard = new window.LHUNDG_TRAINER.Keyboard(view);           // Tastatursteuerung mit denselben Navigationsaktionen wie die Oberfläche.
   }
 
@@ -109,7 +109,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     const notice = this.dom.get('exampleNotice');
     notice.hidden = !this.session.isExam;
     if (notice.hidden) return;
-    const example = Boolean(this.session.config.sections);
+    const example = this.session.mode === 'essenexam';
     const link = this.dom.node('a', 'Grundlage und Annahmen');
     const { examInfo, certificateScope, title } = this.session.config;
     const category = window.LHUNDG_TRAINER.certificateLabels[certificateScope];
@@ -137,13 +137,18 @@ window.LHUNDG_TRAINER.Controller = class Controller {
       ? ' Ob für § 10 oder § 11 dieselben Bedingungen gelten, ist für dieses Profil nicht bestätigt.'
       : '';
     this.dom.get('testDescription').textContent = `${profile.description}${scopeNote}`;
+    const info = this.dom.get('testInfoLink');
+    info.href = profile.examInfo || 'gut-zu-wissen.html#testreihen';
+    info.textContent = profile.examInfo ? 'Grundlage und Annahmen' : 'Welche Testreihe passt zu mir?';
     this.dom.get('startExam').textContent =
       `${this.session.isExam ? 'Neuen Test' : 'Test'} starten · ${profile.examCount} ↗`;
   }
 
   /** Bindet Katalogwechsel, Blättern und Ansichtswechsel an. */
   bindNavigation() {
-    this.dom.get('modeSelect').addEventListener('change', event => this.changeMode(event.target.value));       // Wechselt zum gewählten Katalog mit dessen getrenntem Lernstand.
+    this.dom.get('modeSelect').addEventListener('change', async event => {
+      if (await this.changeMode(event.target.value) === false) event.target.value = this.activeCatalogue();
+    });
     this.dom.get('testSelect').addEventListener('change', () => this.updateTestProfile());                     // Zeigt vor dem Start die Bedingungen des ausgewählten Prüfungsprofils.
     this.dom.get('startExam').addEventListener('click', () => this.startExam());                               // Startet die ausgewählte Testreihe und schützt einen laufenden Stand vor unbeabsichtigtem Neustart.
     this.dom.get('previous').addEventListener('click', () => this.view.step(-1));                              // Blättert zur vorherigen sichtbaren Fragenseite.
@@ -190,20 +195,30 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     url.searchParams.set('mode', mode);
     // Eine bereits aktive TV-Ansicht bleibt beim Katalogwechsel erhalten.
     if (this.session.state.view === 'tv') url.searchParams.set('tv', '1');
-    location.assign(url);  // Öffnet den neuen Modus mit dessen eigenem Lern- oder Prüfungszustand.
+    if (this.examNavigation) return this.examNavigation.move(url);
+    location.assign(url);
   }
 
   /** @returns {Promise<void>} Rücksetzen nach ausdrücklicher Bestätigung. */
   async reset() {
-    const accepted = await this.confirmReset();  // Ausdrückliche Zustimmung zum Löschen dieses Lernbereichs.
-
-    // Abbrechen lässt Antworten, Bewertungen und Merkliste unverändert.
+    const activeExam = this.examNavigation?.active;
+    const accepted = activeExam
+      ? await this.examNavigation.approve('Test abbrechen und neu starten')
+      : await this.confirmReset();
     if (!accepted) return;
 
-    if (this.session.timeLimit) {
+    if (this.session.isExam) {
+      const discarded = activeExam && this.examNavigation.discard();
+      if (!discarded && !activeExam) {
+        this.session.reset();
+        this.session.examStarted = false;
+        this.session.deadline = null;
+        this.session.persist();
+      }
       const url = new URL(location.href);
       url.searchParams.delete('attempt');
-      location.assign(url);
+      if (discarded) location.replace(url);
+      else location.assign(url);
       return;
     }
 
@@ -224,24 +239,8 @@ window.LHUNDG_TRAINER.Controller = class Controller {
       danger: true
     });
   }
-  /** @returns {Promise<boolean>} Freigabe zum Verlassen eines laufenden, beantworteten Tests. */
-  async confirmNewExam() {
-    // Ohne laufenden beantworteten Test muss kein Verlust eines Prüfungsstands bestätigt werden.
-    if (!this.session.isExam || this.session.state.finished || !this.session.state.answers.size) return true;
-
-    return window.LHUNDG_UI.confirm({
-      title: 'Neue Testreihe starten?',
-      message: 'Du verlässt die laufende Simulation und startest eine neue zufällige Auswahl.',
-      confirmLabel: 'Neue Testreihe',
-      cancelLabel: 'Im Test bleiben'
-    });
-  }
-
   /** @returns {Promise<void>} Startet eine neue Auswahl im sitzungsbezogenen Prüfungsspeicher. */
   async startExam() {
-    // Eine abgelehnte Neustart-Bestätigung lässt die laufende Testfolge geöffnet.
-    if (!(await this.confirmNewExam())) return;
-
     const mode = this.dom.get('testSelect').value;                                                             // Gewünschter Testmodus aus der Testauswahl.
     const profile = this.session.profiles[mode];                                                               // Vorgaben für Fragenquelle und Umfang dieses Tests.
     const selected = window.LHUNDG_CORE.randomQuestions(window.LHUNDG_DATA[profile.pool], profile.examCount);  // Neue zufällige Testfolge aus dem vorgesehenen Pool.
@@ -253,7 +252,8 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     url.searchParams.set('ids', selected.map(question => question.id).join(','));
     // Die gewählte TV-Ansicht gilt auch für den neu gestarteten Test.
     if (this.session.state.view === 'tv') url.searchParams.set('tv', '1');
-    location.assign(url);  // Öffnet den neuen Modus mit dessen eigenem Lern- oder Prüfungszustand.
+    if (this.examNavigation) return this.examNavigation.move(url, 'Test abbrechen und neu starten');
+    location.assign(url);
   }
 
   /** Markiert ein per URL angefordertes Werkzeug, ohne Dateiaktionen automatisch auszulösen. */
@@ -290,6 +290,8 @@ class ExamTimer {
     this.value = dom.get('examClockValue');
     this.notice = dom.get('examClockNotice');
     this.resultButton = dom.get('examClockResult');
+    this.countdown = dom.get('examStartCountdown');
+    this.digit = dom.get('examStartDigit');
     this.resultButton.addEventListener('click', () => this.results.show());
     this.results.onTimedFinish = expired => this.stop(expired);
   }
@@ -305,7 +307,33 @@ class ExamTimer {
       }
       return;
     }
+    if (this.session.examStarted) {
+      this.showClock();
+      return;
+    }
+    this.countdownUntil = Date.now() + 3000;
+    this.countdown.addEventListener('cancel', event => event.preventDefault());
+    this.countdown.showModal();
+    this.countdownTick();
+  }
+
+  /** Die Prüfungsfrist beginnt erst mit dem Startsignal. */
+  countdownTick = () => {
+    const remaining = this.countdownUntil - Date.now();
+    const seconds = Math.ceil(remaining / 1000);
+    this.digit.textContent = seconds > 0 ? String(seconds) : 'Start!';
+    if (seconds > 0) {
+      this.timeout = setTimeout(this.countdownTick, remaining - (seconds - 1) * 1000);
+      return;
+    }
     this.session.startExamClock();
+    this.showClock();
+    this.countdownClose = setTimeout(() => this.countdown.close(), 450);
+  };
+
+  /** Startet nur die Restzeitanzeige, wenn diese Simulation eine Frist hat. */
+  showClock() {
+    if (!this.session.timeLimit) return;
     this.lifecycle = new AbortController();
     const options = { signal: this.lifecycle.signal };
     window.addEventListener('pageshow', this.tick, options);
@@ -335,6 +363,8 @@ class ExamTimer {
   /** @param {boolean} expired Ob die Frist abgelaufen ist. */
   stop(expired) {
     clearTimeout(this.timeout);
+    clearTimeout(this.countdownClose);
+    if (this.countdown.open) this.countdown.close();
     this.lifecycle?.abort();
     this.lifecycle = null;
     this.clock.hidden = true;

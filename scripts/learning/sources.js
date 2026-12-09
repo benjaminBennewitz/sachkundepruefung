@@ -26,6 +26,10 @@ window.LHUNDG_SOURCES = {
     label: 'Rhein-Erft · zugesandter Übungsbogen (97)',
     page: 'quellen.html#rhein97'
   },
+  kammer197: {
+    label: 'Tierärztekammern · Fassung ab 2025 (§ 11)',
+    page: 'quellen.html#kammern'
+  },
   koeln: {
     label: 'Stadt Köln · A/B/C',
     page: 'https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen'

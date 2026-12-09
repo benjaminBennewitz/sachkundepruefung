@@ -110,9 +110,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** Unterscheidet eigene Rechtsbeispiele, externe Originalquellen und lokale Herkunftshinweise. */
   sourceLinkText(question, url) {
-    // Eigene Fragen verlinken ihre konkrete Rechtsgrundlage statt eines angeblichen Originalkatalogs.
     if (question.example) return `Rechtsgrundlage: ${question.legalReference} ↗`;
-    // Öffentliche Herausgeberquellen werden als externe Originalverweise beschriftet.
     if (url.startsWith('https://')) return 'Originalquelle beim Herausgeber ↗';
 
     return 'Herkunft dieses Übungsbogens →';
@@ -120,11 +118,10 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** Ergänzt Prüfungsteil und quellenbezogene Hinweise in ihrer bisherigen Reihenfolge. */
   appendNotes(card, question) {
-    const section = this.session.config.sections?.find(item => item.id === question.examSection);  // Zugeordneter Teil der Essen-Übung, falls dieses Profil Abschnitte besitzt.
+    const section = this.session.config.sections?.find(item => item.id === question.examSection);
     const notes = this.sourceNotes(question);                                                      // In der vorgesehenen Reihenfolge ausgewählte Herkunfts- und Beispielhinweise.
 
-    // Ein Prüfungsteil wird nur bei einem vorhandenen Abschnitt des Beispielprofils genannt.
-    if (section) card.append(this.dom.node('p', `Prüfungsteil: ${section.label}`, 'microcopy'));
+    if (section) card.append(this.dom.node('p', `${question.singleChoice ? 'Sachgebiet' : 'Prüfungsteil'}: ${section.label}`, 'microcopy'));
 
     this.feedback.appendSourceNotes(card, notes.filter(Boolean));
   }
@@ -132,9 +129,9 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   /** Liefert nur die zur Quelle gehörenden Einordnungen; Beispiele bleiben ausdrücklich erkennbar. */
   sourceNotes(question) {
     return [
-      question.example &&
-        'Eigene Beispielfrage – geschätztes, nicht verbindliches Beispiel. Keine Essener Originalfrage.',
-      question.referenceOnly && !this.session.config.regionalSource &&
+      question.example && (question.singleChoice ? 'Eigene Rechts-Beispielfrage für die Übung.'
+        : 'Eigene Beispielfrage – geschätztes, nicht verbindliches Beispiel. Keine Essener Originalfrage.'),
+      question.referenceOnly && !this.session.config.regionalSource && this.session.mode !== 'duerenexam' &&
         'Dieser Lernbereich nutzt den bereitgestellten Kölner Übungsbogen; Lösungen gelten nur für diese Fassung. Bochum empfiehlt den öffentlichen Kölner Katalog zur Themenvorbereitung. Veröffentlichte Fassungen können von diesem Übungsbogen abweichen. Keine Nachbildung der Bochumer Prüfung.',
       question.images.some(source => source.endsWith('.svg')) &&
         'Eigene Illustration nach der Originalfrage. Beschriftete Teilbilder behalten ihre Nummern oder Buchstaben.',
@@ -189,6 +186,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** @param {SachkundeQuestion} question Frage. @returns {string} Anleitung für den Antworttyp. */
   answerInstruction(question) {
+    if (question.singleChoice) return 'Wähle genau eine Antwort.';
     return question.type === 'mapping'
       ? 'Ordne jeder Position einen Begriff oder eine Abbildung zu.'
       : 'Eine oder mehrere Antworten können richtig sein.';
@@ -210,13 +208,10 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const mapping = question.type === 'mapping';                                             // Unterscheidet Positions-Ziel-Zuordnungen von Multiple Choice.
     const grid = this.dom.node('div', undefined, mapping ? 'mapping-grid' : 'answer-grid');  // Passender Layoutcontainer für Radiogruppen oder Checkbox-Antworten.
 
-    // Zuordnungen erhalten positionsgebundene Radiogruppen, normale Fragen einzelne Checkbox-Antworten.
     if (mapping) {
 
-      // Erstellt pro zu beantwortender Position genau eine Zeile mit ihrer Radiogruppe.
       for (const key of question.mappingKeys) grid.append(this.createMappingRow(question, key));
     } else {
-      // Erstellt zu jedem angebotenen Antwortbuchstaben eine eigenständige Checkbox-Option.
       const run = this.session.learningRun || (this.session.isExam && this.session.examStorageId());
       const options = run
         ? window.LHUNDG_CORE.shuffledForRun(question.options, `${run}:${question.id}`)
@@ -234,14 +229,12 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const row = this.dom.node('div', undefined, 'mapping-row');          // Eine zu beantwortende Position innerhalb der Zuordnungsfrage.
     const choices = this.dom.node('div', undefined, 'mapping-choices');  // Radiogruppe aller angebotenen Ziele dieser Position.
 
-    // Übernimmt vorhandene Positionsbegriffe oder nennt ersatzweise die Position.
     const label = question.mappingLabels?.[key]
       ? `${key} · ${question.mappingLabels[key]}`
       : `Position ${key} →`;
 
     row.append(this.dom.node('strong', label));
 
-    // Bietet dieser Position jedes zulässige Zuordnungsziel zur Auswahl an.
     for (const choice of question.mappingChoices) {
       choices.append(this.createOption(question, `${key}:${choice}`, choice, key));
     }
@@ -265,7 +258,6 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
     label.append(input);
 
-    // Antwortbuchstaben gehören zur Mehrfachauswahl; Zuordnungen tragen bereits ihre eigene Zielbeschriftung.
     if (!mapKey) label.append(this.dom.node('strong', token, 'answer-letter'));
     label.append(this.dom.node('span', text));
 
@@ -281,13 +273,12 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   createInput(question, token, text, mapKey) {
     const input = document.createElement('input');  // Natives Steuerelement für Browser-, Tastatur- und Assistenzbedienung.
 
-    // Zuordnungen erlauben je Position nur ein Radioziel; normale Fragen unterstützen mehrere Checkboxen.
-    input.type = mapKey ? 'radio' : 'checkbox';
+    input.type = mapKey || question.singleChoice ? 'radio' : 'checkbox';
+    if (question.singleChoice) input.name = `single-${question.id}`;
     input.value = token;
     input.checked = this.state.answers.get(question.id)?.has(token) || false;
     input.disabled = Boolean(this.session.timeLimit && this.state.finished);
 
-    // Eine Zuordnungsposition bekommt eine eigene Radiogruppe mit eindeutiger zugänglicher Beschriftung.
     if (mapKey) {
       input.name = `mapping-${question.id}-${mapKey}`;
       input.setAttribute('aria-label', this.mappingLabel(question, mapKey, text));
@@ -314,7 +305,6 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
       this.check(question, card)
     );
 
-    // Im laufenden Test bleibt die Einzelprüfung verborgen; im Lernmodus folgt sie der Feedback-Einstellung.
     check.hidden = this.session.isExam ? !this.state.finished || Boolean(this.session.timeLimit) : !this.state.instant;
     const copy = this.dom.node('div', undefined, 'question-action-copy');
     const feedback = this.dom.node('span', undefined, 'feedback');
@@ -349,7 +339,6 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** @param {SachkundeQuestion} question Frage. @param {HTMLElement} bookmark Merkschalter. */
   toggleBookmark(question, bookmark) {
-    // Eine vorhandene Markierung wird entfernt, eine noch fehlende wird neu gesetzt.
     if (this.state.bookmarks.has(question.id)) this.state.bookmarks.delete(question.id);
     else this.state.bookmarks.add(question.id);
     this.updateBookmark(question, bookmark);            // Gleicht Sternsymbol und aria-pressed mit dem aktuellen Merkzustand ab.
@@ -367,12 +356,11 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
     // Bei Radioantworten wird nur die bisherige Auswahl derselben Zuordnungsposition ersetzt.
     if (mapKey) this.clearMappingSelection(selected, mapKey);
+    if (question.singleChoice) selected.clear();
 
-    // Aktivierte Optionen kommen zur Auswahl hinzu, deaktivierte werden daraus entfernt.
     if (input.checked) selected.add(input.value);
     else selected.delete(input.value);
 
-    // Eine leere Auswahl wird als offene Frage geführt und nicht als leere Antwort gespeichert.
     if (selected.size) this.state.answers.set(question.id, selected);
     else this.state.answers.delete(question.id);
 
@@ -385,9 +373,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
   /** Entfernt bei Radiogruppen nur die bisherige Antwort derselben Zuordnungsposition. */
   clearMappingSelection(selected, mapKey) {
-    // Prüft die bisherigen Tokens, um nur die ersetzte Zuordnungsposition freizugeben.
     for (const value of selected) {
-      // Die Antworten anderer Zuordnungspositionen bleiben unverändert.
       if (value.startsWith(`${mapKey}:`)) selected.delete(value);
     }
   }
@@ -398,7 +384,6 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     this.session.persist();       // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
     this.update(question, card);  // Bringt Status, Prüfbutton und Rückmeldung der bestehenden Karte auf denselben Stand.
 
-    // Eine jetzt richtige Frage kann aus der aktiven Fehlerwiederholung entfernt werden.
     this.onChange(
       this.state.status === 'wrong' &&
         window.LHUNDG_CORE.exact(this.state.answers.get(question.id) || new Set(), question.correct)

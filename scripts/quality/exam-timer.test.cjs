@@ -41,7 +41,11 @@ function fixture() {
     } }
   });
   const dom = { get(id) {
-    if (!nodes.has(id)) nodes.set(id, { hidden: true, addEventListener() {}, toggleAttribute(name, value) { this[name] = value; } });
+    if (!nodes.has(id)) nodes.set(id, {
+      hidden: true, addEventListener() {},
+      showModal() { this.open = true; }, close() { this.open = false; },
+      toggleAttribute(name, value) { this[name] = value; }
+    });
     return nodes.get(id);
   } };
   env.trainer.dom = dom;
@@ -95,10 +99,22 @@ test('Start, Wiederinitialisierung und Neuladen behalten eine einzige Frist', ()
   f.advance(10_000);
   first.clock.start();
   first.clock.start();
+  assert.equal(f.dom.get('examStartCountdown').open, true);
+  assert.equal(f.dom.get('examStartDigit').textContent, '3');
+  assert.equal(first.current.deadline, null);
+  f.advance(1000);
+  f.tick();
+  assert.equal(f.dom.get('examStartDigit').textContent, '2');
+  f.advance(1000);
+  f.tick();
+  assert.equal(f.dom.get('examStartDigit').textContent, '1');
+  f.advance(1000);
+  f.tick();
+  assert.equal(f.dom.get('examStartDigit').textContent, 'Start!');
   const deadline = f.now() + 45 * 60_000;
   assert.equal(first.current.readMeta().deadline, deadline);
   assert.equal(f.dom.get('examClockValue').textContent, '45:00');
-  assert.equal(f.pending(), 1);
+  assert.equal(f.pending(), 2);
   f.advance(1900);
   f.tick();
   assert.equal(f.dom.get('examClockValue').textContent, '44:59');
@@ -117,10 +133,14 @@ test('Verzögerte Updates im Hintergrund werten einmal aus und behalten Antworte
   const f = fixture();
   const { current, clock } = f.setup();
   clock.start();
+  f.advance(3000);
+  f.tick();
   const first = current.questions[0];
   current.state.answers.set(first.id, new Set(first.correct));
   current.persist();
 
+  f.advance(450);
+  f.tick();
   f.hide();
   assert.equal(f.pending(), 0);
   f.advance(44 * 60_000);
@@ -155,6 +175,8 @@ test('Ablauf während der manuellen Bestätigung schließt diese und wertet gena
   const f = fixture();
   const item = f.setup();
   item.clock.start();
+  f.advance(3000);
+  f.tick();
   const pending = item.results.evaluate();
   assert.equal(f.confirmation.signal.aborted, false);
   f.advance(45 * 60_000);
@@ -168,6 +190,8 @@ test('Manueller Abschluss stoppt die Uhr; eine neue Kennung startet selbst bei g
   const f = fixture();
   const item = f.setup();
   item.clock.start();
+  f.advance(3000);
+  f.tick();
   const ending = item.results.evaluate();
   f.confirmation.settle(true);
   await ending;
@@ -181,6 +205,8 @@ test('Manueller Abschluss stoppt die Uhr; eine neue Kennung startet selbst bei g
 
   const next = f.setup(nextUrl.search);
   next.clock.start();
+  f.advance(3000);
+  f.tick();
   assert.notEqual(next.current.answerKey, item.current.answerKey);
   assert.equal(next.current.readMeta().deadline, f.now() + 45 * 60_000);
   assert.equal(next.current.state.finished, false);

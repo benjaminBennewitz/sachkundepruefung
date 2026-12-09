@@ -63,8 +63,7 @@ Beim damaligen Import wuchs „Alle Quellen“ auf 750 Fragen. Der Import ergän
 sind zwei Fragen aus dem vorhandenen Datenbestand, die zuvor nur in Einzelkatalogen
 lagen. Die bisherigen 400 Positionen und ihre IDs bleiben für gespeicherte Lernstände
 erhalten. Prüfungsprofile behalten ihre bestehenden Fragenpools. Der aktuelle
-Gesamtpool umfasst nach der [Kammerpause](PRUEFUNGSZUORDNUNG.md#pause-des-kammerkatalogs-und-des-recklinghäuser-testprofils)
-und der Bereinigung einer doppelten Bildaufgabe 747 Fragen.
+Gesamtpool umfasst 747 Fragen. Die [neu formulierten Kammerfragen](PRUEFUNGSZUORDNUNG.md#frühere-pause-und-redaktionelle-wiedereinbindung) bilden einen eigenen Katalog mit 197 Positionen.
 
 Die Kreisjägerschaft Essen und die Hunde-Uni-Ruhr in Mülheim sind Fundstellen für die frühere,
 bereits im Trainer abgebildete Kölner Fragenfassung. Die Fundstellen sind keine Belege für
@@ -184,10 +183,10 @@ verglichen. Die textbasierten Zuordnungen A4, A38 und A41 stimmen in Begriffen,
 Zielen und Schlüsseln überein. A7 und A8 haben denselben Fragetext und dieselben
 Optionen, aber verschiedene Bilder und unterschiedliche Lösungen (A/B bzw. A/C).
 
-Ein eigener Lernkatalog und ein Testprofil bleiben bis zur fachlichen
-Einordnung und zur ausdrücklichen Veröffentlichungsfreigabe zurückgestellt.
-Der Abgleich ist keine Aktualisierung der Altfassung. Vor einer Übernahme sind
-insbesondere diese Aufgaben einzuordnen:
+Die Übung verwendet den Abgleich als Beleg für die Fragenbasis. Sie zieht
+bereits überarbeitete Fragen aus dem älteren Kölner Lernkatalog. Die Dürener
+Vorlage wird weder eingebunden noch zum Download angeboten. Die folgende
+Liste nennt die für die Übung ausgenommenen fachlich offenen Positionen:
 
 | Frage | Befund und amtliche Grundlage |
 | --- | --- |
@@ -205,17 +204,20 @@ Amtliche Normen für den Abgleich:
 - [Tollwut-Verordnung](https://www.gesetze-im-internet.de/tollwv_1991/)
 - [Landesjagdgesetz NRW](https://recht.nrw.de/lrgv/gesetz/01042025-landesjagdgesetz-nordrhein-westfalen/)
 
-Eine spätere Simulation könnte 30 Fragen und mindestens 20 vollständig richtige
-Antworten als Modell verwenden. Bestätigt sind 25 bis 30 Aufgaben und höchstens
-zehn Fehler. Der feste Umfang und die exakte Wertung ohne Teilpunkte wären
-eigene Annahmen. Rund 15 Minuten sind ein Erfahrungswert.
+Das Übungsmodell zieht 30 Fragen und verlangt mindestens 20 vollständig
+richtige Antworten. Bestätigt sind 25 bis 30 Aufgaben und höchstens zehn
+Fehler. Fester Umfang und exakte Übungswertung sind eigene Annahmen. Rund
+15 Minuten sind ein Erfahrungswert. Die Übung läuft ohne Countdown.
 
 ## Münster und Paderborn
 
 Münster hat ergänzend zur Auskunft vom 7. Dezember 2026 ausschließlich
 Single-Choice bestätigt. Prüfungsdauer, genaue Kategorien und Fragenpool
 bleiben offen. Die Stadt empfiehlt die Kölner Fragen zur Vorbereitung.
-Paderborn bleibt gemäß `docs/PADERBORN_PRUEFUNG.md` bis zur Klärung von
-Fragenpool und Sachgebietsverteilung ohne Simulation. Eine gemeinsame
-Prüfungssoftware oder ein gemeinsamer Fragenpool ist nicht belegt.
 
+Beide Übungen ziehen aus den nach Inhalt zugeordneten Fragen der Lernhilfe
+und prüfen zusätzlich zur Gesamtquote die Mindestquote je Sachgebiet.
+Ein gemeinsamer amtlicher Fragenpool oder die gemeinsame Verwendung
+derselben Software ist nicht belegt. Zur Ziehung und Wertung siehe
+[Prüfungszuordnung](PRUEFUNGSZUORDNUNG.md) und
+[Paderborn](PADERBORN_PRUEFUNG.md).

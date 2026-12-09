@@ -1,5 +1,7 @@
 # Vorübergehende Pause des Kammerkatalogs
 
+Seit 9. Dezember 2026 gibt es die neu formulierte Kammer-Übungsfassung. Die §-11-Übung und die Recklinghausen-Simulation sind damit wieder verfügbar. Die folgenden Punkte dokumentieren den Stand während der Pause.
+
 Stand: 7. Dezember 2026. Vorsorgliche technische Maßnahme; keine abschließende Rechtsbewertung.
 
 - 197 Kammerfragen aus den öffentlichen Daten entfernt; Gesamtpool 748 statt 750, Basis-Gesamtpool 398 statt 400.

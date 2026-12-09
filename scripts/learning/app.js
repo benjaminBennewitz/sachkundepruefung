@@ -16,6 +16,12 @@
 
   const controller = new trainer.Controller(session, view);  // Verbindet die Module mit den vorhandenen Bedienelementen.
 
+  if (session.isExam) {
+    controller.examNavigation = new trainer.ExamNavigation(session);
+    trainer.examNavigation = controller.examNavigation;
+    controller.examNavigation.bind();
+  }
+
   window.addEventListener('lhundg:before-profile-change', () => session.persist());
   window.addEventListener('lhundg:profile-deleted', event => {
     if (session.namedLearner && event.detail.id === session.learnerId) {

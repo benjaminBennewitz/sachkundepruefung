@@ -235,7 +235,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 3,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Ihr Hund läuft frei, nach mehrfachem Rufen kommt er nicht. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Dein Hund ist im Freilauf auf einer übersichtlichen, sicheren Fläche. Nach mehreren Rufen reagiert er nicht. Wie kannst du seine Aufmerksamkeit gewinnen, solange er in deiner Nähe bleibt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -245,11 +246,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Sie laufen ihm nach und fangen ihn ein.",
-        "B": "Sie bleiben stehen und rufen bis er kommt.",
-        "C": "Sie verstecken sich so, dass der Hund Sie gerade noch sehen kann, und rufen erneut",
-        "D": "Sie drehen sich um und laufen schnell weg, dabei rufen Sie Ihren Hund",
-        "E": "Wenn der Hund dann doch kommt, wird er stark ausgeschimpft"
+        "A": "Dem Hund unmittelbar hinterherrennen und versuchen, ihn im Laufen zu fassen.",
+        "B": "An derselben Stelle warten und das Rückrufwort ständig wiederholen.",
+        "C": "Seitlich aus seiner Blickrichtung treten, für ihn sichtbar bleiben und das vertraute Signal dann einmal deutlich geben.",
+        "D": "Dich sichtbar in Gegenrichtung bewegen und ihn dabei mit dem vertrauten Rückruf zum Mitkommen einladen.",
+        "E": "Den Hund scharf zurechtweisen, sobald er zurückkommt."
       },
       "correct": [
         "C",
@@ -422,7 +423,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 3,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Ein Kommando wird eingeübt",
+      "reworded": true,
+      "prompt": "Wie können Sicht- und Hörzeichen beim Hund so aufgebaut werden, dass er sie erkennen lernt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -431,10 +433,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "als Sichtzeichen (Körpersprache)",
-        "B": "als Lautzeichen (Wort, Pfiff)",
-        "C": "beides gleichzeitig",
-        "D": "Das Sichtzeichen sollte vor dem Lautzeichen eingeführt werden."
+        "A": "Man kann die Übung zunächst mit einer sichtbaren Geste aufbauen.",
+        "B": "Auch ein eigenes Wort oder ein Pfiff kann das Verhalten ankündigen.",
+        "C": "Handzeichen und Wort müssen von Anfang an zeitgleich gegeben werden, damit der Hund beide voneinander unterscheiden kann.",
+        "D": "Wenn die Geste zuerst gut verstanden wird, kann später ein separates Hörzeichen aufgebaut werden."
       },
       "correct": [
         "A",
@@ -453,7 +455,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 4,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Was passiert, wenn man einen Hund, der gerade Angst hat, durch Zureden und Streicheln zu beruhigen versucht?",
+      "reworded": true,
+      "prompt": "Worauf solltest du achten, wenn du einen verängstigten Hund mit Stimme oder Berührung unterstützen möchtest?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -463,11 +466,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Er wird sich beruhigen und die Angst abbauen.",
-        "B": "Man verschlimmert die Angst, denn der Hund fühlt sich durch den Menschen darin bestätigt, dass es gerade richtig ist, Angst zu haben.",
-        "C": "Gut zureden ist nicht richtig. Man sollte den Hund einmal anschreien, damit er aufhört, sich so aufzuführen.",
-        "D": "Man sollte gar nicht mit ihm reden, damit er lernt, mit Angst alleine klarzukommen.",
-        "E": "Man sollte nur in den Momenten mit ihm reden und ihn streicheln, wenn er sich ruhig verhält und nicht knurrt, jault oder winselt."
+        "A": "Ruhiges Zureden und Streicheln bauen die Angst des Hundes zuverlässig ab, auch wenn er sich abwendet.",
+        "B": "Drängendes Zureden oder ungefragtes Anfassen kann zusätzlichen Stress auslösen, wenn der Hund gerade Abstand braucht.",
+        "C": "Anschreien hilft, wenn der Hund durch freundliches Sprechen nicht sofort ruhig wird.",
+        "D": "Ein ängstlicher Hund sollte grundsätzlich allein bleiben, damit er gegenüber dem Auslöser unabhängig wird.",
+        "E": "Sprich ruhig und biete Nähe an. Berühre den Hund nur, wenn er den Kontakt sucht oder zeigt, dass er ihn angenehm findet."
       },
       "correct": [
         "B",
@@ -610,7 +613,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 5,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Sie gehen mit Ihrem frei laufenden Hund spazieren. Es kommt ein Spaziergänger entgegen, der bei Ihrem Auftauchen seinen Hund auf den Arm nimmt.",
+      "reworded": true,
+      "prompt": "Jemand nimmt dir entgegenkommend seinen Hund auf den Arm. Wie gestaltest du das Passieren, wenn deiner ohne Leine läuft?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -619,10 +623,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Ich lasse den Hund weiter frei laufen und rufe dem anderen Hundehalter zu, dass meiner nichts tut.",
-        "B": "Ich nehme meinen Hund auch auf den Arm und gehe vorbei.",
-        "C": "Ich rufe den Hund zu mir und gehe mit ihm unangeleint im Bogen vorbei.",
-        "D": "Ich leine den Hund an und weise die andere Person darauf hin, dass sie ihren Hund am Boden vorbeiführen kann"
+        "A": "Meinen Hund weiterlaufen lassen und aus der Entfernung versichern, dass er freundlich ist.",
+        "B": "Meinen Hund ebenfalls hochheben und auf direktem Weg passieren.",
+        "C": "Ihn heranrufen und in einem Bogen vorbeiführen, während er frei bleibt.",
+        "D": "Meinen Hund anleinen und die Begegnung mit ausreichend Abstand kurz abstimmen."
       },
       "correct": [
         "D"
@@ -783,7 +787,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 6,
       "type": "multi",
       "topics": ["Verhalten", "Gesundheit"],
-      "prompt": "Die Kastration von Hündinnen beeinflusst das Aggressionsverhalten",
+      "reworded": true,
+      "prompt": "Wie verlässlich lässt sich vorhersagen, ob eine Hündin nach einer Kastration weniger aggressiv reagiert?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -791,9 +796,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "mäßigend",
-        "B": "steigernd",
-        "C": "meist gar nicht"
+        "A": "Der Eingriff dämpft Aggressionsverhalten zuverlässig.",
+        "B": "Der Eingriff verstärkt aggressives Verhalten zuverlässig.",
+        "C": "Eine allgemeine Wirkung auf das Aggressionsverhalten lässt sich nicht vorhersagen."
       },
       "correct": [
         "C"
@@ -810,7 +815,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 7,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Welche Erziehungsmethoden sind beim Hund anzuwenden",
+      "reworded": true,
+      "prompt": "Was zeichnet einen klaren und fairen Umgang beim Erziehen aus?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -819,10 +825,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "bestimmt, aber freundlich (autoritär)",
-        "B": "Der Hund darf sich ausleben (antiautoritär)",
-        "C": "konsequent",
-        "D": "je nach eigener Lebensauffassung"
+        "A": "Die Bezugsperson leitet den Hund freundlich an und gibt ihm klare Signale.",
+        "B": "Den Hund Situationen grundsätzlich ohne Anleitung lösen lassen, auch wenn er dabei überfordert ist.",
+        "C": "Auf gleiches Verhalten möglichst vorhersehbar reagieren und dieselben Regeln verlässlich üben.",
+        "D": "Regeln abhängig von der eigenen Stimmung ohne erkennbaren Zusammenhang wechseln."
       },
       "correct": [
         "A",
@@ -921,7 +927,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 7,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Was versteht man unter dem sogenannten Welpenschutz?",
+      "reworded": true,
+      "prompt": "Welche Aussage zum sogenannten Welpenschutz trifft zu?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -930,10 +937,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Welpen werden von ihrer Mutterhündin niemals im Stich gelassen.",
-        "B": "Welpen werden von erwachsenen Hunden nicht gebissen, denn sie stehen unter Welpenschutz. Ein erwachsener Hund, der Welpen beißt, ist verhaltensgestört.",
-        "C": "Hunde genießen bis zum vollendeten ersten Lebensjahr Schutz. Sie dürfen in dieser Zeit von anderen Hunden nicht gebissen und von Menschen nicht grob bestraft werden.",
-        "D": "Es gibt keinen Welpenschutz. Den Welpen schützt nur, dass er sich angemessen, d.h. unterwürfig und beschwichtigend, gegenüber erwachsenen Individuen verhält."
+        "A": "Eine Mutterhündin schützt ihren Wurf unter allen Umständen und lässt keinen Welpen allein.",
+        "B": "Ein erwachsener Hund beißt einen Welpen nur, wenn er verhaltensgestört ist.",
+        "C": "Bis zum ersten Geburtstag gilt ein allgemeiner Schutz vor Abwehr durch Hunde oder vor grober Strafe durch Menschen.",
+        "D": "Ein allgemeiner Welpenschutz besteht nicht. Beschwichtigende Signale eines Welpen können eine Begegnung beeinflussen."
       },
       "correct": [
         "D"
@@ -950,7 +957,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 8,
       "type": "multi",
       "topics": ["Erziehung", "Haltung und Pflege"],
-      "prompt": "In der Familie sollte der Hund …",
+      "reworded": true,
+      "prompt": "Welche Rolle haben die Menschen im Haushalt, wenn sie den Alltag mit dem Hund gestalten?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -958,9 +966,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "ein gleichberechtigtes Familienmitglied sein.",
-        "B": "die Chefposition einnehmen.",
-        "C": "die unterste Rangstellung einnehmen."
+        "A": "Der Hund trägt dieselbe Verantwortung für Regeln und Sicherheit wie erwachsene Menschen im Haushalt.",
+        "B": "Der Hund entscheidet über die Abläufe aller Familienmitglieder und legt die Grenzen für Menschen fest.",
+        "C": "Die Bezugspersonen gestalten die Regeln und zeigen dem Hund verständlich, was er tun kann."
       },
       "correct": [
         "C"
@@ -1033,7 +1041,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 8,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Wie sollte ein Hund bestraft werden?",
+      "reworded": true,
+      "prompt": "Wie kannst du auf unerwünschtes Verhalten reagieren, damit der Hund eine verständliche Alternative findet?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1043,11 +1052,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "durch ein scharf ausgesprochenes Kommando, z. B. „Pfui“, „Aus“.",
-        "B": "durch Schicken auf seinen Platz.",
-        "C": "durch Schläge mit einem Stock, bis er sich unterwirft.",
-        "D": "durch Ignorieren unerwünschten Verhaltens.",
-        "E": "durch Streichen des Spaziergangs."
+        "A": "Ein bekanntes Signal zur Unterbrechung ruhig geben.",
+        "B": "Den Hund auf einen vertrauten Platz schicken, wenn das eingeübte Verhalten in der Situation passt.",
+        "C": "Den Hund körperlich bestrafen, bis er sich nicht mehr wehrt.",
+        "D": "Ein ungefährliches Verhalten, das vor allem Aufmerksamkeit einfordert, ohne Aufmerksamkeit lassen und erwünschtes Verhalten belohnen.",
+        "E": "Stunden später auf den Spaziergang verzichten, damit der Hund den Zusammenhang versteht."
       },
       "correct": [
         "A",
@@ -1130,7 +1139,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund ist …",
+      "reworded": true,
+      "prompt": "Welche Beschreibungen passen zum Haushund als sozialer Tierart und zu seinem möglichen Verhalten gegenüber Beute?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1140,11 +1150,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "F"
       ],
       "answers": {
-        "A": "Einzelgänger",
-        "B": "lebt als gemischtgeschlechtliches Paar",
-        "C": "Rudeltier",
-        "D": "ein Jagdraubtier",
-        "F": "ein Aasfresser"
+        "A": "Er ist ein Einzelgänger ohne Fähigkeit zu dauerhaften sozialen Bindungen.",
+        "B": "Er lebt natürlicherweise immer in einer festen Zweierbeziehung aus Rüde und Hündin.",
+        "C": "Er kann soziale Beziehungen zu Artgenossen und Menschen aufbauen.",
+        "D": "Er gehört zu den Raubtieren und kann Elemente des Jagdverhaltens zeigen.",
+        "F": "Sein Verhalten bei der Nahrungssuche ist ausschließlich auf Aas ausgerichtet."
       },
       "correct": [
         "C",
@@ -1162,7 +1172,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung", "Haltung und Pflege"],
-      "prompt": "Im Zusammenleben zwischen Mensch und Hund ist zu beachten:",
+      "reworded": true,
+      "prompt": "Welche Grundlage hilft Menschen und Hund, gemeinsame Abläufe zuverlässig zu lernen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1170,9 +1181,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Hunde sollen gleichberechtigte Partner für Menschen sein.",
-        "B": "Hunde müssen sich frei und ohne Regeln entfalten können.",
-        "C": "Hunde brauchen feste Regeln und einen Rudelführer."
+        "A": "Der Hund übernimmt dieselbe Verantwortung für Entscheidungen wie menschliche Bezugspersonen.",
+        "B": "Der Hund soll alltägliche Abläufe immer ohne Orientierung an Menschen wählen können.",
+        "C": "Die Menschen geben verständliche Regeln vor und üben diese verlässlich und freundlich."
       },
       "correct": [
         "C"
@@ -1215,7 +1226,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Erziehung", "Recht"],
-      "prompt": "Welche Erziehungs-Hilfsmittel sind tierschutzrechtlich bedenklich?",
+      "reworded": true,
+      "prompt": "Welche der aufgeführten Hilfsmittel sind bei der Hundeerziehung aufgrund ihrer schmerzhaften Wirkung verboten?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1225,11 +1237,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Das Stachelhalsband",
-        "B": "Ein Draht-Maulkorb",
-        "C": "Ein Hundehalfter",
-        "D": "Reizstromgeräte (Teletakt)",
-        "E": "Clicker"
+        "A": "Ein Stachelhalsband zum Einwirken auf den Hund.",
+        "B": "Ein passender, zur Sicherung getragener Drahtmaulkorb.",
+        "C": "Ein passend angelegtes Kopfhalfter, mit dem der Hund schonend geführt wird.",
+        "D": "Ein Gerät zum Erzwingen von Verhalten mit Stromschlägen.",
+        "E": "Ein Clicker zur Ankündigung einer Belohnung."
       },
       "correct": [
         "A",
@@ -1247,7 +1259,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund sitzt im Sessel und knurrt, wenn sich jemand dazu setzen will. Das ist",
+      "reworded": true,
+      "prompt": "Was teilt der Hund durch sein Knurren mit, als jemand zu ihm auf den Sessel rückt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1255,9 +1268,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "normales Verhalten",
-        "B": "unterwürfiges Verhalten",
-        "C": "dominierendes Verhalten"
+        "A": "Der Hund bleibt bei der Annäherung entspannt und zeigt, dass sie ihm angenehm ist.",
+        "B": "Der Hund versucht mit einem unterwürfigen Signal, eine Begrüßung einzuleiten.",
+        "C": "Der Hund warnt die näher kommende Person und kann damit versuchen, Abstand zu halten oder seinen Liegeplatz zu verteidigen."
       },
       "correct": [
         "C"
@@ -1274,7 +1287,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Wie klärt man die Rangordnung zwischen Mensch und Hund?",
+      "reworded": true,
+      "prompt": "Welche Gewohnheiten können einem Hund verständliche Regeln für gemeinsames Spiel vermitteln?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1283,10 +1297,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Man wartet, bis der Hund sich falsch verhält und unterwirft ihn dann, indem man ihn mit Schwung auf den Rücken dreht und dort einen Moment festhält.",
-        "B": "Spiele werden durch den Menschen begonnen und beendet.",
-        "C": "Man ignoriert aufdringliches und forderndes Verhalten.",
-        "D": "Man isst immer zuerst seine Mahlzeit, bevor der Hund Futter bekommt."
+        "A": "Den Hund bei einem Fehler mit Schwung auf den Rücken drehen und ihn dort festhalten.",
+        "B": "Gemeinsame Spiele mit erkennbaren Signalen beginnen und beenden.",
+        "C": "Ungefährlichem Drängeln keine Aufmerksamkeit geben. Ruhiges Abwarten kann Gelegenheit zum Spielen eröffnen.",
+        "D": "Immer zuerst selbst essen, damit der Hund die Regeln für gemeinsames Spiel kennt."
       },
       "correct": [
         "B",
@@ -1304,7 +1318,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Der Hund knurrt Gäste an, die die Wohnung betreten. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Wie organisierst du den Empfang, wenn der Hund die eintretenden Gäste mit Knurren auf Abstand hält?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1313,10 +1328,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Gäste auffordern den Hund zu begrüßen",
-        "B": "Hund mit deutlichem Befehl auf seinen Platz schicken",
-        "C": "Hund gut zureden und mit Streicheln oder Leckerchen beruhigen",
-        "D": "den Gästen Leckerchen in die Hand geben, damit sie sich den Hund freundlich stimmen können"
+        "A": "Die Gäste auffordern, nacheinander direkt auf den Hund zuzugehen.",
+        "B": "Den Hund auf ein bekanntes Signal auf seinen sicheren Platz lotsen und eine erneute Annäherung verhindern.",
+        "C": "Direkt neben den Gästen auf ihn einreden und ihn dort durch Streicheln oder Futter festhalten wollen.",
+        "D": "Die Gäste ihm aus nächster Nähe Futter aus der Hand anbieten lassen."
       },
       "correct": [
         "B"
@@ -1395,7 +1410,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Gegen welche Infektionskrankheiten sollten Hundewelpen im Alter von 8 Wochen geimpft werden?",
+      "reworded": true,
+      "prompt": "Welche der genannten Impfziele kommen mit einem für das Alter zugelassenen Impfstoff ab ungefähr acht Wochen infrage?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1407,13 +1423,13 @@ window.LHUNDG_REGIONAL_PACKS = {
         "G"
       ],
       "answers": {
-        "A": "Staupe",
-        "B": "Hepatitis (Infektiöse Leberentzündung)",
-        "C": "Leptospirose („ Stuttgarter Hundeseuche“)",
-        "D": "Parvovirose (sog. Katzenseuche)",
-        "E": "Maul- und Klauenseuche",
-        "F": "Salmonellose",
-        "G": "Blauzungenkrankheit h) Keine Impfung, da der Hund noch zu jung ist"
+        "A": "Eine Impfung gegen Hundestaupe.",
+        "B": "Eine Impfkomponente gegen die durch canine Adenoviren verursachte ansteckende Leberentzündung.",
+        "C": "Eine Impfung gegen Leptospiren.",
+        "D": "Eine Impfkomponente gegen das canine Parvovirus.",
+        "E": "Eine Impfung gegen die Maul- und Klauenseuche bei Hundewelpen.",
+        "F": "Eine reguläre Impfung gegen Salmonellose bei Hundewelpen.",
+        "G": "Blauzungenkrankheit oder ein genereller Aufschub sämtlicher Impfungen wegen des Alters."
       },
       "correct": [
         "A",
@@ -1589,7 +1605,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Worauf deutet ein sehr harter Kot hin?",
+      "reworded": true,
+      "prompt": "Welche Ursachen kommen in dieser Auswahl bei sehr festem Kot infrage?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1597,9 +1614,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "auf eine Fütterung mit Trockenfutter",
-        "B": "auf eine zu hohe Knochenration",
-        "C": "auf eine zu geringe Wasseraufnahme"
+        "A": "Allein die Fütterungsform Trockenfutter.",
+        "B": "Eine übermäßig große Menge an Knochen in der Ration.",
+        "C": "Zu wenig aufgenommene Flüssigkeit."
       },
       "correct": [
         "B",
@@ -1645,7 +1662,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wer stellt die Impfbescheinigung bzw. den Internationalen Impfpass aus?",
+      "reworded": true,
+      "prompt": "An wen wendest du dich für die fachliche Bescheinigung einer erfolgten Hundeimpfung?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1653,9 +1671,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "der Züchter",
-        "B": "der Tierarzt, der die Impfung durchgeführt hat",
-        "C": "die Veterinärämter"
+        "A": "An die Person, aus deren Zucht der Hund stammt.",
+        "B": "An die Tierärztin oder den Tierarzt, die oder der die Impfung vorgenommen hat.",
+        "C": "An das örtliche Veterinäramt, das allein aufgrund der Haltermeldung den Eintrag vornimmt."
       },
       "correct": [
         "B"
@@ -1672,7 +1690,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Wie wird die Tollwut hauptsächlich auf den Hund übertragen?",
+      "reworded": true,
+      "prompt": "Wie könnte sich ein Hund bei einem tollwutinfizierten Fuchs am ehesten anstecken?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1681,10 +1700,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "durch den Biss des Fuchses",
-        "B": "durch den Kot von Rindern",
-        "C": "durch Mäuse",
-        "D": "durch Flohstiche"
+        "A": "Infizierter Speichel gelangt bei einem Biss des Fuchses in die Wunde.",
+        "B": "Der Hund läuft über Kot auf einer Rinderweide.",
+        "C": "Eine unverletzt vorbeilaufende Maus kreuzt seinen Weg.",
+        "D": "Ein Floh sticht den Hund nach Kontakt mit einem Fuchs."
       },
       "correct": [
         "A"
@@ -1735,7 +1754,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Die Grundnahrung des Hundes sollte bestehen aus …",
+      "reworded": true,
+      "prompt": "Was muss bei einer selbst gekochten Fleischration mit pflanzlichen Bestandteilen beachtet werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1744,10 +1764,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Gemüse mit tierischer Beikost",
-        "B": "ausschließlich Fleisch",
-        "C": "Fleisch mit pflanzlicher Beikost",
-        "D": "ausschließlich Gemüse und Getreide (vegan)"
+        "A": "Gemüse nach Augenmaß mit wechselnden Küchenresten tierischer Herkunft mischen.",
+        "B": "Nur mageres Muskelfleisch füttern. Es deckt den Nährstoffbedarf vollständig.",
+        "C": "Fleisch und geeignete pflanzliche Zutaten nach einem berechneten Futterplan kombinieren und fehlende Nährstoffe gezielt ergänzen.",
+        "D": "Beliebiges Gemüse und Getreide reichen ohne weitere Bedarfsprüfung als vollständige Ration."
       },
       "correct": [
         "C"
@@ -1764,7 +1784,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wo liegen die Risiken der Rohfleischfütterung (BARF)?",
+      "reworded": true,
+      "prompt": "Welche Risiken solltest du bei einer selbst zusammengestellten Rohfleischration beachten?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1773,10 +1794,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Mangelernährung, insbesondere an Mineralstoffen",
-        "B": "zu hoher Eiweißanteil, was zu Leber- und Nierenschäden führen kann",
-        "C": "Steigerung des aggressiven Verhaltens wegen des blutigen Fleisches",
-        "D": "Infektion mit Bakterien, Viren oder Parasiten"
+        "A": "Ohne Bedarfsberechnung können insbesondere Mineralstoffe fehlen oder im falschen Verhältnis vorliegen.",
+        "B": "Sehr fleischreiche Rationen können zu viel Eiweiß liefern. Bei bestimmten Vorerkrankungen kann das problematisch sein.",
+        "C": "Der Anblick von Blut im Futter löst ein dauerhaft aggressiveres Verhalten aus.",
+        "D": "Rohe tierische Zutaten können Krankheitserreger wie Bakterien, Viren oder Parasiten enthalten."
       },
       "correct": [
         "A",
@@ -1825,7 +1846,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Zecken sollten so schnell wie möglich entfernt werden. Wie geht man vor?",
+      "reworded": true,
+      "prompt": "Wie gehst du beim Entfernen einer Zecke am Hund vor?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1834,10 +1856,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Mit der Zeckenzange oder Pinzette vorsichtig herausdrehen",
-        "B": "Mit Öl bestreichen, damit die Zecke erstickt und von selbst abfällt",
-        "C": "Zecke mit den Fingern zusammendrücken und schnell herausreißen",
-        "D": "vorbeugend ein Bernsteinhalsband anlegen"
+        "A": "Die Zecke mit geeignetem Werkzeug möglichst hautnah greifen und kontrolliert herausziehen.",
+        "B": "Die Einstichstelle mit Öl bedecken, sodass die Zecke sich von allein ablöst.",
+        "C": "Den vollgesogenen Körper der Zecke mit den Fingern fest zusammendrücken und ruckartig abziehen.",
+        "D": "Ein Bernsteinhalsband anlegen und die bereits festgesaugte Zecke sitzen lassen."
       },
       "correct": [
         "A"
@@ -1882,7 +1904,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Rassespezifisch können bestimmte Augenkrankheiten auftreten. Welche Rasse neigt zu „Offenen Augen“ (Ektropium)?",
+      "reworded": true,
+      "prompt": "Bei welchen der genannten Rassen kann die ausgeprägte Weichteil- und Hautbildung am Kopf eine Auswärtsdrehung des Unterlids begünstigen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1891,10 +1914,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Mastino Napoletano",
-        "B": "Bullterrier",
-        "C": "Kuvasz",
-        "D": "Bordeaux Dogge"
+        "A": "Beim Mastino Napoletano.",
+        "B": "Beim Bullterrier.",
+        "C": "Beim Kuvasz.",
+        "D": "Bei der Bordeauxdogge."
       },
       "correct": [
         "A",
@@ -1912,7 +1935,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Welche Rassen neigen zu Atemproblemen, bis hin zu schwerer Atemnot?",
+      "reworded": true,
+      "prompt": "Für welche der genannten Rassen beschreibt der VDH die Untersuchung der Atemfunktion mit dem Cambridge-Test als validiert?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1921,10 +1945,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Mops",
-        "B": "American Staffordshire Terrier",
-        "D": "Englische Bulldogge",
-        "E": "Cavalier-King-Charles-Spaniel"
+        "A": "Mops.",
+        "B": "American Staffordshire Terrier.",
+        "D": "Englische Bulldogge.",
+        "E": "Cavalier King Charles Spaniel."
       },
       "correct": [
         "A",
@@ -1943,7 +1967,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 15,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Wodurch werden Ohrenkrankheiten verursacht?",
+      "reworded": true,
+      "prompt": "Was kann zu Beschwerden oder einer Entzündung des äußeren Ohrs beitragen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1953,11 +1978,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "durch Ohrenschmalz",
-        "B": "durch Schmutz und Fremdkörper",
-        "C": "durch Milben",
-        "D": "durch zu geringe Belüftung bei schweren Hängeohren",
-        "E": "durch Allergien"
+        "A": "Ohrenschmalz in üblicher Menge ist an sich krankhaft.",
+        "B": "Schmutz und in das Ohr gelangte Fremdkörper können reizen.",
+        "C": "Ohrmilben können Entzündungen auslösen.",
+        "D": "Stark herabhängende Ohrmuscheln können die Belüftung erschweren und Beschwerden begünstigen.",
+        "E": "Eine Allergie kann als Grunderkrankung mit einer Ohrenentzündung zusammenhängen."
       },
       "correct": [
         "B",
@@ -1977,7 +2002,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 15,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie erkennt man sicher die Hitze bei einer Hündin?",
+      "reworded": true,
+      "prompt": "Welche Zeichen können zu einer läufigen Hündin passen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1986,10 +2012,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "am Anschwellen der Vagina",
-        "B": "am blutig-wässrigen Ausfluss",
-        "C": "am Verhalten der Rüden beim Zusammentreffen",
-        "D": "am besonders anhänglichen Verhalten der Hündin"
+        "A": "Die Vulva ist sichtbar angeschwollen.",
+        "B": "Es zeigt sich blutiger bis wässriger Ausfluss.",
+        "C": "Rüden zeigen bei einer Begegnung auffallend viel Interesse.",
+        "D": "Die Hündin sucht mehr Körperkontakt zu ihrer Bezugsperson."
       },
       "correct": [
         "A",
@@ -2008,7 +2034,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 15,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Können mit dem Hundekot Krankheiten übertragen werden?",
+      "reworded": true,
+      "prompt": "Welche Beispiele erklären, warum man Hundekot hygienisch beseitigen sollte?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -2017,10 +2044,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "nein",
-        "B": "Ja, Würmer",
-        "C": "Ja, Salmonellen",
-        "D": "Ja, Toxoplasmen"
+        "A": "Hundekot kann keine Krankheitserreger verbreiten.",
+        "B": "Eier bestimmter Würmer können mit dem Kot in die Umwelt gelangen.",
+        "C": "Bei infizierten Tieren können Salmonellen im Kot vorkommen.",
+        "D": "Hunde bilden als Endwirte von Toxoplasma gondii infektiöse Oozysten im Darm und scheiden diese aus."
       },
       "correct": [
         "B",
@@ -2037,8 +2064,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B45",
       "sourcePage": 15,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Gesundheit", "Recht"],
-      "prompt": "Wann darf ich meinen Hund im Auto zurücklassen?",
+      "topics": ["Haltung und Pflege", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Welche Grenzen gelten beim kurzen Warten im geparkten Fahrzeug?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -2047,10 +2075,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "immer, wenn die Scheibe einen Spalt weit geöffnet ist.",
-        "B": "nur für kurze Zeit.",
-        "C": "nie bei hohen Temperaturen in der prallen Sonne.",
-        "D": "wenn der Hund in einer Hunde-Transportbox ist."
+        "A": "Ein schmaler Fensterspalt verhindert bei jeder Außentemperatur eine Überhitzung.",
+        "B": "Allenfalls kurz und nur, wenn Temperatur, Lüftung und Aufsicht einen sicheren Aufenthalt erlauben. Eine feste sichere Minutenzahl gibt es nicht.",
+        "C": "Bei Hitze oder wenn sich das Fahrzeug in der Sonne aufheizen kann, muss der Hund mitgenommen werden.",
+        "D": "Eine Unterbringung im Kofferraum oder in einer Box macht Temperaturkontrollen überflüssig."
       },
       "correct": [
         "B",
@@ -2096,7 +2124,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Was tun Sie, wenn Ihre Hündin der sogenannten Kampfhunderassen gerade versehentlich gedeckt wurde?",
+      "reworded": true,
+      "prompt": "Eine Hündin wurde trotz gesetzlicher Pflicht zur Verhinderung einer Verpaarung gedeckt. Was ist jetzt sinnvoll?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -2104,9 +2133,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Ich warte bis zur Geburt der Welpen",
-        "B": "Ich suche meinen Tierarzt spätestens am nächsten Tag auf, um die Trächtigkeit zu verhindern.",
-        "C": "Ich muss die Hündin dann einschläfern lassen"
+        "A": "Ich warte mit der Klärung bis zur Geburt, weil vorher nichts getan werden kann.",
+        "B": "Ich lasse mich zeitnah in der Tierarztpraxis beraten, damit die Situation und mögliche Maßnahmen fachlich eingeordnet werden.",
+        "C": "Eine versehentliche Paarung macht das Einschläfern der Hündin erforderlich."
       },
       "correct": [
         "B"
@@ -2190,7 +2219,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Was ist zu bedenken, wenn Sie mit Ihrem Hund in einem Tollwutsperrbezirk spazieren gehen?",
+      "reworded": true,
+      "prompt": "Wann erlaubt die Tollwut-Verordnung trotz der Ausweisung als gefährdeter Bezirk Freilauf?",
       "category": "Recht",
       "options": [
         "A",
@@ -2199,10 +2229,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Alle Hunde müssen grundsätzlich an der Leine geführt werden.",
-        "B": "Gegen Tollwut geimpfte Hunde dürfen frei laufen.",
-        "C": "Es gibt keine Einschränkungen.",
-        "D": "Gegen Tollwut geimpfte Hunde, die zuverlässig gehorchen, dürfen frei laufen."
+        "A": "Das Freilaufverbot gilt nach der Tollwut-Verordnung ausnahmslos für jeden Hund.",
+        "B": "Ein irgendwann ausgestellter Impfeintrag genügt, auch wenn der Hund nicht zuverlässig hört.",
+        "C": "Mit der amtlichen Ausweisung des Bezirks sind keine Einschränkungen für Hunde verbunden.",
+        "D": "Der Hund hat nachweislich wirksamen Impfschutz und gehorcht seiner Begleitperson zuverlässig. Weitere Leinenpflichten gelten weiterhin."
       },
       "correct": [
         "D"
@@ -2219,7 +2249,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Hunderasse darf nicht mehr ohne Erlaubnis des Ordnungsamtes gehalten werden?",
+      "reworded": true,
+      "prompt": "Für welche der genannten Rassen gilt die Erlaubnispflicht in NRW bereits aufgrund der Nennung in § 10 Abs. 1 LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -2228,10 +2259,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Deutscher Schäferhund",
-        "B": "American Bulldog",
-        "C": "Dobermann",
-        "D": "Cane Corso"
+        "A": "Für den Deutschen Schäferhund.",
+        "B": "Für den American Bulldog.",
+        "C": "Für den Dobermann.",
+        "D": "Für den Cane Corso."
       },
       "correct": [
         "B"
@@ -2307,7 +2338,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Hunde müssen mit Mikrochip gekennzeichnet werden gemäß Landeshundegesetz NRW?",
+      "reworded": true,
+      "prompt": "Bei welchen der beschriebenen Hunde ist die elektronische Kennzeichnung gesetzlich erforderlich? Einzelfalleinstufungen sind hier nicht gegeben.",
       "category": "Recht",
       "options": [
         "A",
@@ -2317,11 +2349,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Riesenschnauzer",
-        "B": "West Highland-Terrier",
-        "C": "Staffordshire-Terrier",
-        "D": "Deutscher Schäferhund",
-        "E": "Golden Retriever"
+        "A": "Ein ausgewachsener Riesenschnauzer mit mindestens 40 cm Widerristhöhe.",
+        "B": "Ein erwachsener West Highland White Terrier unter 40 cm und unter 20 kg.",
+        "C": "Ein Staffordshire-Terrier einer in § 3 Abs. 2 genannten Rasse.",
+        "D": "Ein ausgewachsener Deutscher Schäferhund mit einem Gewicht von mindestens 20 kg.",
+        "E": "Ein ausgewachsener Golden Retriever, der die Grenze von 40 cm Widerristhöhe erreicht."
       },
       "correct": [
         "A",
@@ -2370,8 +2402,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "C12",
       "sourcePage": 18,
       "type": "multi",
-      "topics": ["Recht"],
-      "prompt": "Welche Züchtungen sind keine von den Zucht-Dachorganisationen FCI oder VDH anerkannten Rassen, sondern gelten rechtlich als Mischlinge, auch aus sog. Listenhunden? (FCI = Fédération Cynologique Internationale; VDH = Verband für das Deutsche Hundewesen)",
+      "topics": ["Haltung und Pflege"],
+      "reworded": true,
+      "prompt": "Welche Bezeichnungen in dieser Liste führt die FCI nicht als eigenständige Rasse in ihrer Rassennomenklatur?",
       "category": "Recht",
       "options": [
         "A",
@@ -2381,11 +2414,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "English Bulldog",
-        "B": "Old English Bulldog",
-        "C": "Alaunt Bull",
-        "D": "Alba Bull",
-        "E": "American Bully"
+        "A": "Die Englische Bulldogge, in der FCI-Liste unter Bulldog geführt.",
+        "B": "Old English Bulldog.",
+        "C": "Alaunt Bull.",
+        "D": "Alba Bull.",
+        "E": "American Bully."
       },
       "correct": [
         "B",
@@ -2578,7 +2611,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 3,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Sie haben einen kleineren Hund, ein großer fremder Hund kommt Ihnen entgegen. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Wie reagierst du beim Spaziergang mit einem kleinen Hund, wenn dir ein großer fremder Hund entgegenkommt und du Begegnungsabstand schaffen kannst?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2587,10 +2621,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Hund auf den Arm nehmen, um ihn aus der Gefahrenzone zu bringen",
-        "B": "Versuchen, den großen Hund zu verscheuchen",
-        "C": "Zügig mit Ihrem Hund Ihren Weg fortsetzen",
-        "D": "Versuchen auszuweichen, ansonsten dem Schicksal seinen Lauf lassen"
+        "A": "Den eigenen Hund hochheben und ohne Abstand direkt weitergehen.",
+        "B": "Den unbekannten Hund durch lautes Auftreten vertreiben wollen.",
+        "C": "Auf dem bisherigen Weg einfach zügig auf ihn zugehen.",
+        "D": "Frühzeitig Platz schaffen und den eigenen Hund mit Abstand ruhig vorbeiführen."
       },
       "correct": [
         "D"
@@ -2702,7 +2736,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 5,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Wie beruhigen Sie ihren ängstlichen Hund?",
+      "reworded": true,
+      "prompt": "Welche Reaktionen können einem ängstlichen Hund in einer belastenden Situation helfen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2711,10 +2746,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "durch Ignorieren",
-        "B": "durch striktes Kommando",
-        "C": "durch an die Leine legen",
-        "D": "durch Körperkontakt"
+        "A": "Selbst ruhig bleiben, den Hund nicht bedrängen und ihm Gelegenheit geben, Abstand zu gewinnen.",
+        "B": "Mit einem strengen Signal verlangen, dass er seine Angst sofort unterdrückt.",
+        "C": "Ihn an kurzer, gespannter Leine neben dem Auslöser festhalten, damit er sich damit abfindet.",
+        "D": "Ruhige Nähe oder sanfte Berührung anbieten, wenn der Hund sie selbst sucht und entspannt darauf reagiert."
       },
       "correct": [
         "A",
@@ -2818,7 +2853,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 6,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Sie gehen mit Ihrem frei laufenden Hund spazieren. Es kommt ein Spaziergänger entgegen, der bei Ihrem Auftauchen seinen Hund auf den Arm nimmt. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Eine entgegenkommende Person nimmt ihren Hund auf den Arm. Wie gehst du mit deinem freilaufenden Hund vorbei?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2826,9 +2862,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "den Hund weiter frei laufen lassen",
-        "B": "den Hund zu sich rufen und im großen Bogen vorbeigehen",
-        "C": "den Hund anleinen und die andere Person darauf hinweisen, dass sie den Hund am Boden vorbeiführen kann."
+        "A": "Den Hund in seinem bisherigen Tempo ohne Sicherung weiterlaufen lassen.",
+        "B": "Den Hund zurückrufen und ihn beim Ausweichen im Bogen unangeleint lassen.",
+        "C": "Den eigenen Hund anleinen, Abstand halten und der anderen Person kurz sagen, wie man vorbeigehen möchte."
       },
       "correct": [
         "C"
@@ -2873,7 +2909,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 7,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege", "Recht"],
-      "prompt": "Das Führen von zwei Hunden gleichzeitig ist",
+      "reworded": true,
+      "prompt": "Was ist bei der gleichzeitigen Führung zweier Hunde in NRW zu beachten?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2881,9 +2918,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "gefahrlos, wenn beide angeleint sind",
-        "B": "immer gefährlicher, als das Führen eines einzelnen Hundes.",
-        "C": "für gefährliche Hunde und Hunde bestimmter Rassen im Sinne des LHundG verboten."
+        "A": "Mit zwei Leinen können unabhängig vom Verhalten der Hunde keine gefährlichen Situationen entstehen.",
+        "B": "Zwei Hunde zu kontrollieren kann schwieriger sein als einen einzelnen, besonders bei gleichzeitiger starker Erregung.",
+        "C": "Eine Person darf nicht gleichzeitig mehrere Hunde aus den in § 3 und § 10 Abs. 1 LHundG NRW geregelten Gruppen führen."
       },
       "correct": [
         "B",
@@ -2901,7 +2938,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 8,
       "type": "multi",
       "topics": ["Verhalten", "Gesundheit"],
-      "prompt": "Wie wirkt sich die Kastration eines Rüden auf ein Aggressionsverhalten aus?",
+      "reworded": true,
+      "prompt": "Unter welcher Voraussetzung kann ein Rüde nach einer Kastration weniger zu bestimmten Konflikten neigen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2909,9 +2947,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "gar nicht",
-        "B": "oft mäßigend",
-        "C": "steigernd"
+        "A": "Ein hormoneller Einfluss auf das Konfliktverhalten ist grundsätzlich ausgeschlossen.",
+        "B": "Soweit männliche Geschlechtshormone eine Rolle spielen, kann das betreffende Verhalten abnehmen.",
+        "C": "Der Eingriff verstärkt das betreffende Verhalten zwangsläufig."
       },
       "correct": [
         "B"
@@ -2928,7 +2966,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 8,
       "type": "multi",
       "topics": ["Verhalten", "Gesundheit"],
-      "prompt": "Die Kastration von Hündinnen beeinflusst das Aggressionsverhalten",
+      "reworded": true,
+      "prompt": "Welche Aussage trifft zu, wenn ein Eingriff das aggressive Verhalten einer Hündin verändern soll?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2936,9 +2975,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "mäßigend",
-        "B": "steigernd",
-        "C": "gar nicht"
+        "A": "Der Eingriff dämpft Aggressionsverhalten zuverlässig.",
+        "B": "Der Eingriff verstärkt aggressives Verhalten zuverlässig.",
+        "C": "Eine allgemeine Wirkung auf das Aggressionsverhalten lässt sich nicht vorhersagen."
       },
       "correct": [
         "C"
@@ -3000,8 +3039,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "A40",
       "sourcePage": 9,
       "type": "multi",
-      "topics": ["Verhalten"],
-      "prompt": "Die mütterliche Aggression",
+      "topics": ["Verhalten", "Haltung und Pflege"],
+      "reworded": true,
+      "prompt": "Unter welchen Umständen sind bei einer Hündin Schutz- oder Abwehrreaktionen gegenüber Annäherungen möglich?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -3009,9 +3049,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "ist bei der Hündin unbekannt",
-        "B": "tritt besonders in den ersten 3 Wochen der Welpenaufzucht auf (neonatale Phase)",
-        "C": "kommt auch bei der Scheinträchtigkeit vor"
+        "A": "Verteidigungsverhalten dieser Art kommt bei Hündinnen grundsätzlich nicht vor.",
+        "B": "In der frühen Aufzuchtzeit, insbesondere wenn sich jemand dem Wurf nähert.",
+        "C": "Auch bei einer Scheinträchtigkeit, wenn die Hündin beispielsweise ihren Rückzugsplatz oder gesammelte Objekte bewacht."
       },
       "correct": [
         "B",
@@ -3070,7 +3110,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Wie sollte ein Hund bestraft werden",
+      "reworded": true,
+      "prompt": "Was sind geeignete Alternativen dazu, einen Hund für unerwünschtes Verhalten zu bestrafen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -3080,11 +3121,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "durch einen scharf ausgesprochenes Kommando, z. B. „Pfui“, „Aus“",
-        "B": "durch Schicken auf seinen Platz",
-        "C": "durch Schläge mit einem Stock, bis er sich unterwirft",
-        "D": "durch Wegnahme des Spielzeugs",
-        "E": "durch Streichen des Spaziergangs"
+        "A": "Ein bekanntes, ruhig gegebenes Signal verwenden, mit dem der Hund die Handlung unterbrechen kann.",
+        "B": "Den Hund bei Bedarf mit einem vertrauten Signal auf seinen positiv aufgebauten Platz führen.",
+        "C": "Den Hund mit einem Gegenstand schlagen, damit er die Handlung beendet.",
+        "D": "Das Spiel mit einem Gegenstand ruhig beenden, etwa indem der Hund ihn auf ein gelerntes Tauschangebot hin abgibt.",
+        "E": "Einen späteren Spaziergang streichen, um auf das Verhalten zu reagieren."
       },
       "correct": [
         "A",
@@ -3136,8 +3177,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "A52",
       "sourcePage": 11,
       "type": "multi",
-      "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund liebt es zu leben in einer",
+      "topics": ["Haltung und Pflege", "Erziehung"],
+      "reworded": true,
+      "prompt": "Welches Umfeld unterstützt den Hund beim Lernen gemeinsamer Abläufe?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -3145,9 +3187,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Demokratie (gleichberechtigten+ Gruppe)",
-        "B": "Anarchie (Gruppe ohne Regeln)",
-        "C": "Hierarchie"
+        "A": "Der Hund trägt dieselbe Verantwortung für die Regeln wie die erwachsenen Menschen.",
+        "B": "Alle handeln spontan. Gemeinsame Regeln und wiederkehrende Abläufe sind überflüssig.",
+        "C": "Die Bezugspersonen gestalten vertraute Abläufe und vermitteln klare Regeln für das Zusammenleben."
       },
       "correct": [
         "C"
@@ -3164,7 +3206,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 11,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund sitzt im Sessel und knurrt, wenn sich jemand dazu setzen will",
+      "reworded": true,
+      "prompt": "Der Hund bleibt auf dem Sessel und knurrt eine Person an, die sich hinsetzen möchte. Welche Funktion kann das Signal haben?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -3172,9 +3215,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "normales Verhalten",
-        "B": "unterwürfiges Verhalten",
-        "C": "dominantes Verhalten"
+        "A": "Der Hund bleibt bei der Annäherung entspannt und zeigt, dass sie ihm angenehm ist.",
+        "B": "Der Hund versucht mit einem unterwürfigen Signal, eine Begrüßung einzuleiten.",
+        "C": "Der Hund warnt die näher kommende Person und kann damit versuchen, Abstand zu halten oder seinen Liegeplatz zu verteidigen."
       },
       "correct": [
         "C"
@@ -3220,7 +3263,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Gegen welche Infektionskrankheiten sollten Hundewelpen im Alter von 8 Wochen geimpft werden?",
+      "reworded": true,
+      "prompt": "Welche der folgenden Erreger können bei der tierärztlichen Impfplanung für einen acht Wochen alten Hund berücksichtigt werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3232,13 +3276,13 @@ window.LHUNDG_REGIONAL_PACKS = {
         "G"
       ],
       "answers": {
-        "A": "Staupe",
-        "B": "Hepatitis ( Infektiöse Leberentzündung)",
-        "C": "Leptospirose („ Stuttgarter Hundeseuche)",
-        "D": "Parvovirose ( sog. Katzenseuche)",
-        "E": "Maul- und Klauenseuche",
-        "F": "Salmonellose",
-        "G": "Blauzungenkrankheit h) Keine Impfung, da der Hund noch zu jung ist"
+        "A": "Eine Impfung gegen Hundestaupe.",
+        "B": "Eine Impfkomponente gegen die durch canine Adenoviren verursachte ansteckende Leberentzündung.",
+        "C": "Eine Impfung gegen Leptospiren.",
+        "D": "Eine Impfkomponente gegen das canine Parvovirus.",
+        "E": "Eine Impfung gegen die Maul- und Klauenseuche bei Hundewelpen.",
+        "F": "Eine reguläre Impfung gegen Salmonellose bei Hundewelpen.",
+        "G": "Blauzungenkrankheit oder ein genereller Aufschub sämtlicher Impfungen wegen des Alters."
       },
       "correct": [
         "A",
@@ -3286,7 +3330,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Haltung und Pflege"],
-      "prompt": "Gesunde, erwachsene Hunde, die z. B. im Haus leben und keinen Zugang zum Garten haben",
+      "reworded": true,
+      "prompt": "Wie sorgst du für ausreichenden Auslauf, wenn ein erwachsener Hund keinen Garten nutzen kann?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3294,9 +3339,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "sollen mindestens 3x täglich Auslauf im Freien haben; dabei soll mindestens 1x ein 20minütiges, kraftzehrendes Bewegungstraining durchgeführt werden",
-        "B": "brauchen 1x täglich Auslauf im Freien",
-        "C": "brauchen nur 3x täglich zum Lösen aus dem Haus gelassen zu werden, z.B. auf ein Stück Brachland"
+        "A": "Regelmäßige Gelegenheit zur Bewegung und Erkundung im Freien, angepasst an Bedarf und Belastbarkeit.",
+        "B": "Ein einzelner kurzer Gang pro Tag deckt den Bedarf jedes Hundes.",
+        "C": "Ein paar kurze Toilettengänge auf einer freien Fläche ersetzen den übrigen Auslauf."
       },
       "correct": [
         "A"
@@ -3313,7 +3358,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Recht"],
-      "prompt": "Wie groß muss die Zwingergrundfläche ohne Berechnung der Hundehütte mindestens für einen Hund mit einer Widerristhöhe von 50 - 65 cm sein?",
+      "reworded": true,
+      "prompt": "Wie groß muss die frei nutzbare Zwingerfläche im Regelfall bei einem einzelnen Hund mit mehr als 50 und höchstens 65 cm Widerristhöhe sein?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3321,9 +3367,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "8 m²",
-        "B": "10 m²",
-        "C": "20 m²"
+        "A": "Acht Quadratmeter.",
+        "B": "Sechs Quadratmeter.",
+        "C": "Zwanzig Quadratmeter."
       },
       "correct": [
         "A"
@@ -3457,7 +3503,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Zecken sind durch ihren Biss auch für den Hund gefährlich. Welche Krankheiten übertragen sie?",
+      "reworded": true,
+      "prompt": "Welche Erkrankung in dieser Auswahl geht auf zeckenübertragene Bakterien zurück?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3465,9 +3512,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Toxoplasmose",
-        "B": "Frühsommermeningoenzephalitis",
-        "C": "Borelliose"
+        "A": "Toxoplasmose durch Toxoplasmen.",
+        "B": "Frühsommer-Meningoenzephalitis durch FSME-Viren.",
+        "C": "Lyme-Borreliose durch Borrelien."
       },
       "correct": [
         "C"
@@ -3511,7 +3558,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie oft im Jahr wird eine Hündin hitzig/ läufig?",
+      "reworded": true,
+      "prompt": "Welcher ungefähre Jahresrhythmus ist für viele Hündinnen typisch?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3519,9 +3567,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "immer nur einmal",
-        "B": "meist zweimal (im Frühjahr und Herbst)",
-        "C": "ungefähr viermal"
+        "A": "Jedes Tier wird auf genau eine Läufigkeit pro Jahr festgelegt.",
+        "B": "Bei vielen Hündinnen tritt etwa alle sechs Monate eine Läufigkeit auf.",
+        "C": "Ungefähr alle drei Monate."
       },
       "correct": [
         "B"
@@ -3566,7 +3614,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Recht"],
-      "prompt": "Der gesunde American-Staffordshire-Terrier kann aus persönlichen Gründen nicht mehr gehalten werden. Wie kann ich ihn anderweitig unterbringen?",
+      "reworded": true,
+      "prompt": "Welche der beschriebenen Unterbringungen kommen für einen gesunden American Staffordshire Terrier infrage, der seinen bisherigen Platz verliert?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3575,10 +3624,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Abgabe an geeignete Freunde oder Bekannte, die eine entsprechende Erlaubnis zur Haltung dieses Tieres beantragt haben",
-        "B": "Abgabe an ein Tierheim",
-        "C": "Anbinden an einen Baum",
-        "D": "Einschläferung durch den Tierarzt"
+        "A": "Eine geeignete Privatperson hat die erforderliche Haltungserlaubnis für diesen Hund erhalten und übernimmt ihn nach Absprache.",
+        "B": "Ein geeignetes Tierheim nimmt ihn nach Absprache auf.",
+        "C": "Er wird an einem Baum angebunden und zurückgelassen.",
+        "D": "Er wird allein wegen des Verlusts des bisherigen Platzes eingeschläfert."
       },
       "correct": [
         "A",
@@ -3595,8 +3644,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B48",
       "sourcePage": 18,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Recht"],
-      "prompt": "Was tun Sie, wenn Ihre Hündin des § 3 LHundG NRW versehentlich gedeckt wurde?",
+      "topics": ["Haltung und Pflege", "Recht", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Was solltest du nach dem unbeabsichtigten Decken einer von § 9 LHundG NRW erfassten Hündin zuerst veranlassen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3604,9 +3654,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Ich warte bis zur Geburt der Welpen.",
-        "B": "Ich suche meinen Tierarzt spätestens am nächsten Tag auf, um die Trächtigkeit zu verhindern.",
-        "C": "Ich muss die Hündin dann einschläfern lassen."
+        "A": "Ich warte mit der Klärung bis zur Geburt, weil vorher nichts getan werden kann.",
+        "B": "Ich lasse mich zeitnah in der Tierarztpraxis beraten, damit die Situation und mögliche Maßnahmen fachlich eingeordnet werden.",
+        "C": "Eine versehentliche Paarung macht das Einschläfern der Hündin erforderlich."
       },
       "correct": [
         "B"
@@ -3747,7 +3797,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Mit welchen Hunderassen darf in NRW seit dem 06.07.2000 nicht mehr gezüchtet werden?",
+      "reworded": true,
+      "prompt": "Für welche der genannten Rassen griff in NRW 2000 wegen ihrer Aufnahme in Anlage 1 das Zuchtverbot nach § 4 Abs. 5 der damaligen Landeshundeverordnung?",
       "category": "Recht",
       "options": [
         "A",
@@ -3756,10 +3807,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Dackel",
-        "B": "Deutscher Schäferhund",
-        "C": "Bullterrier",
-        "D": "Rottweiler"
+        "A": "Für den Dackel.",
+        "B": "Für den Deutschen Schäferhund.",
+        "C": "Für den Bullterrier.",
+        "D": "Für den Rottweiler."
       },
       "correct": [
         "C"
@@ -3776,7 +3827,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Was ist ungeachtet der Regelungen des LHundG NRW zu bedenken, wenn Sie mit Ihrem Hund in einem Tollwutsperrbezirk spazieren gehen?",
+      "reworded": true,
+      "prompt": "Welche Aussagen beschreiben Grundregel und Ausnahme für Hunde nach § 8 Tollwut-Verordnung in einem amtlich ausgewiesenen gefährdeten Bezirk?",
       "category": "Recht",
       "options": [
         "A",
@@ -3785,10 +3837,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Alle Hunde müssen grundsätzlich an der Leine geführt werden",
-        "B": "Gegen Tollwut geimpfte Hunde dürfen frei laufen",
-        "C": "Keine Einschränkungen",
-        "D": "Hunde mit belastbarem Tollwutimpfschutz, die zuverlässig gehorchen, dürfen frei laufen."
+        "A": "Grundsätzlich ist es untersagt, Hunde in diesem Bezirk frei laufen zu lassen.",
+        "B": "Schon eine irgendwann erfolgte Impfung genügt für eine Ausnahme, unabhängig vom Gehorsam des Hundes.",
+        "C": "Die Ausweisung des Bezirks hat keine Folgen für den Freilauf von Hunden.",
+        "D": "Die Verordnung erlaubt eine Ausnahme, wenn der Impfschutz nachweislich wirksam ist und der Hund seiner Begleitperson zuverlässig gehorcht."
       },
       "correct": [
         "A",
@@ -3806,7 +3858,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wie lange ist die Tollwutimpfbescheinigung in der BRD gültig.",
+      "reworded": true,
+      "prompt": "Welche Zeitspanne passt in dieser Auswahl als grobe Orientierung für die Dauer einer Tollwutimpfung, je nach Präparat?",
       "category": "Recht",
       "options": [
         "A",
@@ -3814,9 +3867,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "½ Jahr",
-        "B": "1 Jahr",
-        "C": "1 - 3 Jahre"
+        "A": "Jeder Impfstoff schützt nur sechs Monate.",
+        "B": "Ein Jahr ist die allgemeine Obergrenze für alle Präparate.",
+        "C": "In dieser Auswahl ist eine präparatabhängige Spanne von einem bis drei Jahren gemeint."
       },
       "correct": [
         "C"
@@ -3889,7 +3942,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 21,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Hunde müssen mit Chip gekennzeichnet werden gemäß Landeshundegesetz NRW?",
+      "reworded": true,
+      "prompt": "Welche der beschriebenen Hunde brauchen in NRW aufgrund ihrer Rasse oder Körpermaße einen Mikrochip? Keiner ist im Einzelfall als gefährlich eingestuft.",
       "category": "Recht",
       "options": [
         "A",
@@ -3899,11 +3953,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Riesenschnauzer",
-        "B": "Westhighland-Terrier",
-        "C": "Staffordshire Bull -Terrier",
-        "D": "Deutscher Schäferhund",
-        "E": "Dackel"
+        "A": "Ein erwachsener Riesenschnauzer mit mindestens 40 cm Widerristhöhe.",
+        "B": "Ein West Highland White Terrier, der ausgewachsen unter 40 cm und unter 20 kg bleibt.",
+        "C": "Ein Staffordshire Bullterrier der in § 3 Abs. 2 genannten Rasse.",
+        "D": "Ein Deutscher Schäferhund, der ausgewachsen mindestens 20 kg wiegt.",
+        "E": "Ein erwachsener Dackel unter 40 cm und unter 20 kg."
       },
       "correct": [
         "A",
@@ -3982,7 +4036,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 21,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Wo gilt generell die Anleinpflicht für gefährliche Hunde (§ 3 LHundG) und Hunde bestimmter Rassen (§ 10 LHundG)?",
+      "reworded": true,
+      "prompt": "An welchen der genannten Orte gilt ohne besondere Befreiung grundsätzlich Anleinpflicht für gefährliche Hunde und Hunde bestimmter Rassen nach LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -3990,9 +4045,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "auf den Trainingsplatz eines Hundevereins",
-        "B": "im Wald",
-        "C": "bei Mehrfamilienhäusern auf Zuwegen und in deren Treppenhäusern"
+        "A": "Auf jedem Trainingsplatz eines Hundevereins, auch wenn dieser ein befriedetes Besitztum ist.",
+        "B": "Im Wald außerhalb befriedeten Besitztums, soweit kein besonders ausgewiesener Auslaufbereich vorliegt.",
+        "C": "Auf gemeinsamen Zuwegen und in Treppenhäusern von Mehrfamilienhäusern."
       },
       "correct": [
         "B",
@@ -4010,7 +4065,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 22,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Voraussetzungen müssen für die Befreiung von der Leinen-/ Maulkorbpflicht für einen so genannten „Gefährlichen Hund“ (§ 3 Abs. 2 LHundG) und für „Hunde bestimmter Rassen“ (§ 10 LHundG) vorliegen?",
+      "reworded": true,
+      "prompt": "Welche Voraussetzungen sind für die rechtmäßige Haltung und eine beantragte Leinen- oder Maulkorbbefreiung bei einem Hund nach § 3 Abs. 2 oder § 10 Abs. 1 LHundG NRW zu beachten?",
       "category": "Recht",
       "options": [
         "A",
@@ -4018,9 +4074,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Der Halter muss im besitz einer Haltergenehmigung sein.",
-        "B": "Der Halter muss der Behörde gegenüber nachweisen, dass von seinem Hund keine Gefahr ausgeht.",
-        "C": "Wenn der Hund nicht auffällig geworden ist, gilt die Befreiung als erteilt."
+        "A": "Für die Haltung eines solchen Hundes ist eine behördliche Erlaubnis erforderlich.",
+        "B": "Für eine Befreiung muss die Halterperson gegenüber der Behörde durch die vorgeschriebene Verhaltensprüfung nachweisen, dass ohne die jeweilige Sicherung keine Gefahr für die öffentliche Sicherheit zu befürchten ist.",
+        "C": "Die Befreiung tritt automatisch ein, wenn der Hund noch nicht auffällig geworden ist."
       },
       "correct": [
         "A",
@@ -4210,7 +4266,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Gegen welche Infektionskrankheiten sollten Hundewelpen im Alter von 8 Wochen geimpft werden?",
+      "reworded": true,
+      "prompt": "Welche der genannten Impfungen sind für einen Welpen um die achte Woche bei passendem Impfstoff und nach tierärztlicher Abwägung möglich?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -4222,13 +4279,13 @@ window.LHUNDG_REGIONAL_PACKS = {
         "G"
       ],
       "answers": {
-        "A": "Staupe",
-        "B": "Hepatitis (Infektiöse Leberentzüdung)",
-        "C": "Leptospirose („ Stuttgarter Hundeseuche“)",
-        "D": "Parvovirose (sog. Katzenseuche)",
-        "E": "Maul- und Klauenseuche",
-        "F": "Salmonellose",
-        "G": "Blauzungenkrankheit h) Keine Impfung, da der Hund noch zu jung ist"
+        "A": "Eine Impfung gegen Hundestaupe.",
+        "B": "Eine Impfkomponente gegen die durch canine Adenoviren verursachte ansteckende Leberentzündung.",
+        "C": "Eine Impfung gegen Leptospiren.",
+        "D": "Eine Impfkomponente gegen das canine Parvovirus.",
+        "E": "Eine Impfung gegen die Maul- und Klauenseuche bei Hundewelpen.",
+        "F": "Eine reguläre Impfung gegen Salmonellose bei Hundewelpen.",
+        "G": "Blauzungenkrankheit oder ein genereller Aufschub sämtlicher Impfungen wegen des Alters."
       },
       "correct": [
         "A",
@@ -4248,7 +4305,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 19,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Recht"],
-      "prompt": "Der gesunde American-Staffordshire-Terrier kann aus persönlichen Gründen nicht mehr gehalten werden. Wie kann ich ihn anderweitig unterbringen?",
+      "reworded": true,
+      "prompt": "Auf welchen der angebotenen Wege lässt sich für einen gesunden American Staffordshire Terrier eine andere Unterbringung finden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -4257,10 +4315,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Abgabe an geeignete Freunde oder Bekannte, die eine entsprechende Erlaubnis zur Haltung dieses Hundes beantragt haben",
-        "B": "Abgabe an ein Tierheim",
-        "C": "Anbinden an einen Baum",
-        "D": "Einschläferung durch den Tierarzt"
+        "A": "Eine geeignete Privatperson hat die erforderliche Haltungserlaubnis für diesen Hund erhalten und übernimmt ihn nach Absprache.",
+        "B": "Ein geeignetes Tierheim nimmt ihn nach Absprache auf.",
+        "C": "Er wird an einem Baum angebunden und zurückgelassen.",
+        "D": "Er wird allein wegen des Verlusts des bisherigen Platzes eingeschläfert."
       },
       "correct": [
         "A",
@@ -4307,7 +4365,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wie lange ist die Tollwutimpfbescheinigung in der BRD gültig.",
+      "reworded": true,
+      "prompt": "Welche der genannten Zeiträume kommen je nach zugelassenem Impfstoff als dokumentierte Dauer des Tollwutimpfschutzes vor?",
       "category": "Recht",
       "options": [
         "A",
@@ -4315,9 +4374,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "½ Jahr",
-        "B": "1 Jahr",
-        "C": "3 Jahre"
+        "A": "Pauschal ein halbes Jahr nach jedem Tollwutimpfstoff für Hunde.",
+        "B": "Ein Jahr, wenn der verwendete Impfstoff oder das konkrete Impfschema diesen Zeitraum vorsieht.",
+        "C": "Drei Jahre, wenn sie für den eingesetzten Impfstoff und das konkrete Schema vorgesehen sind."
       },
       "correct": [
         "B",
@@ -4655,7 +4714,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 4,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Welche Möglichkeiten haben Sie, ihren ängstlichen Hund zu beruhigen?",
+      "reworded": true,
+      "prompt": "Welche Maßnahmen können einen ängstlichen Hund in einer belastenden Situation unterstützen, wenn der Abstand zum Auslöser gewahrt bleibt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -4663,9 +4723,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "durch ruhiges und souveränes Verhalten der hundeführenden Person",
-        "B": "durch an die Leine legen",
-        "C": "durch Körperkontakt, insofern der Hund dies als angenehm empfindet"
+        "A": "Als führende Person ruhig und berechenbar bleiben.",
+        "B": "Den Hund bei Bedarf mit der Leine sichern, um die Situation kontrolliert verlassen zu können.",
+        "C": "Ihm Körperkontakt anbieten, sofern er ihn angenehm findet."
       },
       "correct": [
         "A",
@@ -4881,7 +4941,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 5,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Wie sollte ein Hund bestraft werden?",
+      "reworded": true,
+      "prompt": "Was ist bei der Reaktion auf ein unerwünschtes Verhalten im Training sinnvoll?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -4891,11 +4952,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "durch Schläge",
-        "B": "über die Stimme",
-        "C": "durch Ignorieren, wenn es die Situation erlaubt",
-        "D": "das Training sollte möglichst über Belohnung erfolgen, damit der Hund lernt, wie er sich richtig verhält",
-        "E": "Strafen dürfen nur in einem für den Hund nachvollziehbaren Kontext sehr zeitnah erfolgen"
+        "A": "Schläge einsetzen, wenn ein Hund für Belohnungen gerade wenig ansprechbar ist.",
+        "B": "Die Stimme ruhig für ein Signal nutzen, das der Hund bereits gelernt hat.",
+        "C": "Ein ungefährliches Verhalten, das durch Aufmerksamkeit aufrechterhalten wird, situationsgerecht unbeachtet lassen.",
+        "D": "Das Verhalten belohnen, das der Hund künftig zeigen soll.",
+        "E": "Rückmeldungen so unmittelbar und passend geben, dass der Hund sie dem gerade gezeigten Verhalten zuordnen kann."
       },
       "correct": [
         "B",
@@ -5115,7 +5176,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 7,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege", "Recht"],
-      "prompt": "Das Führen von zwei Hunden gleichzeitig ist........",
+      "reworded": true,
+      "prompt": "Welche praktischen und gesetzlichen Grenzen gibt es, wenn eine Person zwei Hunde führen möchte?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5124,10 +5186,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "gefahrlos, wenn beide Hunde angeleint sind",
-        "B": "gefahrlos, wenn einer der Hunde angeleint ist",
-        "C": "immer gefährlicher als das Führen eines einzelnen Hundes",
-        "D": "bei gefährlichen Hunden gemäß §3 Landeshundegesetz NRW verboten"
+        "A": "Wenn beide Hunde angeleint sind, ist das Führen unter allen Umständen gefahrlos.",
+        "B": "Eine Sicherung von nur einem Hund schafft immer genug Kontrolle über beide.",
+        "C": "Bei zwei Hunden können gleichzeitige oder unterschiedliche Reaktionen die sichere Führung erschweren.",
+        "D": "Mehrere gefährliche Hunde im Sinne des § 3 LHundG NRW dürfen von einer Person nicht gleichzeitig geführt werden."
       },
       "correct": [
         "C",
@@ -5236,8 +5298,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "A33",
       "sourcePage": 8,
       "type": "multi",
-      "topics": ["Verhalten"],
-      "prompt": "Die Aggression der Hündin gegenüber anderen Hunden",
+      "topics": ["Verhalten", "Haltung und Pflege"],
+      "reworded": true,
+      "prompt": "In welchen Phasen kann eine Hündin verhindern wollen, dass sich andere Hunde ihrem Platz nähern?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5245,9 +5308,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "ist bei der Hündin unbekannt",
-        "B": "tritt besonders während der Welpenaufzucht auf",
-        "C": "tritt bei Scheinträchtigkeit vermehrt auf"
+        "A": "Nur vor der ersten Läufigkeit, solange die Hündin selbst noch jung ist.",
+        "B": "Während der Welpenaufzucht, insbesondere im Bereich des Wurfs.",
+        "C": "Bei einer ausgeprägten Scheinträchtigkeit, wenn sie einen Nistplatz oder Gegenstände schützt."
       },
       "correct": [
         "B",
@@ -5464,7 +5527,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Wie kann unerwünschtes Hundeverhalten korrigiert werden?",
+      "reworded": true,
+      "prompt": "Welche Reaktionen können eine unerwünschte Handlung unmittelbar unterbrechen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5474,11 +5538,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "durch einen scharf ausgesprochenes Kommando, z. B. „Pfui“, „Aus“",
-        "B": "Wegsperren über mehrere Stunden",
-        "C": "durch Schicken auf seinen Platz",
-        "D": "durch Schläge mit einem Stock, bis er sich unterwirft",
-        "E": "durch Streichen des Spaziergangs"
+        "A": "Den Hund mit einem ruhig gegebenen, vertrauten Signal aus der Handlung holen.",
+        "B": "Den Hund mehrere Stunden wegsperren, damit er den Zusammenhang erkennt.",
+        "C": "Den Hund, sofern es in der Situation passt, mit einem gelernten Signal auf seinen Ruheplatz führen.",
+        "D": "Den Hund mit einem Gegenstand schlagen.",
+        "E": "Den nächsten Spaziergang als verspätete Konsequenz ausfallen lassen."
       },
       "correct": [
         "A",
@@ -5652,7 +5716,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Erziehung", "Haltung und Pflege"],
-      "prompt": "Woran erkennen Sie eine empfehlenswerte Welpenspielgruppe?",
+      "reworded": true,
+      "prompt": "Welche Kriterien sprechen dafür, dass eine Spielgruppe für junge Hunde geeignet ist?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5661,10 +5726,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Es dürfen Hunde verschiedener Rassen teilnehmen.",
-        "B": "Der Trainer/ die Trainerin bestraft einen Welpen sofort, wenn er aggressives Verhalten zeigt, denn die Hunde sollen eine gute Sozialverträglichkeit lernen.",
-        "C": "Es dürfen nur gesunde Hunde bis max. 16. Lebenswoche teilnehmen.",
-        "D": "Den Welpen werden viele verschiedene Reizsituationen geboten, damit sie „umweltsicher“ werden."
+        "A": "Bei passender Zusammenstellung dürfen Welpen unterschiedlicher Rassen teilnehmen.",
+        "B": "Die Gruppe arbeitet mit sofortigen Strafen, sobald ein Welpe im Spiel Abwehr zeigt.",
+        "C": "Der Gesundheitszustand und ein zueinander passender Entwicklungsstand werden bei der Aufnahme berücksichtigt.",
+        "D": "Umweltreize werden in kurzen, für die Welpen gut zu bewältigenden Einheiten angeboten."
       },
       "correct": [
         "A",
@@ -5683,7 +5748,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Wie stellt man zwischen Mensch und Hund die Rangordnung her?",
+      "reworded": true,
+      "prompt": "Wie kannst du die gemeinsame Beschäftigung so gestalten, dass dein Hund ruhiges Verhalten lernt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5692,10 +5758,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Man wartet, bis der Hund ein Rangprivileg für sich in Anspruch nimmt oder in einer Übung einen Fehler macht und unterwirft ihn dann, indem man ihn mit Schwung auf den Rücken dreht und dort einen Moment lang festhält.",
-        "B": "Man achtet darauf, dass man selbst derjenige ist, der zum größten Teil zu gemeinsamen Beschäftigungen auffordert.",
-        "C": "Man ignoriert aufdringliches und forderndes Verhalten des Hundes.",
-        "D": "Man isst demonstrativ vor den Augen des Hundes und gibt ihm von diesem Essen nichts ab."
+        "A": "Den Hund bei einem Fehler mit Schwung auf den Rücken drehen und ihn dort festhalten.",
+        "B": "Gemeinsame Spiele mit erkennbaren Signalen beginnen und beenden.",
+        "C": "Ungefährlichem Drängeln keine Aufmerksamkeit geben. Ruhiges Abwarten kann Gelegenheit zum Spielen eröffnen.",
+        "D": "Immer zuerst selbst essen, damit der Hund die Regeln für gemeinsames Spiel kennt."
       },
       "correct": [
         "B",
@@ -5713,7 +5779,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Gibt es beim Üben mit einem ängstlichen Hund besondere Dinge zu bedenken?",
+      "reworded": true,
+      "prompt": "Wie gestaltest du eine Übung, wenn dein Hund in der Ausgangssituation deutliche Angst zeigt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5722,10 +5789,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Ja. Hunde können nur lernen, wenn sie entspannt sind und keine Angst haben.",
-        "B": "Ja, man muss darauf achten, keine bedrohlichen Gesten in den Übungen zu verwenden.",
-        "C": "Ja. Mit einem ängstlichen Hund sollte man lieber gar nicht trainieren, weil er aus Angst heraus beißen könnte.",
-        "D": "Nein, mit einem ängstlichen Hund kann man trainieren, wie mit jedem anderen auch."
+        "A": "Die Übung so leicht beginnen, dass der Hund sie in einem möglichst ruhigen Zustand verarbeiten kann.",
+        "B": "Auf Gesten und Bewegungen verzichten, die der Hund als Bedrohung erleben könnte.",
+        "C": "Auf jede Form von Training verzichten, weil ein ängstlicher Hund grundsätzlich beißen wird.",
+        "D": "Die Übung genauso durchführen wie mit einem Hund, der die Situation schon entspannt bewältigt."
       },
       "correct": [
         "A",
@@ -5774,8 +5841,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "A59",
       "sourcePage": 13,
       "type": "multi",
-      "topics": ["Haltung und Pflege"],
-      "prompt": "Ist es eine Frage des Alters eines Kindes, ob das Zusammenleben mit einem Hund reibungslos funktioniert?",
+      "topics": ["Haltung und Pflege", "Verhalten"],
+      "reworded": true,
+      "prompt": "Welche Rolle kann das Alter von Kindern für den Alltag mit einem Hund spielen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5784,10 +5852,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Nein, es ist eine Frage der Gewöhnung, ob der Hund Kinder einer bestimmten Altersklasse akzeptiert oder nicht.",
-        "B": "Nein, das hat mit dem Alter nichts zu tun. Ein Hund fühlt sich innerhalb der Familie in jedem Fall rangniedriger als die Kinder.",
-        "C": "Indirekt ja, denn reifere Jugendliche werden von vielen Hunden als erwachsen eingestuft.",
-        "D": "Ja. Das Zusammenleben zwischen kleinen Kindern und Hunden ist immer problematisch."
+        "A": "Die Erfahrungen des Hundes mit kindlicher Bewegung, Stimme und Annäherung beeinflussen, wie vertraut ihm eine Begegnung ist.",
+        "B": "Das Alter und das Verhalten des Kindes spielen keine Rolle, wenn es mit dem Hund in derselben Familie lebt.",
+        "C": "Ein Jugendlicher kann sich in Bewegung und Auftreten weniger von einem Erwachsenen unterscheiden als ein kleines Kind. Das kann die Reaktion des Hundes beeinflussen.",
+        "D": "Mit kleinen Kindern ist ein sicher gestaltetes Zusammenleben grundsätzlich ausgeschlossen."
       },
       "correct": [
         "A",
@@ -5926,8 +5994,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "A64",
       "sourcePage": 14,
       "type": "multi",
-      "topics": ["Verhalten"],
-      "prompt": "Was sind Stresssymptome eines Hundes?",
+      "topics": ["Verhalten", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Welche Beobachtungen können je nach Situation auf Stress beim Hund hinweisen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5936,10 +6005,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Unruhiges Verhalten und Hecheln.",
-        "B": "Futterbetteln.",
-        "C": "Starkes Haaren und ggf. stumpfes Fell bei länger anhaltendem Stress.",
-        "D": "Nach vorne gerichtete Ohren und Interesse an der Umwelt."
+        "A": "Der Hund hechelt ohne entsprechende Wärme oder Bewegung und läuft unruhig hin und her.",
+        "B": "Allein die Erwartung von Futter zur gewohnten Zeit belegt eine Stressreaktion.",
+        "C": "Bei längerer Belastung können Haut oder Fell auffällig werden. Solche Veränderungen sind unspezifisch und können auch medizinische Ursachen haben.",
+        "D": "Der Hund richtet bei sonst entspanntem Körper einmal die Ohren auf ein Geräusch."
       },
       "correct": [
         "A",
@@ -6018,8 +6087,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B1",
       "sourcePage": 16,
       "type": "multi",
-      "topics": ["Erziehung", "Haltung und Pflege"],
-      "prompt": "Wann sind Welpen/ Junghunde besonders empfänglich für soziale Eindrücke und Umweltreize (Sozialisierungsphase)?",
+      "topics": ["Erziehung", "Haltung und Pflege", "Verhalten"],
+      "reworded": true,
+      "prompt": "Welche beiden Entwicklungsabschnitte sind für die Begleitung von Welpen und Junghunden bei neuen sozialen Erfahrungen besonders relevant?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6028,10 +6098,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "1. - 3. Woche",
-        "B": "3. – 14. Woche",
-        "C": "3. – 6. Monat",
-        "D": "6. – 9. Monat"
+        "A": "Die ersten Lebenstage als abgeschlossene Phase, in der der Welpe bereits seine späteren Artgenossen und Umweltreize kennenlernen muss.",
+        "B": "Die frühe Sozialisierungsphase, die ungefähr ab der dritten Lebenswoche einsetzt und mehrere Wochen andauert.",
+        "C": "Nur die Zeit unmittelbar nach dem Umzug in den neuen Haushalt. Danach ist gezielte Gewöhnung überflüssig.",
+        "D": "Auch die beginnende Pubertät im zweiten Halbjahr des ersten Lebensjahres. Man passt neue Erfahrungen dann an die aktuelle Ansprechbarkeit des Hundes an."
       },
       "correct": [
         "B",
@@ -6077,7 +6147,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Gegen welche Infektionskrankheiten sollten Hundewelpen im Alter von 8 Wochen geimpft werden?",
+      "reworded": true,
+      "prompt": "Welche der genannten Impfziele kommen für einen Welpen im Alter von etwa acht Wochen mit passenden Präparaten bereits infrage?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6089,13 +6160,13 @@ window.LHUNDG_REGIONAL_PACKS = {
         "G"
       ],
       "answers": {
-        "A": "Staupe",
-        "B": "Hepatitis (Infektiöse Leberentzündung)",
-        "C": "Leptospirose („Stuttgarter Hundeseuche“)",
-        "D": "Parvovirose (sog. Katzenseuche)",
-        "E": "Tollwut",
-        "F": "Maul- und Klauenseuche",
-        "G": "Salmonellose h) Blauzungenkrankheit i) Keine Impfung, da der Hund noch zu jung ist"
+        "A": "Eine Impfung gegen Hundestaupe.",
+        "B": "Eine Impfkomponente gegen die durch canine Adenoviren verursachte ansteckende Leberentzündung.",
+        "C": "Eine Impfung gegen Leptospiren.",
+        "D": "Eine Impfkomponente gegen das canine Parvovirus.",
+        "E": "Tollwut als reguläre Impfung in der achten Woche.",
+        "F": "Eine Impfung gegen die Maul- und Klauenseuche bei Hundewelpen.",
+        "G": "Salmonellose, Blauzungenkrankheit oder in diesem Alter grundsätzlich gar keine Impfung."
       },
       "correct": [
         "A",
@@ -6204,7 +6275,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Haltung und Pflege"],
-      "prompt": "Gesunde, erwachsene Hunde, die z. B. im Haus leben und keinen Zugang zum Garten haben,...",
+      "reworded": true,
+      "prompt": "Ein gesunder erwachsener Hund lebt im Haus ohne eigenen Garten. Welche Art von Bewegung braucht er?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6212,9 +6284,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "sollten mindestens 3x täglich Auslauf im Freien haben; dabei soll der Hund ausreichend körperlich und geistig ausgelastet werden.",
-        "B": "sollten 1x täglich Auslauf im Freien haben",
-        "C": "sollten 3x täglich zum Lösen aus dem Haus gelassen zu werden, z.B. auf ein Stück Brachland , bis sie ihr Geschäft erledigt haben"
+        "A": "Regelmäßige Gelegenheit zur Bewegung und Erkundung im Freien, angepasst an Bedarf und Belastbarkeit.",
+        "B": "Ein einzelner kurzer Gang pro Tag deckt den Bedarf jedes Hundes.",
+        "C": "Ein paar kurze Toilettengänge auf einer freien Fläche ersetzen den übrigen Auslauf."
       },
       "correct": [
         "A"
@@ -6261,7 +6333,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wann in der Läufigkeit ist die Hündin deckbereit?",
+      "reworded": true,
+      "prompt": "Welches Tagesfenster setzt dieser Katalog als Richtwert für die Deckbereitschaft an?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6269,9 +6342,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Etwa am 4. – 6. Tag der Läufigkeit",
-        "B": "Etwa am 9. - 14. Tag der Läufigkeit",
-        "C": "Während der gesamten Dauer der Läufigkeit"
+        "A": "Ungefähr am vierten bis sechsten Tag ab Beginn der Läufigkeit.",
+        "B": "Ungefähr zwischen dem neunten und vierzehnten Tag.",
+        "C": "Zu jedem Zeitpunkt während der gesamten Läufigkeit."
       },
       "correct": [
         "B"
@@ -6319,7 +6392,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Worauf kann ein sehr harter Kot hindeuten?",
+      "reworded": true,
+      "prompt": "Was kann nach dem Schlüssel dieses Bogens zu hartem Kot beitragen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6327,9 +6401,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Auf eine Infektion mit Würmern",
-        "B": "auf eine zu hohe Knochenration",
-        "C": "zu geringe Wasseraufnahme"
+        "A": "Ein Wurmbefall als typische Erklärung allein aufgrund der Kotkonsistenz.",
+        "B": "Eine Ration, die zu viele Knochen enthält.",
+        "C": "Wenn der Hund zu wenig Wasser aufgenommen hat."
       },
       "correct": [
         "B",
@@ -6382,7 +6456,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Gegen welche Krankheiten sollte ein Hund generell einen ausreichenden Impfschutz haben, auch im Hinblick auf Reisen innerhalb der EU?",
+      "reworded": true,
+      "prompt": "Welche der genannten Krankheiten spielen beim tierärztlichen Impfplan für Hunde oder bei der Vorbereitung einer privaten Reise innerhalb der EU eine Rolle?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6393,12 +6468,12 @@ window.LHUNDG_REGIONAL_PACKS = {
         "F"
       ],
       "answers": {
-        "A": "Staupe, Hepatitis",
-        "B": "Leptospirose, Parvovirose",
-        "C": "Tetanus",
-        "D": "Tollwut",
-        "E": "Leukose",
-        "F": "Salmonellose"
+        "A": "Staupe sowie die bei entsprechender Indikation zu berücksichtigende infektiöse Leberentzündung des Hundes.",
+        "B": "Leptospirose und Parvovirose als Impfziele der regulären Vorsorge.",
+        "C": "Tetanus als reguläre Impfung im allgemeinen Hundeimpfplan.",
+        "D": "Tollwut als grundsätzlich erforderlicher gültiger Impfschutz für Reisen innerhalb der EU.",
+        "E": "Feline Leukose als Impfziel beim Hund.",
+        "F": "Salmonellose als Standardimpfung für Hunde vor EU-Reisen."
       },
       "correct": [
         "A",
@@ -6417,7 +6492,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wer stellt die Impfbescheinigung bzw. den EU- Heimtierausweis aus?",
+      "reworded": true,
+      "prompt": "Wer darf für einen eindeutig gekennzeichneten Hund den EU-Heimtierausweis ausstellen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6425,9 +6501,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "der Züchter",
-        "B": "der Tierarzt, der die Impfung nach vorheriger Kennzeichnung des Hundes mit einem Mikrochip durchgeführt hat",
-        "C": "die Veterinärämter"
+        "A": "Die Zuchtstätte, sofern sie die Chipnummer kennt.",
+        "B": "Eine dazu ermächtigte Tierärztin oder ein dazu ermächtigter Tierarzt.",
+        "C": "Die kommunale Meldestelle im Zuge der Anmeldung zur Hundesteuer."
       },
       "correct": [
         "B"
@@ -6444,7 +6520,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "In welchem Zustand sollte sich der Hund zum Zeitpunkt der Impfung befinden?",
+      "reworded": true,
+      "prompt": "Was kann vor der Impfung zur Untersuchung und Vorbereitung des Hundes gehören?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6452,9 +6529,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "er soll gesund sein",
-        "B": "er soll frei von Würmern sein",
-        "D": "er soll nüchtern sein"
+        "A": "Eine Kontrolle, ob der Hund klinisch gesund ist und geimpft werden kann.",
+        "B": "Eine Abklärung möglicher Wurminfektionen mit einer Behandlung, wenn ein entsprechender Befund sie erforderlich macht.",
+        "D": "Ein vorgeschriebener Futterentzug unabhängig vom Impfstoff."
       },
       "correct": [
         "A",
@@ -6529,7 +6606,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Zecken sind durch ihren Biss auch für den Hund gefährlich. Welche Krankheiten übertragen sie?",
+      "reworded": true,
+      "prompt": "Bei welchen der genannten Erreger kann ein Zeckenstich beim Hund ein Übertragungsweg sein?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6537,9 +6615,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Toxoplasmose",
-        "B": "Frühsommermeningoenzephalitis",
-        "C": "Borrelliose (Lyme Disease)"
+        "A": "Bei Toxoplasmen als Erregern der Toxoplasmose.",
+        "B": "Bei FSME-Viren in Regionen, in denen diese in Zecken vorkommen.",
+        "C": "Bei Borrelien als Erregern der Lyme-Borreliose."
       },
       "correct": [
         "B",
@@ -6557,7 +6635,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Wodurch können Ohrenkrankheiten verursacht werden?",
+      "reworded": true,
+      "prompt": "Welche möglichen Auslöser einer Gehörgangsentzündung enthält diese Auswahl?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6566,10 +6645,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "durch Ohrenschmalz",
-        "B": "durch Schmutz und Fremdkörper",
-        "C": "durch Milben",
-        "D": "durch Allergien"
+        "A": "Ohrenschmalz gehört im Normalfall schon zu den Krankheitsursachen.",
+        "B": "Fremdkörper oder starke Verschmutzungen im Gehörgang.",
+        "C": "Ohrmilben.",
+        "D": "Eine allergische Erkrankung."
       },
       "correct": [
         "B",
@@ -6588,7 +6667,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "In welchem Alter werden Hündinnen frühestens geschlechtsreif?",
+      "reworded": true,
+      "prompt": "Welche der drei Altersangaben meint dieser Bogen als Richtwert für die erste Läufigkeit?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6596,9 +6676,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "mit ca. 4 Monaten",
-        "B": "mit ca. 7 – 10 Monaten",
-        "C": "mit ca. 18 Monaten"
+        "A": "Schon rund um den vierten Lebensmonat.",
+        "B": "Etwa im siebten bis zehnten Lebensmonat.",
+        "C": "Erst ungefähr im achtzehnten Lebensmonat."
       },
       "correct": [
         "B"
@@ -6615,7 +6695,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie erkennt man für gewöhnlich die Hitze bei einer Hündin?",
+      "reworded": true,
+      "prompt": "Welche Beobachtungen können mit einer Läufigkeit zusammen auftreten?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6624,10 +6705,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "am Anschwellen der Vagina",
-        "B": "am blutig-wässrigen Ausfluss",
-        "C": "am Verhalten der Rüden beim Zusammentreffen",
-        "D": "am besonders anhänglichen Verhalten der Hündin"
+        "A": "Der äußere Genitalbereich ist angeschwollen.",
+        "B": "An der Vulva ist ein blutiger oder wässriger Ausfluss erkennbar.",
+        "C": "Rüden reagieren bei der Begegnung auffallend interessiert.",
+        "D": "Die Hündin kann mehr Nähe suchen als sonst."
       },
       "correct": [
         "A",
@@ -6647,7 +6728,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 20,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie oft im Jahr wird eine Hündin im allgemeinen hitzig/ läufig?",
+      "reworded": true,
+      "prompt": "Welche Häufigkeit der Läufigkeit nennt dieser Katalog als Richtwert?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6655,9 +6737,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "immer nur einmal",
-        "B": "meist zweimal (im Frühjahr und Herbst)",
-        "C": "ungefähr viermal"
+        "A": "Jedes Tier wird auf genau eine Läufigkeit pro Jahr festgelegt.",
+        "B": "Bei vielen Hündinnen tritt etwa alle sechs Monate eine Läufigkeit auf.",
+        "C": "Ungefähr alle drei Monate."
       },
       "correct": [
         "B"
@@ -6704,8 +6786,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B29",
       "sourcePage": 21,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Gesundheit", "Recht"],
-      "prompt": "Wann darf ich meinen Hund im Auto zurücklassen?",
+      "topics": ["Haltung und Pflege", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Welche Aussagen beschreiben die Grenzen für das ausnahmsweise Warten eines Hundes im Auto?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6715,11 +6798,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "immer, ohne Einschränkungen",
-        "B": "nur für kurze Zeit",
-        "C": "nie bei bereits leicht erhöhten Temperaturen in der prallen Sonne",
-        "D": "immer, aber nur im Kofferraum",
-        "E": "nie"
+        "A": "Der Hund kann ohne Rücksicht auf Wetter und Aufenthaltsdauer im Fahrzeug bleiben.",
+        "B": "Ein sehr kurzer Aufenthalt kommt nur unter kontrolliert sicheren Bedingungen infrage.",
+        "C": "Auch bei mäßiger Außentemperatur kann direkte Sonne den Innenraum gefährlich aufheizen. Dann darf der Hund nicht darin warten.",
+        "D": "Im Gepäckraum des Autos ist die Aufenthaltsdauer grundsätzlich unerheblich.",
+        "E": "Auch unter sicheren Bedingungen ist ein kurzer Aufenthalt im Wagen stets ausgeschlossen."
       },
       "correct": [
         "B",
@@ -6795,7 +6878,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 21,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit", "Recht"],
-      "prompt": "Was tun Sie, wenn Ihre gemäß § 3 Absatz 2 LHundG NRW gefährliche Hündin versehentlich gedeckt wurde?",
+      "reworded": true,
+      "prompt": "Welche unmittelbare Maßnahme ist sinnvoll, wenn eine Hündin nach § 3 Abs. 2 LHundG NRW unbeabsichtigt gedeckt wurde?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6803,9 +6887,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Ich warte bis zur Geburt der Welpen und gebe diese dann ab",
-        "B": "Ich suche meinen Tierarzt spätestens am nächsten Tag auf, um die Trächtigkeit zu verhindern.",
-        "C": "Ich muss die Hündin dann einschläfern lassen"
+        "A": "Ich warte mit der Klärung bis zur Geburt, weil vorher nichts getan werden kann.",
+        "B": "Ich lasse mich zeitnah in der Tierarztpraxis beraten, damit die Situation und mögliche Maßnahmen fachlich eingeordnet werden.",
+        "C": "Eine versehentliche Paarung macht das Einschläfern der Hündin erforderlich."
       },
       "correct": [
         "B"
@@ -6854,7 +6938,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 22,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "In welchem Bereich liegt die normale Körpertemperatur des Hundes?",
+      "reworded": true,
+      "prompt": "Woran kannst du eine auffällige Körpertemperatur bei einem erwachsenen Hund erkennen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6863,10 +6948,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Im After gemessen ca. 38 °C.",
-        "B": "Im After gemessen ca. 36 °C.",
-        "C": "Solange die Nase kühl und feucht ist, hat der Hund kein Fieber. Fiebermessen ist dann nicht nötig.",
-        "D": "Ab einer Temperatur von 39,3 °C hat ein erwachsener Hund Fieber."
+        "A": "Um 38 °C rektal gemessen ist ein üblicher Wert in Ruhe.",
+        "B": "Etwa 36 °C rektal gemessen gilt als typischer Ruhewert.",
+        "C": "Eine feuchte Nase schließt eine erhöhte Körpertemperatur zuverlässig aus.",
+        "D": "Ein Wert um 39,3 °C oder höher in Ruhe kann auf erhöhte Temperatur oder Fieber hinweisen. Der Zustand des Hundes gehört in die Beurteilung."
       },
       "correct": [
         "A",
@@ -6883,8 +6968,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B35",
       "sourcePage": 22,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Gesundheit", "Recht"],
-      "prompt": "Welche Merkmale gelten unter anderem als „Qualzucht-Merkmale“?",
+      "topics": ["Haltung und Pflege", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Welche Zuchtmerkmale können bei starker Ausprägung mit erblich bedingten Beeinträchtigungen verbunden sein?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6893,10 +6979,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Eine extrem kurze Schnauze",
-        "B": "Haarlosigkeit",
-        "C": "Extreme Faltenbildung",
-        "D": "Eine lange Rute"
+        "A": "Ein stark verkürzter Gesichtsschädel, der etwa die Atmung beeinträchtigt.",
+        "B": "Haarlosigkeit, wenn die erbliche Veränderung beispielsweise mit Zahnfehlbildungen einhergeht.",
+        "C": "Tiefe Hautfalten, in denen sich wiederkehrende Entzündungen entwickeln.",
+        "D": "Eine frei bewegliche, lange Rute allein aufgrund ihrer Länge."
       },
       "correct": [
         "A",
@@ -6915,7 +7001,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 22,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Welche Probleme können Hunde mit extrem kurzen Schnauzen bzw. kurzen Gesichtsschädeln bekommen?",
+      "reworded": true,
+      "prompt": "Welche Beschwerden können mit stark verkürzter Schnauze und verändertem Gesichtsschädel zusammenhängen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6924,10 +7011,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Atemprobleme",
-        "B": "Kreislauf-und Überhitzungsprobleme",
-        "C": "Augenprobleme infolge der hervorstehenden Augen bei verformten Gesichtsschädel",
-        "D": "Keine, wenn der Züchter das sagt"
+        "A": "Verengte Atemwege können geräuschvolles oder erschwertes Atmen verursachen.",
+        "B": "Bei Belastung oder Wärme kann die eingeschränkte Atmung eine ausreichende Kühlung erschweren.",
+        "C": "Hervortretende Augen können bei mangelndem Schutz der Oberfläche leichter austrocknen oder verletzt werden.",
+        "D": "Die Zusicherung eines Züchters schließt solche Beschwerden aus."
       },
       "correct": [
         "A",
@@ -6976,7 +7063,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 23,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Mit welchen Hunderassen darf in NRW seit dem 01.01.2003 nicht mehr gezüchtet werden?",
+      "reworded": true,
+      "prompt": "Für welche Rasse folgt die Pflicht zur Verhinderung einer Verpaarung bereits aus der Rasseliste des § 3 LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -6985,10 +7073,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Bullmastiff",
-        "B": "Dogo Argentino",
-        "C": "Bullterrier",
-        "D": "Rottweiler"
+        "A": "Bullmastiff.",
+        "B": "Dogo Argentino.",
+        "C": "Bullterrier.",
+        "D": "Rottweiler."
       },
       "correct": [
         "C"
@@ -7005,7 +7093,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 23,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Was ist zu bedenken, wenn Sie mit Ihrem Hund in einem Tollwutsperrbezirk spazieren gehen?",
+      "reworded": true,
+      "prompt": "Welche Aussagen treffen auf den Freilauf im gefährdeten Bezirk nach der Tollwut-Verordnung zu?",
       "category": "Recht",
       "options": [
         "A",
@@ -7013,9 +7102,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Alle ungeimpften Hunde müssen dort grundsätzlich an der Leine geführt werden",
-        "B": "Gegen Tollwut geimpfte Hunde dürfen frei laufen, sofern keine generelle Anleinpflicht besteht",
-        "C": "Keine Einschränkungen"
+        "A": "Ein ungeimpfter Hund erfüllt die Voraussetzungen der Ausnahme vom Freilaufverbot nicht.",
+        "B": "Die Ausnahme ist für Hunde mit nachweislich wirksamem Impfschutz möglich, die ihrer Begleitperson zuverlässig gehorchen. Sonstige Leinenpflichten gelten weiter.",
+        "C": "Die Ausweisung eines gefährdeten Bezirks führt zu keinerlei Einschränkungen."
       },
       "correct": [
         "A",
@@ -7063,7 +7152,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 23,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Wann darf der Jagdausübungsberechtigte (Jäger) Hunde abschießen?",
+      "reworded": true,
+      "prompt": "Wann kann in NRW ein Abschuss eines Hundes nach den engen Voraussetzungen des Jagdschutzes überhaupt in Betracht kommen?",
       "category": "Recht",
       "options": [
         "A",
@@ -7072,10 +7162,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "wenn Hunde den Waldweg verlassen",
-        "B": "wenn Hunde ohne Leine neben dem Halter herlaufen",
-        "C": "wenn Hunde unkontrolliert Wild hetzen",
-        "D": "nie"
+        "A": "Sobald ein Hund im Wald von einem Weg abweicht.",
+        "B": "Sobald ein Hund in Begleitung der führenden Person ohne Leine läuft.",
+        "C": "Bei einem Hund außerhalb der Einwirkung der führenden Person, der erkennbar Wild hetzt und verletzen könnte. Die weiteren gesetzlichen Voraussetzungen müssen vorliegen.",
+        "D": "In keiner denkbaren Situation, da das Landesjagdgesetz hierfür überhaupt keine Befugnis vorsieht."
       },
       "correct": [
         "C"
@@ -7149,7 +7239,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 24,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Für nach § 3 LHundG NRW gefährliche Hunde gilt…",
+      "reworded": true,
+      "prompt": "Welche Regeln können bei einem Hund einer in § 3 Abs. 2 LHundG NRW aufgeführten Rasse gelten?",
       "category": "Recht",
       "options": [
         "A",
@@ -7158,10 +7249,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Ein Einfuhr-und Verbringungsverbot.",
-        "B": "Ein Zuchtverbot.",
-        "C": "Eine generelle Maulkorb-und Leinenpflicht (Befreiungsmöglichkeit nach amtlicher Verhaltensprüfung).",
-        "D": "Eine Erlaubnispflicht für die Haltung (Volljährigkeit des Halters/der Halterin, zur ausbruchssicheren Unterbringung."
+        "A": "Für diese Rassen greifen grundsätzlich die bundesrechtlichen Einfuhr- und Verbringungsbeschränkungen. Die dort geregelten Ausnahmen sind gesondert zu prüfen.",
+        "B": "Die Halterperson muss nach § 9 LHundG NRW eine Verpaarung verhindern.",
+        "C": "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht. Eine mögliche Befreiung muss die zuständige Behörde erteilen.",
+        "D": "Die Haltung braucht eine behördliche Erlaubnis. Zu den Voraussetzungen gehören Volljährigkeit und eine ausbruchsichere, verhaltensgerechte Unterbringung."
       },
       "correct": [
         "A",
@@ -7180,8 +7271,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "C9",
       "sourcePage": 24,
       "type": "multi",
-      "topics": ["Recht"],
-      "prompt": "Folgende Verhaltenspflichten gelten für die Haltung von gefährlichen Hunden gemäß § 3 LHundG NRW:",
+      "topics": ["Recht", "Erziehung"],
+      "reworded": true,
+      "prompt": "Welche gesetzlichen Pflichten und welcher Erziehungsgrundsatz gelten beim Umgang mit einem erwachsenen Hund nach § 3 Abs. 2 LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -7189,9 +7281,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Klare und konsequente Erziehung nach aktuellem Stand der Wissenschaft durch die Haltungs-und Betreuungsperson.",
-        "B": "Das Verbot, mehrere gefährliche Hunde gleichzeitig zu führen.",
-        "C": "Der Hund darf nur mit Leine und Maulkorb geführt werden, solange kein amtlicher Verhaltenstest ab einem Alter von 24 Monaten erfolgreich absolviert wurde."
+        "A": "Klare Regeln und tierschutzgerechtes Training helfen bei der sicheren Führung im Alltag.",
+        "B": "Eine Person darf nicht gleichzeitig mehrere gefährliche Hunde führen.",
+        "C": "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht. Eine bestandene Verhaltensprüfung ersetzt den behördlichen Befreiungsbescheid nicht."
       },
       "correct": [
         "A",
@@ -7239,7 +7331,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 25,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Bei Hunden bestimmter Rassen nach § 10 LHundG NRW gilt folgendes:",
+      "reworded": true,
+      "prompt": "Was gilt für Hunde bestimmter Rassen und ihre erfassten Kreuzungen nach § 10 LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -7247,9 +7340,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Für die Rassen Alano, American Bulldog, Bullmastiff, Mastiff, Mastino Espanol, Mastino Napoletano, Fila Brasileiro, Dogo Argentino, Rottweiler, Taso Inu und deren Kreuzungen wird ein erhöhtes Gefahrenpotential vermutet und die Haltung wird stärker reglementiert .",
-        "B": "Es besteht ein Zuchtverbot.",
-        "C": "Die Verhaltensprüfung zur Befreiung der Leinen- und Maulkorbpflicht kann durch sachverständigen Stelle durchgeführt werden."
+        "A": "Für die dort genannten Rassen und erfassten Kreuzungen gelten besondere Anforderungen an Haltung und Führung, zum Beispiel für Rottweiler und Tosa Inu.",
+        "B": "Für sämtliche Hunde nach § 10 besteht allein wegen dieser Einstufung ein allgemeines Zuchtverbot.",
+        "C": "Eine anerkannte sachverständige Person oder Stelle kann bei dieser Kategorie die Verhaltensprüfung zur Befreiung durchführen."
       },
       "correct": [
         "A",
@@ -7452,7 +7545,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 4,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Unerwünschten Aggressionen des Hundes",
+      "reworded": true,
+      "prompt": "Welche Rolle spielen Erziehung und Training beim Entstehen und beim Umgang mit unerwünschtem Aggressionsverhalten?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -7461,10 +7555,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Können durch falsche Erziehung entstehen",
-        "B": "sind ausschließlich ererbte Eigenschaften",
-        "C": "können durch gezielte Ausbildung völlig unterdrückt werden",
-        "D": "können durch gezielte Ausbildung unter Kontrolle gehalten werden"
+        "A": "Strafen, Überforderung und andere ungünstige Erfahrungen können zu problematischem Abwehrverhalten beitragen.",
+        "B": "Vererbung erklärt allein, warum ein Hund aggressiv reagiert.",
+        "C": "Gezielte Ausbildung beseitigt das Risiko vollständig und dauerhaft.",
+        "D": "Fachkundiges Training und geeignetes Management können helfen, Auslöser zu erkennen und kritische Situationen zu kontrollieren."
       },
       "correct": [
         "A",
@@ -7511,7 +7605,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 5,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Sie gehen mit Ihrem frei laufenden Hund spazieren. Es kommt ein Spaziergänger entgegen, der bei Ihrem Auftauchen seinen Hund auf den Arm nimmt. Was tun Sie?",
+      "reworded": true,
+      "prompt": "Was tust du mit deinem unangeleinten Hund, wenn die Person auf dem Weg vor dir ihren Hund hochhebt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -7519,9 +7614,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "den Hund weiter frei laufen lassen",
-        "B": "den Hund zu sich rufen und im großen Bogen vorbeigehen",
-        "C": "den Hund anleinen und die andere Person darauf hinweisen, dass sie den Hund am Boden vorbeiführen kann"
+        "A": "Den Hund in seinem bisherigen Tempo ohne Sicherung weiterlaufen lassen.",
+        "B": "Den Hund zurückrufen und ihn beim Ausweichen im Bogen unangeleint lassen.",
+        "C": "Den eigenen Hund anleinen, Abstand halten und der anderen Person kurz sagen, wie man vorbeigehen möchte."
       },
       "correct": [
         "C"
@@ -7565,8 +7660,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "38",
       "sourcePage": 7,
       "type": "mapping",
-      "topics": ["Verhalten"],
-      "prompt": "Verknüpfen Sie die folgenden Aussagen richtig miteinander:",
+      "topics": ["Verhalten", "Haltung und Pflege"],
+      "reworded": true,
+      "prompt": "Ordne den drei Hundegruppen ihre typischen Aufgaben zu.",
       "category": "Verhalten und Erziehung",
       "options": [],
       "answers": {},
@@ -7588,14 +7684,14 @@ window.LHUNDG_REGIONAL_PACKS = {
         "3"
       ],
       "mappingLabels": {
-        "A": "Herdenschutzhunde",
-        "B": "Wach- und Schutzhunde",
-        "C": "Jagdhunde"
+        "A": "Für den Schutz von Nutztieren eingesetzte Hunde",
+        "B": "Für Wach- und Schutzaufgaben ausgebildete Hunde",
+        "C": "Für die Jagd ausgebildete Hunde"
       },
       "mappingTargets": {
-        "1": "verfügen über einen ausgeprägten Revier- und Beutetrieb",
-        "2": "zeichnen sich durch ihren Jagd- und Beutetrieb aus",
-        "3": "entwickeln besonders in der Dämmerung und nachts einen ausgeprägten Schutztrieb"
+        "1": "Ein Areal überwachen und eine Annäherung anzeigen.",
+        "2": "Bei der Jagd je nach Aufgabe Wild suchen, anzeigen oder apportieren.",
+        "3": "Bei der Herde bleiben und die Nutztiere auch nachts vor Beutegreifern schützen."
       }
     },
     {
@@ -7606,8 +7702,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "52",
       "sourcePage": 9,
       "type": "multi",
-      "topics": ["Haltung und Pflege"],
-      "prompt": "Welche Form des Zusammenlebens kommt dem Hund am nächsten?",
+      "topics": ["Haltung und Pflege", "Erziehung"],
+      "reworded": true,
+      "prompt": "Wie können Menschen den Alltag für einen Hund berechenbar gestalten?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -7615,9 +7712,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Demokratie (gleichberechtigte Gemeinschaft)",
-        "B": "Anarchie (jeder der Mitglieder der Gemeinschaft tut, was ihm gefällt)",
-        "C": "Hierachie (Gemeinschaft mit einer festgelegten, stabilen Rangordnung)"
+        "A": "Der Hund trägt dieselbe Verantwortung für die Regeln wie die erwachsenen Menschen.",
+        "B": "Alle handeln spontan. Gemeinsame Regeln und wiederkehrende Abläufe sind überflüssig.",
+        "C": "Die Bezugspersonen gestalten vertraute Abläufe und vermitteln klare Regeln für das Zusammenleben."
       },
       "correct": [
         "C"
@@ -7696,7 +7793,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 11,
       "type": "multi",
       "topics": ["Haltung und Pflege"],
-      "prompt": "Gesunde, erwachsene Hunde, die z. B. im Haus leben und keinen Zugang zum Garten haben",
+      "reworded": true,
+      "prompt": "Welche Bewegung sollte ein erwachsener Hund in Innenhaltung regelmäßig bekommen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7704,9 +7802,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "sollen mindestens 3xtäglich Auslauf im Freien haben; dabei soll mindestens 1x ein 20 min., Bewegungstraining durchgeführt werden.",
-        "B": "brauchen 1x täglich Auslauf im Freien",
-        "C": "brauchen nur 3x täglich zum Lösen aus dem Haus gelassen zu werden, z.B. auf ein Stück Brachland"
+        "A": "Regelmäßige Gelegenheit zur Bewegung und Erkundung im Freien, angepasst an Bedarf und Belastbarkeit.",
+        "B": "Ein einzelner kurzer Gang pro Tag deckt den Bedarf jedes Hundes.",
+        "C": "Ein paar kurze Toilettengänge auf einer freien Fläche ersetzen den übrigen Auslauf."
       },
       "correct": [
         "A"
@@ -7751,15 +7849,16 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 11,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Worauf kann ein sehr harter Kot hindeuten?",
+      "reworded": true,
+      "prompt": "Welche Ursache für außergewöhnlich festen Kot passt zu dieser Auswahl?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
         "B"
       ],
       "answers": {
-        "A": "auf eine Fütterung mit Trockenfutter",
-        "B": "auf eine zu hohe Knochenration"
+        "A": "Die bloße Tatsache, dass der Hund Trockenfutter bekommt.",
+        "B": "Eine Ration mit zu großem Knochenanteil."
       },
       "correct": [
         "B"
@@ -7776,7 +7875,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Welche Hunde haben den höchsten Nährstoffbedarf?",
+      "reworded": true,
+      "prompt": "Welche der genannten Gruppen benötigt wegen ihrer Entwicklungsphase eine speziell angepasste Nährstoffversorgung?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7784,9 +7884,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Hündinnen allgemein",
-        "B": "alte Hunde",
-        "C": "junge Hunde"
+        "A": "Hündinnen allein aufgrund ihres Geschlechts.",
+        "B": "Alte ausgewachsene Hunde allein aufgrund ihres Alters.",
+        "C": "Junge Hunde, solange sie sich im Wachstum befinden."
       },
       "correct": [
         "C"
@@ -7859,7 +7959,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Zecken sind durch ihren Biss auch für den Hund gefährlich. Welche Krankheiten übertragen sie?",
+      "reworded": true,
+      "prompt": "Welches zeckenübertragene Infektionsrisiko in der Auswahl beruht auf einer bakteriellen Infektion?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7867,9 +7968,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Toxoplasmose",
-        "B": "Frühsommer-Meningoenzephalitis",
-        "C": "Lyme-Borrelliose"
+        "A": "Toxoplasmose durch Toxoplasmen.",
+        "B": "Frühsommer-Meningoenzephalitis durch FSME-Viren.",
+        "C": "Lyme-Borreliose durch Borrelien."
       },
       "correct": [
         "C"
@@ -7886,7 +7987,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Wodurch können Ohrenkrankheiten verursacht werden?",
+      "reworded": true,
+      "prompt": "Wodurch können bei einem Hund Beschwerden im Gehörgang ausgelöst werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7894,9 +7996,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "durch Ohrenschmalz",
-        "B": "durch Schmutz und Fremdkörper",
-        "C": "durch Milben"
+        "A": "Die gewöhnliche Menge an Ohrenschmalz in einem gesunden Ohr.",
+        "B": "Eingedrungene Fremdkörper oder Verschmutzungen.",
+        "C": "Ein Befall mit Ohrmilben."
       },
       "correct": [
         "B",
@@ -7914,7 +8016,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie oft im Jahr wird eine Hündin im Allgemeinen hitzig/ läufig?",
+      "reworded": true,
+      "prompt": "Wie viele Läufigkeiten treten bei vielen Hündinnen im Laufe eines Jahres auf?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7922,9 +8025,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "immer nur einmal",
-        "B": "meist zweimal (im Frühjahr und Herbst)",
-        "C": "ungefähr viermal"
+        "A": "Jedes Tier wird auf genau eine Läufigkeit pro Jahr festgelegt.",
+        "B": "Bei vielen Hündinnen tritt etwa alle sechs Monate eine Läufigkeit auf.",
+        "C": "Ungefähr alle drei Monate."
       },
       "correct": [
         "B"
@@ -7940,8 +8043,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "103",
       "sourcePage": 15,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Gesundheit", "Recht"],
-      "prompt": "Wann darf ich meinen Hund im Auto zurücklassen?",
+      "topics": ["Haltung und Pflege", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Wie schätzt du ein, ob der Hund vorübergehend im Wagen bleiben kann?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7950,10 +8054,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "immer",
-        "B": "nur für kurze Zeit",
-        "C": "nie bei hohen Temperaturen und nie in der prallen Sonne",
-        "D": "wenn er sich im Kofferraum befindet"
+        "A": "Ein schmaler Fensterspalt verhindert bei jeder Außentemperatur eine Überhitzung.",
+        "B": "Allenfalls kurz und nur, wenn Temperatur, Lüftung und Aufsicht einen sicheren Aufenthalt erlauben. Eine feste sichere Minutenzahl gibt es nicht.",
+        "C": "Bei Hitze oder wenn sich das Fahrzeug in der Sonne aufheizen kann, muss der Hund mitgenommen werden.",
+        "D": "Eine Unterbringung im Kofferraum oder in einer Box macht Temperaturkontrollen überflüssig."
       },
       "correct": [
         "B",
@@ -7971,7 +8075,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 15,
       "type": "multi",
       "topics": ["Erziehung", "Recht"],
-      "prompt": "Die Anwendung eines Teletaktgerätes (Stromschläge )",
+      "reworded": true,
+      "prompt": "Was gilt nach § 3 Nr. 11 TierSchG für Elektroreizgeräte, die beim Training mit direkter Stromeinwirkung erhebliche Schmerzen, Leiden oder Schäden verursachen können?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7979,9 +8084,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "ist bis auf bestimmte Ausnahmeregelungen verboten",
-        "B": "ist zur Erziehung schwer erziehbarer Hunde erlaubt",
-        "C": "ist für jeden uneingeschränkt erlaubt"
+        "A": "Die Anwendung ist verboten, soweit keine Ausnahme aufgrund bundes- oder landesrechtlicher Vorschriften greift.",
+        "B": "Ein als schwer erziehbar bezeichneter Hund macht den Einsatz im Alltag ohne weitere Voraussetzungen zulässig.",
+        "C": "Ob die Anwendung erlaubt ist, entscheidet allein die Person, der der Hund gehört."
       },
       "correct": [
         "A"
@@ -8028,8 +8133,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "106",
       "sourcePage": 15,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Recht"],
-      "prompt": "Welche Hunde unterliegen einem Zucht und Kreuzungsverbot?",
+      "topics": ["Recht"],
+      "reworded": true,
+      "prompt": "Bei welcher der genannten Gruppen ergibt sich aus § 9 LHundG NRW die Pflicht, eine Verpaarung schon wegen der dort benannten gesetzlichen Einstufung als gefährlicher Hund zu verhindern?",
       "category": "Recht",
       "options": [
         "A",
@@ -8037,9 +8143,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "§ 10 LHG Hunde bestimmter Rassen",
-        "B": "§ 3 Abs. 2 LHG gefährliche Hunde.",
-        "C": "§ 11 LHG große Hunde"
+        "A": "Bei Hunden allein aufgrund ihrer Einstufung nach § 10 LHundG NRW.",
+        "B": "Bei Hunden, deren Gefährlichkeit nach § 3 Abs. 2 LHundG NRW vermutet wird.",
+        "C": "Bei Hunden allein aufgrund ihrer Einstufung als große Hunde nach § 11."
       },
       "correct": [
         "B"
@@ -8086,7 +8192,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 15,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Mit welchen Hunderassen darf in NRW seit dem 06.07.2000 nicht mehr gezüchtet werden?",
+      "reworded": true,
+      "prompt": "Für welche der folgenden Rassen galt 2000 das Zuchtverbot des § 4 Abs. 5 der damaligen Landeshundeverordnung NRW bereits wegen ihrer Nennung in Anlage 1?",
       "category": "Recht",
       "options": [
         "A",
@@ -8095,10 +8202,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Bullmastiff",
-        "B": "Pittbull Terrier",
-        "C": "Staffordshire Bullterrier",
-        "D": "Rottweiler"
+        "A": "Für den Bullmastiff.",
+        "B": "Für den Pitbull Terrier.",
+        "C": "Für den Staffordshire Bullterrier.",
+        "D": "Für den Rottweiler."
       },
       "correct": [
         "B",
@@ -8116,7 +8223,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wie lange ist die Tollwutimpfbescheinigung in Deutschland gültig?",
+      "reworded": true,
+      "prompt": "Wo erkennst du bei einer Reise, bis wann der dokumentierte Tollwutimpfschutz deines Hundes gültig ist?",
       "category": "Recht",
       "options": [
         "A",
@@ -8124,9 +8232,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "½ Jahr",
-        "B": "Abhängig von der Eintragung des Tierarztes im blauen EU-Heimtierausweis",
-        "C": "lebenslang"
+        "A": "Die Gültigkeit endet generell ein halbes Jahr nach der Impfung.",
+        "B": "Am Gültigkeitseintrag zur Tollwutimpfung im EU-Heimtierausweis.",
+        "C": "Ein einmal ausgestellter Nachweis gilt lebenslang."
       },
       "correct": [
         "B"
@@ -8143,7 +8251,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Hunderassen werden ab dem 01.07.03 vom LHG besonders gemaßregelt?",
+      "reworded": true,
+      "prompt": "Welches der folgenden Rassepaare fällt unter die besonderen Regeln des § 10 LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -8151,9 +8260,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Irischer Wolfshund und Gordon Setter",
-        "B": "Deutscher Schäferhund und Husky",
-        "C": "Alano und American Bulldog"
+        "A": "Irischer Wolfshund und Gordon Setter.",
+        "B": "Deutscher Schäferhund und Siberian Husky.",
+        "C": "Alano und American Bulldog."
       },
       "correct": [
         "C"
@@ -8254,7 +8363,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Hunde müssen mit Chip gekennzeichnet werden gemäss Landeshunde-Gesetz NRW?",
+      "reworded": true,
+      "prompt": "Welche der nachstehenden Hunde müssen in NRW mit einem Chip gekennzeichnet sein? Prüfe jeweils Rasse und erwachsene Körpermaße.",
       "category": "Recht",
       "options": [
         "A",
@@ -8264,11 +8374,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Riesenschnauzer",
-        "B": "Westhighland-Terrier",
-        "C": "Staffordshire-Terrier",
-        "D": "Deutscher Schäferhund",
-        "E": "Golden Retriever"
+        "A": "Ein ausgewachsener Riesenschnauzer mit mindestens 40 cm Widerristhöhe.",
+        "B": "Ein erwachsener West Highland White Terrier unter 40 cm und unter 20 kg.",
+        "C": "Ein Staffordshire-Terrier einer in § 3 Abs. 2 genannten Rasse.",
+        "D": "Ein ausgewachsener Deutscher Schäferhund mit einem Gewicht von mindestens 20 kg.",
+        "E": "Ein ausgewachsener Golden Retriever, der die Grenze von 40 cm Widerristhöhe erreicht."
       },
       "correct": [
         "A",
@@ -8319,7 +8429,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 2,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Sie haben einen kleineren Hund, ein großer fremder Hund kommt Ihnen entgegen. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Was hilft bei der Begegnung mit einem großen unbekannten Hund, wenn du mit deinem kleineren Hund ausweichen kannst?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8328,10 +8439,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Hund auf den Arm nehmen, um ihn aus der Gefahrenzone zu bringen.",
-        "B": "Versuchen, den großen Hund zu verscheuchen.",
-        "C": "Einfach zügig mit Ihrem Hund Ihren Weg fortsetzen.",
-        "D": "Versuchen auszuweichen, ansonsten dem Schicksal seinen Lauf lassen."
+        "A": "Den eigenen Hund hochheben und ohne Abstand direkt weitergehen.",
+        "B": "Den unbekannten Hund durch lautes Auftreten vertreiben wollen.",
+        "C": "Auf dem bisherigen Weg einfach zügig auf ihn zugehen.",
+        "D": "Frühzeitig Platz schaffen und den eigenen Hund mit Abstand ruhig vorbeiführen."
       },
       "correct": [
         "D"
@@ -8413,7 +8524,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 3,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Ihr Hund läuft frei und noch in Sichtweite, nach mehrfachem Rufen kommt er nicht. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Dein Hund ist im Freilauf in Sichtweite. Das Gelände ist übersichtlich und sicher, aber er reagiert nicht auf den Rückruf. Was kann ihn zur Orientierung an dir anregen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8423,11 +8535,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Sie laufen ihm nach und fangen ihn ein.",
-        "B": "Sie bleiben stehen und rufen bis er kommt.",
-        "C": "Sie rufen und drohen ihm Strafe an.",
-        "D": "Sie drehen sich um und gehen weg.",
-        "E": "Wenn der Hund dann doch kommt, wird er stark ausgeschimpft."
+        "A": "Auf ihn zulaufen und versuchen, ihn im Rennen festzuhalten.",
+        "B": "Am selben Ort stehen bleiben und das vertraute Wort ununterbrochen wiederholen.",
+        "C": "Die Stimme lauter werden lassen und mit Strafe drohen.",
+        "D": "Mich ruhig und sichtbar in die andere Richtung bewegen und ihm Gelegenheit geben, zu folgen.",
+        "E": "Ihn bei der Rückkehr scharf zurechtweisen."
       },
       "correct": [
         "D"
@@ -8473,7 +8585,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 3,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Durch die Leine wird ein aggressiver Hund",
+      "reworded": true,
+      "prompt": "Wie kann sich das Anleinen auf die Führung und auf das Konfliktverhalten eines Hundes auswirken?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8482,10 +8595,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "stärker.",
-        "B": "schwächer.",
-        "C": "Ist egal.",
-        "D": "kontrollierbarer."
+        "A": "Begrenzte Ausweichmöglichkeiten oder Spannung an der Leine können die sichtbare Reaktion verstärken.",
+        "B": "Das Anleinen senkt das aggressive Verhalten zuverlässig.",
+        "C": "Ob der Hund angeleint ist, beeinflusst weder die Bewegungsmöglichkeiten noch die Begegnung.",
+        "D": "Mit sachgerechter Führung lässt sich der Bewegungsradius begrenzen und Abstand sichern."
       },
       "correct": [
         "A",
@@ -8535,7 +8648,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 4,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Wie beruhigen Sie ihren ängstlichen Hund?",
+      "reworded": true,
+      "prompt": "Wie kannst du einem Hund mit Angst in der Situation ruhig Unterstützung anbieten?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8544,10 +8658,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Durch ruhiges Zureden.",
-        "B": "Durch striktes Kommando.",
-        "C": "Durch an die Leine legen.",
-        "D": "Durch Körperkontakt."
+        "A": "Mich dem Hund mit leiser, ruhiger Stimme zuwenden.",
+        "B": "Durch eine scharf durchgesetzte Anweisung auf die Angst reagieren.",
+        "C": "Allein das Befestigen der Leine als unmittelbare Beruhigung einsetzen.",
+        "D": "Berührung zulassen oder anbieten, wenn der Hund sie sucht und dabei entspannt bleibt."
       },
       "correct": [
         "A",
@@ -8743,7 +8857,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 6,
       "type": "multi",
       "topics": ["Verhalten"],
-      "prompt": "Sie gehen mit Ihrem frei laufenden Hund spazieren. Es kommt ein Spaziergänger entgegen, der bei Ihrem Auftauchen seinen Hund auf den Arm nimmt. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Beim Spaziergang hebt eine andere Person ihren Hund hoch, während deiner frei läuft. Welche Reaktion gibt beiden Abstand?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8751,9 +8866,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Den Hund weiter frei laufen lassen.",
-        "B": "Den Hund zu sich rufen und im großen Bogen vorbeigehen.",
-        "C": "Den Hund anleinen und die andere Person darauf hinweisen, dass sie den Hund am Boden vorbeiführen kann."
+        "A": "Den Hund in seinem bisherigen Tempo ohne Sicherung weiterlaufen lassen.",
+        "B": "Den Hund zurückrufen und ihn beim Ausweichen im Bogen unangeleint lassen.",
+        "C": "Den eigenen Hund anleinen, Abstand halten und der anderen Person kurz sagen, wie man vorbeigehen möchte."
       },
       "correct": [
         "C"
@@ -8852,7 +8967,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 7,
       "type": "multi",
       "topics": ["Verhalten", "Gesundheit"],
-      "prompt": "Wie wirkt sich die Kastration eines Rüden auf sein Aggressionsverhalten aus?",
+      "reworded": true,
+      "prompt": "Welchen Einfluss kann eine Kastration auf sexuell mitbedingtes Konfliktverhalten eines Rüden haben?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8860,9 +8976,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Gar nicht.",
-        "B": "Oft mäßigend.",
-        "C": "Steigernd."
+        "A": "Ein hormoneller Einfluss auf das Konfliktverhalten ist grundsätzlich ausgeschlossen.",
+        "B": "Soweit männliche Geschlechtshormone eine Rolle spielen, kann das betreffende Verhalten abnehmen.",
+        "C": "Der Eingriff verstärkt das betreffende Verhalten zwangsläufig."
       },
       "correct": [
         "B"
@@ -8879,7 +8995,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 7,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Welche Erziehungsmethoden sind beim Hund anzuwenden?",
+      "reworded": true,
+      "prompt": "Wie sollte eine Bezugsperson Regeln beim Training vermitteln?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8888,10 +9005,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Autoritär.",
-        "B": "Antiautoritär.",
-        "C": "Konsequent.",
-        "D": "Je nach eigener Lebensauffassung."
+        "A": "Die Bezugsperson leitet den Hund freundlich an und gibt ihm klare Signale.",
+        "B": "Den Hund Situationen grundsätzlich ohne Anleitung lösen lassen, auch wenn er dabei überfordert ist.",
+        "C": "Auf gleiches Verhalten möglichst vorhersehbar reagieren und dieselben Regeln verlässlich üben.",
+        "D": "Regeln abhängig von der eigenen Stimmung ohne erkennbaren Zusammenhang wechseln."
       },
       "correct": [
         "A",
@@ -9088,7 +9205,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Wie sollte ein Hund bestraft werden?",
+      "reworded": true,
+      "prompt": "Welche Maßnahmen helfen, ein unerwünschtes Verhalten im Moment zu beenden?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9098,11 +9216,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Durch ein scharf ausgesprochenes Kommando, z.B. „Pfui!“, „Aus!“.",
-        "B": "Durch Schicken auf seinen Platz.",
-        "C": "Durch Schläge mit einem Stock, bis er sich unterwirft.",
-        "D": "Durch Wegnahme des Spielzeugs.",
-        "E": "Durch Streichen des Spaziergangs."
+        "A": "Ein bekanntes, ruhig gegebenes Signal verwenden, mit dem der Hund die Handlung unterbrechen kann.",
+        "B": "Den Hund bei Bedarf mit einem vertrauten Signal auf seinen positiv aufgebauten Platz führen.",
+        "C": "Den Hund mit einem Gegenstand schlagen, damit er die Handlung beendet.",
+        "D": "Das Spiel mit einem Gegenstand ruhig beenden, etwa indem der Hund ihn auf ein gelerntes Tauschangebot hin abgibt.",
+        "E": "Einen späteren Spaziergang streichen, um auf das Verhalten zu reagieren."
       },
       "correct": [
         "A",
@@ -9155,7 +9273,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 9,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Wann sollte ein Hund nach einer guten Aktion belohnt werden?",
+      "reworded": true,
+      "prompt": "Wie eng sollte deine Bestätigung auf das gewünschte Verhalten folgen, damit der Hund sie gut zuordnen kann?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9163,9 +9282,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Nach 5 Minuten.",
-        "B": "Nach 1-2 Sekunden.",
-        "C": "Zeit spielt keine Rolle."
+        "A": "Die Bestätigung erfolgt erst einige Minuten später.",
+        "B": "Möglichst direkt, als Übungsrichtwert innerhalb von ein bis zwei Sekunden.",
+        "C": "Für die Zuordnung ist der Zeitpunkt ohne Bedeutung."
       },
       "correct": [
         "B"
@@ -9244,7 +9363,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund",
+      "reworded": true,
+      "prompt": "Welche Aussage beschreibt, wie Hunde als soziale Tiere leben können?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9252,9 +9372,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "ist Einzelgänger.",
-        "B": "lebt als gemischtgeschlechtliches Paar.",
-        "C": "ist Rudeltier."
+        "A": "Sie brauchen grundsätzlich keine Beziehungen zu anderen Lebewesen.",
+        "B": "Sie können soziale Bindungen nur in einem dauerhaften gemischtgeschlechtlichen Paar eingehen.",
+        "C": "Sie können Beziehungen zu Menschen und Artgenossen aufbauen und in unterschiedlichen sozialen Gruppen leben."
       },
       "correct": [
         "C"
@@ -9270,8 +9390,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "A52",
       "sourcePage": 10,
       "type": "multi",
-      "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund fühlt sich am Wohlsten",
+      "topics": ["Haltung und Pflege"],
+      "reworded": true,
+      "prompt": "Welche Bedingungen können dem Hund im Familienalltag Sicherheit geben?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9279,9 +9400,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "in gleichberechtigter Beziehung zu seiner Bezugsperson.",
-        "B": "ohne festgelegte Machtverhältnisse zwischen Hund und Bezugsperson.",
-        "C": "in einer festgelegten stabilen Rangordnung."
+        "A": "Er bekommt dieselben Pflichten und Entscheidungsaufgaben wie ein Erwachsener im Haushalt.",
+        "B": "Die Regeln ändern sich ständig und der Hund muss ohne erkennbare Orientierung zurechtkommen.",
+        "C": "Vertraute Bezugspersonen geben ihm einen vorhersehbaren Rahmen mit verständlichen Regeln."
       },
       "correct": [
         "C"
@@ -9298,7 +9419,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege"],
-      "prompt": "Der Hund sitzt im Sessel und knurrt, wenn sich jemand dazu setzen will. Das ist ein",
+      "reworded": true,
+      "prompt": "Was lässt sich bei einem knurrenden Hund auf dem Sessel aus der konkreten Interaktion erkennen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9306,9 +9428,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "normales Verhalten.",
-        "B": "unterwürfiges Verhalten.",
-        "C": "dominierendes Verhalten."
+        "A": "Der Hund bleibt bei der Annäherung entspannt und zeigt, dass sie ihm angenehm ist.",
+        "B": "Der Hund versucht mit einem unterwürfigen Signal, eine Begrüßung einzuleiten.",
+        "C": "Der Hund warnt die näher kommende Person und kann damit versuchen, Abstand zu halten oder seinen Liegeplatz zu verteidigen."
       },
       "correct": [
         "C"
@@ -9354,7 +9476,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Verhalten", "Erziehung"],
-      "prompt": "Der Hund knurrt Gäste an, die die Wohnung betreten. Wie verhalten Sie sich?",
+      "reworded": true,
+      "prompt": "Gäste betreten die Wohnung und der Hund warnt sie mit Knurren. Welche erste Reaktion schafft Abstand?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9362,9 +9485,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Gäste auffordern, den Hund zu begrüßen.",
-        "B": "Hund mit deutlichem Befehl auf seinen Platz schicken.",
-        "C": "Hund gut zureden und mit Streicheln oder Leckerchen beruhigen."
+        "A": "Die Besucher bitten, sich zu dem Hund zu beugen und ihn anzusprechen.",
+        "B": "Ihn mit einem vertrauten Signal auf einen geschützten Ruheplatz führen und den Abstand zu den Gästen sichern.",
+        "C": "Dicht bei den Gästen bleiben und ihn dort streicheln oder füttern, damit er die Nähe aushält."
       },
       "correct": [
         "B"
@@ -9381,7 +9504,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 10,
       "type": "multi",
       "topics": ["Erziehung"],
-      "prompt": "Welche Aussagen über die Grundsätze bei Kommandos in der Hundeausbildung sind richtig?",
+      "reworded": true,
+      "prompt": "Welche Eigenschaften machen ein Hörzeichen beim Hund leicht wiedererkennbar?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9389,9 +9513,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Kommandos können auch in Wortsätzen eingebaut werden.",
-        "B": "Der Hund lernt am Leichtesten einsilbige Kommandos.",
-        "C": "Für dieselben Übungen sollten immer die gleichen Ausdrücke verwendet werden."
+        "A": "Die Anweisung sollte jedes Mal mit anderen Wörtern in einem längeren Satz umschrieben werden.",
+        "B": "Ein kurzes und klar unterscheidbares Signal erleichtert die Zuordnung.",
+        "C": "Für dasselbe Verhalten das bereits aufgebaute Signal verlässlich beibehalten."
       },
       "correct": [
         "B",
@@ -9465,7 +9589,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 11,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Gegen welche Infektionskrankheiten sollten Hundewelpen im Alter von 8 Wochen geimpft werden?",
+      "reworded": true,
+      "prompt": "Welche Impfkomponenten können unter Berücksichtigung von Präparat und Bedarf in der achten Woche des Welpen eingesetzt werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9477,13 +9602,13 @@ window.LHUNDG_REGIONAL_PACKS = {
         "G"
       ],
       "answers": {
-        "A": "Staupe",
-        "B": "Hepatitis (Infektiöse Leberentzündung)",
-        "C": "Leptospirose („Stuttgarter Hundeseuche“)",
-        "D": "Parvovirose (sog. Katzenseuche)",
-        "E": "Maul- und Klauenseuche",
-        "F": "Salmonellose",
-        "G": "Blauzungenkrankheit h) Keine Impfung, da der Hund noch zu jung ist h)"
+        "A": "Eine Impfung gegen Hundestaupe.",
+        "B": "Eine Impfkomponente gegen die durch canine Adenoviren verursachte ansteckende Leberentzündung.",
+        "C": "Eine Impfung gegen Leptospiren.",
+        "D": "Eine Impfkomponente gegen das canine Parvovirus.",
+        "E": "Eine Impfung gegen die Maul- und Klauenseuche bei Hundewelpen.",
+        "F": "Eine reguläre Impfung gegen Salmonellose bei Hundewelpen.",
+        "G": "Blauzungenkrankheit oder ein genereller Aufschub sämtlicher Impfungen wegen des Alters."
       },
       "correct": [
         "A",
@@ -9593,7 +9718,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Haltung und Pflege"],
-      "prompt": "Gesunde, erwachsene Hunde, die z.B. im Haus leben und keinen Zugang zum Garten haben,",
+      "reworded": true,
+      "prompt": "Was muss der Alltag eines gesunden erwachsenen Hundes ohne Gartenzugang ermöglichen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9601,9 +9727,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "sollen mindestens 3x täglich Auslauf im Freien haben; dabei soll mindestens 1x ein 20 minütiges, kraftzehrendes Bewegungstraining durchgeführt werden.",
-        "B": "brauchen 1x täglich Auslauf im Freien.",
-        "C": "brauchen nur 3x täglich zum Lösen aus dem Haus gelassen zu werden, z.B. auf ein Stück Brachland."
+        "A": "Regelmäßige Gelegenheit zur Bewegung und Erkundung im Freien, angepasst an Bedarf und Belastbarkeit.",
+        "B": "Ein einzelner kurzer Gang pro Tag deckt den Bedarf jedes Hundes.",
+        "C": "Ein paar kurze Toilettengänge auf einer freien Fläche ersetzen den übrigen Auslauf."
       },
       "correct": [
         "A"
@@ -9648,7 +9774,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 12,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Ein vertretbares Zuchtalter für Hündinnen ist:",
+      "reworded": true,
+      "prompt": "Was ist nach der allgemeinen VDH-Zuchtordnung die früheste Altersgrenze für den Zuchteinsatz einer Hündin, bevor zusätzliche Vereinsvorgaben berücksichtigt werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9656,9 +9783,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "frühestens 15 Monate.",
-        "B": "der Eintritt der Geschlechtsreife.",
-        "C": "ab der 2. Läufigkeit."
+        "A": "Mit mindestens 15 vollendeten Lebensmonaten.",
+        "B": "Mit der ersten festgestellten Geschlechtsreife, unabhängig vom Lebensalter.",
+        "C": "Mit Beginn der zweiten Läufigkeit, auch wenn sie vor dem genannten Mindestalter eintritt."
       },
       "correct": [
         "A"
@@ -9762,15 +9889,16 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 13,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Worauf deutet ein sehr harter Kot hin?",
+      "reworded": true,
+      "prompt": "Was kann bei der Fütterung zu auffallend hartem Kot beitragen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
         "B"
       ],
       "answers": {
-        "A": "Auf eine Fütterung mit Trockenfutter.",
-        "B": "Auf eine zu hohe Knochenration."
+        "A": "Die bloße Tatsache, dass der Hund Trockenfutter bekommt.",
+        "B": "Eine Ration mit zu großem Knochenanteil."
       },
       "correct": [
         "B"
@@ -9847,7 +9975,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wer stellt die Impfbescheinigung bzw. den Internationalen Impfpass aus?",
+      "reworded": true,
+      "prompt": "Wer bestätigt eine einzelne Hundeimpfung im Impfpass?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9855,9 +9984,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Der Züchter.",
-        "B": "Der Tierarzt, der die Impfung durchgeführt hat.",
-        "C": "Die Veterinärämter."
+        "A": "An die Person, aus deren Zucht der Hund stammt.",
+        "B": "An die Tierärztin oder den Tierarzt, die oder der die Impfung vorgenommen hat.",
+        "C": "An das örtliche Veterinäramt, das allein aufgrund der Haltermeldung den Eintrag vornimmt."
       },
       "correct": [
         "B"
@@ -9874,7 +10003,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "In welchem Zustand sollte sich der Hund zum Zeitpunkt der Impfung befinden?",
+      "reworded": true,
+      "prompt": "Was sollte vor einem Impftermin über den Gesundheitszustand des Hundes geklärt sein?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9883,10 +10013,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Er soll gesund sein.",
-        "B": "Er soll frei von Würmern sein.",
-        "C": "Er soll frei von Ungeziefer sein.",
-        "D": "Er soll nüchtern sein."
+        "A": "Ob der Hund gesund und nach Untersuchung für die Impfung geeignet ist.",
+        "B": "Ob relevante Hinweise auf einen Wurmbefall abgeklärt und bei Bedarf behandelt werden müssen.",
+        "C": "Ob äußerer Parasitenbefall vorliegt, der tierärztlich versorgt und bei der Entscheidung berücksichtigt werden sollte.",
+        "D": "Ob der Hund grundsätzlich seit dem Vortag nichts mehr gefressen hat."
       },
       "correct": [
         "A",
@@ -9933,7 +10063,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 14,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Wie wird die Tollwut hauptsächlich auf den Hund übertragen?",
+      "reworded": true,
+      "prompt": "Welche der hier beschriebenen Situationen kann klassische Fuchstollwut auf einen Hund übertragen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9941,9 +10072,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Durch den Biss des Fuchses.",
-        "B": "Durch den Kot von Rindern.",
-        "C": "Durch Mäuse."
+        "A": "Infizierter Speichel gelangt bei einem Biss des Fuchses in die Wunde.",
+        "B": "Der Hund läuft über Kot auf einer Rinderweide.",
+        "C": "Eine unverletzt vorbeilaufende Maus kreuzt seinen Weg."
       },
       "correct": [
         "A"
@@ -10017,7 +10148,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 15,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Welche Hunde haben den höchsten Nährstoffbedarf?",
+      "reworded": true,
+      "prompt": "Für welche Gruppe passt eine Fütterung, die ausdrücklich auf das Wachstum ausgerichtet ist?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10025,9 +10157,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Hündinnen.",
-        "B": "Alte Hunde.",
-        "C": "Junge Hunde."
+        "A": "Hündinnen allein aufgrund ihres Geschlechts.",
+        "B": "Alte ausgewachsene Hunde allein aufgrund ihres Alters.",
+        "C": "Junge Hunde, solange sie sich im Wachstum befinden."
       },
       "correct": [
         "C"
@@ -10099,7 +10231,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Wodurch werden Ohrenkrankheiten verursacht?",
+      "reworded": true,
+      "prompt": "Welche Ursachen für ein Problem im Ohr nennt diese Auswahl?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10107,9 +10240,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Durch Ohrenschmalz.",
-        "B": "Durch Schmutz und Fremdkörper.",
-        "C": "Durch Milben."
+        "A": "Die gewöhnliche Menge an Ohrenschmalz in einem gesunden Ohr.",
+        "B": "Eingedrungene Fremdkörper oder Verschmutzungen.",
+        "C": "Ein Befall mit Ohrmilben."
       },
       "correct": [
         "B",
@@ -10127,7 +10260,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "In welchem Alter werden Hündinnen geschlechtsreif?",
+      "reworded": true,
+      "prompt": "In welchem ungefähren Alter tritt nach dem Richtwert dieses Katalogs die erste Läufigkeit auf?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10135,9 +10269,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Mit ca. 4 Monaten.",
-        "B": "Mit ca. 7 – 10 Monaten.",
-        "C": "Mit ca. 18 Monaten."
+        "A": "Schon rund um den vierten Lebensmonat.",
+        "B": "Etwa im siebten bis zehnten Lebensmonat.",
+        "C": "Erst ungefähr im achtzehnten Lebensmonat."
       },
       "correct": [
         "B"
@@ -10154,7 +10288,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 16,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie erkennt man sicher die Hitze bei einer Hündin?",
+      "reworded": true,
+      "prompt": "Woran lässt sich im Alltag vermuten, dass eine Hündin läufig ist?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10163,10 +10298,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Am Anschwellen der Vagina.",
-        "B": "Am blutig-wässrigen Ausfluss.",
-        "C": "Am Verhalten der Rüden beim Zusammentreffen.",
-        "D": "Am besonders anhänglichen Verhalten der Hündin."
+        "A": "Die Vulva ist sichtbar angeschwollen.",
+        "B": "Es zeigt sich blutiger bis wässriger Ausfluss.",
+        "C": "Rüden zeigen bei einer Begegnung auffallend viel Interesse.",
+        "D": "Die Hündin sucht mehr Körperkontakt zu ihrer Bezugsperson."
       },
       "correct": [
         "A",
@@ -10185,7 +10320,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
-      "prompt": "Wie oft im Jahr wird eine Hündin hitzig/läufig?",
+      "reworded": true,
+      "prompt": "Welche Zahl beschreibt den üblichen, aber individuell veränderlichen Jahresrhythmus?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10193,9 +10329,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Immer nur einmal.",
-        "B": "Meist zweimal (im Frühjahr und Herbst).",
-        "C": "Ungefähr viermal."
+        "A": "Jedes Tier wird auf genau eine Läufigkeit pro Jahr festgelegt.",
+        "B": "Bei vielen Hündinnen tritt etwa alle sechs Monate eine Läufigkeit auf.",
+        "C": "Ungefähr alle drei Monate."
       },
       "correct": [
         "B"
@@ -10212,7 +10348,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 17,
       "type": "multi",
       "topics": ["Gesundheit"],
-      "prompt": "Können mit dem Hundekot Krankheiten übertragen werden?",
+      "reworded": true,
+      "prompt": "Welche Erreger oder Entwicklungsstadien können bei einem infizierten Hund über den Kot verbreitet werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10221,10 +10358,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Nein.",
-        "B": "Ja, Würmer.",
-        "C": "Ja, Salmonellen.",
-        "D": "Ja, Toxoplasmen."
+        "A": "Hundekot kann keine Krankheitserreger verbreiten.",
+        "B": "Eier bestimmter Würmer können mit dem Kot in die Umwelt gelangen.",
+        "C": "Bei infizierten Tieren können Salmonellen im Kot vorkommen.",
+        "D": "Hunde bilden als Endwirte von Toxoplasma gondii infektiöse Oozysten im Darm und scheiden diese aus."
       },
       "correct": [
         "B",
@@ -10241,8 +10378,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B45",
       "sourcePage": 17,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Gesundheit", "Recht"],
-      "prompt": "Wann darf ich meinen Hund im Auto zurücklassen?",
+      "topics": ["Haltung und Pflege", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Welche Regeln helfen, Gefahren beim Zurücklassen eines Hundes im Auto zu vermeiden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10251,10 +10389,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Immer.",
-        "B": "Nur für kurze Zeit.",
-        "C": "Nie bei hohen Temperaturen in der prallen Sonne.",
-        "D": "Ja, aber nur im Kofferraum."
+        "A": "Ein schmaler Fensterspalt verhindert bei jeder Außentemperatur eine Überhitzung.",
+        "B": "Allenfalls kurz und nur, wenn Temperatur, Lüftung und Aufsicht einen sicheren Aufenthalt erlauben. Eine feste sichere Minutenzahl gibt es nicht.",
+        "C": "Bei Hitze oder wenn sich das Fahrzeug in der Sonne aufheizen kann, muss der Hund mitgenommen werden.",
+        "D": "Eine Unterbringung im Kofferraum oder in einer Box macht Temperaturkontrollen überflüssig."
       },
       "correct": [
         "B",
@@ -10299,8 +10437,9 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "B48",
       "sourcePage": 17,
       "type": "multi",
-      "topics": ["Haltung und Pflege", "Recht"],
-      "prompt": "Was tun Sie, wenn Ihre Hündin, ein Tier nach der Anlage 1 der Landeshundeverordnung, versehentlich gedeckt wurde?",
+      "topics": ["Haltung und Pflege", "Recht", "Gesundheit"],
+      "reworded": true,
+      "prompt": "Die Verpaarung einer gefährlichen Hündin nach dem heutigen NRW-Recht hätte verhindert werden müssen. Wie gehst du nach einem ungeplanten Deckakt vor?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10308,9 +10447,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Ich warte bis zur Geburt der Welpen.",
-        "B": "Ich suche meinen Tierarzt spätestens am nächsten Tag auf, um die Trächtigkeit zu verhindern.",
-        "C": "Ich muss die Hündin dann einschläfern lassen."
+        "A": "Ich warte mit der Klärung bis zur Geburt, weil vorher nichts getan werden kann.",
+        "B": "Ich lasse mich zeitnah in der Tierarztpraxis beraten, damit die Situation und mögliche Maßnahmen fachlich eingeordnet werden.",
+        "C": "Eine versehentliche Paarung macht das Einschläfern der Hündin erforderlich."
       },
       "correct": [
         "B"
@@ -10395,7 +10534,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Mit welchen Hunderassen darf in NRW seit dem 01.01.2003 nicht mehr gezüchtet werden?",
+      "reworded": true,
+      "prompt": "Bei welchen der aufgeführten Rassen greift wegen § 3 Abs. 2 in Verbindung mit § 9 LHundG NRW die Pflicht, Verpaarungen zu verhindern?",
       "category": "Recht",
       "options": [
         "A",
@@ -10425,7 +10565,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Was ist zu bedenken, wenn Sie mit Ihrem Hund in einem Tollwutsperrbezirk spazieren gehen?",
+      "reworded": true,
+      "prompt": "Ein Spazierweg führt durch einen nach der Tollwut-Verordnung gefährdeten Bezirk. Welche Regel gilt für den Freilauf?",
       "category": "Recht",
       "options": [
         "A",
@@ -10434,10 +10575,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Alle Hunde müssen an der Leine geführt werden.",
-        "B": "Gegen Tollwut geimpfte Hunde dürfen frei laufen.",
-        "C": "Keine Einschränkungen.",
-        "D": "Gegen Tollwut geimpfte Hunde, die zuverlässig gehorchen, dürfen frei laufen, sofern sie nicht nach anderen Rechtsvorschriften anzuleinen sind."
+        "A": "Das Freilaufverbot gilt nach der Tollwut-Verordnung ausnahmslos für jeden Hund.",
+        "B": "Ein irgendwann ausgestellter Impfeintrag genügt, auch wenn der Hund nicht zuverlässig hört.",
+        "C": "Mit der amtlichen Ausweisung des Bezirks sind keine Einschränkungen für Hunde verbunden.",
+        "D": "Der Hund hat nachweislich wirksamen Impfschutz und gehorcht seiner Begleitperson zuverlässig. Weitere Leinenpflichten gelten weiterhin."
       },
       "correct": [
         "D"
@@ -10454,7 +10595,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
-      "prompt": "Wie lange ist die Tollwutimpfbescheinigung in Deutschland gültig?",
+      "reworded": true,
+      "prompt": "Welcher der genannten Zeiträume gilt für eine Tollwutimpfung, wenn der Hersteller nach dieser Impfung eine Wiederholung nach zwölf Monaten vorsieht?",
       "category": "Recht",
       "options": [
         "A",
@@ -10462,9 +10604,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "½ Jahr.",
-        "B": "1 Jahr.",
-        "C": "3 Jahre."
+        "A": "Ein halbes Jahr.",
+        "B": "Ein Jahr.",
+        "C": "Drei Jahre."
       },
       "correct": [
         "B"
@@ -10481,7 +10623,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 18,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Wann darf der Jagdausübungsberechtigte („Jäger“) Hunde abschießen?",
+      "reworded": true,
+      "prompt": "Welche der beschriebenen Situationen kommt in NRW überhaupt für die Befugnis nach § 25 Abs. 4 Nr. 2 LJG-NRW in Betracht?",
       "category": "Recht",
       "options": [
         "A",
@@ -10489,9 +10632,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Wenn Hunde den Waldweg verlassen.",
-        "B": "Wenn Hunde ohne Leine neben dem Halter herlaufen.",
-        "C": "Wenn Hunde unkontrolliert Wild hetzen."
+        "A": "Sobald ein Hund im Wald von einem Weg abweicht.",
+        "B": "Sobald ein Hund in Begleitung der führenden Person ohne Leine läuft.",
+        "C": "Bei einem Hund außerhalb der Einwirkung der führenden Person, der erkennbar Wild hetzt und verletzen könnte. Die weiteren gesetzlichen Voraussetzungen müssen vorliegen."
       },
       "correct": [
         "C"
@@ -10564,7 +10707,8 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourcePage": 19,
       "type": "multi",
       "topics": ["Recht"],
-      "prompt": "Welche Hunde müssen mit Chip gekennzeichnet werden gemäß Landeshundegesetz NRW?",
+      "reworded": true,
+      "prompt": "Wen muss die Halterperson nach dem LHundG NRW durch einen Mikrochip kennzeichnen lassen? In dieser Auswahl geht es um Rasse und Größe.",
       "category": "Recht",
       "options": [
         "A",
@@ -10574,11 +10718,11 @@ window.LHUNDG_REGIONAL_PACKS = {
         "E"
       ],
       "answers": {
-        "A": "Riesenschnauzer.",
-        "B": "Westhighland-Terrier.",
-        "C": "American-Staffordshire-Terrier.",
-        "D": "Deutscher Schäferhund.",
-        "E": "Golden Retriever."
+        "A": "Ein ausgewachsener Riesenschnauzer mit mindestens 40 cm Widerristhöhe.",
+        "B": "Ein erwachsener West Highland White Terrier unter 40 cm und unter 20 kg.",
+        "C": "Ein American Staffordshire Terrier als Hund nach § 3 Abs. 2.",
+        "D": "Ein ausgewachsener Deutscher Schäferhund mit einem Gewicht von mindestens 20 kg.",
+        "E": "Ein ausgewachsener Golden Retriever, der die Grenze von 40 cm Widerristhöhe erreicht."
       },
       "correct": [
         "A",

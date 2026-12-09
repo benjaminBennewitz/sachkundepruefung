@@ -27,31 +27,23 @@ nennt die Prüfung der Sachkunde für gefährliche Hunde als Aufgabe des Veterin
 7. Hund und Mensch
 8. Rechtsfragen zum Landeshundegesetz NRW
 
-## Fachliche Freigabe und spätere Umsetzung
+## Orientierungssimulation
 
-Ausstehend sind der verwendete Fragenpool, dessen Zugänglichkeit, etwaige
-Übernahmen oder Umarbeitungen regionaler Katalogfragen, die Ziehung je Sachgebiet
-und die konkrete Anwendung der Mindestquote. Aachen und Rhein-Sieg sind mögliche
-Vergleichsquellen. Die Basis für die spätere Auswahl und Zuordnung liefert die
-ergänzende Auskunft des Kreises.
+Der amtliche Fragenpool, seine Nutzungsmöglichkeiten und die Ziehungsanteile
+je Sachgebiet sind offen. Die Übung zieht 46 bestehende Single-Choice-Aufgaben
+mit jeweils vier Optionen und genau einem richtigen Schlüssel. Die Zuordnung
+der Aufgaben und die Verteilung 5 / 5 / 7 / 6 / 7 / 5 / 5 / 6 sind eigene
+Übungsannahmen in der obigen Sachgebietsreihenfolge.
 
-Nach Fachfreigabe soll jede Frage eine eindeutige Sachgebietskennung, vier Optionen
-und genau einen belegten Lösungsschlüssel erhalten. Die Ziehung folgt der
-bestätigten Verteilung. Für die spätere Wertung wird die vorhandene exakte
-Antwortprüfung wiederverwendet. Geplant sind zwei gleichzeitig zu erfüllende
-Bedingungen, mindestens 35 von 46 insgesamt und je Thema mindestens
-`Math.ceil(Anzahl * 0.5)`. Bei sieben Fragen entspricht das vier richtigen Antworten.
-Die Aussage zu dieser Aufrundung interpretiert die bestätigte Mindestquote
-mathematisch. Fälle wie ein leeres Sachgebiet werden erst nach fachlicher Klärung
-in Profil und Ziehung modelliert. Die Ergebnisansicht soll Gesamtquote und
-Sachgebiete mit jeweils erreichter und erforderlicher Anzahl ausweisen. Die
-bestehende Essen-Wertung behält ihre eigene Quote und ihre bisherigen Annahmen.
+Die Auswertung prüft beide Grenzen, mindestens 35 von 46 insgesamt und je
+Sachgebiet mindestens `Math.ceil(Anzahl * 0.5)`. Bei sieben Fragen sind
+das vier richtige Antworten. Die bestehende Essen-Wertung verwendet weiterhin
+die eigene Teilgrenze von 75 Prozent.
 
 ## Technische Regeln des zentralen Timers
 
 Ein Prüfungsprofil aktiviert den Countdown mit einem positiven Zahlenwert in
-`durationMinutes`. Der Timer startet beim Öffnen der befüllten Prüfungsansicht
-nach der Profilwahl. Der absolute Endzeitpunkt liegt zusammen mit den übrigen
+`durationMinutes`. Der Timer startet nach dem Start-Overlay mit „Start!“. Der absolute Endzeitpunkt liegt zusammen mit den übrigen
 Metadaten im bestehenden Sitzungsspeicher. Eine URL-Kennung trennt zeitbegrenzte
 Versuche auch bei identischer Fragenfolge. Beim normalen Neuladen und beim
 Zurückkehren in einen Hintergrund-Tab gilt der gespeicherte Endzeitpunkt.
@@ -63,7 +55,7 @@ Speicher greift die vorhandene Speicherwarnung, der Versuch läuft im aktuellen
 Dokument weiter. Ein manueller Abschluss beendet die Uhr. Der explizite
 Neustart erzeugt einen neuen Versuch mit voller Zeit.
 
-Die Anzeige steht oberhalb des Fragenbereichs. In der letzten Minute hebt sie
+Die Anzeige steht mittig zwischen den Blätteraktionen. In der letzten Minute hebt sie
 die Restzeit farblich hervor. Die Live-Region meldet den Ablauf einmalig.
 Die automatische Auswertung lässt Fokus und Scrollposition in Ruhe und bietet
 einen direkten Sprung zum Ergebnis. Antworten werden bei Fristende gesichert,

@@ -27,7 +27,9 @@ window.LHUNDG_TRAINER.Session = class Session {
     this.answerKey = this.getAnswerKey();                         // Bestehender Schlüssel für Antworten dieses Katalogs oder Tests.
     this.metaKey = this.getMetaKey();                             // Passender Schlüssel für Position, Merker und Bewertungssignaturen.
 
-    const savedDeadline = this.timeLimit ? this.readMeta().deadline : null;
+    const examMeta = this.isExam ? this.readMeta() : {};
+    const savedDeadline = this.timeLimit ? examMeta.deadline : null;
+    this.examStarted = examMeta.examStarted === true || Boolean(savedDeadline || (!this.timeLimit && !Object.hasOwn(examMeta, 'examStarted') && examMeta.position));
     this.deadline = Number.isSafeInteger(savedDeadline) && savedDeadline > 0 ? savedDeadline : null;
     this.state = this.restoreState();  // Zentraler wiederhergestellter Zustand für Antworten, Merker und Anzeige.
     this.restoreChecked();             // Übernimmt nur Bewertungen, die noch zur aktuellen Antwortsignatur passen.
@@ -93,7 +95,11 @@ window.LHUNDG_TRAINER.Session = class Session {
     const groups = this.config.requiredQuestionGroups || [];
     const includesRequiredGroups = groups.every(group => group.some(id => ids.includes(id)));
 
-    if (correctCount && uniqueIds && knownIds && includesRequiredGroups) {
+    const sections = this.config.sections?.filter(section => section.drawCount) || [];
+    const includesSectionCounts = sections.every(section =>
+      ids.filter(id => byId.get(id)?.examSection === section.id).length === section.drawCount);
+
+    if (correctCount && uniqueIds && knownIds && includesRequiredGroups && includesSectionCounts) {
       const attempt = this.params.get('attempt') || '';
       if (this.timeLimit && /^[a-z0-9-]{8,80}$/u.test(attempt)) this.attempt = attempt;
       return ids.map(id => byId.get(id));
@@ -112,6 +118,13 @@ window.LHUNDG_TRAINER.Session = class Session {
   drawExamQuestions(pool, byId, groups) {
     const { randomQuestions } = window.LHUNDG_CORE;
     const count = this.config.examCount;
+    const sections = this.config.sections?.filter(section => section.drawCount) || [];
+    if (sections.length) {
+      const selected = sections.flatMap(section => randomQuestions(
+        pool.filter(question => question.examSection === section.id), section.drawCount
+      ));
+      return randomQuestions(selected, count);
+    }
     if (!groups.length) return randomQuestions(pool, count);
 
     const required = new Set(groups.map(group => randomQuestions(group, 1)[0]));
@@ -141,8 +154,9 @@ window.LHUNDG_TRAINER.Session = class Session {
 
   /** Startet nur einen neuen, tatsächlich geöffneten Prüfungsversuch. */
   startExamClock() {
-    if (!this.timeLimit || this.deadline !== null || this.state.finished) return;
-    this.deadline = Date.now() + this.timeLimit;
+    if (!this.isExam || this.examStarted || this.state.finished) return;
+    this.examStarted = true;
+    if (this.timeLimit) this.deadline = Date.now() + this.timeLimit;
     this.persist();
   }
 
@@ -341,6 +355,7 @@ window.LHUNDG_TRAINER.Session = class Session {
       ...(this.learningRun ? { learningRun: this.learningRun, learningTopic: this.state.category } : {}),
       view: this.state.view,
       finished: this.state.finished,
+      ...(this.isExam ? { examStarted: this.examStarted } : {}),
       ...(this.deadline === null ? {} : { deadline: this.deadline, timedOut: this.state.timedOut })
     });
     this.rememberExam();

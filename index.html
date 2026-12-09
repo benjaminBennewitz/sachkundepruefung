@@ -88,8 +88,8 @@
         <button class="secondary" type="button" data-open-learners aria-haspopup="dialog">Profil anlegen / wechseln</button>
       </div>
       <!-- BLOCK END: Lokale Personenprofile -->
-      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=79"
-        data-core-script="scripts/learning/core.js?v=35">
+      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=83"
+        data-core-script="scripts/learning/core.js?v=36">
         <div class="overview-heading"><div><p class="eyebrow">01 / Dein Lernplatz</p>
           <h2 id="trainerTitle" data-overview-title>Dein Lernüberblick</h2></div>
           <a class="primary button" href="lernen.html" data-overview-continue>Weiterlernen ↗</a></div>
@@ -134,27 +134,27 @@
           <a href="lernen.html?mode=all#trainer" data-catalogue-start>Lernen starten <span aria-hidden="true">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Verhalten">
-          <p class="catalogue-count"><strong>264</strong> Fragen</p>
+          <p class="catalogue-count"><strong>267</strong> Fragen</p>
           <h3>Verhalten</h3><p>Körpersprache, Sozialverhalten und Signale bei Begegnungen.</p>
           <a href="lernen.html?mode=all&amp;thema=Verhalten#trainer" data-catalogue-start aria-label="Verhalten üben">Thema üben <span aria-hidden="true">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Erziehung">
-          <p class="catalogue-count"><strong>176</strong> Fragen</p>
+          <p class="catalogue-count"><strong>180</strong> Fragen</p>
           <h3>Erziehung</h3><p>Lernverhalten, Rückruf und Belohnung im Training.</p>
           <a href="lernen.html?mode=all&amp;thema=Erziehung#trainer" data-catalogue-start aria-label="Erziehung üben">Thema üben <span aria-hidden="true">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Haltung und Pflege">
-          <p class="catalogue-count"><strong>223</strong> Fragen</p>
+          <p class="catalogue-count"><strong>228</strong> Fragen</p>
           <h3>Haltung und Pflege</h3><p>Welpenkauf, Aufzucht, Pflege und Zusammenleben im Alltag.</p>
           <a href="lernen.html?mode=all&amp;thema=Haltung+und+Pflege#trainer" data-catalogue-start aria-label="Haltung und Pflege üben">Thema üben <span aria-hidden="true">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Gesundheit">
-          <p class="catalogue-count"><strong>205</strong> Fragen</p>
+          <p class="catalogue-count"><strong>210</strong> Fragen</p>
           <h3>Gesundheit</h3><p>Anzeichen von Erkrankungen und Grundlagen der Vorsorge.</p>
           <a href="lernen.html?mode=all&amp;thema=Gesundheit#trainer" data-catalogue-start aria-label="Gesundheit üben">Thema üben <span aria-hidden="true">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Recht">
-          <p class="catalogue-count"><strong>157</strong> Fragen</p>
+          <p class="catalogue-count"><strong>149</strong> Fragen</p>
           <h3>Recht</h3><p>Pflichten in der Öffentlichkeit und das Landeshundegesetz NRW.</p>
           <a href="lernen.html?mode=all&amp;thema=Recht#trainer" data-catalogue-start aria-label="Recht üben">Thema üben <span aria-hidden="true">↗</span></a>
         </article>
@@ -165,11 +165,17 @@
         </article>
       </div>
       <p class="microcopy">Die Themenkataloge sind Lernbereiche des Trainers. Fragen können in mehreren Themen vorkommen.</p>
-      <p class="microcopy">Der Kammerkatalog und die darauf beruhenden Übungen sind vorübergehend nicht verfügbar. <a href="quellen.html#kammern">Originalquellen der Tierärztekammern</a> · <a href="quellen.html#regionale-kataloge">Weitere regionale Kataloge</a></p>
+      <p class="microcopy"><a href="lernen.html?mode=kammer197#trainer">197 Übungsfragen nach der Kammerfassung (§ 11)</a> · <a href="quellen.html#kammern">Quellen der Tierärztekammern</a> · <a href="quellen.html#regionale-kataloge">Weitere regionale Kataloge</a></p>
       <div class="test-launcher" aria-labelledby="quickTestsTitle">
         <div><h3 id="quickTestsTitle">Lieber einen Probelauf?</h3>
           <p>Wähle die Übung für deine Hundekategorie. Die Testreihen orientieren sich an den verfügbaren Angaben der Prüfstellen.</p></div>
         <div class="test-shortcuts">
+          <a href="lernen.html?mode=exam11"><strong>Kammer-Übung</strong>
+            <span class="test-certificate">Für große Hunde (20/40-Regelung, § 11)</span>
+            <span class="test-parameters">30 Fragen · Lernquote</span></a>
+          <a href="lernen.html?mode=recklinghausenexam"><strong>Kreis Recklinghausen</strong>
+            <span class="test-certificate">Für gefährliche Hunde (§ 3)</span>
+            <span class="test-parameters">60 Fragen · 60 Minuten · ab 36 richtig</span></a>
           <a href="lernen.html?mode=exam34"><strong>Rhein-Erft-Kreis</strong>
             <span class="test-certificate">Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10)</span>
             <span class="test-parameters">34 Fragen · ab 24 richtig</span></a>
@@ -279,13 +285,14 @@
     <p class="wrap context-note">Der interaktive Trainer benötigt JavaScript. Die <a
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
-  <script src="scripts/ui/learner-state.js?v=93" defer></script>
-  <script src="scripts/learning/regional-packs.js?v=9" defer></script>
-  <script src="scripts/learning/regional-catalogues.js?v=9" defer></script>
-  <script src="scripts/learning/profiles.js?v=90" defer></script>
+  <script src="scripts/ui/learner-state.js?v=94" defer></script>
+  <script src="scripts/learning/regional-packs.js?v=12" defer></script>
+  <script src="scripts/learning/profiles.js?v=92" defer></script>
+  <script src="scripts/learning/regional-exams.js?v=2" defer></script>
+  <script src="scripts/learning/regional-catalogues.js?v=10" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
-  <script src="scripts/learning/insights.js?v=96" defer></script>
-  <script src="scripts/ui/learning-overview.js?v=94" defer></script>
+  <script src="scripts/learning/insights.js?v=98" defer></script>
+  <script src="scripts/ui/learning-overview.js?v=95" defer></script>
   <script src="scripts/ui/learning-entry.js?v=55" defer></script>
   <script src="scripts/ui/include.js?v=3" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
@@ -300,8 +307,8 @@
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
   <script src="scripts/ui/release.js?v=90" defer></script>
   <script src="scripts/ui/page-tools.js?v=70" defer></script>
-  <script src="scripts/ui/learner-panel.js?v=92" defer></script>
-  <script src="scripts/ui/common.js?v=89" defer></script>
+  <script src="scripts/ui/learner-panel.js?v=94" defer></script>
+  <script src="scripts/ui/common.js?v=90" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>
   <script src="scripts/ui/select-keyboard.js?v=38" defer></script>
   <script src="scripts/ui/select.js?v=38" defer></script>

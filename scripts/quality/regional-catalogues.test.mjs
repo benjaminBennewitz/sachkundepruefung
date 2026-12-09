@@ -210,7 +210,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
-  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && !['aachenexam', 'rbkexam', 'mindenexam'].includes(mode)),
+  assert.deepEqual(Object.keys(env.trainer.profiles).filter(mode => env.trainer.profiles[mode].examCount && !['aachenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam'].includes(mode)),
     Object.keys(before).filter(mode => before[mode].examCount));
   for (const [mode, profile] of Object.entries(before)) assert.deepEqual(fixtures.plain(env.trainer.profiles[mode]), profile);
 
@@ -223,7 +223,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   assert.equal(new Set(first.questions.map(question => question.id)).size, 38);
   assert.equal(pool.length, 114);
   assert.equal(new Set(Object.values(first.config.catalogueEntries).map(entry => entry.sourceId[0])).size, 3);
-  assert.deepEqual(examOptions.map(option => option.value), ['aachenexam', 'rbkexam', 'mindenexam']);
+  assert.deepEqual(examOptions.map(option => option.value), ['aachenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam']);
 
   const ordered = Array.from(pool);
   const multiple = ordered.find(question => question.type === 'multi' && question.correct.length > 1);
@@ -339,7 +339,7 @@ test('Minden-Lübbecke verwendet 50 verschiedene Aufgaben ohne Zeitlimit und bes
 });
 
 
-test('Pausierte Kammer- und Recklinghausenprofile sind nicht öffentlich verfügbar', () => {
+test('Kammer und Recklinghausen verwenden ihre redaktionellen Fragen, Quellen und Testbedingungen', () => {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session']);
   const select = { append() {}, querySelector: () => null };
   env.scope.document = {
@@ -347,10 +347,25 @@ test('Pausierte Kammer- und Recklinghausenprofile sind nicht öffentlich verfüg
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
-  for (const mode of ['kammer197', 'exam11', 'recklinghausenexam']) {
-    assert.equal(env.trainer.profiles[mode], undefined);
-    assert.equal(fixtures.session(env, '?mode=' + mode).mode, 'all');
+  const kammer = fixtures.session(env, '?mode=kammer197');
+  assert.equal(kammer.questions.length, 197);
+  assert(kammer.questions.every(question => question.sourceKey === 'kammer197' && question.reworded));
+  assert.deepEqual(Array.from(kammer.questions, question => Number(question.sourceId)),
+    Array.from({ length: 197 }, (_, index) => index + 1));
+  assert(!kammer.questions.some(question => env.scope.LHUNDG_DATA.allPool.includes(question)));
+
+  const para11 = fixtures.session(env, '?mode=exam11');
+  assert.equal(para11.questions.length, 30);
+  assert.equal(para11.config.passCount, null);
+  assert(para11.questions.every(question => kammer.questions.includes(question)));
+
+  const recklinghausen = fixtures.session(env, '?mode=recklinghausenexam');
+  assert.equal(recklinghausen.questions.length, 60);
+  assert.equal(new Set(recklinghausen.questions.map(question => question.id)).size, 60);
+  assert.equal(recklinghausen.timeLimit, 60 * 60_000);
+  assert.equal(recklinghausen.config.passCount, 36);
+  assert(recklinghausen.questions.some(question => kammer.questions.includes(question)));
+  for (const group of recklinghausen.config.requiredQuestionGroups) {
+    assert(recklinghausen.questions.some(question => group.includes(question.id)));
   }
-  assert(!env.scope.LHUNDG_QUESTIONS.some(q => q.sourceKey === 'kammer197'));
-  assert(!Object.values(env.scope.LHUNDG_DATA).flat().some(q => q.sourceKey === 'kammer197'));
 });

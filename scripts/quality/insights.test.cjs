@@ -166,7 +166,8 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
   }
   const expectedScopes = {
     exam34: 'para3and10', mgexam: 'para3', essenexam: 'para3',
-    aachenexam: 'para3', mindenexam: 'para3', rbkexam: 'para3and10'
+    aachenexam: 'para3', mindenexam: 'para3', rbkexam: 'para3and10',
+    exam11: 'para11', recklinghausenexam: 'para3'
   };
   const tests = [...html.matchAll(/href="lernen.html\?mode=([^"]+)"><strong>[^<]+<\/strong>\s+<span class="test-certificate">([^<]+)<\/span>\s+<span class="test-parameters">([^<]+)<\/span>/g)];
   assert.equal(tests.length, Object.values(env.trainer.profiles).filter(profile => profile.examCount).length);

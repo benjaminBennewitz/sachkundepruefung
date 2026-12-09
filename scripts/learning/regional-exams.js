@@ -1,0 +1,174 @@
+/* scripts/learning/regional-exams.js */
+
+/**
+ * @file Regionale Orientierungssimulationen.
+ * @description Verknüpft bestehende Fragen mit lokalen Übungsregeln und Sachgebieten.
+ * @author Benjamin Bennewitz [B²]
+ */
+(() => {
+  'use strict';
+
+  /* Die Zuordnung folgt dem Inhalt einzelner Fragen. Zahlen je Gebiet sind Übungsannahmen. */
+  const subjects = [
+    { id: 'puppies', label: 'Welpenkauf und Aufzucht', ids: [11, 63, 73, 112, 4003] },
+    { id: 'learning', label: 'Lernverhalten', ids: [15, 136, 141, 165, 1041] },
+    { id: 'public', label: 'Hund und Öffentlichkeit', ids: [53, 102, 106, 111, 116, 122, 128, 3500607564] },
+    { id: 'expression', label: 'Ausdrucksverhalten', ids: [6, 16, 26, 41, 46, 51, 65, 75, 76, 1051] },
+    { id: 'care', label: 'Haltung, Pflege und Gesundheit', ids: [101, 115, 124, 127, 140, 4005, 96213885, 1274190750, 2691468189] },
+    { id: 'law', label: 'Hund und Recht', ids: [50, 1036, 4002, 4007, 1050478809, 3822197351, 1770259903] },
+    { id: 'human', label: 'Hund und Mensch', ids: [18, 33, 82, 170, 1085, 2369081525] },
+    { id: 'nrw', label: 'Rechtsfragen zum Landeshundegesetz NRW', ids: [4008, 4009, 4012, 4013, 4014, 4015, 4016, 3389489200, 1942766358] }
+  ];
+
+  const nrwDraw = [5, 5, 7, 6, 7, 5, 5, 6];
+  const standardDraw = [4, 5, 6, 5, 6, 5, 5];
+  const sectionRate = 0.5;
+  const totalRate = 0.75;
+
+  const editions = {
+    duesseldorf: {
+      title: 'Düsseldorf', examCount: 34, passCount: 24, timeWithoutLimit: true,
+      source: 'regional-koeln-2019',
+      description: 'Behördlich mitgeteilt: 34 Fragen ohne Zeitlimit, mindestens 24 vollständig richtig. Mehrere Antworten können richtig sein. Unvollständige Lösungen zählen als falsch, Teilpunkte gibt es nicht. Die Übung zieht aus überarbeiteten Fragen des empfohlenen öffentlichen Kölner Lernkatalogs.'
+    },
+    wesel: {
+      title: 'Kreis Wesel', durationMinutes: 45, draw: nrwDraw,
+      description: 'Mitgeteilt für den D.O.Q.-Test NRW: 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt und 50 % je Sachgebiet. Die Unterlagen nennen auch Plus- und Minuspunkte. Da deren Anwendung offen ist, zählt hier jede vollständig richtige Antwort als ein Punkt. Fragen und Verteilung sind eine Übungsauswahl.'
+    },
+    mettmann: {
+      title: 'Kreis Mettmann', durationMinutes: 45, draw: standardDraw,
+      description: 'Orientierung an der übermittelten Standardordnung für D.O.Q.-Test 2.0: 36 Single-Choice-Fragen in 45 Minuten, mindestens 27 richtig und mindestens 50 % in jedem der sieben Sachgebiete. Die Ordnung lässt regionale Varianten zu. Die Fragen und ihre Verteilung stammen aus dieser Lernhilfe.'
+    },
+    unna: {
+      title: 'Kreis Unna', examCount: 45, durationMinutes: 60, maxWrong: 10,
+      source: 'mgPool',
+      description: 'Mitgeteilt sind etwa 45 Fragen, 60 Minuten, höchstens zehn Fehlerpunkte und einmalige Wiederholung. Katalog und Berechnung der Fehlerpunkte liegen uns nicht vor. Die Übung setzt 45 Fragen aus dem vorhandenen Basispool und höchstens zehn nicht vollständig richtige Antworten an. Übungsversuche können wiederholt werden.'
+    },
+    muenster: {
+      title: 'Münster', draw: nrwDraw,
+      description: 'Mitgeteilt sind 46 Single-Choice-Fragen aus acht Kategorien, mindestens 75 % insgesamt und 50 % je Kategorie. Die amtliche Zeitvorgabe, Kategorien im Detail und Fragenpool bleiben offen. Die Übung übernimmt acht fachlich passende Sachgebiete und nutzt eine eigene Fragenverteilung.'
+    },
+    paderborn: {
+      title: 'Kreis Paderborn', durationMinutes: 45, draw: nrwDraw,
+      description: 'Mitgeteilt sind 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt und 50 % in jedem der acht Sachgebiete. Aufgaben und Ziehungsanteile sind eine eigene Übungsauswahl anhand der genannten Sachgebiete.'
+    },
+    dueren: {
+      title: 'Kreis Düren', examCount: 30, maxWrong: 10, source: 'koeln',
+      description: 'Mitgeteilt sind 25 bis 30 Fragen und höchstens zehn Fehler. Die Übung nutzt 30 überarbeitete Fragen aus der älteren Kölner Fassung, deren Lösungen mit Dürens zugesandter Vorlage abgeglichen wurden. Offene oder unvollständige Lösungen zählen als Fehler. Die amtliche Zeitvorgabe ist unbekannt.'
+    },
+    koeln: {
+      title: 'Köln', examCount: 34, passCount: 24, source: 'regional-koeln-2019',
+      description: 'Die zusammengetragenen Prüfungsangaben nennen 34 Fragen und mindestens 24 richtige Antworten. Die Übung zieht aus überarbeiteten Fragen des veröffentlichten Kölner Lernkatalogs und wertet nur vollständige Lösungen. Die amtliche Zeitvorgabe ist unbekannt.'
+    }
+  };
+
+  /**
+   * Erstellt die einheitliche Konfiguration für Optionen, Karten und Testlogik.
+   * @param {string} slug Ortskennung.
+   * @param {object} edition Eckdaten und Quellenbeschreibung.
+   * @returns {object} Profilparameter für die bestehende Prüfungssteuerung.
+   */
+  function definition(slug, { title, source, draw, description, ...rules }) {
+    const sections = draw?.map((drawCount, index) => {
+      const { id, label } = subjects[index];
+      return { id, label, drawCount };
+    });
+    const examCount = draw ? draw.reduce((sum, count) => sum + count, 0) : rules.examCount;
+    const passCount = rules.passCount ?? (draw ? Math.ceil(examCount * totalRate) : examCount - rules.maxWrong);
+    return {
+      title, source,
+      exam: {
+        ...rules, examCount, passCount, sections, sectionRate: sections && sectionRate,
+        mode: `${slug}exam`, certificateScope: 'para3',
+        learningMode: source === 'mgPool' ? 'mg' : source || 'all',
+        examInfo: ['dueren', 'muenster', 'paderborn'].includes(slug)
+          ? `hundewissen.html#ort-${slug}` : `gut-zu-wissen.html#test-${slug}`,
+        description
+      }
+    };
+  }
+
+  /**
+   * Übernimmt nur vorhandene, überarbeitete Aufgaben aus der benannten Fassung.
+   * @param {string} slug Ortskennung.
+   * @param {string} source Schlüssel des bestehenden Katalogs.
+   * @returns {object[]} Frageobjekte mit ihren unveränderten Schlüsseln.
+   */
+  function catalogueQuestions(slug, source) {
+    return (window.LHUNDG_DATA[source] || []).filter(question => question.reworded &&
+      (slug !== 'dueren' || !/^(?:A(?:38|41|49|52)|C\d+)$/u.test(question.sourceId)));
+  }
+
+  /**
+   * Registriert neue Prüfungen über denselben Weg wie die übrigen regionalen Tests.
+   * @param {Function} registerExam Registrierungsfunktion des Trainers.
+   * @param {Map<number, object>} byId Vorhandene Katalogfragen.
+   * @returns {void} Ergänzt ausschließlich Prüfungsprofile und ihre Pools.
+   */
+  function register(registerExam, byId) {
+    const questions = new Map(byId);
+    for (const question of window.LHUNDG_DATA.essenExamples || []) {
+      if (question.example) questions.set(question.id, question);
+    }
+    for (const [slug, edition] of Object.entries(editions)) {
+      const profile = definition(slug, edition);
+      const pool = `exam-${slug}`;
+      const sections = profile.exam.sections;
+      const selected = sections
+        ? sections.flatMap((section, index) => subjects[index].ids.map(id => {
+          const question = questions.get(id);
+          if (!question?.reworded && !question?.example) return null;
+          if (question.type !== 'multi' || question.options.length !== 4 || question.correct.length !== 1) return null;
+          return { ...question, examSection: section.id, singleChoice: true };
+        }))
+        : catalogueQuestions(slug, profile.source);
+      if (selected.some(question => !question) || new Set(selected.map(question => question.id)).size !== selected.length ||
+          sections?.some(section => selected.filter(question => question.examSection === section.id).length < section.drawCount)) continue;
+
+      window.LHUNDG_DATA[pool] = selected;
+      const learning = window.LHUNDG_TRAINER.profiles[profile.source];
+      registerExam(profile, pool, selected.length, learning?.catalogueEntries ? {
+        regionalSource: learning.regionalSource, catalogueEntries: learning.catalogueEntries
+      } : undefined);
+    }
+  }
+
+  /** Ergänzt die vorhandene Startseitenauswahl aus denselben Regeln wie im Trainer. */
+  function appendShortcuts(container) {
+    if (!container) return;
+    const labels = window.LHUNDG_TRAINER.certificateLabels;
+    for (const [slug, edition] of Object.entries(editions)) {
+      const { title, exam } = definition(slug, edition);
+      const link = document.createElement('a');
+      link.href = `lernen.html?mode=${exam.mode}`;
+      const name = document.createElement('strong');
+      name.textContent = title;
+      const category = document.createElement('span');
+      category.className = 'test-certificate';
+      category.textContent = labels[exam.certificateScope];
+      const parameters = document.createElement('span');
+      parameters.className = 'test-parameters';
+      const threshold = exam.maxWrong ? `max. ${exam.maxWrong} falsche/offene`
+        : `ab ${exam.passCount} richtig${exam.sections ? ' und je Sachgebiet 50 %' : ''}`;
+      const time = exam.durationMinutes ? `${exam.durationMinutes} Minuten`
+        : exam.timeWithoutLimit ? 'Kein Zeitlimit' : 'Übung ohne Countdown';
+      parameters.textContent = `${exam.examCount} Fragen · ${threshold} · ${time}`;
+      link.append(name, category, parameters);
+      container.append(link);
+    }
+  }
+
+  /**
+   * Liefert Angaben für die Startseiten-Historie ohne Laden der Fragen.
+   * @param {string} mode Stabile Kennung eines Prüfungsprofils.
+   * @returns {object|null} Name und Umfang eines bekannten Profils.
+   */
+  function historyProfile(mode) {
+    const slug = typeof mode === 'string' && mode.endsWith('exam') ? mode.slice(0, -4) : '';
+    if (!Object.hasOwn(editions, slug)) return null;
+    const { title, exam } = definition(slug, editions[slug]);
+    return { title, examCount: exam.examCount };
+  }
+
+  window.LHUNDG_REGIONAL_EXAMS = { register, appendShortcuts, historyProfile };
+})();

@@ -377,3 +377,19 @@ Zusätzlich abgeglichene Primärquellen (Abruf 20. November 2026):
 
 Die Quelle zu Raufereien (98) wurde bereits für 309 abgeglichen:
 https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/firstaid
+
+## Mönchengladbach, persönlicher Erfahrungsbericht vom 8. Dezember 2026
+
+- Die Bedingungen beim besuchten §-3-Termin entsprachen der vorherigen Auskunft zum 119er-Bogen. Die öffentlich
+  erreichbare Stadtseite nannte beim erneuten Abruf 99 Fragen. Der Erfahrungsbericht bezieht sich auf einen
+  einzelnen Termin.
+- Der Rhein-Sieg-Katalog und die Kölner Fragen waren für die Vorbereitung hilfreich. Einige Aufgaben wirkten
+  deutlich umformuliert oder boten andere Antwortmöglichkeiten. Aus der Beobachtung folgt keine Zuordnung
+  ganzer Kataloge zum amtlichen Fragenbestand.
+- Zusätzlich erinnert wurden die historische Verwendung von Dobermann und Rottweiler und Merkmale einer
+  Schutzhütte. Redaktionelle Selbsttestfragen zu diesen Themen stehen auf der Wissensseite. Der Fragenpool
+  und das MG-Testprofil werden dafür nicht erweitert.
+- Eine weitere Aufgabe zeigte nur den Kopf eines drohenden Hundes im Profil. Die erinnerte Formulierung
+  „droht sicher / fühlt sich stark“ ist als ungefähre Erinnerung dokumentiert. Originalabbildung, Wortlaut
+  und amtlicher Schlüssel sind offen. Die Körpersprache-Erklärung verwendet sichtbare Merkmale und ordnet
+  die Lehrbuchbezeichnung „sicheres Drohen“ ein.

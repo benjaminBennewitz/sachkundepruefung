@@ -106,6 +106,7 @@ run([
   'scripts/quality/session.test.cjs',
   'scripts/quality/exam-timer.test.cjs',
   'scripts/quality/regional-catalogues.test.mjs',
+  'scripts/quality/regional-exams.test.cjs',
   'scripts/quality/learners.test.cjs',
   'scripts/quality/learner-deletion.test.cjs',
   'scripts/quality/filters.test.cjs',

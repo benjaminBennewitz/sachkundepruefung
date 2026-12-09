@@ -328,7 +328,7 @@ function checkPool(pool, known, key) {
 function checkPoolSizes(data, counts) {
   assert.equal(counts.mgPool, 398);
   assert.equal(counts.allPool, 398);
-  assert.equal(counts.kammer197, undefined);
+  assert.equal(counts.kammer197, 197);
   assert.equal(counts.essenExamples, 50);
   assert(!data.koeln.some(question => question.sourceId === 'A11'));
 }

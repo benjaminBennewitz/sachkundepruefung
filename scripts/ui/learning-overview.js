@@ -189,7 +189,6 @@
       const key = window.LHUNDG_LEARNERS?.key('lhundg-current-exam-v1') || 'lhundg-current-exam-v1';
       const exam = JSON.parse(sessionStorage.getItem(key));
       const params = new URLSearchParams(exam?.query);
-      if (['exam11', 'recklinghausenexam'].includes(params.get('mode'))) return;
       if (!/^[a-z0-9]+exam$|^exam\d+$/u.test(params.get('mode') || '') ||
           !/^\d+(,\d+)*$/u.test(params.get('ids') || '')) return;
       link.href = `lernen.html?${params}#trainer`;

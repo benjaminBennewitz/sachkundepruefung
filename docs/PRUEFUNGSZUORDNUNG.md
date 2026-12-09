@@ -1,6 +1,6 @@
 # Geltungsbereich der Sachkundeübungen
 
-Stand 7. Dezember 2026. Die Zuordnung bezieht sich auf die in einer Übung
+Stand 9. Dezember 2026. Die Zuordnung bezieht sich auf die in einer Übung
 verwendeten Eckdaten. Der Geltungsbereich des Lernkatalogs wird separat gepflegt.
 
 | Prüfungsprofil | Bisherige Kennzeichnung | Neue Kennzeichnung | Begründung |
@@ -10,19 +10,55 @@ verwendeten Eckdaten. Der Geltungsbereich des Lernkatalogs wird separat gepflegt
 | StädteRegion Aachen | § 3 / § 10 aus dem Lernkatalog | Für gefährliche Hunde (§ 3) | Die Auskunft vom 7. Dezember 2026 zu 50 Fragen und 35 richtigen Antworten wird für den angefragten §-3-Fall verwendet. Die [öffentliche Seite](https://www.staedteregion-aachen.de/de/navigation/aemter/amt-fuer-verbraucherschutz-tierschutz-und-veterinaerwesen-a-39/tierschutz/landeshundegesetz-nrw) beschreibt den Nachweis allgemein und verlinkt den Katalog. Sie belegt keine identischen Eckdaten für die anderen Kategorien. |
 | Rheinisch-Bergischer Kreis | § 3 und § 10 | Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) | Die [amtliche Dienstleistungsseite](https://www.rbk-direkt.de/dienstleistung/322/hund---sachkunde-zur-hundehaltung-nachweisen) nennt für beide Kategorien denselben Test mit 38 Fragen und 27 vollständig richtigen Antworten. Sie behandelt große Hunde separat. |
 | Kreis Minden-Lübbecke | Allgemeiner LHundG-Hinweis | Für gefährliche Hunde (§ 3) | 50 Fragen und 35 richtige Antworten stammen aus der Auskunft vom 7. Dezember 2026 im §-3-Kontext. Der [veröffentlichte Katalog](https://www.minden-luebbecke.de/unsere-aemter/veterinaer-und-lebensmittelueberwachungsamt/landeshundegesetz/) ist Lernmaterial. Ob die konkreten Bedingungen für § 10 identisch sind, bleibt offen. |
-| Kreis Recklinghausen (pausiert) | § 3, § 10 und § 11 | Für gefährliche Hunde (§ 3) | Für die Übung werden die mitgeteilten 60 Fragen, 60 Minuten und 36 richtigen Antworten dem angefragten §-3-Fall zugeordnet. Die Korrespondenz erwähnt weitere Kategorien. Für sie ist ein identischer Ablauf nicht belegt. |
-| Kammer-Übung (pausiert) | § 11 | Für große Hunde (20/40-Regelung, § 11) | Die [Tierärztekammer Nordrhein](https://www.tieraerztekammer-nordrhein.de/tierhalter/sachkundebescheinigung-lhundg/) ordnet den tierärztlichen Nachweis § 11 zu. Die Übung mit 30 zufälligen Fragen zeigt eine Lernquote. Das Informationsgespräch bleibt Teil des tierärztlichen Ablaufs. |
+| Kreis Recklinghausen | § 3, § 10 und § 11 | Für gefährliche Hunde (§ 3) | Für die Übung werden die mitgeteilten 60 Fragen, 60 Minuten und 36 richtigen Antworten dem angefragten §-3-Fall zugeordnet. Die Korrespondenz erwähnt weitere Kategorien. Für sie ist ein identischer Ablauf nicht belegt. |
+| Kammer-Übung | § 11 | Für große Hunde (20/40-Regelung, § 11) | Die [Tierärztekammer Nordrhein](https://www.tieraerztekammer-nordrhein.de/tierhalter/sachkundebescheinigung-lhundg/) ordnet den tierärztlichen Nachweis § 11 zu. Die Übung mit 30 zufälligen Fragen zeigt eine Lernquote. Das Informationsgespräch bleibt Teil des tierärztlichen Ablaufs. |
 | Essen · geschätztes Beispiel | § 3, geschätztes Beispiel | Für gefährliche Hunde (§ 3), geschätztes Beispiel | Auskünfte vom 11. November 2026 beziehen sich auf § 3. Die genaue Aufteilung und Bewertung ohne Teilpunkte sind weiterhin Annahmen des Trainers. |
 
-Für Düren, Paderborn und Münster gibt es im geprüften Stand örtliche Informationen,
-aber kein startbares Testprofil. Die Anfragen bezogen sich auf den §-3-Fall.
-Eine Übertragung der Eckdaten auf § 10 oder § 11 ist offen. Die drei Kategorien
-sind im [Landeshundegesetz NRW](https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/)
-geregelt.
+## Weitere startbare Orientierungssimulationen
 
-## Pause des Kammerkatalogs und des Recklinghäuser Testprofils
+Die acht bisherigen Profile bleiben verfügbar. Neu sind die folgenden acht
+§-3-Übungen. Amtliche Angaben, übermittelte Prüfungsordnung und Übungsmodell
+sind in [Gut zu wissen](../gut-zu-wissen.html#testreihen) je Ort ausgewiesen.
 
-Stand: 7. Dezember 2026. Vorsorgliche technische Maßnahme; keine abschließende Rechtsbewertung.
+| Ort | Belegte Grundlage | Regeln und Grenzen des Übungsmodells |
+| --- | --- | --- |
+| Düsseldorf | Behördenauskunft für § 3, 34 Fragen, 24 vollständig richtig, mehrere richtige Antworten möglich, keine Teilpunkte, kein Zeitlimit, Vorbereitung mit dem Kölner Katalog. | Zufallsauswahl aus bereits überarbeiteten Fragen der veröffentlichten Kölner Fassung. |
+| Wesel | Behördenauskunft und Infoschreiben zum D.O.Q.-Test NRW, 46 Single-Choice-Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Ein Punkt je richtiger Antwort. Widerspruch bzw. Abgrenzung zur Wertung mit Plus- und Minuspunkten für Häkchen offen. |
+| Mettmann | Übermittelte Standard-Prüfungsordnung D.O.Q.-Test 2.0 mit 36 Single-Choice-Fragen, 45 Minuten, sieben Sachgebieten, 75 % insgesamt und 50 % je Gebiet. | Standardfassung dient als Orientierung für § 3. Ob im Kreis eine Variante eingesetzt wird, ist offen. |
+| Unna | Behördenauskunft, ca. 45 Fragen, maximal zehn Fehlerpunkte, 60 Minuten, einmalige Wiederholung. | 45 Fragen aus dem vorhandenen Basispool, mindestens 35 vollständig richtig. Zehn nicht vollständig richtige Aufgaben sind eine Übungsannahme. Katalog und tatsächliche Berechnung der Fehlerpunkte fehlen. Wiederholungen im Trainer bleiben frei. |
+| Münster | Behördenauskunft, 46 Single-Choice-Fragen, acht Kategorien, 75 % insgesamt und 50 % je Kategorie. | Übungsverteilung orientiert sich an den acht dokumentierten Paderborner Sachgebieten. Kein Beleg für übereinstimmende Kategorien, Prüfungssoftware, Fragenpool oder amtliche Dauer. Kein Countdown. |
+| Paderborn | Behördenauskunft für § 3, 46 Single-Choice-Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Bestehende Fragen und eigene Ziehungsquoten. Katalog und amtliche Gewichte bleiben offen. |
+| Düren | Behördenauskunft im §-3-Kontext, 25 bis 30 Fragen und maximal zehn Fehler. Schlüsselvergleich mit der übersandten Fassung. | Fix 30, mindestens 20 vollständig richtig. Referenziert überarbeitete, abgeglichene Fragen der älteren Kölner Fassung, ohne die Dürener Vorlage zu übernehmen. Amtliche Dauer offen. |
+| Köln | Im Arbeitsauftrag zusammengetragene 34 Fragen und 24 richtige Antworten. Die öffentliche Stadtseite stellt den Katalog für § 3 und § 10 bereit. | 34 zufällige überarbeitete Fragen aus dem veröffentlichten Kölner Katalog, 24 vollständig richtig. Gleiche Prüfungszahlen für § 10 bleiben offen. Amtliche Dauer unbestätigt. |
+
+Die vier Übungen mit Sachgebietsquoten nutzen ausschließlich bereits vorhandene
+Fragen mit vier Antworten und genau einem richtigen Schlüssel. Aufgaben mit
+Bezug zu einschlägigen Rechtsnormen greifen auch auf vorhandene eigene
+Rechtsbeispiele aus dem Essen-Pool zurück. Die 16 eigenen Essen-Fragen und
+dessen Ziehung und Wertung bleiben erhalten.
+
+Die Verteilung pro Sachgebiet ist ein Übungsmodell. Für Wesel, Münster und
+Paderborn werden 5 / 5 / 7 / 6 / 7 / 5 / 5 / 6 Fragen gezogen, für Mettmann
+4 / 5 / 6 / 5 / 6 / 5 / 5. Die Reihenfolge folgt der in der
+[Paderborn-Dokumentation](PADERBORN_PRUEFUNG.md) aufgeführten Liste. Im
+Mettmanner Standard entfällt der zusätzliche Abschnitt zum LHundG NRW.
+In Münster sind auch die vier Optionen pro Frage eine Übungsfestlegung.
+Insgesamt und je Sachgebiet wird auf die nächste ganze richtige Antwort
+aufgerundet. Münster, Aachen, Rheinisch-Bergischer Kreis, Minden-Lübbecke,
+Düren, Köln, Rhein-Erft-Kreis, Mönchengladbach und Essen laufen ohne
+Countdown, da für diese Eckdaten kein amtliches Limit bestätigt ist.
+Die örtliche Zuordnung richtet sich nach dem jeweils belegten Anwendungsfall.
+Begriffe und Hundekategorien folgen dem [Landeshundegesetz NRW](https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/).
+
+Siegen-Wittgenstein, Oberhausen, Gelsenkirchen, Mülheim an der Ruhr und
+Borken sind in der [örtlichen Übersicht](../hundewissen.html#sachkunde)
+mit den bekannten Teilangaben aufgeführt.
+
+## Frühere Pause und redaktionelle Wiedereinbindung
+
+Seit 9. Dezember 2026 sind die neu formulierte 197er-Übungsfassung und die §-11-Übung wieder verfügbar. Die Recklinghausen-Simulation nutzt diese Übungsfassung für die Kammerpositionen und läuft mit 60 Fragen, 60 Minuten und 36 vollständig richtigen Antworten als Bestehensgrenze. Der Themenpool mit 747 Fragen enthält weiterhin die bisherigen Kataloge.
+
+Historischer Stand vom 7. Dezember 2026.
 
 - 197 Kammerfragen aus den öffentlichen Daten entfernt; Basis-Gesamtpool 398 statt 400. Der Gesamtpool umfasst nach weiterer Dublettenbereinigung 747 Fragen.
 - Lernprofil kammer197, Test exam11 sowie mangels vollständigem Pool recklinghausenexam nicht verfügbar. Originalverweise bleiben bestehen.

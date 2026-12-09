@@ -39,8 +39,8 @@ Rechtsfragen, etwa zu Tollwutbescheinigungen oder pauschaler Chip-Pflicht für
 ganze Rassen, wurden ausgespart. Für Rechtsfragen wurden insbesondere
 §§ 3, 4, 10 und 11 LHundG NRW, §§ 1, 2 und 6 TierSchG,
 §§ 2, 6 und 7 TierSchHuV und § 28 StVO herangezogen.
-Im Trainer werden vorhandene Aufgaben in ihrem jeweiligen Quellenwortlaut
-bewertet. Die Auswahl ist ein redaktioneller Abgleich der Übungsaufgaben und
+Im Trainer wird jede Aufgabe nach dem Lösungsschlüssel ihrer Quellfassung gewertet. Seit 9. Dezember 2026 erscheinen die Kammerpositionen in neu formulierter Fassung.
+Die 60-minütige Frist läuft bei Tabwechsel oder Neuladen weiter. Die Abgabe stoppt die Uhr, ein neuer Versuch startet wieder bei 60 Minuten. Die Auswahl ist ein redaktioneller Abgleich der Übungsaufgaben und
 keine erneute Transkription sämtlicher öffentlicher Kataloge.
 
 - [Stadt Köln, Sachkundenachweis](https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen)

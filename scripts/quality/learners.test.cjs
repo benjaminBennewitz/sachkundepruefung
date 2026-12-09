@@ -114,7 +114,7 @@ test('Sicherungen sammeln ausschließlich Katalogstände der aktiven Person', ()
   const current = session(env);
   const data = new env.trainer.Progress(current, {}).collectCatalogues();
   assert.deepEqual(plain(data.all.answers), {});
-  assert.equal(Object.keys(data).length, 5);
+  assert.equal(Object.keys(data).length, 6);
 });
 
 test('Umbenennen und Lernzielwechsel erhalten Kennung, Lernstand und alle Kataloge', () => {
@@ -127,7 +127,7 @@ test('Umbenennen und Lernzielwechsel erhalten Kennung, Lernstand und alle Katalo
   assert.equal(env.people.save('B²', 'para3', person.id).id, person.id);
   assert.equal(env.people.current().name, 'B²');
   assert.deepEqual([...session(env).state.answers.get(1)], ['A']);
-  assert.equal(session(env, 'mode=kammer197').mode, 'all');
+  assert.equal(session(env, 'mode=kammer197').mode, 'kammer197');
 });
 
 test('Ungültige Namen, doppelte Namen, fremde Lernziele und Schlüssel werden abgewiesen', () => {

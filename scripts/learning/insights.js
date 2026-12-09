@@ -78,15 +78,16 @@
   trainer.Insights = Object.freeze({ calculate, calculateStored, refresh });
 
   const resultPrefix = 'lhundg-exam-result-v1:';
-  const pausedExams = Object.freeze({
-    exam11: { examCount: 30, title: '§-11-Übungsrunde · pausiert' },
-    recklinghausenexam: { examCount: 60, title: 'Kreis Recklinghausen · pausiert' }
+  const archivedExams = Object.freeze({
+    exam11: { examCount: 30, title: '§-11-Übungsrunde' },
+    recklinghausenexam: { examCount: 60, title: 'Kreis Recklinghausen' }
   });
 
-  /** Liefert auch Metadaten abgeschlossener, derzeit nicht verfügbarer Tests. */
+  /** Liefert Metadaten abgeschlossener Tests auch auf Seiten ohne alle verfügbaren Simulationen. */
   function historyProfile(mode, profiles) {
     if (Object.hasOwn(profiles, mode)) return profiles[mode];
-    return Object.hasOwn(pausedExams, mode) ? pausedExams[mode] : null;
+    if (Object.hasOwn(archivedExams, mode)) return archivedExams[mode];
+    return window.LHUNDG_REGIONAL_EXAMS?.historyProfile(mode) || null;
   }
   const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
   const pointFormat = new Intl.NumberFormat('de-DE', { signDisplay: 'exceptZero', maximumFractionDigits: 1 });

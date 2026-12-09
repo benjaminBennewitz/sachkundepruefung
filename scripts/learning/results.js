@@ -151,21 +151,19 @@ window.LHUNDG_TRAINER.Results = class Results {
     const wrong = chosen.filter(
       question => !this.core.exact(this.state.answers.get(question.id) || new Set(), question.correct)
     );
-    const sections = this.session.config.sections;  // Abschnittsvorgaben des Profils; nur das Essen-Beispiel benötigt eine Teilwertung.
+    const { sections, sectionRate, passCount } = this.session.config;
 
     return {
       total: chosen.length,
       wrong,
       correct: chosen.length - wrong.length,
-      sectionScore: sections ? this.core.evaluateSections(chosen, this.state.answers, sections) : null
+      sectionScore: sections ? this.core.evaluateSections(chosen, this.state.answers, sections, sectionRate, passCount) : null
     };
   }
 
   /** @param {object} score Ergebnis. @param {boolean} intermediate Zwischenstand. @returns {string} Ergebnistitel. */
   title(score, intermediate) {
-    // Das Essen-Beispiel verlangt bestandene Teilwertungen und erhält deshalb einen eigenen Ergebnistitel.
-    if (score.sectionScore) {
-      // Nur das Erreichen der im Profil festgelegten Grenze führt zum Titel Übungstest bestanden.
+    if (score.sectionScore && this.session.mode === 'essenexam') {
       return score.sectionScore.passed
         ? 'Beispieltest nach Übungswertung bestanden.'
         : 'Beispieltest: Noch ein bisschen üben.';
@@ -179,7 +177,7 @@ window.LHUNDG_TRAINER.Results = class Results {
     if (this.session.config.passCount === null) return 'Deine §-11-Lernquote';
 
     // Nur das Erreichen der im Profil festgelegten Grenze führt zum Titel Übungstest bestanden.
-    return score.correct >= this.session.config.passCount
+    return (score.sectionScore?.passed ?? score.correct >= this.session.config.passCount)
       ? 'Übungstest bestanden.'
       : 'Noch ein bisschen üben.';
   }
@@ -190,13 +188,17 @@ window.LHUNDG_TRAINER.Results = class Results {
     const descriptions = Results.descriptions;  // Gemeinsam gepflegte Texte für Beispiel-, Katalog- und Kammerauswertung.
 
     // Für das Essen-Beispiel werden die eigenen Annahmen und die fehlenden Teilpunkte offengelegt.
-    if (score.sectionScore) return descriptions.example;
+    if (score.sectionScore) {
+      if (this.session.mode === 'essenexam') return descriptions.example;
+      return `Erforderlich sind insgesamt mindestens ${score.sectionScore.required} von ${score.total} richtigen Antworten und mindestens ${config.sectionRate * 100} % in jedem Sachgebiet. Die Übung zählt pro richtiger Antwort einen Punkt.`;
+    }
     // Ein Zwischenstand erläutert ausdrücklich seinen auf beantwortete Fragen begrenzten Umfang.
     if (intermediate) return `Nur ${score.total} vollständig beantwortete Fragen wurden gewertet.`;
     // Ein Katalogabschluss zählt auch offene und unvollständige Antworten als falsch.
     if (!isExam) return descriptions.catalogue;
     // Die §-11-Übung darf aus einer Lernquote keine amtliche Bestehenszusage machen.
     if (config.passCount === null) return descriptions.kammer;
+    if (config.maxWrong) return `In dieser Übung sind höchstens ${config.maxWrong} falsche oder offene Antworten erlaubt.`;
 
     return `Mindestens ${config.passCount} von ${config.examCount} sind in diesem Übungstest erforderlich. Keine Garantie für die echte Prüfung.`;
   }
@@ -253,12 +255,13 @@ window.LHUNDG_TRAINER.Results = class Results {
     // Zeigt jeden Prüfungsteil mit seiner eigenen, separat zu erreichenden Grenze.
     for (const section of score.sections) sections.append(this.createSectionStat(section));
 
+    const essen = this.session.mode === 'essenexam';
     result.append(
-      this.dom.node('h4', 'Alle drei Teile müssen mindestens 75 % erreichen.'),
+      this.dom.node('h4', essen ? 'Alle drei Teile müssen mindestens 75 % erreichen.' : 'Ergebnis je Sachgebiet'),
       sections,
-      this.dom.node('p',
-        'Die Verteilung 17 / 17 / 16 ist unsere Annahme. Ein gutes Gesamtergebnis gleicht einen nicht bestandenen Teil nicht aus.'
-      )
+      this.dom.node('p', essen
+        ? 'Die Verteilung 17 / 17 / 16 ist unsere Annahme. Ein gutes Gesamtergebnis gleicht einen nicht bestandenen Teil nicht aus.'
+        : 'Die Fragenverteilung je Sachgebiet ist eine Annahme dieser Übung.')
     );
   }
 

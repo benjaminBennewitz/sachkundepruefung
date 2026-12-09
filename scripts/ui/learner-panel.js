@@ -27,7 +27,10 @@
       const previous = people.current().id;
       const changed = id !== previous;
       const initial = !people.chosen();
-      if (learning && changed && people.chosen() && !prepared) {
+      const exam = learning && !initial && (changed || prepared) && window.LHUNDG_TRAINER?.examNavigation;
+      if (exam?.active) {
+        if (!(await exam.approve('Test abbrechen und Profil wechseln'))) return false;
+      } else if (learning && changed && people.chosen() && !prepared) {
         const accepted = await window.LHUNDG_UI.confirm({ title: 'Personenprofil wechseln?',
           message: 'Der aktuelle Stand bleibt bei diesem Profil gespeichert. Ein laufender Test wird verlassen und bleibt in dieser Browsersitzung bei der bisherigen Person erhalten.',
           confirmLabel: 'Profil wechseln' });
@@ -41,6 +44,7 @@
         return false;
       }
       if (learning && (changed || prepared) && !initial) {
+        const discardedExam = exam?.discard();
         const target = new URL(location.href);
         /* Eine fremde Person erhält keine laufende Prüfungsfolge oder Importaktion als Einstieg. */
         if (changed) {
@@ -50,8 +54,9 @@
         target.searchParams.delete('action');
         target.hash = 'trainer';
         const mode = target.searchParams.get('mode');
-        if (changed && ['exam34', 'mgexam', 'exam11', 'essenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam'].includes(mode)) target.searchParams.delete('mode');
-        location.assign(target.href);
+        if (changed && Number.isInteger(window.LHUNDG_TRAINER?.profiles?.[mode]?.examCount)) target.searchParams.delete('mode');
+        if (discardedExam) location.replace(target.href);
+        else location.assign(target.href);
       } else {
         refresh();
         window.dispatchEvent(new Event('lhundg:profile-change'));

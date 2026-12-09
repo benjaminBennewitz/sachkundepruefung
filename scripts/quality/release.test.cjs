@@ -109,7 +109,7 @@ test('Gemeinsamer Einstieg reiht Release vor Geschichte und weiteren Modalen ein
     ui['bind' + name] = () => order.push(name.toLowerCase());
   }
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/common.js'), 'utf8'), {
-    window: { LHUNDG_UI_PARTS: ui }, document: { querySelectorAll: () => [] }
+    window: { LHUNDG_UI_PARTS: ui, addEventListener() {} }, document: { querySelectorAll: () => [] }
   });
   assert.equal(order[0], 'release');
   assert.ok(order.indexOf('release') < order.indexOf('story'));
