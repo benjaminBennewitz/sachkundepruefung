@@ -42,7 +42,7 @@
     unna: {
       title: 'Kreis Unna', examCount: 45, durationMinutes: 60, maxWrong: 10,
       source: 'mgPool',
-      description: 'Mitgeteilt sind etwa 45 Fragen, 60 Minuten, höchstens zehn Fehlerpunkte und einmalige Wiederholung. Katalog und Berechnung der Fehlerpunkte liegen uns nicht vor. Die Übung setzt 45 Fragen aus dem vorhandenen Basispool und höchstens zehn nicht vollständig richtige Antworten an. Übungsversuche können wiederholt werden.'
+      description: 'Schriftliche Behördenauskunft vom Dezember 2026: 45 Fragen in 60 Minuten, höchstens zehn falsche Antworten. Zum Bestehen sind mindestens 35 richtige Antworten nötig. Jede richtige Lösung zählt einen Punkt, ohne gesonderte Punktewertung. Einzelne Aufgaben können Buchstaben oder Zahlen zuordnen lassen. Die Prüfungsgebühr beträgt laut Auskunft 40 €. Empfohlen ist der Kölner Fragenkatalog vom Mai 2019. Die Übung zieht weiterhin aus dem vorhandenen Basispool.'
     },
     muenster: {
       title: 'Münster', draw: nrwDraw,
@@ -58,7 +58,7 @@
     },
     koeln: {
       title: 'Köln', examCount: 34, passCount: 24, source: 'regional-koeln-2019',
-      description: 'Die zusammengetragenen Prüfungsangaben nennen 34 Fragen und mindestens 24 richtige Antworten. Die Übung zieht aus überarbeiteten Fragen des veröffentlichten Kölner Lernkatalogs und wertet nur vollständige Lösungen. Die amtliche Zeitvorgabe ist unbekannt.'
+      description: 'Schriftliche Auskunft der Stadt Köln vom Dezember 2026: etwa 34 Fragen, höchstens zehn falsche Antworten. Die Übung zieht genau 34 Fragen aus der überarbeiteten Fassung des empfohlenen offiziellen Kölner Fragenkatalogs. Zum Bestehen sind mindestens 24 vollständig richtige Antworten nötig. Die amtliche Zeitvorgabe ist unbekannt, die Übung läuft ohne Countdown.'
     }
   };
 

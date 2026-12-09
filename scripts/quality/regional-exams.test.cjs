@@ -26,7 +26,7 @@ const newProfiles = {
 /** @returns {object} Laufzeit mit echten Lernkatalogen und registrierten Prüfungsoptionen. */
 function setup() {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs',
-    'regional-exams', 'session', 'results']);
+    'regional-exams', 'session', 'results', 'insights']);
   const examOptions = [];
   env.scope.document = {
     getElementById: name => ({
@@ -137,17 +137,23 @@ test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebiet
 
 test('Fehlergrenzen behandeln offene Fragen als Fehler und bleiben einschließlich der Grenze gültig', () => {
   const env = setup();
-  for (const mode of ['unnaexam', 'duerenexam']) {
+  for (const mode of ['unnaexam', 'duerenexam', 'koelnexam']) {
     const current = fixtures.session(env, '?mode=' + mode);
     const results = new env.trainer.Results(current, null);
     const { questions, config, state } = current;
     questions.slice(0, config.passCount).forEach(question => state.answers.set(question.id, new Set(question.correct)));
     const passed = results.calculate(questions);
+    assert.equal(passed.correct, newProfiles[mode][1]);
     assert.equal(passed.wrong.length, 10);
     assert.match(results.title(passed, false), /bestanden/);
+    env.trainer.ExamHistory.record(current, passed);
     state.answers.delete(questions[0].id);
     const failed = results.calculate(questions);
+    assert.equal(failed.correct, newProfiles[mode][1] - 1);
     assert.equal(failed.wrong.length, 11);
     assert.doesNotMatch(results.title(failed, false), /bestanden/);
+    env.trainer.ExamHistory.record(current, failed);
+    const attempts = env.trainer.ExamHistory.read(current).filter(attempt => attempt.mode === mode);
+    assert.deepEqual(Array.from(attempts, attempt => attempt.passed), [true, false]);
   }
 });
