@@ -284,7 +284,7 @@ window.LHUNDG_TRAINER.Results = class Results {
       const number = this.session.questions.indexOf(question) + 1;                                        // Position dieser Frage innerhalb der aktuellen Testfolge.
       const button = this.dom.button(String(number), 'error-number', () => this.view.goTo(question.id));  // Rücksprung zur konkreten Frage, ohne die Herkunftsnummer zu verlieren.
 
-      button.setAttribute('aria-label', `Frage ${number}, ${question.source} ${question.sourceId}`);
+      button.setAttribute('aria-label', `Zu Frage ${number} wechseln`);
       errors.append(button);
     }
 

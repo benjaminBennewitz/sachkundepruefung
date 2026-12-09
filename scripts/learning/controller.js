@@ -46,24 +46,9 @@ window.LHUNDG_TRAINER.Controller = class Controller {
   configureLearningControls() {
     const { state, config, isExam } = this.session;  // Ansicht, Profiltexte und Testsperre des aktuellen Modus.
 
-    this.dom.get('modeSelect').value = this.activeCatalogue();
-    const legacyProfiles = document.getElementById('legacyLearningProfiles');
-    if (legacyProfiles) legacyProfiles.hidden = isExam || this.session.mode === 'all';
     this.dom.get('modeTitle').textContent = config.title;
     this.dom.get('viewSelect').value = state.view;
     this.dom.get('instantFeedback').disabled = isExam;
-  }
-
-  /** Ordnet die vorhandenen Prüfungsmodi ihrer bisherigen Katalogauswahl zu. */
-  activeCatalogue() {
-    const { mode, isExam } = this.session;  // Aktueller Modus und Unterscheidung zwischen Katalog und Prüfung.
-
-    // Im Lernmodus bleibt der ausdrücklich ausgewählte Katalog aktiv.
-    if (!isExam) return mode;
-    // Der 34er-Test verwendet ausschließlich Rhein-Erft 203.
-    if (mode === 'exam34') return 'legacy203';
-
-    return this.session.config.learningMode ?? 'mg';
   }
 
   /** Stellt Testauswahl, Abschlussaktionen und die einmalige Startmeldung ein. */
@@ -146,9 +131,6 @@ window.LHUNDG_TRAINER.Controller = class Controller {
 
   /** Bindet Katalogwechsel, Blättern und Ansichtswechsel an. */
   bindNavigation() {
-    this.dom.get('modeSelect').addEventListener('change', async event => {
-      if (await this.changeMode(event.target.value) === false) event.target.value = this.activeCatalogue();
-    });
     this.dom.get('testSelect').addEventListener('change', () => this.updateTestProfile());                     // Zeigt vor dem Start die Bedingungen des ausgewählten Prüfungsprofils.
     this.dom.get('startExam').addEventListener('click', () => this.startExam());                               // Startet die ausgewählte Testreihe und schützt einen laufenden Stand vor unbeabsichtigtem Neustart.
     this.dom.get('previous').addEventListener('click', () => this.view.step(-1));                              // Blättert zur vorherigen sichtbaren Fragenseite.
@@ -183,20 +165,6 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.dom.get('exportProgress').addEventListener('click', () => this.progress.export());                 // Stellt eine lokale Sicherung aller Kataloglernstände bereit.
     this.dom.get('importProgress').addEventListener('change', event => this.progress.import(event));        // Prüft die ausgewählte Sicherungsdatei vor Bestätigung und Zusammenführung.
     this.dom.get('importTrigger').addEventListener('click', () => this.dom.get('importProgress').click());  // Öffnet die vorhandene Dateiauswahl ohne automatische Dateiübernahme.
-  }
-
-  /** @param {string} mode Bekannter Katalog; Test-IDs werden beim Wechsel entfernt. */
-  changeMode(mode) {
-    const url = new URL(location.href);  // Neue Adresse ohne bisherige Prüfungsparameter.
-
-    url.search = '';
-    url.hash = 'trainer';
-    /* Auch der Gesamtpool ist eine ausdrückliche Wahl und überstimmt den zuletzt gelernten Katalog. */
-    url.searchParams.set('mode', mode);
-    // Eine bereits aktive TV-Ansicht bleibt beim Katalogwechsel erhalten.
-    if (this.session.state.view === 'tv') url.searchParams.set('tv', '1');
-    if (this.examNavigation) return this.examNavigation.move(url);
-    location.assign(url);
   }
 
   /** @returns {Promise<void>} Rücksetzen nach ausdrücklicher Bestätigung. */

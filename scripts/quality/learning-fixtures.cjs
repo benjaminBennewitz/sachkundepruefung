@@ -71,7 +71,7 @@ function environment(files = ['data', 'essen', 'core', 'profiles', 'session', 'p
  * @returns {object} Echte Trainer-Sitzung.
  */
 function session(env, query = '') {
-  return new env.trainer.Session(new URLSearchParams(query));
+  return new env.trainer.Session(new URLSearchParams(query), true);
 }
 
 /**

@@ -48,10 +48,13 @@
     for (const name of ['correct', 'wrong', 'bookmarked']) {
       root.querySelector(`[data-insight=${name}]`).textContent = summary[name];
     }
-    const accuracy = summary.checked ? Math.round(summary.correct / summary.checked * 100) : null;
-    root.querySelector('[data-insight=note]').textContent = accuracy === null ?
-      'Richtig und falsch zählen erst nach dem Prüfen.' :
-      `${accuracy} % von ${summary.checked} geprüften Fragen richtig.`;
+    const accuracy = root.querySelector('[data-insight=accuracy]');
+    const share = summary.checked ? summary.correct / summary.checked : 0;
+    accuracy.hidden = !summary.checked;
+    accuracy.value = share;
+    root.querySelector('[data-insight=note]').textContent = summary.checked
+      ? `${summary.correct} von ${summary.checked} richtig · ${Math.round(share * 100)} %`
+      : 'Noch keine Antworten geprüft.';
     const serialized = JSON.stringify(summary);
     const key = session.storageKey('lhundg-overview-v1');
     try {

@@ -76,7 +76,7 @@ function viewStub(session, calls) {
   };
 }
 
-test('Suche berücksichtigt echte Antworttexte sowie Fragetexte und Originalnummern', () => {
+test('Suche berücksichtigt Frage- und Antworttexte', () => {
   const { session, filters } = environment();  // Jede Prüfung startet mit unabhängigem Katalogzustand.
   const question = session.questions.find(
     question =>
@@ -175,7 +175,7 @@ test('Treffernavigation benennt ihre Position und sperrt die Grenzen', () => {
   assert(get('previous').disabled);
   assert(!get('next').disabled);
   assert.match(get('position').textContent, /^Treffer 1 von/);
-  assert.equal(get('next').textContent, 'Nächste Treffer →');
+  assert.equal(get('next').textContent, 'Nächste Treffer');
   session.state.index = session.state.items.length - 1;
   filters.updatePagination();
   assert(get('next').disabled);

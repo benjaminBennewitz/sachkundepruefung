@@ -6,16 +6,20 @@
  * @author Benjamin Bennewitz [B²]
  */
 window.LHUNDG_TRAINER.Session = class Session {
-  /** @param {URLSearchParams} params Aktuelle URL-Parameter. */
-  constructor(params) {
+  /**
+   * @param {URLSearchParams} params Aktuelle URL-Parameter.
+   * @param {boolean} [allowSourceCatalogues=false] Zugriff auf archivierte Quellprofile zur Datenprüfung.
+   */
+  constructor(params, allowSourceCatalogues = false) {
     this.learnerId = window.LHUNDG_LEARNERS?.current().id || 'standard';
     this.namedLearner = window.LHUNDG_LEARNERS?.has?.(this.learnerId) || false;
     this.learnerGeneration = window.LHUNDG_LEARNERS?.current().generation || 'legacy';
-    this.params = params;                                                                       // Parameter der beim Start geöffneten Adresse.
+    this.params = params;
+    this.resumeLearning = !params.has('mode') || params.get('fortsetzen') === '1';
     this.profiles = window.LHUNDG_TRAINER.profiles;                                             // Vorhandene Katalog- und Prüfungskonfigurationen.
     this.storageFailed = false;
     this.storageWarningShown = false;
-    this.mode = this.restoreMode();
+    this.mode = this.restoreMode(allowSourceCatalogues);
     this.config = this.profiles[this.mode];                                                     // Konfiguration des für diese Sitzung ausgewählten Profils.
     this.isExam = Number.isInteger(this.config.examCount);                                      // Ein festgelegter Testumfang kennzeichnet einen Prüfungsmodus.
 
@@ -36,11 +40,23 @@ window.LHUNDG_TRAINER.Session = class Session {
   }
 
   /**
-   * Stellt nur bei fehlender ausdrücklicher Wahl den letzten Lernkatalog dieser Person wieder her.
-   * @returns {string} Bekannter Modus; Prüfungen werden niemals aus der Übersicht wiederaufgenommen.
+   * Löst öffentliche Links in den Themenpool oder eine bekannte Simulation auf.
+   * @param {boolean} allowSourceCatalogues Zugriff für die Prüfung historischer Daten.
+   * @returns {string} Bekannter Modus.
    */
-  restoreMode() {
+  restoreMode(allowSourceCatalogues) {
     const requested = this.params.get('mode');
+    if (!allowSourceCatalogues) {
+      if (requested === null || requested === 'all') return 'all';
+      if (Object.hasOwn(this.profiles, requested) && Number.isInteger(this.profiles[requested].examCount)) return requested;
+      this.params.set('mode', 'all');
+      this.params.delete('run');
+      const url = new URL(location.href);
+      url.searchParams.set('mode', 'all');
+      url.searchParams.delete('run');
+      history.replaceState(null, '', url);
+      return 'all';
+    }
     if (this.params.has('mode')) return Object.hasOwn(this.profiles, requested) ? requested : 'all';
     const summary = this.read('localStorage', 'lhundg-overview-v1');
     const profile = this.profiles[summary?.mode];
@@ -66,12 +82,19 @@ window.LHUNDG_TRAINER.Session = class Session {
     if (!this.isExam) {
       if (this.mode !== 'all') return pool;
       const given = this.params.get('run') || '';
-      this.learningRun = /^[a-z0-9-]{8,80}$/iu.test(given)
-        ? given
+      const saved = this.resumeLearning && !given && this.read('localStorage', this.getMetaKey());
+      const seed = given || saved?.learningRun;
+      this.learningRun = typeof seed === 'string' && /^[a-z0-9-]{8,80}$/iu.test(seed)
+        ? seed
         : window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-      if (given !== this.learningRun) {
+      if (given !== this.learningRun || this.params.has('fortsetzen')) {
         const url = new URL(location.href);
+        if (!this.params.has('thema') && typeof saved?.learningTopic === 'string' && saved.learningTopic !== 'all') {
+          this.params.set('thema', saved.learningTopic);
+          url.searchParams.set('thema', saved.learningTopic);
+        }
         url.searchParams.set('run', this.learningRun);
+        url.searchParams.delete('fortsetzen');
         history.replaceState(null, '', url);
       }
       return window.LHUNDG_CORE.shuffledForRun(pool, this.learningRun);
@@ -204,8 +227,11 @@ window.LHUNDG_TRAINER.Session = class Session {
     const requestedTopic = !this.isExam && this.params.get('thema');
     const topicQuestions = requestedTopic && this.questions.filter(question =>
       window.LHUNDG_CORE.learningTopics(question).includes(requestedTopic));
-    const sameTopicRun = meta.learningRun === this.learningRun && meta.learningTopic === requestedTopic;
-    const savedTopicPosition = !this.learningRun || sameTopicRun ? meta.position : null;
+    const category = topicQuestions?.length ? requestedTopic : 'all';
+    const sameRun = meta.learningRun === this.learningRun && (meta.learningTopic ?? 'all') === category;
+    const canResume = !this.learningRun || sameRun || (this.resumeLearning && !meta.learningRun);
+    const visible = category === 'all' ? this.questions : topicQuestions;
+    const index = canResume ? Math.max(0, visible.findIndex(question => question.uid === meta.position)) : 0;
     const bookmarks = new Set(this.validBookmarks(meta.bookmarks));                       // Nur bekannte Frage-IDs werden als Merkliste wiederhergestellt.
 
     return {
@@ -214,33 +240,20 @@ window.LHUNDG_TRAINER.Session = class Session {
       checked: new Map(),
       finished: this.isExam && meta.finished === true,
       timedOut: Boolean(this.timeLimit && meta.finished === true && meta.timedOut === true),
-      ...this.restoreDisplayState(meta),
+      view: this.restoreView(meta.view),
+      instant: String(this.read('localStorage', 'lhundg-instant-feedback-v2', '1')) === '1',
       items: this.questions,
+      index,
       search: '',
       status: 'all',
-      category: topicQuestions?.length ? requestedTopic : 'all',
-      ...(topicQuestions?.length ? {
-        index: Math.max(0, topicQuestions.findIndex(question => question.uid === savedTopicPosition))
-      } : {})
+      category
     };
   }
 
-  /** Übernimmt gespeicherte Darstellung und Position unabhängig von den Lernfiltern. */
-  restoreDisplayState(meta) {
-    const savedIndex = this.questions.findIndex(question => question.uid === meta.position);  // Position der gespeicherten UID; -1 bedeutet, dass sie im aktuellen Pool fehlt.
-    const instant = this.read('localStorage', 'lhundg-instant-feedback-v2', '1');             // Katalogübergreifende Einstellung zur Einzelprüfung, mit aktiviertem Standardwert.
-
-    return {
-      view: this.restoreView(meta.view),
-      index: Math.max(0, savedIndex),
-      instant: String(instant) === '1'
-    };
-  }
   /** @param {unknown} ids Gespeicherte Markierungen. @returns {number[]} Bekannte Frage-IDs. */
   validBookmarks(ids) {
     const known = new Set(this.questions.map(question => question.id));  // IDs des aktiven Pools als Referenz für erlaubte Markierungen.
 
-    // Nur bekannte IDs aus einer tatsächlich gespeicherten Liste dürfen wiederhergestellt werden.
     return Array.isArray(ids) ? ids.filter(id => known.has(id)) : [];
   }
 
@@ -249,7 +262,6 @@ window.LHUNDG_TRAINER.Session = class Session {
     // Ein ausdrücklicher TV-Parameter hat Vorrang vor der gespeicherten Ansicht.
     if (this.params.get('tv') === '1') return 'tv';
 
-    // Unbekannte gespeicherte Ansichten fallen auf die Fokusansicht zurück.
     return ['focus', 'list', 'tv'].includes(saved) ? saved : 'focus';
   }
 
@@ -266,7 +278,6 @@ window.LHUNDG_TRAINER.Session = class Session {
   restoreChecked() {
     const meta = this.readMeta();  // Gespeicherte Bewertungssignaturen des aktuellen Lernbereichs.
 
-    // Vergleicht jede aktuelle Frage mit ihrer gespeicherten Bewertungssignatur.
     for (const question of this.questions) {
       const signature = this.signature(question);  // Sortierte aktuelle Antwort, die exakt zur gespeicherten Bewertung passen muss.
 
@@ -289,11 +300,9 @@ window.LHUNDG_TRAINER.Session = class Session {
    * @returns {*} Gelesenes JSON oder Ersatz; Speicherfehler blockieren das Lernen nicht.
    */
   read(kind, key, fallback = null) {
-    // Ein gesperrter Speicher oder ungültiges JSON darf den Trainerstart nicht abbrechen.
     try {
       const raw = window[kind].getItem(this.storageKey(key));  // Ungeparster Speicherinhalt; ein fehlender Schlüssel liefert null.
 
-      // Ein fehlender Schlüssel verwendet den Ersatzwert; vorhandener Inhalt wird als JSON gelesen.
       return raw === null ? fallback : JSON.parse(raw);
     } catch {
       // Merkt den Fehler und verwendet den vom Aufrufer vorgesehenen Ersatzwert.
@@ -311,7 +320,6 @@ window.LHUNDG_TRAINER.Session = class Session {
   write(kind, key, value) {
     /* Ein in einem anderen Tab gelöschtes Profil darf nicht durch spätere Speicheraktionen wieder entstehen. */
     if (this.namedLearner && !window.LHUNDG_LEARNERS.has(this.learnerId, this.learnerGeneration)) return;
-    // Speichersperren und volle Kontingente dürfen den aktuellen Lernzustand nicht zerstören.
     try {
       window[kind].setItem(this.storageKey(key), JSON.stringify(value));
     } catch {

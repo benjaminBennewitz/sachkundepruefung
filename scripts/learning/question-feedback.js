@@ -16,18 +16,33 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     this.dom = window.LHUNDG_TRAINER.dom;
   }
 
-  /** Ergänzt bei Prüfungen erst nach Abschluss aufklappbare Quellenhinweise. */
-  appendSourceNotes(card, notes) {
-    if (!notes.length) return;
-    const paragraphs = notes.map(note => this.dom.node('p', note, 'source-note'));
-    if (!this.session.isExam) {
-      card.append(...paragraphs);
-      return;
+  /**
+   * Spielt kurze Rückmeldungen genau bei einer Bedienaktion ab.
+   * @param {HTMLElement|null} element Ziel der Animation.
+   * @param {Keyframe[]} frames Animationsschritte.
+   * @param {number} duration Dauer in Millisekunden.
+   * @param {number} [delay=0] Abstand zum Beginn der Prüfaktion.
+   */
+  animateAction(element, frames, duration, delay = 0) {
+    if (!element?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    element.getAnimations().filter(animation => animation.id === 'learning-action')
+      .forEach(animation => animation.cancel());
+    const animation = element.animate(frames, { duration, delay, easing: 'ease-out', fill: 'backwards' });
+    animation.id = 'learning-action';
+  }
+
+  /** Staffelung für Prüfbutton, Ergebnis und sichtbare Lernhilfe. */
+  animateCheck(card) {
+    this.animateAction(card.querySelector('.question-check'), [
+      { transform: 'scale(.96)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }
+    ], 250);
+    const targets = card.querySelectorAll(
+      '.question-action-copy, .answer-solution:not([hidden]), .question-explanation:not([hidden])'
+    );
+    for (const [index, target] of Array.from(targets).entries()) {
+      this.animateAction(target, [{ opacity: .35, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'translateY(0)' }], 210, index * 55);
     }
-    const details = this.dom.node('details', undefined, 'question-help source-details');
-    details.hidden = !this.state.finished;
-    details.append(this.dom.node('summary', 'Hinweise zur Frage anzeigen'), ...paragraphs);
-    card.append(details);
   }
 
   /** Ergänzt beschriftete Markierungen in Bildkoordinaten, die mit der Abbildung skalieren. */
@@ -133,8 +148,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     const details = this.dom.node('details', undefined, 'question-explanation');
     const content = this.dom.node('div', undefined, 'explanation-content');
     details.hidden = true;
-    details.append(this.dom.node('summary', entry.caution ? 'Antwort verstehen · Kataloghinweis' : 'Antwort verstehen'));
-    content.append(this.dom.node('p', 'Lernhilfe zur Antwort dieses Katalogs', 'microcopy'));
+    details.append(this.dom.node('summary', 'Antwort verstehen'));
     content.append(this.explanationText('p', entry.text));
     if (entry.caution) content.append(this.explanationText('p', entry.caution, 'source-note'));
     if (entry.note) content.append(this.explanationText('p', entry.note, 'source-note'));
@@ -202,7 +216,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       const image = this.dom.node('img');
       const source = question.images[0];
       image.src = source;
-      image.alt = `Aufgabenabbildung zu Frage ${question.sourceId}. ${item.caption}`;
+      image.alt = item.caption;
       image.loading = 'lazy';
       image.decoding = 'async';
       const size = window.LHUNDG_IMAGE_SIZES[source];
@@ -319,7 +333,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
   /** Formuliert das aufgelöste Ergebnis mit klarer Trennung von Original- und Beispiellösung. */
   feedbackText(question, selected, right) {
     if (right) return window.LHUNDG_EXPLANATIONS[question.uid]?.caution
-      ? 'Richtig! Lies auch den Kataloghinweis unter „Antwort verstehen“.'
+      ? 'Richtig! Lies auch den fachlichen Hinweis unter „Antwort verstehen“.'
       : 'Richtig!';
     /* Lesbare Auswahl mit Zuordnungspfeilen; ohne Tokens steht ausdrücklich keine. */
 
@@ -329,12 +343,12 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     /* Bei Fehlern bleibt die eigene Auswahl neben dem Quellenschlüssel nachvollziehbar. */
     const prefix = `Deine Auswahl: ${selection}. `;
     /* Kennzeichnet eigene Beispiellösungen statt einer angeblich amtlichen Quelle. */
-    const source = question.example ? 'Lösung der eigenen Beispielfrage' : 'Lösung laut Quelle';
+    const heading = question.example ? 'Lösung zur Beispielfrage' : 'Lösung';
     /* Vollständiger Lösungsschlüssel mit je einer Antwort pro Zeile. */
     const solution = question.correct.map(token => this.formatSolution(question, token)).join('\n');
     /* Optionale fachliche Einordnung, sichtbar erst zusammen mit dem Lösungsfeedback. */
     const explanation = question.explanation ? `\n\nEinordnung: ${question.explanation}` : '';
 
-    return `${prefix}${source}:\n${solution}${explanation}`;
+    return `${prefix}${heading}:\n${solution}${explanation}`;
   }
 };

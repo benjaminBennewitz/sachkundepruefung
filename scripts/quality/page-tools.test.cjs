@@ -58,7 +58,7 @@ function page({ learning = false } = {}) {
   const controls = [];
   const placements = [];
   const calls = [];
-  const ui = { node: (tag, text) => ({ textContent: text, handlers: {}, setAttribute() {},
+  const ui = { node: (tag, text) => ({ textContent: text, handlers: {}, setAttribute() {}, classList: { toggle() {} },
     addEventListener(name, handler) { this.handlers[name] = handler; } }) };
   const window = { LHUNDG_UI_PARTS: ui, scrollY: 0,
     addEventListener(name, handler) { listeners[name] = handler; },
@@ -97,7 +97,7 @@ test('Zum-Seitenanfang erscheint erst nach Scrollen und berücksichtigt reduzier
   assert.equal(button.hidden, false);
   button.handlers.click();
   assert.equal(p.calls[0].top, 0);
-  assert.equal(p.calls[0].behavior, 'auto');
+  assert.equal(p.calls[0].behavior, 'instant');
   assert.equal(p.calls[1], 'focus');
 });
 
@@ -105,7 +105,7 @@ test('Zum-Seitenanfang erscheint erst nach Scrollen und berücksichtigt reduzier
 test('Im Lernbereich liegt der Rückweg im vorgesehenen Footer-Platz statt über der Navigation', () => {
   const p = page({ learning: true });
   assert.deepEqual(p.placements, ['learning']);
-  assert.equal(p.controls[0].textContent, 'Nach oben ↑');
+  assert.equal(p.controls[0].textContent, '↑');
   p.window.scrollY = 500;
   p.listeners.scroll();
   assert.equal(p.controls[0].hidden, false);

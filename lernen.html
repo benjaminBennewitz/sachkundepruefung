@@ -24,17 +24,17 @@
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
   <link rel="stylesheet" href="styles/tokens.css?v=62">
-  <link rel="stylesheet" href="styles/interface.css?v=50">
+  <link rel="stylesheet" href="styles/interface.css?v=51">
   <link rel="stylesheet" href="styles/navigation.css?v=74">
   <link rel="stylesheet" href="styles/character.css?v=63">
   <link rel="stylesheet" href="styles/editorial-identity.css?v=62">
   <link rel="stylesheet" href="styles/accessibility.css?v=58">
-  <link rel="stylesheet" href="styles/page-tools.css?v=70">
+  <link rel="stylesheet" href="styles/page-tools.css?v=72">
   <link rel="stylesheet" href="styles/learner-profiles.css?v=64">
   <link rel="stylesheet" href="styles/magazine.css?v=79">
   <link rel="stylesheet" href="styles/learning-overview.css?v=92">
   <link rel="stylesheet" href="styles/learning-identity.css?v=73">
-  <link rel="stylesheet" href="styles/workspace.css?v=98">
+  <link rel="stylesheet" href="styles/workspace.css?v=101">
 
   <link rel="stylesheet" href="styles/foundations.css?v=62">
 
@@ -74,10 +74,17 @@
     <p id="examStartTitle">Der Test beginnt</p>
     <p id="examStartDigit" role="status" aria-atomic="true"></p>
   </dialog>
-  <main id="trainer" class="trainer wrap" tabindex="-1" aria-labelledby="trainerPageTitle">
+  <main id="trainer" class="trainer wrap" tabindex="-1" aria-labelledby="trainerPageTitle" data-loading>
     <h1 id="trainerPageTitle" class="visually-hidden">Sachkundetest für Hunde in NRW kostenlos üben</h1>
+    <!-- BLOCK START: Ladezustand -->
+    <p class="trainer-loading" id="trainerLoading" role="status">
+      <span class="trainer-spinner" aria-hidden="true"></span>
+      <span id="trainerLoadingMessage">Lernbereich wird geladen …</span>
+      <a href="lernen.html" id="trainerReload" hidden>Erneut versuchen</a>
+    </p>
+    <!-- BLOCK END: Ladezustand -->
     <!-- BLOCK START: Bildschirmfüllender Lernarbeitsplatz -->
-    <div class="learning-layout">
+    <div class="learning-layout" aria-busy="true" inert>
       <aside class="sidebar" aria-label="Lernbereiche und Fragenübersicht">
           <!-- BLOCK START: Mobiles Aktionsmenü -->
           <button class="workspace-panel-toggle" type="button" data-mobile-toggle aria-controls="learningActions"
@@ -92,16 +99,6 @@
             <!-- BLOCK END: Aktives Personenprofil -->
             <!-- BLOCK START: Katalogauswahl und Lernstand -->
             <div class="sidebar-catalog">
-              <div id="legacyLearningProfiles" hidden><label for="modeSelect">Bisheriger Lernbereich</label>
-              <select id="modeSelect">
-                <option value="all">Alle Fragen · 747 Fragen</option>
-                <option value="mg">Basispool · 398 Fragen</option>
-                <option value="rhein97">Rhein-Erft · 97 Fragen</option>
-                <option value="kammer197">Tierärztekammern · 197 Übungsfragen (§ 11)</option>
-                <option value="koeln">Köln · 115 Fragen</option>
-                <option value="legacy203">Rhein-Erft · 203 Fragen</option>
-
-              </select></div>
               <div class="sidebar-progress" role="group" aria-label="Lernstand dieses Katalogs">
                 <div class="progress-meta"><strong id="progressText">0 beantwortet</strong><span id="progressPercent">0
                     %</span></div><progress id="progressBar" value="0" max="100">0 %</progress>
@@ -110,9 +107,11 @@
                   <dl class="learning-kpis">
                     <div><dt>Richtig</dt><dd data-insight="correct">0</dd></div>
                     <div><dt>Fehler</dt><dd data-insight="wrong">0</dd></div>
-                    <div><dt>Merker</dt><dd data-insight="bookmarked">0</dd></div>
+                    <div><dt>Gemerkt</dt><dd data-insight="bookmarked">0</dd></div>
                   </dl>
-                  <p class="microcopy" data-insight="note">Richtig und falsch zählen erst nach dem Prüfen.</p>
+                  <meter class="learning-accuracy" data-insight="accuracy" min="0" max="1" value="0"
+                    aria-label="Anteil richtiger Antworten" hidden></meter>
+                  <p class="microcopy" data-insight="note">Noch keine Antworten geprüft.</p>
                 </section>
                 <!-- BLOCK END: Kennzahlen des aktiven Lernkatalogs -->
               </div>
@@ -213,8 +212,7 @@
                 class="feedback-toggle" type="button" aria-pressed="true">Sofort-Feedback: An</button><button
                 id="intermediate" class="secondary" type="button">Zwischenergebnis</button><button id="evaluate"
                 class="secondary" type="button">Katalog auswerten</button></div>
-            <div class="pagination" aria-label="Fragenseiten"><button id="previous" class="secondary" type="button">←
-              Zurück</button>
+            <div class="pagination" aria-label="Fragenseiten"><button id="previous" class="secondary" type="button">Zurück</button>
               <div class="pagination-center">
                 <div id="examClock" class="exam-clock" role="timer" aria-label="Restzeit" aria-live="off" hidden>
                   <span id="examClockValue" class="exam-clock-value"></span>
@@ -222,7 +220,7 @@
                 <span id="position" role="status"></span>
               </div>
               <button id="next" class="primary"
-              type="button">Weiter →</button></div>
+              type="button">Weiter</button></div>
             <!-- BLOCK START: Rückweg ohne schwebende Überlagerung -->
             <div id="learningScrollTop" class="learning-scroll-top"></div>
             <!-- BLOCK END: Rückweg ohne schwebende Überlagerung -->
@@ -255,7 +253,7 @@
             <summary>Testreihen <span aria-hidden="true">＋</span></summary>
             <div class="exam-panel">
               <p class="test-title">Testreihe</p><label for="testSelect">Prüfungsprofil</label><select id="testSelect">
-                <option value="exam11">Kammer-Übung · Für große Hunde (20/40-Regelung, § 11) · 30 Fragen</option>
+                <option value="exam11">Übung für große Hunde (20/40-Regelung, § 11) · 30 Fragen</option>
                 <option value="exam34">Rhein-Erft-Kreis · Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) · 34 Fragen</option>
                 <option value="mgexam">Mönchengladbach · Für gefährliche Hunde (§ 3) · 119 Fragen</option>
 
@@ -288,33 +286,33 @@
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
   <script src="scripts/ui/release.js?v=90" defer></script>
-  <script src="scripts/ui/page-tools.js?v=70" defer></script>
+  <script src="scripts/ui/page-tools.js?v=71" defer></script>
   <script src="scripts/ui/learner-panel.js?v=94" defer></script>
   <script src="scripts/ui/common.js?v=90" defer></script>
-  <script src="scripts/learning/data.js?v=83" defer></script>
+  <script src="scripts/learning/data.js?v=84" defer></script>
   <script src="scripts/learning/essen.js?v=33" defer></script>
   <script src="scripts/learning/sources.js?v=35" defer></script>
   <script src="scripts/learning/core.js?v=36" defer></script>
-  <script src="scripts/learning/profiles.js?v=92" defer></script>
-  <script src="scripts/learning/regional-packs.js?v=12" defer></script>
+  <script src="scripts/learning/profiles.js?v=93" defer></script>
+  <script src="scripts/learning/regional-packs.js?v=13" defer></script>
   <script src="scripts/learning/regional-exams.js?v=3" defer></script>
-  <script src="scripts/learning/regional-catalogues.js?v=10" defer></script>
+  <script src="scripts/learning/regional-catalogues.js?v=11" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
-  <script src="scripts/learning/session.js?v=96" defer></script>
+  <script src="scripts/learning/session.js?v=98" defer></script>
   <script src="scripts/learning/explanations.js?v=89" defer></script>
-  <script src="scripts/learning/question-feedback.js?v=87" defer></script>
-  <script src="scripts/learning/question-view.js?v=97" defer></script>
-  <script src="scripts/learning/filter-view.js?v=87" defer></script>
-  <script src="scripts/learning/insights.js?v=98" defer></script>
+  <script src="scripts/learning/question-feedback.js?v=88" defer></script>
+  <script src="scripts/learning/question-view.js?v=98" defer></script>
+  <script src="scripts/learning/filter-view.js?v=88" defer></script>
+  <script src="scripts/learning/insights.js?v=99" defer></script>
   <script src="scripts/learning/review.js?v=76" defer></script>
-  <script src="scripts/learning/learning-view.js?v=89" defer></script>
-  <script src="scripts/learning/results.js?v=92" defer></script>
+  <script src="scripts/learning/learning-view.js?v=90" defer></script>
+  <script src="scripts/learning/results.js?v=93" defer></script>
   <script src="scripts/learning/progress.js?v=77" defer></script>
   <script src="scripts/learning/keyboard.js?v=40" defer></script>
   <script src="scripts/learning/exam-navigation.js?v=2" defer></script>
-  <script src="scripts/learning/controller.js?v=98" defer></script>
+  <script src="scripts/learning/controller.js?v=99" defer></script>
   <script src="scripts/learning/foundations.js?v=43" defer></script>
-  <script src="scripts/learning/app.js?v=65" defer></script>
+  <script src="scripts/learning/app.js?v=66" defer></script>
   <script src="scripts/learning/workspace-tools.js?v=67" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>
   <script src="scripts/ui/select-keyboard.js?v=38" defer></script>

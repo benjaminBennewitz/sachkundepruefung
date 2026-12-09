@@ -3,6 +3,10 @@
 Stand 9. Dezember 2026. Die Zuordnung bezieht sich auf die in einer Übung
 verwendeten Eckdaten. Der Geltungsbereich des Lernkatalogs wird separat gepflegt.
 
+Öffentlich startbar sind der gemeinsame Themenpool und die Prüfungssimulationen.
+Einträge zu einzelnen Quellkatalogen dokumentieren die Herkunft und historische
+Lernstände. Die veröffentlichten Kataloge sind über ihre Herausgeber verlinkt.
+
 | Prüfungsprofil | Bisherige Kennzeichnung | Neue Kennzeichnung | Begründung |
 | --- | --- | --- | --- |
 | Rhein-Erft-Kreis | § 3 / § 10 | Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) | Das [amtliche PDF](https://portal.rhein-erft-kreis.de/detail/-/vr-bis-detail/dokument/40985/download?_19_WAR_vrportlet_priv_r_p_action=vr-bis-detail-dienstleistung-show#page=1) nennt beide Kategorien und gemeinsam 34 Fragen sowie 24 vollständig richtige Antworten. Die Zufallsauswahl im Trainer ist eine Annahme. |

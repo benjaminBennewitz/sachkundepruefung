@@ -27,8 +27,9 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     card.classList.toggle('question-card--mapping-visual', question.type === 'mapping' && question.requiresVisual);
     card.setAttribute('aria-labelledby', `prompt-${question.id}`);
 
-    card.append(this.createHeader(question), this.createPrompt(question), this.createSource(question));
-    this.appendNotes(card, question);  // Ergänzt Prüfungsteil sowie die für diese Frage geltenden Herkunftshinweise.
+    card.append(this.createHeader(question), this.createPrompt(question));
+    const section = this.session.config.sections?.find(item => item.id === question.examSection);
+    if (section) card.append(this.dom.node('p', section.label, 'question-section microcopy'));
 
     // Abbildungen werden nur bei Fragen eingefügt, deren Inhalt sie tatsächlich benötigt.
     if (question.requiresVisual) card.append(this.createImages(question));
@@ -51,8 +52,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const number = visible.indexOf(question) + 1;                                      // Position in der aktuellen Test- oder Katalogreihenfolge, nicht die Originalnummer.
     const bookmark = this.dom.button('', 'bookmark', () => this.toggleBookmark(question, bookmark));  // Merkschalter, der nur den aktuellen Lernbereich verändert.
 
-    const sourceId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
-    bookmark.setAttribute('aria-label', `Frage ${sourceId} merken`);
+    bookmark.setAttribute('aria-label', `Frage ${number} merken`);
     this.updateBookmark(question, bookmark);                                                          // Gleicht Sternsymbol und aria-pressed mit dem aktuellen Merkzustand ab.
 
     header.append(
@@ -72,71 +72,6 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     prompt.id = `prompt-${question.id}`;
 
     return prompt;
-  }
-
-  /** @param {SachkundeQuestion} question Frage. @returns {HTMLElement} Herkunft und Originalverweis. */
-  createSource(question) {
-    const edition = this.session.config?.catalogueEntries?.[question.id];
-    const source = edition ? this.session.config.regionalSource : window.LHUNDG_SOURCES[question.sourceKey];                           // Metadaten der tatsächlich verwendeten Quellfassung.
-    const provenance = this.dom.node('div', undefined, 'question-source');              // Gemeinsamer Bereich für Quellenname und nachvollziehbaren Herkunftslink.
-    const kind = question.example ? 'Beispielfrage' : question.reworded ? 'Neu formulierte Übungsfrage zu' : 'Originalfrage';                  // Eigene Beispiele werden ausdrücklich von Originalfragen unterschieden.
-    const sourceId = edition?.sourceId ?? question.sourceId;
-    const sourcePage = edition ? edition.sourcePage : question.sourcePage;
-    const page = sourcePage ? ` · Vorlagenseite ${sourcePage}` : '';  // Optionale Vorlagenseite; ohne Angabe wird kein Seitenzusatz erfunden.
-
-    provenance.append(
-      this.dom.node('span', `${source.label} · ${kind} ${sourceId}${page} · ${question.category}`)
-    );
-    provenance.append(this.createSourceLink(question, edition ? source.page : question.sourceUrl || source.page));
-
-    return provenance;
-  }
-
-  /** Erstellt den Herkunftslink und sichert externe Ziele gegen Zugriff auf das Ausgangsfenster. */
-  createSourceLink(question, url) {
-    const link = this.dom.node('a', this.sourceLinkText(question, url));  // Herkunfts- oder Rechtsgrundlagenlink mit kontextgerechter Beschriftung.
-    const external = url.startsWith('https://');                          // Nur externe HTTPS-Quellen öffnen in einem abgesicherten neuen Tab.
-
-    link.href = url;
-
-    // Externe Originalquellen erhalten einen neuen Tab und dürfen das Ausgangsfenster nicht steuern.
-    if (external) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer external';
-    }
-
-    return link;
-  }
-
-  /** Unterscheidet eigene Rechtsbeispiele, externe Originalquellen und lokale Herkunftshinweise. */
-  sourceLinkText(question, url) {
-    if (question.example) return `Rechtsgrundlage: ${question.legalReference} ↗`;
-    if (url.startsWith('https://')) return 'Originalquelle beim Herausgeber ↗';
-
-    return 'Herkunft dieses Übungsbogens →';
-  }
-
-  /** Ergänzt Prüfungsteil und quellenbezogene Hinweise in ihrer bisherigen Reihenfolge. */
-  appendNotes(card, question) {
-    const section = this.session.config.sections?.find(item => item.id === question.examSection);
-    const notes = this.sourceNotes(question);                                                      // In der vorgesehenen Reihenfolge ausgewählte Herkunfts- und Beispielhinweise.
-
-    if (section) card.append(this.dom.node('p', `${question.singleChoice ? 'Sachgebiet' : 'Prüfungsteil'}: ${section.label}`, 'microcopy'));
-
-    this.feedback.appendSourceNotes(card, notes.filter(Boolean));
-  }
-
-  /** Liefert nur die zur Quelle gehörenden Einordnungen; Beispiele bleiben ausdrücklich erkennbar. */
-  sourceNotes(question) {
-    return [
-      question.example && (question.singleChoice ? 'Eigene Rechts-Beispielfrage für die Übung.'
-        : 'Eigene Beispielfrage – geschätztes, nicht verbindliches Beispiel. Keine Essener Originalfrage.'),
-      question.referenceOnly && !this.session.config.regionalSource && this.session.mode !== 'duerenexam' &&
-        'Dieser Lernbereich nutzt den bereitgestellten Kölner Übungsbogen; Lösungen gelten nur für diese Fassung. Bochum empfiehlt den öffentlichen Kölner Katalog zur Themenvorbereitung. Veröffentlichte Fassungen können von diesem Übungsbogen abweichen. Keine Nachbildung der Bochumer Prüfung.',
-      question.images.some(source => source.endsWith('.svg')) &&
-        'Eigene Illustration nach der Originalfrage. Beschriftete Teilbilder behalten ihre Nummern oder Buchstaben.',
-      question.note
-    ];
   }
 
   /** @param {SachkundeQuestion} question Bildfrage. @returns {HTMLElement} Responsiver Bildbereich. */
@@ -160,7 +95,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const size = window.LHUNDG_IMAGE_SIZES?.[source];                      // Bekannte Originalmaße zur Vermeidung von Layoutsprüngen.
 
     image.src = `${source}?v=26`;
-    image.alt = `Aufgabenabbildung zu ${question.source}, Frage ${question.sourceId}${part}. Die dargestellte Haltung ist Gegenstand der Frage.`;
+    image.alt = `Abbildung zur Frage${part}`;
     image.loading = 'lazy';
     image.decoding = 'async';
 
@@ -341,7 +276,15 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   toggleBookmark(question, bookmark) {
     if (this.state.bookmarks.has(question.id)) this.state.bookmarks.delete(question.id);
     else this.state.bookmarks.add(question.id);
-    this.updateBookmark(question, bookmark);            // Gleicht Sternsymbol und aria-pressed mit dem aktuellen Merkzustand ab.
+    this.updateBookmark(question, bookmark);
+    if (this.state.bookmarks.has(question.id)) {
+      this.feedback.animateAction(bookmark.firstElementChild, [
+        { transform: 'scale(1) rotate(0)' },
+        { transform: 'scale(1.28) rotate(28deg)' },
+        { transform: 'scale(1.05) rotate(-12deg)' },
+        { transform: 'scale(1) rotate(0)' }
+      ], 340);
+    }
     this.session.persist();                             // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
     this.onChange(this.state.status === 'bookmarked');  // Meldet die Änderung an die Lernansicht zur Synchronisierung von Raster und gegebenenfalls Filtern.
   }
@@ -382,7 +325,8 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   check(question, card) {
     this.state.checked.set(question.id, this.session.signature(question));
     this.session.persist();       // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
-    this.update(question, card);  // Bringt Status, Prüfbutton und Rückmeldung der bestehenden Karte auf denselben Stand.
+    this.update(question, card);
+    this.feedback.animateCheck(card);
 
     this.onChange(
       this.state.status === 'wrong' &&

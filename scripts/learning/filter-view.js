@@ -95,8 +95,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    * @returns {boolean} Ob alle aktiven Filter auf diese Frage zutreffen.
    */
   matches(question) {
-    const sourceId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
-    const text = `${sourceId} ${question.prompt} ${Object.values(question.answers).join(' ')}`;  // Gesucht wird auch in Antworttexten.
+    const text = `${question.prompt} ${Object.values(question.answers).join(' ')}`;
     const search = !this.state.search || text.toLocaleLowerCase('de').includes(this.state.search);        // Unveränderte deutsche Kleinschreibung.
     const category = this.state.category === 'all' || window.LHUNDG_CORE.learningTopics(question).includes(this.state.category);          // Thema grenzt die gleiche Trefferfolge ein.
 
@@ -296,8 +295,10 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     const completeExam = this.canCompleteExam();
     this.dom.get('previous').disabled = this.state.index <= 0;
     this.dom.get('next').disabled = !completeExam && this.state.index + this.view.pageSize() >= this.state.items.length;
-    this.dom.get('previous').textContent = search ? '← Vorherige Treffer' : '← Zurück';
-    this.dom.get('next').textContent = completeExam ? 'Test auswerten' : search ? 'Nächste Treffer →' : 'Weiter →';
+    this.dom.get('previous').textContent = search ? 'Vorherige Treffer' : 'Zurück';
+    const next = this.dom.get('next');
+    next.textContent = completeExam ? 'Test auswerten' : search ? 'Nächste Treffer' : 'Weiter';
+    next.setAttribute('data-evaluate', String(completeExam));
     this.dom.get('position').textContent = this.state.items.length
       ? `${prefix}${this.state.index + 1}${range} von ${this.state.items.length}`
       : 'Keine Treffer';

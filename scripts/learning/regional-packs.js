@@ -96,7 +96,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "mapping",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Vergleiche die Ruten in den vier Bildern. Welche Nummer steht in dieser Aufgabe für welches Signal?",
+      "prompt": "Vergleiche die Ruten in den vier Bildern. Welche Nummer passt zu welchem Signal?",
       "category": "Verhalten und Erziehung",
       "options": [],
       "answers": {},
@@ -213,7 +213,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "answers": {
         "A": "Die Mimik ist Teil aggressiven Verhaltens.",
-        "B": "Die Mimik beschreibt in dieser Zuordnung primär Furcht.",
+        "B": "Der Gesichtsausdruck ist vor allem von Furcht geprägt.",
         "C": "Der Hund warnt mit sichtbarer Drohmimik.",
         "D": "Keine Aussage trifft zu und die Reaktion geht von allein wieder vorbei."
       },
@@ -363,7 +363,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Mit welcher Bedeutung verbindet dieser Katalog das Auflegen des Kopfes auf den Rücken eines anderen Hundes?",
+      "prompt": "Was kann ein Hund ausdrücken, wenn er seinen Kopf auf den Rücken eines Artgenossen legt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -644,7 +644,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Eine Person bleibt zögernd stehen, weil sie Angst vor dem frei laufenden Hund hat. Welche Handlung sieht dieser Bogen vor?",
+      "prompt": "Eine Person bleibt zögernd stehen, weil sie Angst vor deinem frei laufenden Hund hat. Wie ermöglichst du ihr, sicher vorbeizugehen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -762,7 +762,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten", "Haltung und Pflege"],
       "reworded": true,
-      "prompt": "Wie beeinflusst die Zeit draußen das Verhalten des Hundes laut dieser Fassung?",
+      "prompt": "Was kann passende Bewegung draußen zum Wohlbefinden eines Hundes beitragen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1014,7 +1014,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Erziehung"],
       "reworded": true,
-      "prompt": "Ein Welpe schnappt beim Spielen kräftig nach deiner Hand. Welche Reaktion verlangt dieser Katalog?",
+      "prompt": "Ein Welpe schnappt im Spiel kräftig nach deiner Hand. Wie solltest du reagieren?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1076,7 +1076,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Erziehung"],
       "reworded": true,
-      "prompt": "Welche Signale behandelt der Katalog als grundlegende Übungen?",
+      "prompt": "Welche Übungen helfen, einem Hund grundlegende Signale beizubringen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1201,7 +1201,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Wie ordnet dieser Katalog aggressive Verhaltensweisen beim Hund ein?",
+      "prompt": "Was sagt aggressives Verhalten über einen Hund aus?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -1478,7 +1478,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege"],
       "reworded": true,
-      "prompt": "Welche Merkmale haben Einfluss darauf, welchen Auslauf dieser Katalog für angemessen hält?",
+      "prompt": "Welche Merkmale helfen dir, den Bewegungsbedarf eines Hundes einzuschätzen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1513,7 +1513,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Beobachtungen am Körper kennzeichnen die Läufigkeit in diesem Fragenkatalog?",
+      "prompt": "Welche körperlichen Anzeichen können auf eine Läufigkeit hinweisen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -1606,7 +1606,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Ursachen kommen in dieser Auswahl bei sehr festem Kot infrage?",
+      "prompt": "Was kann dazu beitragen, dass der Kot eines Hundes sehr fest wird?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -2280,7 +2280,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Recht"],
       "reworded": true,
-      "prompt": "Bei welchen Rassen aus dieser Auswahl kommt bei der Anschaffung neben der Erlaubnis ein besonderes privates oder öffentliches Interesse in Betracht?",
+      "prompt": "Bei welchen der genannten Rassen verlangt die Haltungserlaubnis in NRW auch ein besonderes privates oder öffentliches Interesse?",
       "category": "Recht",
       "options": [
         "A",
@@ -2319,7 +2319,7 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Kleine Tiere unter der im Katalog genannten 20/40-Schwelle sind davon ausgenommen.",
+        "A": "Hunde unter 40 Zentimetern Widerristhöhe und unter 20 Kilogramm können nie als gefährlich eingestuft werden.",
         "B": "Hunde aus Hütehundrassen können nicht nach § 3 eingeordnet werden.",
         "C": "Ein Hund kann bei gesetzlich relevantem Verhalten rasseunabhängig nach amtstierärztlicher Begutachtung als gefährlich festgestellt werden."
       },
@@ -2374,7 +2374,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Recht"],
       "reworded": true,
-      "prompt": "Wer muss sich nach der in dieser Aufgabe geprüften Alltagsregel um die Hinterlassenschaften des Hundes kümmern?",
+      "prompt": "Wer soll den Hundekot nach einem Spaziergang beseitigen?",
       "category": "Recht",
       "options": [
         "A",
@@ -2675,7 +2675,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Wie ordnet dieser Katalog den Gesichtsausdruck des gezeichneten Hundes ein?",
+      "prompt": "Was lässt sich am Gesichtsausdruck des gezeichneten Hundes erkennen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -2685,7 +2685,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "answers": {
         "A": "Der Hund zeigt eine aggressive Reaktion.",
-        "B": "Der Ausdruck steht hier für Angst.",
+        "B": "Der Gesichtsausdruck signalisiert Angst.",
         "C": "Die sichtbaren Signale gehören zu einer Drohung.",
         "D": "Keines der Signale trifft zu und die Reaktion endet von selbst."
       },
@@ -3235,7 +3235,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Wie lässt sich die Rückenlage eines Hundes nach dieser Fassung deuten?",
+      "prompt": "Was kann es je nach Situation bedeuten, wenn ein Hund auf dem Rücken liegt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -3416,7 +3416,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Aufgaben nennt dieser Katalog für die laufende Vorsorge?",
+      "prompt": "Welche Maßnahmen gehören zur laufenden Gesundheitsvorsorge beim Hund?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3504,7 +3504,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Erkrankung in dieser Auswahl geht auf zeckenübertragene Bakterien zurück?",
+      "prompt": "Welche der genannten Krankheiten wird durch Bakterien verursacht, die Zecken übertragen können?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -3859,7 +3859,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
       "reworded": true,
-      "prompt": "Welche Zeitspanne passt in dieser Auswahl als grobe Orientierung für die Dauer einer Tollwutimpfung, je nach Präparat?",
+      "prompt": "Welche ungefähre Gültigkeitsdauer ist bei Tollwutimpfungen je nach Impfstoff möglich?",
       "category": "Recht",
       "options": [
         "A",
@@ -3869,7 +3869,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "answers": {
         "A": "Jeder Impfstoff schützt nur sechs Monate.",
         "B": "Ein Jahr ist die allgemeine Obergrenze für alle Präparate.",
-        "C": "In dieser Auswahl ist eine präparatabhängige Spanne von einem bis drei Jahren gemeint."
+        "C": "Je nach Impfstoff kann die Gültigkeitsdauer ungefähr ein bis drei Jahre betragen."
       },
       "correct": [
         "C"
@@ -3915,7 +3915,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Recht"],
       "reworded": true,
-      "prompt": "Welche Rasse dieser Auswahl gehört zu der Gruppe, für die § 4 Abs. 2 LHundG NRW bei der Haltung ein besonderes Interesse verlangt?",
+      "prompt": "Für welche der genannten Rassen verlangt § 4 Abs. 2 LHundG NRW bei der Haltung grundsätzlich ein besonderes Interesse?",
       "category": "Recht",
       "options": [
         "A",
@@ -4428,7 +4428,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "mapping",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Welche der sechs Figuren stellt nach der Vorlage den beschriebenen Ausdruck dar?",
+      "prompt": "Welche der sechs Figuren passt jeweils zum beschriebenen Ausdruck?",
       "category": "Verhalten und Erziehung",
       "options": [],
       "answers": {},
@@ -4479,7 +4479,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "mapping",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Vergleiche die Ruten in den vier Bildern. Welche Nummer steht in dieser Aufgabe für welches Signal?",
+      "prompt": "Vergleiche die Ruten in den vier Bildern. Welche Nummer passt zu welchem Signal?",
       "category": "Verhalten und Erziehung",
       "options": [],
       "answers": {},
@@ -4522,7 +4522,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Wie bezeichnet dieser Katalog die Geste, bei der ein Hund den Kopf auf den Rücken eines anderen legt?",
+      "prompt": "Was kann ein Hund ausdrücken, wenn er seinen Kopf auf den Rücken eines Artgenossen legt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -4554,7 +4554,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Wofür stehen die aufgerichteten Ohren und die angespannte Mimik in dieser Abbildung nach dem hinterlegten Schlüssel?",
+      "prompt": "Welche Signale lassen die aufgerichteten Ohren und die angespannte Mimik auf dem Bild erkennen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -4589,7 +4589,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Während zwei Hunde kämpfen, schreien die danebenstehenden Menschen sie an. Welche Wirkung ist nach diesem Bogen möglich?",
+      "prompt": "Wie kann sich lautes Anschreien während eines Kampfes zwischen zwei Hunden auf ihr Verhalten auswirken?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -4619,7 +4619,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Erziehung"],
       "reworded": true,
-      "prompt": "Dein Hund ist im Freilauf wiederholt nicht auf deinen Ruf zurückgekommen. Welche Reaktion beschreibt diese Fassung?",
+      "prompt": "Dein Hund ist im Freilauf wiederholt nicht auf deinen Ruf zurückgekommen. Wie kannst du ihn zum Mitkommen bewegen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -5655,7 +5655,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Welche Bewegungen ordnet die Vorlage als mögliche Beschwichtigungsgesten ein?",
+      "prompt": "Welche Bewegungen können in einer Begegnung beschwichtigend wirken?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -6196,7 +6196,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "answers": {
         "A": "Ein Welpe kann Spulwürmer über die Muttermilch aufnehmen.",
-        "B": "Die gewöhnliche Nähe zu Menschen wird hier als Infektionsweg gesucht.",
+        "B": "Bloße Nähe zu einem Menschen führt zur Ansteckung.",
         "C": "An Plätzen mit Hundekot können Welpen infektiöse Wurmeier aufnehmen."
       },
       "correct": [
@@ -6334,7 +6334,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "Welches Tagesfenster setzt dieser Katalog als Richtwert für die Deckbereitschaft an?",
+      "prompt": "Welche Zeitspanne ist ein grober Richtwert für die Deckbereitschaft, wenn du ab dem ersten Tag der Läufigkeit zählst?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6393,7 +6393,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Was kann nach dem Schlüssel dieses Bogens zu hartem Kot beitragen?",
+      "prompt": "Welcher Futterbestandteil kann dazu beitragen, dass der Kot sehr hart wird?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6636,7 +6636,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche möglichen Auslöser einer Gehörgangsentzündung enthält diese Auswahl?",
+      "prompt": "Welche Faktoren können eine Entzündung des Gehörgangs auslösen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6668,7 +6668,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "Welche der drei Altersangaben meint dieser Bogen als Richtwert für die erste Läufigkeit?",
+      "prompt": "In welcher Altersspanne können viele Hündinnen zum ersten Mal läufig werden?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6729,7 +6729,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Häufigkeit der Läufigkeit nennt dieser Katalog als Richtwert?",
+      "prompt": "Wie häufig werden viele Hündinnen läufig?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -6849,7 +6849,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Recht"],
       "reworded": true,
-      "prompt": "Ein gesunder American Staffordshire Terrier kann nicht länger in seinem bisherigen Haushalt bleiben. Welche Möglichkeit trägt der Katalog als richtig ein?",
+      "prompt": "Ein gesunder American Staffordshire Terrier kann nicht im bisherigen Haushalt bleiben. Welche der genannten Möglichkeiten ist für seine Unterbringung geeignet?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -7370,7 +7370,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "answers": {
         "A": "Unter anderem Hunde und gesetzlich erfasste Kreuzungen des Pitbull Terriers, American Staffordshire Terriers, Staffordshire Bullterriers und Bullterriers.",
-        "B": "Allein wegen ihrer Rasse die in dieser Auswahl genannten Schäferhunde, Deutschen Doggen, Englischen Bulldoggen und Dobermänner oder deren Kreuzungen.",
+        "B": "Schäferhunde, Deutsche Doggen, Englische Bulldoggen, Dobermänner oder deren Kreuzungen allein aufgrund ihrer Rasse.",
         "C": "Hunde mit im Einzelfall festgestellter Gefährlichkeit, etwa nach einem, im Sinne der Vorschrift relevanten, Beißvorfall gegen einen Menschen."
       },
       "correct": [
@@ -7390,7 +7390,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Ein großer fremder Hund nähert sich dir und deinem kleinen Hund. Welche Reaktionen sieht diese Fassung zum Vorbeigehen vor?",
+      "prompt": "Ein großer fremder Hund nähert sich dir und deinem kleinen Hund. Wie könnt ihr die Begegnung ohne Annäherung passieren?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -7577,7 +7577,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Unter welchen Bedingungen kommt gemeinsames Spiel mit einem anderen Hund nach diesem Katalog infrage?",
+      "prompt": "Was spricht dafür, dass dein Hund mit einem anderen Hund gemeinsam spielen kann?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -7850,7 +7850,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Ursache für außergewöhnlich festen Kot passt zu dieser Auswahl?",
+      "prompt": "Was kann eine mögliche Ursache für ungewöhnlich festen Kot sein?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -8104,7 +8104,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Recht"],
       "reworded": true,
-      "prompt": "Die bisherige Bezugsperson kann einen gesunden American Staffordshire Terrier nicht behalten. Welche Formen der Unterbringung kommen nach dieser Fassung infrage?",
+      "prompt": "Die bisherige Bezugsperson kann einen gesunden American Staffordshire Terrier nicht behalten. Welche Formen der Unterbringung kommen infrage?",
       "category": "Recht",
       "options": [
         "A",
@@ -8399,7 +8399,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Welche sichtbaren Körperbereiche nennt dieser Katalog als schnell erkennbare Anhaltspunkte für die Stimmung?",
+      "prompt": "An welchen Körperbereichen kannst du die Stimmung eines Hundes schnell ablesen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8492,7 +8492,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Welche Merkmale sind für die Einordnung des dargestellten Ausdrucks nach diesem Katalog ausschlaggebend?",
+      "prompt": "Welche Aussagen passen zum dargestellten Gesichtsausdruck?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8680,7 +8680,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Dein Hund reagiert auf einen Gegenstand mit Knurren und hochgezogenen Lefzen. Was sieht dieser Bogen als Reaktion vor?",
+      "prompt": "Dein Hund reagiert auf einen Gegenstand mit Knurren und hochgezogenen Lefzen. Wie kannst du ihn sicher aus der Situation führen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8801,7 +8801,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Welche Voraussetzungen für freies Spiel zwischen zwei Hunden hebt dieser Katalog hervor?",
+      "prompt": "Welche Voraussetzungen begünstigen gemeinsames Spiel zwischen Hunden?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -8914,7 +8914,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Eine fremde Person möchte unterwegs deinen Hund streicheln. Welche Reaktion steht im Schlüssel dieses Übungsbogens?",
+      "prompt": "Eine fremde Person möchte unterwegs deinen Hund streicheln. Wie hältst du die Person höflich auf Abstand?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9178,7 +9178,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Erziehung"],
       "reworded": true,
-      "prompt": "Der Welpe setzt beim Spiel mit dir die Zähne zu kräftig ein. Wie solltest du laut diesem Übungsbogen reagieren?",
+      "prompt": "Der Welpe setzt beim Spiel mit dir die Zähne zu kräftig ein. Wie solltest du reagieren?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9240,7 +9240,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Erziehung"],
       "reworded": true,
-      "prompt": "Welche Übungen führt der Katalog unter den grundlegenden Signalen?",
+      "prompt": "Welche Übungen helfen, einem Hund grundlegende Signale beizubringen?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9448,7 +9448,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Welche Bedeutungen sind nach dieser Fassung möglich, wenn ein Hund auf dem Rücken liegt?",
+      "prompt": "Was kann es je nach Situation bedeuten, wenn ein Hund auf dem Rücken liegt?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -9458,7 +9458,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "answers": {
         "A": "Bei passender entspannter Körpersprache kann die Haltung eine Einladung zur Berührung am Bauch sein.",
         "B": "Die Geste kann ausdrücken, dass der Hund sich unterwürfig zeigt.",
-        "C": "Die Rückenlage signalisiert in diesem Katalog Dominanz."
+        "C": "Die Rückenlage signalisiert grundsätzlich Dominanz."
       },
       "correct": [
         "A",
@@ -9534,7 +9534,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "Mit welcher ungefähren Dauer ist nach dieser Katalogfassung für die Trächtigkeit zu rechnen?",
+      "prompt": "Wie lange dauert die Trächtigkeit einer Hündin ungefähr?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9657,7 +9657,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Liste nennt die im Katalog gesuchten Hauptbestandteile von Hundefutter?",
+      "prompt": "Welche Liste enthält die wichtigsten Nährstoffgruppen im Hundefutter?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -9685,7 +9685,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege"],
       "reworded": true,
-      "prompt": "Welche Eigenschaften helfen beim Abschätzen des täglichen Bewegungsbedarfs nach dieser Vorlage?",
+      "prompt": "Welche Merkmale helfen dir, den Bewegungsbedarf eines Hundes einzuschätzen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10064,7 +10064,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche der hier beschriebenen Situationen kann klassische Fuchstollwut auf einen Hund übertragen?",
+      "prompt": "Bei welcher der genannten Situationen kann ein Hund sich mit klassischer Fuchstollwut anstecken?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10232,7 +10232,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit"],
       "reworded": true,
-      "prompt": "Welche Ursachen für ein Problem im Ohr nennt diese Auswahl?",
+      "prompt": "Was kann Reizungen oder Entzündungen im Gehörgang verursachen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10261,7 +10261,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Haltung und Pflege", "Gesundheit"],
       "reworded": true,
-      "prompt": "In welchem ungefähren Alter tritt nach dem Richtwert dieses Katalogs die erste Läufigkeit auf?",
+      "prompt": "In welchem ungefähren Alter ist bei vielen Hündinnen mit der ersten Läufigkeit zu rechnen?",
       "category": "Gesundheit und Haltung",
       "options": [
         "A",
@@ -10708,7 +10708,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Recht"],
       "reworded": true,
-      "prompt": "Wen muss die Halterperson nach dem LHundG NRW durch einen Mikrochip kennzeichnen lassen? In dieser Auswahl geht es um Rasse und Größe.",
+      "prompt": "Welche der genannten Hunde müssen aufgrund ihrer Rasse oder aufgrund ihrer Größe nach dem LHundG NRW per Mikrochip gekennzeichnet sein?",
       "category": "Recht",
       "options": [
         "A",

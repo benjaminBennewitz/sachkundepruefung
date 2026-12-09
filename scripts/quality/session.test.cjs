@@ -55,6 +55,30 @@ test('Ein neuer Themenstart erbt keine Position aus einem anderen gemeinsamen Le
   assert.equal(current.answerKey, old.answerKey);
 });
 
+test('Alle Fragen startet bei Frage eins und Weiterlernen stellt den gespeicherten Lauf wieder her', () => {
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'insights']);
+  const old = session(env, '?mode=all&run=alter-lauf');
+  old.state.index = 242;
+  const question = old.questions[old.state.index];
+  old.state.answers.set(question.id, new Set(question.correct));
+  old.state.bookmarks.add(question.id);
+  old.persist();
+  rememberCatalogue(env, old);
+
+  const fresh = session(env, '?mode=all');
+  assert.equal(fresh.state.index, 0);
+  assert.notEqual(fresh.learningRun, old.learningRun);
+  assert(fresh.state.answers.has(question.id));
+  assert(fresh.state.bookmarks.has(question.id));
+
+  for (const link of ['?mode=all&run=alter-lauf', '?mode=all&fortsetzen=1', '']) {
+    const resumed = session(env, link);
+    assert.equal(resumed.learningRun, old.learningRun);
+    assert.equal(resumed.state.index, old.state.index);
+    assert.equal(resumed.questions[resumed.state.index].id, question.id);
+  }
+});
+
 test('Alle Kataloge behalten ihre Antwort- und Metadatenschlüssel', () => {
   const env = environment();  // Frischer VM-Kontext mit getrennten Speicherersatzobjekten je Test.
 
@@ -303,10 +327,20 @@ test('Eine ausdrückliche Katalogwahl einschließlich Alle Quellen hat Vorrang',
   assert.equal(session(env, 'mode=all').mode, 'all');
   assert.equal(session(env, 'mode=koeln').mode, 'koeln');
   assert.equal(session(env, 'mode=unbekannt').mode, 'all');
-  let target;
-  env.scope.location.assign = url => { target = url; };
-  env.trainer.Controller.prototype.changeMode.call({ session: { state: { view: 'focus' } } }, 'all');
-  assert.equal(target.searchParams.get('mode'), 'all');
+});
+
+test('Öffentliche Einstiege bieten den Themenpool und Simulationen statt einzelner Quellkataloge', () => {
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'insights']);
+  rememberCatalogue(env, session(env, 'mode=kammer197'));
+  for (const mode of ['kammer197', 'legacy203', 'rhein97', 'koeln', 'mg', 'regional-aachen']) {
+    const current = new env.trainer.Session(new URLSearchParams(`mode=${mode}`));
+    assert.equal(current.mode, 'all');
+    assert.equal(current.params.get('mode'), 'all');
+    assert.equal(current.state.index, 0);
+  }
+  assert.equal(new env.trainer.Session(new URLSearchParams()).mode, 'all');
+  assert(new env.trainer.Session(new URLSearchParams('mode=exam11')).isExam);
+  assert(new env.trainer.Session(new URLSearchParams('mode=exam34')).isExam);
 });
 
 test('Wiederaufnahme bleibt pro Person getrennt und übernimmt keine fremde Katalogwahl', () => {

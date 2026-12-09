@@ -152,7 +152,7 @@ Eine danach gewählte Suche oder ein Thema darf die Merkliste weiter eingrenzen.
 Merklisten und nur durch Filter verborgene Merker erhalten unterschiedliche Erklärungen.
 Die gespeicherten Antwort-, Merker- und Bewertungsschlüssel ändern sich nicht.
 
-Suche bleibt eine wörtliche, deutsch kleingeschriebene Suche in Originalnummer, Fragetext
+Suche bleibt eine wörtliche, deutsch kleingeschriebene Suche im Fragetext
 und sämtlichen Antworttexten. Der sichtbare Hinweis nennt diesen Umfang. Treffer-Navigation
 und Fragenraster zeigen dieselbe Folge; Raster-Direktsprünge erhalten die Filter. Andere
 Direktsprünge, etwa Fehlernavigation oder Filterlöschen, verwenden weiterhin den vollständigen

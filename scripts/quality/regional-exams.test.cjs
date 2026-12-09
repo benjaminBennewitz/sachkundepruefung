@@ -30,7 +30,6 @@ function setup() {
   const examOptions = [];
   env.scope.document = {
     getElementById: name => ({
-      modeSelect: { append() {}, querySelector: () => null },
       testSelect: { append: option => examOptions.push(option.value) }
     })[name] ?? null,
     createElement: () => ({})

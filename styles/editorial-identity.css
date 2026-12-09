@@ -74,14 +74,55 @@
   }
 
   .hero--companion .hero-links {
-    gap: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
     margin-top: 24px;
   }
 
-  .hero--companion .hero-links a {
-    color: var(--text);
-    font-weight: 700;
+  .hero--companion .hero-links .button {
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 16px;
     font-size: .83rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .hero--companion .hero-text-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 22px;
+    margin-inline-start: 4px;
+  }
+
+  .hero--companion .hero-text-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    color: var(--accent);
+    font-size: .83rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hero--companion .hero-text-actions a :first-child {
+    border-bottom: 1px solid var(--control-line);
+  }
+
+  .hero--companion .hero-text-actions a:hover {
+    color: var(--accent-hover);
+  }
+
+  .hero--companion .hero-text-actions a:hover :first-child {
+    border-bottom-color: transparent;
+  }
+
+  .hero--companion .hero-links [hidden] {
+    display: none;
   }
 
   .hero--companion .hero-links .primary {

@@ -88,7 +88,7 @@
   function register() {
     const { questions = [], catalogues = {}, allQuestionIds = [] } = window.LHUNDG_REGIONAL_PACKS || {};
     const byId = new Map([...(window.LHUNDG_QUESTIONS || []), ...questions].map(question => [question.id, question]));
-    const select = document.getElementById('modeSelect');
+    const select = document.getElementById('testSelect');
     const grid = document.getElementById('catalogueGrid');
 
     // Optionen erscheinen nur dann, wenn sämtliche Katalogfragen wirklich verfügbar sind.
@@ -114,10 +114,6 @@
         ...provenance
       };
 
-      const option = document.createElement('option');
-      option.value = pool;
-      option.textContent = `${edition.title} · ${entries.length} Fragen`;
-      select.append(option);
     }
 
     if (select) {
@@ -205,15 +201,13 @@
    * Nutzt dieselbe Liste für den Lernpool und die Anzahl auf der Startseite.
    * @param {number[]} ids Vorbereitete Gesamtpool-IDs einschließlich bisheriger Reihenfolge.
    * @param {Map<number, object>} byId Verfügbare Fragen im Lernbereich.
-   * @param {HTMLSelectElement|null} select Optionale Katalogauswahl auf der Lernseite.
+   * @param {HTMLSelectElement|null} select Optionale Prüfungsauswahl auf der Lernseite.
    * @param {HTMLElement|null} grid Optionale Lernkatalogkarten auf der Startseite.
    * @returns {void} Aktualisiert vorhandene Ansichten.
    */
   function updateAllPool(ids, byId, select, grid) {
     if (select && ids.every(id => byId.has(id))) {
       window.LHUNDG_DATA.allPool = ids.map(id => byId.get(id));
-      const option = select.querySelector('option[value="all"]');
-      if (option) option.textContent = `Alle Fragen · ${ids.length} Fragen`;
     }
 
     const card = grid?.querySelector('[data-catalogue-mode="all"]');

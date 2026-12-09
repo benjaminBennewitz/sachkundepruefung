@@ -16,6 +16,59 @@
   let questionScripts;
   let progressRevision = 0;
 
+  /** Macht weitere Testkarten nach der ersten sichtbaren Reihe zugänglich. */
+  function bindSimulationPreview() {
+    const grid = document.getElementById('simulationCards');
+    const toggle = document.getElementById('showMoreSimulations');
+    if (!grid || !toggle) return;
+
+    const more = document.getElementById('extraSimulations');
+    const extra = document.getElementById('extraSimulationCards');
+    const control = document.getElementById('simulationControl');
+    const label = document.getElementById('simulationToggleLabel');
+    const links = [...grid.querySelectorAll('a')];
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let previewCount = 0;
+
+    const showPreviewRow = () => {
+      const rowSize = Number(getComputedStyle(grid).getPropertyValue('--simulation-columns'));
+      if (!Number.isInteger(rowSize) || rowSize < 1 || rowSize === previewCount) return;
+
+      const focusedLink = links.includes(document.activeElement) ? document.activeElement : null;
+      previewCount = rowSize;
+      grid.replaceChildren(...links.slice(0, rowSize));
+      extra.replaceChildren(...links.slice(rowSize));
+      control.hidden = links.length <= rowSize;
+      if (focusedLink) {
+        const target = more.inert && extra.contains(focusedLink) ? toggle : focusedLink;
+        target.focus({ preventScroll: true });
+      }
+    };
+    const keepToggleVisible = () => {
+      if (document.activeElement === toggle && more.inert) toggle.scrollIntoView({ block: 'nearest' });
+    };
+
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(expand));
+      more.inert = !expand;
+      more.toggleAttribute('data-open', expand);
+      label.textContent = expand ? 'Simulationen einklappen' : 'Weitere Simulationen anzeigen';
+      if (expand) extra.firstElementChild?.focus({ preventScroll: true });
+      else {
+        toggle.focus({ preventScroll: true });
+        if (motion.matches) keepToggleVisible();
+      }
+    });
+    more.addEventListener('transitionend', event => {
+      if (event.target === more && event.propertyName === 'grid-template-rows') keepToggleVisible();
+    });
+    window.addEventListener('resize', showPreviewRow);
+    showPreviewRow();
+  }
+
+  bindSimulationPreview();
+
   /**
    * Verwirft fremde Kataloge und widersprüchliche oder veraltete Zähler.
    * @param {unknown} value Gespeicherte Übersicht.
@@ -84,6 +137,12 @@
       window.LHUNDG_DATA[window.LHUNDG_TRAINER.profiles[mode]?.pool] || [];
   }
 
+  /** @param {HTMLElement} card Katalogkarte. @returns {string} Link zum gespeicherten Lernlauf. */
+  function continuationLink(card) {
+    return card.dataset.catalogueMode === 'all' ? 'lernen.html?mode=all&fortsetzen=1#trainer' :
+      card.querySelector('[data-catalogue-start]').getAttribute('href');
+  }
+
   /** Zeichnet eine Karte pro belegtem Lernstand. */
   function progressCard(card, summary) {
     const dom = window.LHUNDG_TRAINER.dom;
@@ -98,7 +157,7 @@
       values.append(item);
     }
     const link = dom.node('a', 'Weiterlernen ↗');
-    link.href = card.querySelector('[data-catalogue-start]').getAttribute('href');
+    link.href = continuationLink(card);
     link.setAttribute('aria-label', `${title.textContent} weiterlernen`);
     article.append(title, values, link);
     return article;
@@ -211,9 +270,7 @@
       (summary.checked ? `${summary.checked} Fragen geprüft · ${Math.round(summary.correct / summary.checked * 100)} % davon richtig.` :
         'In diesem Katalog ist noch keine Antwort geprüft.') :
       'Dein Überblick wird beim nächsten Lernen aus dem aktiven Katalog aktualisiert.';
-    root.querySelector('[data-overview-continue]').href = card ?
-      card.querySelector('[data-catalogue-start]').getAttribute('href') :
-      'lernen.html';
+    root.querySelector('[data-overview-continue]').href = card ? continuationLink(card) : 'lernen.html';
     refreshProgress(summary);
     refreshExamLink();
     compare();

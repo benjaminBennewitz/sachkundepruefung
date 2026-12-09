@@ -97,18 +97,31 @@
     }
 
     const learningSlot = document.getElementById?.('learningScrollTop');
-    const button = ui.node('button', learningSlot ? 'Nach oben ↑' : '↑', 'scroll-top');
+    const button = ui.node('button', '↑', 'scroll-top');
     button.type = 'button';
     button.hidden = true;
     button.setAttribute('aria-label', 'Zum Seitenanfang');
     button.title = 'Zum Seitenanfang';
     (learningSlot || document.body).append(button);
-    const update = () => { button.hidden = window.scrollY < 400; };
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    const finishExit = event => {
+      if (!visible && event.animationName === 'scroll-ball-roll-out') button.hidden = true;
+    };
+    button.addEventListener('animationend', finishExit);
+    button.addEventListener('animationcancel', finishExit);
+    const update = () => {
+      const show = window.scrollY >= 400;
+      if (visible === show) return;
+      visible = show;
+      button.disabled = !show;
+      button.hidden = !show && motion.matches;
+      button.classList.toggle('scroll-top--leaving', !show && !motion.matches);
+    };
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('pageshow', update);
     button.addEventListener('click', () => {
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
       document.querySelector('.site-header .brand')?.focus({ preventScroll: true });
     });
     update();

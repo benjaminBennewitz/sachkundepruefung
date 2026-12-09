@@ -126,7 +126,7 @@ test('Fehlende oder widersprüchliche Startseitenwerte werden nicht als Nullerfo
 test('Der Überblick zeigt nur den zuletzt verwendeten Katalog und reagiert auf gelöschten Speicher', () => {
   const view = overview({ version: 1, mode: 'all', total: 400, answered: 10, checked: 8, correct: 6, wrong: 2, bookmarked: 3 });
   assert.equal(view.nodes['[data-overview=answered]'].textContent, '10 / 400');
-  assert.equal(view.nodes['[data-overview-continue]'].href, 'lernen.html?mode=all');
+  assert.equal(view.nodes['[data-overview-continue]'].href, 'lernen.html?mode=all&fortsetzen=1#trainer');
   assert.match(view.nodes['[data-overview-note]'].textContent, /75 %/);
   view.clear();
   assert.equal(view.nodes['[data-overview=correct]'].textContent, '—');
@@ -136,14 +136,14 @@ test('Der Überblick zeigt den bisherigen Lernstand mit der aktualisierten Katal
   const view = overview({ version: 1, mode: 'all', total: 400, answered: 10, checked: 8, correct: 6, wrong: 2, bookmarked: 3 }, 750);
   assert.equal(view.nodes['[data-overview=answered]'].textContent, '10 / 750');
   assert.equal(view.nodes['[data-overview=correct]'].textContent, 6);
-  assert.equal(view.nodes['[data-overview-continue]'].href, 'lernen.html?mode=all');
+  assert.equal(view.nodes['[data-overview-continue]'].href, 'lernen.html?mode=all&fortsetzen=1#trainer');
 });
 
 test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Profilen', () => {
   const env = environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs']);
   const select = { append() {}, querySelector: () => null };
   env.scope.document = {
-    getElementById: name => ['modeSelect', 'testSelect'].includes(name) ? select : null,
+    getElementById: name => name === 'testSelect' ? select : null,
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'), env.context);

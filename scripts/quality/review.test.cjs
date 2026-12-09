@@ -210,7 +210,7 @@ test('Prüfungen starten keine Runde und Katalogwechsel erhalten getrennte Fehle
   const env = setup();
   checkedAnswer(env, 1, ['A']);
   env.session.persist();
-  const other = new env.trainer.Session(new URLSearchParams('mode=rhein97'));
+  const other = new env.trainer.Session(new URLSearchParams('mode=rhein97'), true);
   assert.equal(other.state.checked.size, 0);
   assert.equal(other.state.answers.size, 0);
 });
@@ -358,7 +358,7 @@ test('Alle Testprofile bieten auf der letzten Frage die aktive Auswertung statt 
       assert.equal(env.get('next').disabled, false, mode);
       state.index = 0;
       env.view.filters.updatePagination();
-      assert.equal(env.get('next').textContent, 'Weiter →', mode);
+      assert.equal(env.get('next').textContent, 'Weiter', mode);
     }
   }
 });
@@ -374,7 +374,7 @@ test('Abgeschlossene Tests, Kataloge und bloße Filterenden bleiben normale Navi
     state.index = questions.length - 1;
     state.finished = true;
     env.view.filters.updatePagination();
-    assert.equal(env.get('next').textContent, 'Weiter →');
+    assert.equal(env.get('next').textContent, 'Weiter');
     assert.equal(env.get('next').disabled, true);
   }
 });

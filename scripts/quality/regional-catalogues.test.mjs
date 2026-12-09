@@ -72,7 +72,7 @@ test('Unklare Nutzungsgrundlage, unvollständige Liste oder defekte Frage bricht
   ])], base), /Ungültige Lösung/u);
 });
 
-test('Echte Laufzeit registriert eine vollständige Ausgabe nur als Lernprofil', () => {
+test('Echte Laufzeit registriert eine vollständige Ausgabe als interne Quelle', () => {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'session']);
   const before = Object.keys(env.trainer.profiles).filter(id => env.trainer.profiles[id].examCount);
   const actual = readCatalogueBase();
@@ -87,7 +87,7 @@ test('Echte Laufzeit registriert eine vollständige Ausgabe nur als Lernprofil',
   }], actual);
   const select = { items: [], append(value) { this.items.push(value); }, querySelector: () => null };
   env.scope.document = {
-    getElementById: name => name === 'modeSelect' ? select : null,
+    getElementById: name => name === 'testSelect' ? select : null,
     createElement: () => ({})
   };
   env.scope.LHUNDG_REGIONAL_PACKS = compiled;
@@ -99,7 +99,7 @@ test('Echte Laufzeit registriert eine vollständige Ausgabe nur als Lernprofil',
   assert.equal(session.questions[0], env.scope.LHUNDG_QUESTIONS[0]);
   assert.equal(session.config.catalogueEntries[existing.id].sourceId, 'Z1');
   assert.equal(session.answerKey, 'lhundg-answers-regional-koeln-2019-v1');
-  assert.equal(select.items.length, 1);
+  assert.equal(select.items.length, 0);
   assert.deepEqual(Object.keys(env.trainer.profiles).filter(id => env.trainer.profiles[id].examCount), before);
 });
 
@@ -203,10 +203,9 @@ test('Die Aufgabe zur Rutenhaltung teilt ein Schaubild und erscheint im Gesamtpo
 test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und Sitzungstrennung', () => {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
   const before = fixtures.plain(env.trainer.profiles);
-  const catalogueSelect = { append() {}, querySelector: () => null };
   const examOptions = [];
   env.scope.document = {
-    getElementById: name => ({ modeSelect: catalogueSelect, testSelect: { append: option => examOptions.push(option) } })[name] ?? null,
+    getElementById: name => ({ testSelect: { append: option => examOptions.push(option) } })[name] ?? null,
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
@@ -250,11 +249,9 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
 
 test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
-  const catalogueOptions = [];
   const examOptions = [];
   env.scope.document = {
     getElementById: name => ({
-      modeSelect: { append: option => catalogueOptions.push(option), querySelector: () => null },
       testSelect: { append: option => examOptions.push(option) }
     })[name] ?? null,
     createElement: () => ({})
@@ -273,7 +270,6 @@ test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () 
   assert.equal(generated.questions.length, 50);
   assert.equal(new Set(generated.questions.map(question => question.id)).size, 50);
   assert(generated.questions.every(question => study.questions.includes(question)));
-  assert(catalogueOptions.some(option => option.value === 'regional-aachen'));
   assert(examOptions.some(option => option.value === 'aachenexam'));
 
   const multiple = study.questions.find(question => question.type === 'multi' && question.correct.length > 1);
@@ -298,7 +294,6 @@ test('Minden-Lübbecke verwendet 50 verschiedene Aufgaben ohne Zeitlimit und bes
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
   env.scope.document = {
     getElementById: name => ({
-      modeSelect: { append() {}, querySelector: () => null },
       testSelect: { append() {} }
     })[name] ?? null,
     createElement: () => ({})
@@ -343,7 +338,7 @@ test('Kammer und Recklinghausen verwenden ihre redaktionellen Fragen, Quellen un
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session']);
   const select = { append() {}, querySelector: () => null };
   env.scope.document = {
-    getElementById: name => ['modeSelect', 'testSelect'].includes(name) ? select : null,
+    getElementById: name => name === 'testSelect' ? select : null,
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);

@@ -62,16 +62,8 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
   /** Erstellt die Fragenübersicht gesammelt; nur sichtbare Karten werden später gerendert. */
   createNavigation() {
     const fragment = document.createDocumentFragment();                                                     // Sammelt die Fragenbuttons vor dem gemeinsamen Einfügen ins DOM.
-    const numbered = this.session.isExam || ['all', 'mg'].includes(this.session.mode);  // Gemeinsame Pools und Tests zeigen laufende statt quellbezogener Nummern.
-
-    // Erzeugt für jede Frage ihren Direktverweis mit Position und nachvollziehbarer Herkunft.
     this.session.questions.forEach((question, index) => {
-      const originalId = this.session.config?.catalogueEntries?.[question.id]?.sourceId ?? question.sourceId;
-      const label = numbered ? String(index + 1) : originalId;                                       // Sichtbare laufende Nummer oder Originalnummer des Einzelkatalogs.
-      const button = this.dom.button(label, 'nav-q', () => this.goTo(question.id, { keepFilters: true }));  // Direktnavigation zur zugehörigen stabilen Frage-ID.
-
-      const source = this.session.config?.regionalSource?.label ?? question.source;
-      button.title = `${source} · Originalfrage ${originalId}`;
+      const button = this.dom.button(String(index + 1), 'nav-q', () => this.goTo(question.id, { keepFilters: true }));
       this.navButtons.set(question.id, button);
       fragment.append(button);
     });
@@ -136,8 +128,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     const answered = this.core.complete(question, state.answers.get(question.id));                 // Vollständigkeit unabhängig davon, ob die Antwort bereits geprüft wurde.
     const bookmarked = this.state.bookmarks.has(question.id);                                           // Aktuelle Merkliste des geöffneten Lernbereichs.
     const status = checked ? (right ? 'richtig' : 'falsch') : (answered ? 'beantwortet' : 'offen');     // Geprüfte Antworten zeigen richtig/falsch, sonst nur beantwortet/offen.
-    // Screenreader-Beschriftung mit Status, Merker und Originalherkunft.
-    const label = `Frage ${button.textContent}, ${status}${bookmarked ? ', gemerkt' : ''}, ${button.title}`;
+    const label = `Frage ${button.textContent}, ${status}${bookmarked ? ', gemerkt' : ''}`;
 
     button.classList.toggle('answered', answered);
     button.classList.toggle('correct', checked && right);

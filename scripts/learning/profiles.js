@@ -66,7 +66,7 @@ window.LHUNDG_TRAINER = {
       examCount: 30,
       passCount: null,
       learningMode: 'kammer197',
-      description: 'Unverbindliche Übungsrunde mit 30 zufälligen Fragen aus der neu formulierten Kammerfassung. Die Auswertung zeigt deine Lernquote.'
+      description: 'Unverbindliche Prüfungssimulation für große Hunde mit 30 zufällig ausgewählten Übungsfragen. Die Auswertung zeigt deine Lernquote.'
     },
     // 34 zufällige Rhein-Erft-Fragen; Übungsgrenze 24 vollständig richtige Antworten.
     exam34: {

@@ -80,3 +80,18 @@ test('Die Redaktion weist den Status jeder aktiven Frage genau einmal aus', () =
   assert.equal(audit.poolRevision.regionalDataSha256,
     createHash('sha256').update(readFileSync(resolve(__dirname, '../learning/regional-packs.js'))).digest('hex'));
 });
+
+
+test('Fragen und Optionen enthalten keine redaktionellen Verweise auf Vorlage oder Lösungsschlüssel', () => {
+  const { scope } = environment(['data', 'essen', 'regional-packs']);
+  const questions = [...scope.LHUNDG_QUESTIONS, ...scope.LHUNDG_REGIONAL_PACKS.questions,
+    ...scope.LHUNDG_DATA.essenExamples.filter(question => question.example)];
+  const editorialReference = /Katalog|Übungsbogen|Antwortschlüssel|Lösungsschlüssel|hinterlegten Schlüssel|Schlüssel dieses|\b(?:der|dieser|diesem|dieses) Bogen(?:s)?\b|\b(?:die|der|diese|dieser) Vorlage\b|\b(?:diese|dieser) (?:Kölner )?Fassung\b|in dieser Aufgabe|dieser Auswahl|diese Auswahl/iu;
+  for (const question of questions) {
+    for (const text of [question.prompt, ...Object.values(question.answers || {}),
+      ...Object.values(question.mappingLabels || {}), ...Object.values(question.mappingTargets || {})]) {
+      /* „Die Vorlage eines Personalausweises“ bezeichnet die Handlung, keine Textquelle. */
+      assert.doesNotMatch(text.replace('Die Vorlage eines', 'Das Vorzeigen eines'), editorialReference, question.uid);
+    }
+  }
+});

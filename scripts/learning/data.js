@@ -141,10 +141,10 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "topics": ["Haltung und Pflege"],
   "reworded": true,
-  "prompt": "Welche Zeitspanne bezeichnet der Katalog als Welpenalter?",
+  "prompt": "Welche Zeitspanne umfasst das Welpenalter in der frühen Entwicklung?",
   "answers": {
     "A": "Das gesamte erste Lebensjahr.",
-    "B": "Die Zeit von der Geburt bis zum ungefähren Ende der frühen Sozialisierungsphase, hier mit zwölf bis etwa sechzehn Wochen angesetzt.",
+    "B": "Die Zeit von der Geburt bis etwa zur zwölften bis sechzehnten Lebenswoche, wenn sich die frühe Sozialisierungsphase ihrem Ende nähert.",
     "C": "Den ganzen Zeitraum bis zur Geschlechtsreife.",
     "D": "Ausschließlich die Wochen, in denen das Muttertier noch säugt."
   },
@@ -374,7 +374,7 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "reworded": true,
   "topics": ["Verhalten"],
-  "prompt": "Welche Veranlagungen zählen im Katalog zum Grundverhalten von Hunden?",
+  "prompt": "Welche Aussagen beschreiben grundlegende Veranlagungen von Hunden?",
   "answers": {
     "A": "Als jagende Raubtiere können Hunde Jagdverhalten zeigen.",
     "B": "Hunde können außerhalb eines menschlichen Haushalts grundsätzlich nicht überleben, da sie sich niemals selbst Nahrung beschaffen könnten.",
@@ -463,7 +463,7 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "topics": ["Erziehung"],
   "reworded": true,
-  "prompt": "Welche Ausrüstung empfiehlt der Katalog, um einen Hund beim Training zu führen?",
+  "prompt": "Welche Ausrüstung eignet sich, um einen Hund beim Training zu führen?",
   "answers": {
     "A": "Eine Leine mit gut passendem Brustgeschirr oder breitem Halsband ohne Würgewirkung, bei Bedarf ergänzt durch ein Kopfhalfter.",
     "B": "Ein Band, das auf ein Signal der Fernbedienung Flüssigkeit versprüht.",
@@ -1120,7 +1120,7 @@ window.LHUNDG_QUESTIONS = [{
   "answers": {
     "A": "Der Hund hat jeden Tag häufig Gelegenheit zum Kontakt mit Menschen oder Artgenossen.",
     "B": "Er hat ausreichend Raum, um sich zu bewegen.",
-    "C": "Der Katalog rechnet für einen gesunden Hund mit mindestens drei Spaziergängen und insgesamt ungefähr zwei Stunden Auslauf am Tag.",
+    "C": "Für einen gesunden Hund können drei Spaziergänge mit insgesamt etwa zwei Stunden Auslauf als Orientierung dienen. Entscheidend ist sein individueller Bedarf.",
     "D": "Für den Krankheitsfall ist medizinische Versorgung möglich."
   },
   "requiresVisual": false,
@@ -1233,7 +1233,7 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "reworded": true,
   "topics": ["Verhalten"],
-  "prompt": "Ein Hund legt seinen Kopf auf den Rücken eines Artgenossen. Als welche Geste wird das hier eingeordnet?",
+  "prompt": "Ein Hund legt seinen Kopf auf den Rücken eines Artgenossen. Was kann er mit dieser Geste ausdrücken?",
   "answers": {
     "A": "Als Zeichen der Unterordnung.",
     "B": "Als Einladung zum Spielen.",
@@ -1584,7 +1584,7 @@ window.LHUNDG_QUESTIONS = [{
   "uid": "legacy-53",
   "type": "multi",
   "reworded": true,
-  "prompt": "Ein unbekannter Hund rennt auf dich und dein Kind zu. Welche Reaktion beschreibt der Übungsbogen?",
+  "prompt": "Ein unbekannter Hund rennt auf dich und dein Kind zu. Wie kannst du dein Kind schützen und dabei ruhig bleiben?",
   "answers": {
     "A": "Ich hebe das Kind unvermittelt hoch, bevor der Hund es erreicht.",
     "B": "Ich fixiere den Hund mit den Augen und treibe ihn fort.",
@@ -1876,7 +1876,7 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "topics": ["Erziehung", "Haltung und Pflege"],
   "reworded": true,
-  "prompt": "Welchen ungefähren Endzeitraum nennt diese Vorlage für die frühe Sozialisierungsphase eines Welpen?",
+  "prompt": "Wann endet die frühe Sozialisierungsphase eines Welpen ungefähr?",
   "answers": {
     "A": "Das Ende der achten Woche.",
     "B": "Ungefähr das Ende der zwölften bis sechzehnten Woche.",
@@ -3647,7 +3647,7 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "topics": ["Haltung und Pflege", "Gesundheit"],
   "reworded": true,
-  "prompt": "Welche Altersspanne nennt der Übungsbogen als häufigen Richtwert für die erste Läufigkeit?",
+  "prompt": "In welcher Altersspanne werden viele Hündinnen zum ersten Mal läufig?",
   "answers": {
     "A": "Erst dann, wenn das Körperwachstum abgeschlossen ist.",
     "B": "Ungefähr zwischen dem sechsten und zwölften Lebensmonat.",
@@ -3996,10 +3996,10 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "topics": ["Erziehung"],
   "reworded": true,
-  "prompt": "Welche Zeitspanne setzt der Katalog als Richtwert an, damit die Belohnung unmittelbar der gerade gezeigten Handlung folgt?",
+  "prompt": "Wie schnell sollte die Belohnung folgen, damit der Hund sie mit der gerade gezeigten Handlung verknüpft?",
   "answers": {
-    "A": "Möglichst direkt, nach dem angegebenen Maßstab innerhalb von etwa ein bis zwei Sekunden.",
-    "B": "Ein Abstand von bis zu fünf Sekunden wird als gleich gut angegeben.",
+    "A": "Möglichst unmittelbar, idealerweise innerhalb von etwa ein bis zwei Sekunden.",
+    "B": "Bis zu fünf Sekunden später ist genauso günstig wie unmittelbar nach der Handlung.",
     "C": "Entscheidend ist allein, wie gern der Hund das Futter frisst.",
     "D": "Bei längeren Handlungen darf man ein paar Minuten verstreichen lassen."
   },
@@ -4820,7 +4820,7 @@ window.LHUNDG_QUESTIONS = [{
   "reworded": true,
   "prompt": "Wie setzt du Belohnungen so ein, dass der Hund sie im Training gut zuordnen kann?",
   "answers": {
-    "A": "Die Bestätigung folgt der gewünschten Handlung möglichst unmittelbar. Der Bogen nennt hierfür etwa zwei Sekunden als Richtwert.",
+    "A": "Bestätige die gewünschte Handlung möglichst sofort, als Orientierung innerhalb von etwa zwei Sekunden.",
     "B": "Die Belohnung soll für diesen Hund attraktiv sein und ihn dabei nicht so stark ablenken, dass er nicht weiter üben kann.",
     "C": "Futter ist als Belohnung ungeeignet, weil es zwangsläufig Betteln fördert.",
     "D": "Beim Aufbau bestätigst du das Verhalten zunächst zuverlässig, später richtest du die Verstärkung nach dem Übungsstand und der Schwierigkeit aus."
@@ -6173,7 +6173,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Was kann nach diesem Katalog erklären, dass ein angeleinter Hund bei einer Begegnung aggressiv reagiert?",
+  "prompt": "Warum kann ein angeleinter Hund bei einer Begegnung aggressiv reagieren?",
   "answers": {
     "A": "Er ist über die Leine verärgert und lässt den Ärger am anderen Hund aus.",
     "B": "An der Leine kann er kaum Abstand schaffen. Die Begegnung kann sich dadurch schneller bedrohlich anfühlen.",
@@ -6478,7 +6478,7 @@ window.LHUNDG_QUESTIONS = [{
   "prompt": "Warum spielt Wurmvorsorge schon bei sehr jungen Hunden eine Rolle?",
   "answers": {
     "A": "Ein Welpe kann Spulwürmer über die Muttermilch aufnehmen.",
-    "B": "Die gewöhnliche Nähe zu Menschen wird hier als Infektionsweg gesucht.",
+    "B": "Bloße Nähe zu einem Menschen führt zur Ansteckung.",
     "C": "An Plätzen mit Hundekot können Welpen infektiöse Wurmeier aufnehmen."
   },
   "requiresVisual": false,
@@ -6746,7 +6746,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welchen ungefähren Zeitraum für die Deckbereitschaft nennt diese Fassung, gerechnet vom Beginn der Läufigkeit?",
+  "prompt": "In welchem Zeitraum nach Beginn der Läufigkeit kann eine Hündin typischerweise deckbereit sein?",
   "answers": {
     "A": "Ungefähr am vierten bis sechsten Tag ab Beginn der Läufigkeit.",
     "B": "Ungefähr zwischen dem neunten und vierzehnten Tag.",
@@ -7060,7 +7060,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Wann ist Anleinen nach der in dieser Aufgabe geprüften Alltagsregel die passende Maßnahme?",
+  "prompt": "Wann ist es im Alltag sinnvoll, deinen Hund anzuleinen?",
   "answers": {
     "A": "Bei jedem Gang nach draußen, ohne Ausnahme.",
     "B": "Wenn Umgebung und Begegnung es erfordern.",
@@ -7278,7 +7278,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welche Futterkomponente kann nach diesem Katalog mit sehr hartem Kot zusammenhängen?",
+  "prompt": "Welcher Futterbestandteil kann dazu beitragen, dass der Kot sehr hart wird?",
   "answers": {
     "A": "Die bloße Tatsache, dass der Hund Trockenfutter bekommt.",
     "B": "Eine Ration mit zu großem Knochenanteil."
@@ -7411,7 +7411,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Ein Hund liegt flach und hält den Blick auf einen herankommenden Artgenossen gerichtet. Welche Deutung sieht dieser Katalog vor?",
+  "prompt": "Ein Hund legt sich flach hin und fixiert einen herankommenden Artgenossen. Was kann diese Haltung ankündigen?",
   "answers": {
     "A": "Er legt eine kurze Ruhepause ein, weil er müde ist.",
     "B": "Er kann aus der Haltung heraus zu einem spielerischen oder ernsthaften Angriff ansetzen.",
@@ -7491,7 +7491,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Welche Möglichkeiten nennt der Katalog, erwünschtes Verhalten positiv zu bestätigen?",
+  "prompt": "Wie kannst du erwünschtes Verhalten deines Hundes positiv bestätigen?",
   "answers": {
     "A": "Den Hund ausgiebig streicheln.",
     "B": "Ihn mit freundlicher Stimme loben.",
@@ -7774,7 +7774,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Welche Signale gehören laut diesem Katalog zur grundlegenden Ausbildung?",
+  "prompt": "Welche Signale gehören zur grundlegenden Ausbildung eines Hundes?",
   "answers": {
     "A": "Sich auf Signal setzen oder hinlegen.",
     "B": "Auf „Aus“ etwas loslassen.",
@@ -7878,7 +7878,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Welche ungefähre Trächtigkeitsdauer nennt diese Aufgabe?",
+  "prompt": "Wie lange dauert die Trächtigkeit einer Hündin ungefähr?",
   "answers": {
     "A": "Rund sechs Wochen und drei Tage.",
     "B": "Ungefähr fünf Monate.",
@@ -8488,7 +8488,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Dein Hund kommt im Freilauf auf Zuruf nicht zurück. Welche Maßnahmen nennt dieser Übungsbogen?",
+  "prompt": "Dein Hund kommt im Freilauf auf Zuruf nicht zurück. Wie sicherst du ihn und beugst weiteren Problemen vor?",
   "answers": {
     "A": "Sichere ihn wieder und vereinbare bei einer Hundeschule ein Training für den Grundgehorsam.",
     "B": "Schrei ihn an und drohe mit Strafe. Bei älteren Hunden lohnt sich Training ohnehin nicht mehr.",
@@ -8581,7 +8581,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Vergleiche die Figuren A bis C. Welches Signal ordnet die Vorlage jeder Körperhaltung zu?",
+  "prompt": "Vergleiche die Figuren A bis C. Welches Signal zeigt die jeweilige Körperhaltung?",
   "mappingLabels": {
     "1": "Sich aus Angst klein machen und beschwichtigen",
     "2": "Gelassen und ohne erkennbare Anspannung ruhen",
@@ -8757,7 +8757,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Welche Körpermerkmale nennt dieser Bogen als rasch erkennbare Hinweise auf die Stimmung?",
+  "prompt": "An welchen Körperbereichen kannst du die Stimmung eines Hundes schnell ablesen?",
   "answers": {
     "A": "Das Fell im Nacken.",
     "B": "Die Stellung der Ohren.",
@@ -8961,7 +8961,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Dir kommt mit deinem kleinen Hund ein unbekannter großer Hund entgegen. Welche Möglichkeit sieht dieser Bogen für das Vorbeigehen vor?",
+  "prompt": "Dir kommt mit deinem kleinen Hund ein unbekannter großer Hund entgegen. Wie kannst du die Begegnung ruhig passieren?",
   "answers": {
     "A": "Ich hebe meinen Hund aus der Reichweite des anderen hoch.",
     "B": "Ich konzentriere mich darauf, den großen Hund zu vertreiben.",
@@ -9027,7 +9027,7 @@ window.LHUNDG_QUESTIONS = [{
   "prompt": "Welche Aussagen begründet diese Zeichnung des Hundekopfs am ehesten?",
   "answers": {
     "A": "Der Hund zeigt aggressive Körpersprache.",
-    "B": "Sein Gesichtsausdruck signalisiert hier vor allem Angst.",
+    "B": "Sein Gesichtsausdruck signalisiert vor allem Angst.",
     "C": "Er warnt sein Gegenüber mit einer Drohmimik.",
     "D": "Es ist kein passendes Signal auszumachen und man kann abwarten."
   },
@@ -9054,12 +9054,12 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Du hast deinen frei laufenden Hund mehrfach gerufen, doch er kommt nicht. Welche Reaktion sieht diese Kölner Fassung vor?",
+  "prompt": "Dein frei laufender Hund reagiert auch nach mehreren Rufen nicht. Wie kannst du ihn zum Mitkommen bewegen?",
   "answers": {
     "A": "Lauf ihm hinterher und fang ihn ein.",
     "B": "Bleib stehen und wiederhole den Ruf, bis er kommt.",
     "C": "Ruf weiter und kündige eine Strafe an.",
-    "D": "Wende dich ab und geh weg.",
+    "D": "Wenn die Umgebung es sicher zulässt, wende dich ab und geh ein Stück weg, um ihn zum Folgen zu bewegen.",
     "E": "Schimpf ihn heftig aus, falls er doch zurückkommt."
   },
   "requiresVisual": false,
@@ -9142,7 +9142,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Welcher Sinn liefert dem Hund bei der Erkundung seiner Umgebung nach diesem Katalog besonders viele Informationen?",
+  "prompt": "Welcher Sinn liefert dem Hund besonders viele Informationen, wenn er seine Umgebung erkundet?",
   "answers": {
     "A": "Das Hören.",
     "B": "Das Sehen.",
@@ -9173,7 +9173,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Welche Fähigkeiten zur Verarbeitung von Erfahrungen schreibt der Bogen Hunden zu?",
+  "prompt": "Welche Fähigkeiten helfen Hunden, Erfahrungen zu verarbeiten?",
   "answers": {
     "A": "Über vom konkreten Einzelfall unabhängige Begriffe nachdenken.",
     "B": "Einen Sinneseindruck mit einem weiteren Ereignis verbinden.",
@@ -9259,7 +9259,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Dein Hund knurrt ein Objekt an und hebt die Lefzen. Wie beendest du die Begegnung nach diesem Katalog?",
+  "prompt": "Dein Hund knurrt ein Objekt an und hebt die Lefzen. Wie kannst du die Begegnung beenden?",
   "answers": {
     "A": "Ich lasse die Leine ab und gebe den Hund frei.",
     "B": "Ich sichere ihn an der Leine, gebe ein vertrautes Signal und gehe in eine andere Richtung.",
@@ -9428,7 +9428,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Welche Bedingungen nennt dieser Katalog für gemeinsames Spiel unter Hunden?",
+  "prompt": "Welche Voraussetzungen begünstigen gemeinsames Spiel zwischen Hunden?",
   "answers": {
     "A": "Spielkontakt kann immer zugelassen werden.",
     "B": "Die Hunde kennen einander bereits.",
@@ -9561,7 +9561,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Eine Person, die euch entgegenkommt, möchte deinen Hund anfassen. Welche Reaktion sieht der Bogen vor?",
+  "prompt": "Eine entgegenkommende Person möchte deinen Hund anfassen. Wie setzt du ihr freundlich eine klare Grenze?",
   "answers": {
     "A": "Lass den Kontakt auf jeden Fall zu.",
     "B": "Zieh deinen Hund von der Person weg.",
@@ -10053,7 +10053,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Ein Welpe schnappt im Spiel heftig nach seinem Gegenüber. Was erwartet diese Fassung als Reaktion?",
+  "prompt": "Ein Welpe schnappt im Spiel heftig nach seinem Gegenüber. Wie solltest du darauf reagieren?",
   "answers": {
     "A": "Die Stärke des Schnappens ist in diesem Zusammenhang unauffällig.",
     "B": "Weil er noch sehr klein ist, sollte man den Welpen einfach weiterspielen lassen.",
@@ -10117,7 +10117,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Welche Signale gehören laut diesem Katalog zur grundlegenden Ausbildung?",
+  "prompt": "Was sollte ein Hund auf ein Signal hin im Alltag ausführen können?",
   "answers": {
     "A": "Sich auf Signal setzen oder hinlegen.",
     "B": "Auf „Aus“ etwas loslassen.",
@@ -10363,7 +10363,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welche Möglichkeiten nennt der Katalog, wenn sich ein Hund auf den Rücken dreht?",
+  "prompt": "Ein Hund dreht sich auf den Rücken. Welche Botschaften kann er damit je nach Situation vermitteln?",
   "answers": {
     "A": "Der Hund kann bei entspanntem Ausdruck zu einer Berührung am Bauch einladen.",
     "B": "Die Haltung kann in einer angespannten Begegnung Unterordnung ausdrücken.",
@@ -10445,7 +10445,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "In welcher Größenordnung liegt die Tragezeit einer Hündin nach dem Schlüssel dieses Bogens?",
+  "prompt": "Wie lange dauert die Trächtigkeit einer Hündin ungefähr?",
   "answers": {
     "A": "Bei ungefähr sechs Wochen und drei Tagen.",
     "B": "Bei ungefähr fünf Monaten.",
@@ -10568,10 +10568,10 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Welche Ansteckungswege sind für die Entwurmung von Welpen in dieser Fassung wichtig?",
+  "prompt": "Auf welchen Wegen können sich Welpen mit Spulwürmern anstecken?",
   "answers": {
     "A": "Ein Welpe kann Spulwürmer über die Muttermilch aufnehmen.",
-    "B": "Die gewöhnliche Nähe zu Menschen wird hier als Infektionsweg gesucht.",
+    "B": "Bloße Nähe zu einem Menschen führt zur Ansteckung.",
     "C": "An Plätzen mit Hundekot können Welpen infektiöse Wurmeier aufnehmen."
   },
   "requiresVisual": false,
@@ -10678,7 +10678,7 @@ window.LHUNDG_QUESTIONS = [{
     "D"
   ],
   "reworded": true,
-  "prompt": "Welche Angaben sind für die Einschätzung des notwendigen Auslaufs nach diesem Katalog relevant?",
+  "prompt": "Welche Merkmale helfen dir, den Bewegungsbedarf eines Hundes einzuschätzen?",
   "answers": {
     "A": "Die Zugehörigkeit zu einer Rasse.",
     "B": "Das Alter des Tieres.",
@@ -10788,7 +10788,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welche der Zeitspannen steht in diesem Bogen für die typischen fruchtbaren Tage?",
+  "prompt": "An welchen Tagen nach dem Beginn der Läufigkeit liegen die fruchtbaren Tage bei vielen Hündinnen ungefähr?",
   "answers": {
     "A": "Ungefähr am vierten bis sechsten Tag ab Beginn der Läufigkeit.",
     "B": "Ungefähr zwischen dem neunten und vierzehnten Tag.",
@@ -10844,7 +10844,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welche äußeren Hinweise sprechen in diesem Bogen für einen unauffälligen Allgemeinzustand?",
+  "prompt": "Welche sichtbaren Hinweise sprechen für einen unauffälligen Allgemeinzustand des Hundes?",
   "answers": {
     "A": "Der Hund nimmt seine Umgebung wach und interessiert wahr.",
     "B": "Sein Fell hat einen unauffälligen Glanz.",
@@ -10898,7 +10898,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welche dieser Ernährungsangaben ist im Bogen als möglicher Hinweis bei sehr festem Kot gemeint?",
+  "prompt": "Welche Ernährungsgewohnheit kann bei sehr festem Kot eine Rolle spielen?",
   "answers": {
     "A": "Die bloße Tatsache, dass der Hund Trockenfutter bekommt.",
     "B": "Eine Ration mit zu großem Knochenanteil."
@@ -11151,7 +11151,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Wann erfüllt ein Zaun in dieser Aufgabe den Zweck der Ausbruchsicherung?",
+  "prompt": "Woran erkennst du, dass ein Zaun den Hund am Ausbrechen hindert?",
   "answers": {
     "A": "Seine Ausführung verhindert, dass der Hund ihn überklettert oder überspringt.",
     "B": "Der Zaun muss Stacheldraht enthalten.",
@@ -11506,7 +11506,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Welchen ungefähren Altersbereich nennt die Vorlage für den Eintritt der Geschlechtsreife bei Hündinnen?",
+  "prompt": "In welchem ungefähren Alter erreichen viele Hündinnen die Geschlechtsreife?",
   "answers": {
     "A": "Schon rund um den vierten Lebensmonat.",
     "B": "Etwa im siebten bis zehnten Lebensmonat.",
@@ -11533,7 +11533,7 @@ window.LHUNDG_QUESTIONS = [{
     "B"
   ],
   "reworded": true,
-  "prompt": "Wie lange dauert eine Läufigkeit nach dem Richtwert dieser Aufgabe ungefähr insgesamt?",
+  "prompt": "Wie lange dauert die Läufigkeit einer Hündin typischerweise insgesamt?",
   "answers": {
     "A": "Rund anderthalb Wochen.",
     "B": "Rund drei Wochen.",
@@ -11563,7 +11563,7 @@ window.LHUNDG_QUESTIONS = [{
     "C"
   ],
   "reworded": true,
-  "prompt": "Welche Beobachtungen nennt diese Fassung als Hinweise auf Läufigkeit?",
+  "prompt": "Welche Beobachtungen können auf eine Läufigkeit hinweisen?",
   "answers": {
     "A": "Die Vulva ist sichtbar angeschwollen.",
     "B": "Es zeigt sich blutiger bis wässriger Ausfluss.",
@@ -11916,7 +11916,7 @@ window.LHUNDG_QUESTIONS = [{
   "prompt": "Lässt sich für jeden Hund dieselbe Gültigkeitsdauer einer nachgewiesenen Tollwutimpfung angeben?",
   "answers": {
     "A": "Ja, generell ein halbes Jahr.",
-    "B": "Nein. Je nach Präparat liegt die vorgesehene Frist in dieser Auswahl zwischen einem und drei Jahren.",
+    "B": "Nein. Die Gültigkeitsdauer hängt vom Impfstoff ab und kann etwa ein bis drei Jahre betragen.",
     "C": "Ja, generell genau drei Jahre."
   },
   "requiresVisual": false,
@@ -12174,10 +12174,10 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 26,
   "category": "Aufzucht",
   "type": "multi",
-  "prompt": "Welche Zeitspanne bezeichnet der Katalog als Welpenalter?",
+  "prompt": "Welche Zeitspanne umfasst das Welpenalter in der frühen Entwicklung?",
   "answers": {
     "A": "Das gesamte erste Lebensjahr.",
-    "B": "Die Zeit von der Geburt bis zum ungefähren Ende der frühen Sozialisierungsphase, hier mit zwölf bis etwa sechzehn Wochen angesetzt.",
+    "B": "Die Zeit von der Geburt bis etwa zur zwölften bis sechzehnten Lebenswoche, wenn sich die frühe Sozialisierungsphase ihrem Ende nähert.",
     "C": "Den ganzen Zeitraum bis zur Geschlechtsreife.",
     "D": "Ausschließlich die Wochen, in denen das Muttertier noch säugt."
   },
@@ -12432,7 +12432,7 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 5,
   "category": "Rassen",
   "type": "multi",
-  "prompt": "Welche Veranlagungen zählen im Katalog zum Grundverhalten von Hunden?",
+  "prompt": "Welche Aussagen beschreiben grundlegende Veranlagungen von Hunden?",
   "answers": {
     "A": "Als jagende Raubtiere können Hunde Jagdverhalten zeigen.",
     "B": "Hunde können außerhalb eines menschlichen Haushalts grundsätzlich nicht überleben, da sie sich niemals selbst Nahrung beschaffen könnten.",
@@ -12532,7 +12532,7 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 29,
   "category": "Hilfsmittel",
   "type": "multi",
-  "prompt": "Welche Ausrüstung empfiehlt der Katalog, um einen Hund beim Training zu führen?",
+  "prompt": "Welche Ausrüstung eignet sich, um einen Hund beim Training zu führen?",
   "answers": {
     "A": "Eine Leine mit gut passendem Brustgeschirr oder breitem Halsband ohne Würgewirkung, bei Bedarf ergänzt durch ein Kopfhalfter.",
     "B": "Ein Band, das auf ein Signal der Fernbedienung Flüssigkeit versprüht.",
@@ -13259,7 +13259,7 @@ window.LHUNDG_QUESTIONS = [{
   "answers": {
     "A": "Der Hund hat jeden Tag häufig Gelegenheit zum Kontakt mit Menschen oder Artgenossen.",
     "B": "Er hat ausreichend Raum, um sich zu bewegen.",
-    "C": "Der Katalog rechnet für einen gesunden Hund mit mindestens drei Spaziergängen und insgesamt ungefähr zwei Stunden Auslauf am Tag.",
+    "C": "Für einen gesunden Hund können drei Spaziergänge mit insgesamt etwa zwei Stunden Auslauf als Orientierung dienen. Entscheidend ist sein individueller Bedarf.",
     "D": "Für den Krankheitsfall ist medizinische Versorgung möglich."
   },
   "options": [
@@ -13388,7 +13388,7 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 3,
   "category": "Ausdrucksverhalten Fragen",
   "type": "multi",
-  "prompt": "Ein Hund legt seinen Kopf auf den Rücken eines Artgenossen. Als welche Geste wird das hier eingeordnet?",
+  "prompt": "Ein Hund legt seinen Kopf auf den Rücken eines Artgenossen. Was kann er mit dieser Geste ausdrücken?",
   "answers": {
     "A": "Als Zeichen der Unterordnung.",
     "B": "Als Einladung zum Spielen.",
@@ -13778,7 +13778,7 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 56,
   "category": "Öffentlichkeit",
   "type": "multi",
-  "prompt": "Ein unbekannter Hund rennt auf dich und dein Kind zu. Welche Reaktion beschreibt der Übungsbogen?",
+  "prompt": "Ein unbekannter Hund rennt auf dich und dein Kind zu. Wie kannst du dein Kind schützen und dabei ruhig bleiben?",
   "answers": {
     "A": "Ich hebe das Kind unvermittelt hoch, bevor der Hund es erreicht.",
     "B": "Ich fixiere den Hund mit den Augen und treibe ihn fort.",
@@ -14101,7 +14101,7 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 27,
   "category": "Aufzucht",
   "type": "multi",
-  "prompt": "Welchen ungefähren Endzeitraum nennt diese Vorlage für die frühe Sozialisierungsphase eines Welpen?",
+  "prompt": "Wann endet die frühe Sozialisierungsphase eines Welpen ungefähr?",
   "answers": {
     "A": "Das Ende der achten Woche.",
     "B": "Ungefähr das Ende der zwölften bis sechzehnten Woche.",
@@ -16079,7 +16079,7 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 50,
   "category": "Geschlechter",
   "type": "multi",
-  "prompt": "Welche Altersspanne nennt der Übungsbogen als häufigen Richtwert für die erste Läufigkeit?",
+  "prompt": "In welcher Altersspanne werden viele Hündinnen zum ersten Mal läufig?",
   "answers": {
     "A": "Erst dann, wenn das Körperwachstum abgeschlossen ist.",
     "B": "Ungefähr zwischen dem sechsten und zwölften Lebensmonat.",
@@ -16470,10 +16470,10 @@ window.LHUNDG_QUESTIONS = [{
   "sourcePage": 14,
   "category": "Training",
   "type": "multi",
-  "prompt": "Welche Zeitspanne setzt der Katalog als Richtwert an, damit die Belohnung unmittelbar der gerade gezeigten Handlung folgt?",
+  "prompt": "Wie schnell sollte die Belohnung folgen, damit der Hund sie mit der gerade gezeigten Handlung verknüpft?",
   "answers": {
-    "A": "Möglichst direkt, nach dem angegebenen Maßstab innerhalb von etwa ein bis zwei Sekunden.",
-    "B": "Ein Abstand von bis zu fünf Sekunden wird als gleich gut angegeben.",
+    "A": "Möglichst unmittelbar, idealerweise innerhalb von etwa ein bis zwei Sekunden.",
+    "B": "Bis zu fünf Sekunden später ist genauso günstig wie unmittelbar nach der Handlung.",
     "C": "Entscheidend ist allein, wie gern der Hund das Futter frisst.",
     "D": "Bei längeren Handlungen darf man ein paar Minuten verstreichen lassen."
   },
@@ -17383,7 +17383,7 @@ window.LHUNDG_QUESTIONS = [{
   "type": "multi",
   "prompt": "Wie setzt du Belohnungen so ein, dass der Hund sie im Training gut zuordnen kann?",
   "answers": {
-    "A": "Die Bestätigung folgt der gewünschten Handlung möglichst unmittelbar. Der Bogen nennt hierfür etwa zwei Sekunden als Richtwert.",
+    "A": "Bestätige die gewünschte Handlung möglichst sofort, als Orientierung innerhalb von etwa zwei Sekunden.",
     "B": "Die Belohnung soll für diesen Hund attraktiv sein und ihn dabei nicht so stark ablenken, dass er nicht weiter üben kann.",
     "C": "Futter ist als Belohnung ungeeignet, weil es zwangsläufig Betteln fördert.",
     "D": "Beim Aufbau bestätigst du das Verhalten zunächst zuverlässig, später richtest du die Verstärkung nach dem Übungsstand und der Schwierigkeit aus."

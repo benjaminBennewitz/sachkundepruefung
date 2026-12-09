@@ -113,8 +113,44 @@
 
 @media screen {
   .learning-page .trainer {
+    position: relative;
     border: 0;
     padding-block: 20px;
+  }
+
+  .learning-page .trainer[data-loading] {
+    min-height: min(440px, 60svh);
+  }
+
+  .trainer[data-loading] .learning-layout {
+    visibility: hidden;
+  }
+
+  .trainer-loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 20px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .trainer-loading [hidden],
+  .trainer-loading[hidden],
+  .trainer[data-loading="error"] .trainer-spinner {
+    display: none;
+  }
+
+  .trainer-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--control-line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
   }
 
   .learning-page .sidebar {
@@ -319,27 +355,34 @@
 
   .learning-page .question-card,
   .learning-page.tv-mode .question-card {
-    padding: 18px;
+    padding: clamp(18px, 2.4vw, 32px);
   }
 
   .learning-page .question-card-head {
-    margin-bottom: 10px;
+    margin-bottom: 16px;
   }
 
   .learning-page .question-prompt {
-    font-size: 1.15rem;
-    line-height: 1.4;
+    max-inline-size: 64ch;
+    margin-block-end: 18px;
+    font-size: clamp(1.13rem, 1.6vw, 1.32rem);
+    line-height: 1.45;
   }
 
-  .learning-page .question-source {
-    margin-block: 8px 12px;
+  .learning-page .question-section {
+    margin-block: -8px 16px;
+    color: var(--muted);
+  }
+
+  .learning-page .answer-grid {
+    gap: 10px;
   }
 
   .learning-page .answer-option {
-    padding: 10px 12px;
-    min-height: 48px;
+    padding: 12px clamp(10px, 1.4vw, 18px);
+    min-height: 50px;
     font-size: .9rem;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   .learning-page .question-images img {
@@ -520,13 +563,6 @@ screen and (max-height: 719px) {
   .learning-page .scroll-top {
     position: static;
     justify-self: end;
-    width: auto;
-    height: auto;
-    min-height: 44px;
-    padding: 8px 12px;
-    border: 0;
-    background: transparent;
-    font-size: .8rem;
   }
 
   .learning-page .learning-layout {
@@ -694,8 +730,6 @@ screen and (max-height: 719px) {
 
   .learning-page .learner-switch span:last-child {
     color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   .learning-page .sidebar #resume,
@@ -773,8 +807,6 @@ screen and (max-height: 719px) {
   .learning-page .sidebar .bookmark-access[aria-pressed=true] {
     border-color: var(--accent);
     box-shadow: inset 3px 0 0 var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   .learning-page .workspace-shortcuts {
@@ -806,13 +838,6 @@ screen and (max-height: 719px) {
     background: var(--warm);
     color: var(--highlight-ink);
     font-weight: 800;
-  }
-
-  .learning-page .sidebar-test-actions .secondary:hover {
-    background: var(--warm);
-    color: var(--highlight-ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   .learning-page .workspace-toolbar {
@@ -853,10 +878,32 @@ screen and (max-height: 719px) {
     color: var(--highlight-ink);
   }
 
+  .learning-page .pagination :is(#previous, #next) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1vw, 10px);
+  }
+
+  .learning-page .pagination #previous::before,
+  .learning-page .pagination #next:not([data-evaluate="true"])::after {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .learning-page .pagination #previous::before {
+    transform: rotate(-135deg);
+  }
+
+  .learning-page .sidebar-test-actions .secondary:hover:not(:disabled),
   .learning-page .workspace-footer .pagination button:hover:not(:disabled) {
     border-color: var(--rust);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background: color-mix(in srgb, var(--warm) 92%, black);
   }
 
   .learning-page .workspace-footer .pagination button:disabled {
@@ -1103,8 +1150,7 @@ screen and (max-height: 719px) {
 .feature-toggle:hover,
 .feature-toggle:focus-visible {
   background: var(--subtle);
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  border-color: var(--accent);
 }
 
 .feature-panel {
@@ -1191,8 +1237,12 @@ screen and (max-height: 719px) {
   overflow-wrap: anywhere;
 }
 
+.question-action-copy:has(.feedback:not([hidden])) .question-answer-hint {
+  display: none;
+}
+
 .question-action-copy:has(.feedback:not([hidden])) {
-  padding-inline: 10px;
+  padding-inline: 12px;
   border-radius: 6px;
   background: linear-gradient(to right, var(--answer-status-bg), transparent 95%);
 }
@@ -1237,4 +1287,88 @@ screen and (max-height: 719px) {
   .question-actions :is(.question-check, .question-answer-hint) {
     display: none;
   }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .trainer[data-loading=""] .trainer-loading {
+    animation: trainer-reveal 140ms ease-out 160ms both;
+  }
+
+  .trainer-spinner {
+    animation: trainer-spin 750ms linear infinite;
+  }
+
+  .trainer[data-ready] > .learning-layout {
+    animation: trainer-reveal 180ms ease-out both;
+  }
+}
+
+.learning-accuracy:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-block-start: 10px;
+}
+
+.learning-accuracy::-webkit-meter-bar {
+  border: 0;
+  border-radius: 100px;
+  background: var(--control-line);
+}
+
+.learning-accuracy::-webkit-meter-optimum-value {
+  border-radius: 100px;
+  background: var(--ok);
+}
+
+.learning-accuracy::-moz-meter-bar {
+  border-radius: 100px;
+  background: var(--ok);
+}
+
+.learning-page .question-explanation > summary:hover {
+  background: var(--accent-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .learning-page .pagination :is(#previous, #next)::before,
+  .learning-page .pagination :is(#previous, #next)::after {
+    transition: translate 160ms ease-out;
+  }
+
+  .learning-page .pagination #previous:not(:disabled):is(:hover, :focus-visible)::before {
+    translate: -3px;
+  }
+
+  .learning-page .pagination #next:not(:disabled):is(:hover, :focus-visible)::after {
+    translate: 3px;
+  }
+
+  .learning-page .question-explanation[open] .explanation-content {
+    animation: explanation-reveal 220ms ease-out both;
+  }
+}
+
+@keyframes explanation-reveal {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (scripting: none) {
+  .learning-page .trainer[data-loading] {
+    min-height: 0;
+  }
+
+  .trainer[data-loading] :is(.trainer-loading, .learning-layout) {
+    display: none;
+  }
+}
+
+@keyframes trainer-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes trainer-reveal {
+  from { opacity: 0; }
 }

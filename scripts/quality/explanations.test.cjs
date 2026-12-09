@@ -51,7 +51,7 @@ test('Antwortänderung verwirft und schließt den bisherigen Lernhinweis', () =>
   env.current.state.checked.set(question.id, env.current.signature(question));
   env.feedback.update(question, env.card);
   assert.equal(env.classes.has('wrong'), true);
-  assert.match(env.fields['.answer-solution'].textContent, /Lösung laut Quelle:\nB:/);
+  assert.match(env.fields['.answer-solution'].textContent, /Lösung:\nB:/);
   env.fields['.question-explanation'].open = true;
   env.current.state.checked.delete(question.id);
   env.feedback.update(question, env.card);
@@ -117,7 +117,7 @@ test('Problematische Schlüssel werden als Katalogtreffer eingeordnet und verrat
   const env = setup('mode=exam34');
   const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === 'r97-58');
   const selected = new Set(question.correct);
-  assert.match(env.feedback.feedbackText(question, selected, true), /Richtig! Lies auch den Kataloghinweis/);
+  assert.match(env.feedback.feedbackText(question, selected, true), /Richtig! Lies auch den fachlichen Hinweis/);
   env.current.state.answers.set(question.id, selected);
   env.current.state.checked.set(question.id, env.current.signature(question));
   env.feedback.update(question, env.card);
@@ -125,7 +125,7 @@ test('Problematische Schlüssel werden als Katalogtreffer eingeordnet und verrat
   assert.equal(env.fields['.question-explanation'].hidden, true);
   env.current.state.finished = true;
   env.feedback.update(question, env.card);
-  assert.match(env.fields['.answer-solution'].textContent, /Kataloghinweis/);
+  assert.match(env.fields['.answer-solution'].textContent, /fachlichen Hinweis/);
   assert.equal(env.fields['.question-explanation'].hidden, false);
 });
 
@@ -137,10 +137,10 @@ test('Quellenhinweise bleiben getrennt von Originalantworten und verlinken benan
   const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === 'r97-58');
   const details = env.feedback.createExplanation(question);
   assert.equal(details.hidden, true);
-  assert.match(details.children[0].text, /Kataloghinweis/);
+  assert.equal(details.children[0].text, 'Antwort verstehen');
   const content = details.children[1];
-  assert.equal(paragraphText(content.children[2]), env.scope.LHUNDG_EXPLANATIONS[question.uid].caution);
-  assert.equal(paragraphText(content.children[1]), env.scope.LHUNDG_EXPLANATIONS[question.uid].text);
+  assert.equal(paragraphText(content.children[1]), env.scope.LHUNDG_EXPLANATIONS[question.uid].caution);
+  assert.equal(paragraphText(content.children[0]), env.scope.LHUNDG_EXPLANATIONS[question.uid].text);
   const links = content.children.flatMap(node => node.children).filter(node => node.tag === 'a');
   assert.equal(links.length, 1);
   assert.ok(links.every(link => link.rel.includes('noopener') && link.target === '_blank'));
