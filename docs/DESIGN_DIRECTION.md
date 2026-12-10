@@ -1,9 +1,10 @@
 # Designidentität: Mensch & Hund
 
-Stand: 17. November 2026. Helles Naturweiß, Salbei und Blattgrün tragen das
-Erscheinungsbild. Moosgrün gibt Schrift und Aktionen Halt; Apricot bleibt ein
-kleiner warmer Akzent. Es gibt kein globales Linienmuster und keine
-Hintergrundtexturen. Die kräftige Sans-Serif-Typografie bleibt erhalten.
+Stand: 10. Dezember 2026. Naturweiß, Weiß, Salbei und tiefes Waldgrün tragen das
+Erscheinungsbild. Ein warmer Apricot-Ton setzt gezielte redaktionelle Akzente.
+Es gibt kein globales Linienmuster und keine Hintergrundtexturen. Redaktionelle
+Überschriften erhalten eine Serifenschrift, funktionale Bedienelemente eine
+Sans-Serif-Schrift. Semantische Rückmeldefarben bleiben getrennt.
 
 ## Gemeinsame Rollen
 
@@ -157,3 +158,36 @@ breiten Kartenraster und öffnen ihre unveränderten Inhalte im gemeinsamen
 Dialog. Ohne JavaScript bleiben native Aufklappbereiche nutzbar. Ein dezenter
 Button führt nach längerem Scrollen zum Seitenanfang; Reduced Motion gilt auch
 dabei. Die aktive Navigation behält auf Hover und Tastaturfokus passende Farben.
+
+
+## Modern Editorial Learning – erste Ausbaustufe (10. Dezember 2026)
+
+- `tokens.css`: Tiefes Waldgrün (`#234536`), Naturweiß (`#f6f5ee`), Weiß,
+  Salbei (`#dce8d3`) und warmer Apricot-Akzent (`#edc9a9`). Die Rollen für
+  Fehler, richtige Antworten und fehlende Antworten bleiben unverändert.
+  Redaktionelle Kontrastflächen verwenden `--feature-bg`, `--feature-ink`,
+  `--feature-accent` und `--feature-accent-ink`. Der hohe Kontrast überschreibt
+  auch diese Rollen.
+- Typografie: Fraunces für Hero, redaktionelle Seitenauftakte und ausgewählte
+  Abschnittstitel; Inter für funktionale Texte. Beide Familien werden lokal
+  als variable WOFF2-Schriften in normalen und kursiven Schnitten eingebunden.
+  Die Konvertierung der bereitgestellten TTF-Dateien erfolgt einmalig lokal
+  mit `scripts/prepare-fonts.py`; Achsen, Zeichensatz und OFL-Lizenzen bleiben
+  erhalten. `font-display: swap` und die System-Fallbacks verhindern unsichtbare
+  Texte während des Ladens. Keine externen Font-Requests.
+- Einstieg: Zwei Hauptaktionen führen direkt zur Katalog- und Testauswahl.
+  Persönliches Foto, Geschichte und Fortsetzung eines laufenden Tests bleiben
+  erhalten. Auf kleinen Bildschirmen wird das Bild kompakter zugeschnitten.
+- Kataloge: Vollbreiter Gesamtkatalog und sechs Themenkarten mit einheitlichen
+  dekorativen SVG-Linienicons; Fragenzahlen sind sekundäre Metadaten.
+- Prüfungsauswahl: Kompakte zweispaltige Einträge, auf kleinen Bildschirmen
+  einspaltig. Die ersten zwei Reihen sind direkt sichtbar; weitere Profile
+  bleiben über die bestehende aufklappbare Liste erreichbar.
+- Lernüberblick: Bei fehlendem gültigem Lernstand werden keine leeren
+  Kennzahlen angezeigt. Gespeicherte Fortschritte, Profile, Prüfergebnisse und
+  Fortsetzungslinks behalten ihre bisherige Funktion.
+
+Die erste Ausbaustufe verändert weder den Fragenbestand noch die Bewertung,
+Prüfungsbedingungen, Navigationsstruktur oder Speicherformate. Weitere
+redaktionelle Kapitel- und Lernworkspace-Layouts werden erst nach Beurteilung
+der visuellen Richtung weiterentwickelt.

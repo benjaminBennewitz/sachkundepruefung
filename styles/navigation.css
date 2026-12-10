@@ -257,8 +257,6 @@
 
   .mobile-navigation-overlay .header-nav [aria-current] {
     color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
   }
 
   /* Sekundäre Werkzeuge bilden beschriftete Listen mit einheitlicher Ausrichtung. */
@@ -326,12 +324,12 @@
   }
 
   /* Die Fehlerfarbe kennzeichnet den Reset ohne zusätzliche visuelle Gewichtung. */
-  .mobile-navigation-overlay .header-learning-tools>[data-header-reset] {
+  .mobile-navigation-overlay .header-learning-tools>:is([data-header-reset], #reset) {
     margin-inline-start: 0;
     color: var(--bad);
   }
 
-  .mobile-navigation-overlay .header-learning-tools>[data-header-reset]:is(:hover, :focus-visible, :active) {
+  .mobile-navigation-overlay .header-learning-tools>:is([data-header-reset], #reset):is(:hover, :focus-visible, :active) {
     background: var(--bad-bg);
     color: var(--bad);
   }

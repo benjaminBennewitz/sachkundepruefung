@@ -10,6 +10,18 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.10',
+    date: '10. Dezember 2026',
+    title: 'Neues Design. Mehr Orientierung. Noch mehr Möglichkeiten zum Üben.',
+    message: 'Der Trainer wurde umfassend weiterentwickelt. Du findest Lerninhalte, Prüfungsinformationen und Quellen jetzt schneller – weiterhin kostenlos und ohne Anmeldung.',
+    features: [
+      ['Ein frischer Auftritt.', 'Neue Typografie, persönliche Bildkompositionen, klarere Farben, eigenständige Katalogkarten und spürbares Feedback bei Buttons und Navigation. Auch das mobile Menü ist übersichtlicher.'],
+      ['Weniger scrollen, gezielter nachlesen.', 'Registerkarten bündeln die Inhalte unter Grundlagen, Gut zu wissen, Haltung & Recht und Quellen. Vergleiche bleiben auf dem Handy lesbar; die bisherigen Direktlinks funktionieren weiterhin.'],
+      ['Dein Lernplatz auf einen Blick.', 'Die Startseite bietet einen klareren Einstieg in die Themenkataloge, Prüfungssimulationen und deinen persönlichen Lernfortschritt.'],
+      ['Neue regionale Prüfungssimulationen.', 'Solingen, Oberhausen, Rhein-Kreis Neuss und Rhein-Sieg-Kreis sind hinzugekommen. Die Angaben für Paderborn wurden präzisiert. Die Übungen orientieren sich an regionalen Auskünften, sind aber keine amtlichen Prüfungen.'],
+      ['751 Lernfragen und 20 Prüfungssimulationen.', 'Der Fragenpool wurde mit dem vollständigen Rhein-Sieg-Katalog fachlich abgeglichen und um vier eigenständig formulierte Fragen ergänzt. Bei der Vorbereitung helfen aktualisierte Hinweise zu Sachkunde, Wesenstest, Haltungserlaubnis und Rechtsgrundlagen.']
+    ]
+  }, {
     version: '2026.12.07.2',
     date: '7. Dezember 2026',
     title: 'Neue Hundebilder und mehr Überblick über deinen Lernfortschritt.',

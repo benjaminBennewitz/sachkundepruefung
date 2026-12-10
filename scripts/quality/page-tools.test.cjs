@@ -174,3 +174,139 @@ test('Hashwechsel räumt den alten Rahmen auf; unbekannte und fehlerhafte Ziele 
     assert.ok(p.cards.every(card => !card.classes.has('source-target')));
   }
 });
+
+
+/** @returns {object} Kapitel mit Fragment, Tastaturereignissen und beobachtbarer Auswahl. */
+function foundationsPage(hash = '', group = 'foundations') {
+  const listeners = new Map();
+  const chapters = group === 'travel' ? ['bundeslaender', 'ausland', 'rueckreise'] :
+    group === 'guide' ? ['bewertung', 'lernstand', 'tastatur'] : group === 'sources' ?
+    ['katalogquellen', 'regionale-kataloge', 'gesetze', 'pruefstellenauskuenfte', 'abbildungen'] :
+    ['einzug', 'lernen-verstehen', 'begegnungen', 'unterwegs', 'gesundheit'];
+  const element = () => ({ attributes: {}, handlers: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, handler) { this.handlers[name] = handler; },
+    focus() { this.focused = true; }
+  });
+  const tabs = chapters.map((id, index) => ({ ...element(), hash: `#${id}`,
+    getBoundingClientRect() { return { left: index * 150 - nav.scrollLeft, right: (index + 1) * 150 - nav.scrollLeft }; }
+  }));
+  const nestedTargets = group === 'sources' ? {
+    'regional-koeln-2019': { panelIndex: 1, scrollIntoView() { this.scrolled = true; } },
+    'auskunft-aachen': { panelIndex: 3, scrollIntoView() { this.scrolled = true; } }
+  } : group === 'travel' ? {
+    'reise-nl': { panelIndex: 1, scrollIntoView() { this.scrolled = true; } }
+  } : {};
+  const panels = chapters.map((id, index) => ({ ...element(), id: `chapter-${id}`,
+    contains: target => target.panelIndex === index }));
+  const nav = { ...element(), querySelectorAll: () => tabs, scrollWidth: tabs.length * 150, clientWidth: 320, scrollLeft: 0,
+    scrollIntoView() { this.scrolled = true; },
+    getBoundingClientRect: () => ({ left: 0, right: 320 }) };
+  const links = chapters.map(id => ({ ...element(), hash: `#${id}` }));
+  const content = { querySelectorAll: () => panels, classList: { add() {} } };
+  const window = {
+    location: { hash }, scrollY: 0,
+    history: { pushState(_state, _title, next) { window.location.hash = next; } },
+    LHUNDG_UI_PARTS: { node: element },
+    addEventListener(name, handler) { listeners.set(name, handler); }
+  };
+  const document = {
+    getElementById: id => ({ [`${group}Tabs`]: nav, [`${group}Chapters`]: content, ...nestedTargets })[id],
+    querySelectorAll: selector => group === 'guide' && selector.includes('.masthead-quicklinks') ? links : [], body: { append() {} }
+  };
+  load('page-tools', { window, document, matchMedia: () => ({ matches: true }) });
+  window.LHUNDG_UI_PARTS.bindPageTools({});
+  return { window, tabs, panels, nav, links, nestedTargets, emit: name => listeners.get(name)?.() };
+}
+
+test('Grundlagen zeigen beim direkten Kapitelaufruf genau das passende Tabpanel', () => {
+  const p = foundationsPage('#gesundheit');
+  assert.equal(p.nav.attributes.role, 'tablist');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, true, true, false]);
+  assert.equal(p.tabs[4].attributes['aria-selected'], 'true');
+  assert.equal(p.tabs[4].attributes['aria-controls'], p.panels[4].id);
+  assert.equal(p.tabs[4].tabIndex, 0);
+  assert.ok(p.tabs.slice(0, 4).every(tab => tab.tabIndex === -1));
+});
+
+test('Kapitelwechsel per Pfeiltaste und URL-Historie aktualisieren Auswahl und Sichtbarkeit', () => {
+  const p = foundationsPage();
+  const event = { key: 'ArrowRight', preventDefault() {} };
+  p.tabs[0].handlers.keydown(event);
+  assert.equal(p.window.location.hash, '#lernen-verstehen');
+  assert.equal(p.tabs[1].focused, true);
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, false, true, true, true]);
+  p.window.location.hash = '#unterwegs';
+  p.emit('popstate');
+  assert.equal(p.tabs[3].attributes['aria-selected'], 'true');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, true, false, true]);
+});
+
+
+test('Registerleiste hält den aktiven Reiter auch bei direktem Aufruf und Tastaturwechsel sichtbar', () => {
+  const p = foundationsPage('#gesundheit');
+  assert.equal(p.nav.scrollLeft, 430);
+  p.tabs[4].handlers.keydown({ key: 'Home', preventDefault() {} });
+  assert.equal(p.nav.scrollLeft, 0);
+  assert.equal(p.tabs[0].attributes['aria-selected'], 'true');
+});
+
+
+test('Gut zu wissen öffnet bei einem direkten Sprung das passende Register und positioniert die Leiste', () => {
+  const p = foundationsPage('#lernstand', 'guide');
+  assert.equal(p.nav.attributes.role, 'tablist');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, false, true]);
+  assert.equal(p.tabs[1].attributes['aria-selected'], 'true');
+  assert.equal(p.nav.scrolled, true);
+});
+
+test('Sprunglinks außerhalb der Registerleiste öffnen das gewählte Hilfethema mit Fokus', () => {
+  const p = foundationsPage('', 'guide');
+  p.links[2].handlers.click({ preventDefault() {} });
+  assert.equal(p.window.location.hash, '#tastatur');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, false]);
+  assert.equal(p.tabs[2].focused, true);
+  assert.equal(p.nav.scrolled, true);
+  p.window.location.hash = '#bewertung';
+  p.emit('popstate');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [false, true, true]);
+});
+
+
+test('Ein bereits aktiver Reiter aktualisiert das Fragment nach einem Sprung in einen anderen Abschnitt', () => {
+  const p = foundationsPage('#bewertung', 'guide');
+  p.window.location.hash = '#reise';
+  p.links[0].handlers.click({ preventDefault() {} });
+  assert.equal(p.window.location.hash, '#bewertung');
+  assert.equal(p.tabs[0].attributes['aria-selected'], 'true');
+  assert.equal(p.nav.scrolled, true);
+});
+
+
+test('Quellenregister öffnet beim direkten Aufruf einer einzelnen Quelle das richtige Panel', () => {
+  const p = foundationsPage('#regional-koeln-2019', 'sources');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, false, true, true, true]);
+  assert.equal(p.tabs[1].attributes['aria-selected'], 'true');
+  assert.equal(p.nestedTargets['regional-koeln-2019'].scrolled, true);
+});
+
+test('Querverweise und Browser-Historie öffnen das Register des untergeordneten Sprungziels', () => {
+  const p = foundationsPage('#katalogquellen', 'sources');
+  p.window.location.hash = '#auskunft-aachen';
+  p.emit('hashchange');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, true, false, true]);
+  assert.equal(p.nestedTargets['auskunft-aachen'].scrolled, true);
+  p.window.location.hash = '#regional-koeln-2019';
+  p.emit('popstate');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, false, true, true, true]);
+});
+
+
+test('Reiseregister öffnet auch direkt verlinkte Reiseziele und reagiert auf die Historie', () => {
+  const p = foundationsPage('#reise-nl', 'travel');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, false, true]);
+  assert.equal(p.nestedTargets['reise-nl'].scrolled, true);
+  p.window.location.hash = '#rueckreise';
+  p.emit('popstate');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, false]);
+});

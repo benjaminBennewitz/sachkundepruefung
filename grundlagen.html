@@ -21,16 +21,16 @@
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=62">
-  <link rel="stylesheet" href="styles/interface.css?v=51">
-  <link rel="stylesheet" href="styles/navigation.css?v=81">
-  <link rel="stylesheet" href="styles/character.css?v=63">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=62">
-  <link rel="stylesheet" href="styles/accessibility.css?v=58">
-  <link rel="stylesheet" href="styles/page-tools.css?v=75">
-  <link rel="stylesheet" href="styles/magazine.css?v=84">
+  <link rel="stylesheet" href="styles/tokens.css?v=65">
+  <link rel="stylesheet" href="styles/interface.css?v=52">
+  <link rel="stylesheet" href="styles/navigation.css?v=83">
+  <link rel="stylesheet" href="styles/character.css?v=68">
+  <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
+  <link rel="stylesheet" href="styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="styles/page-tools.css?v=80">
+  <link rel="stylesheet" href="styles/magazine.css?v=93">
 
-  <link rel="stylesheet" href="styles/foundations.css?v=62">
+  <link rel="stylesheet" href="styles/foundations.css?v=67">
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -41,12 +41,12 @@
     <!-- BLOCK START: Seitenauftakt -->
     <header class="page-masthead page-masthead--magazine">
       <div class="masthead-copy">
-        <p class="eyebrow">01 / Grundlagen</p>
+        <p class="eyebrow">Zusammenleben mit Hund</p>
         <h1 id="foundationsTitle">Grundlagen</h1>
         <p class="masthead-deck">Ein guter Anfang. Für euch beide.</p>
       </div>
-      <figure class="masthead-image"><img src="assets/public/huendin-sonne.webp" width="1100" height="1467"
-          alt="Gestromte Hündin lässt sich in der Sonne kraulen." loading="eager" fetchpriority="high" decoding="async">
+      <figure class="masthead-image"><img src="assets/public/huendin-draussen.webp" width="960" height="638"
+          alt="Eine gestromte Hündin erkundet einen felsigen Weg im Grünen." loading="eager" fetchpriority="high" decoding="async">
       </figure>
     </header>
     <!-- BLOCK END: Seitenauftakt -->
@@ -61,40 +61,63 @@
           das Wissen anzuwenden. Lies nach dem Prüfen auch die Erläuterungen. Sie erklären die Lösung und zeigen bei
           Bedarf, wie du eine Aussage anhand aktueller Fachempfehlungen und Rechtstexte einordnen kannst.</p>
       </div>
-      <div class="magazine-body">
-        <article class="editorial-chapter">
-          <h2 id="einzug">Ein Hund zieht ein</h2>
-          <p>Ein Hund verändert den Alltag lange bevor die erste gemeinsame Runde selbstverständlich geworden ist.
-            Deshalb beginnt gute Vorbereitung mit einem ehrlichen Blick auf das eigene Leben: Wer übernimmt die
-            täglichen Spaziergänge, wie lässt sich Betreuung organisieren und welcher finanzielle Spielraum bleibt für
-            Versorgung und Tierarztbesuche? Entscheidend ist, dass die Bedürfnisse des Hundes und die Möglichkeiten
-            seiner Menschen zusammenpassen. Größe und Aussehen erzählen darüber nur wenig. Auch innerhalb einer Rasse
-            unterscheiden sich Hunde in ihrem Temperament, ihren Erfahrungen und dem, was ihnen Sicherheit gibt.</p>
-          <p>Mit dem Einzug beginnt dann das gegenseitige Kennenlernen. Ein neuer Ort, unbekannte Geräusche und andere
-            Abläufe müssen erst vertraut werden. Ein nachvollziehbarer Tagesrhythmus, ein geschützter Rückzugsort und
-            behutsame gemeinsame Erfahrungen geben diesem Anfang Struktur. Bei jungen Hunden prägen frühe Erfahrungen
-            die Entwicklung besonders stark; verständliche Regeln und passende Kontakte gehören von Anfang an dazu.
-            Lernen bleibt aber ein Leben lang möglich. Auch ein erwachsener Hund kann sich mit Zeit und geduldiger
-            Begleitung in einen neuen Alltag einfinden.</p>
-        </article>
-        <article class="editorial-chapter">
-          <h2 id="lernen-verstehen">Verhalten verstehen und Lernen ermöglichen</h2>
-          <p>Im Zusammenleben lernt ein Hund fortwährend, welches Verhalten sich für ihn lohnt. Wird erwünschtes
-            Verhalten zuverlässig belohnt, kann er leichter erkennen, was sein Mensch von ihm erwartet. Ein Verbot
-            allein erklärt dagegen noch keine Alternative. Zieht der Hund beispielsweise an der Leine, ist es
-            hilfreicher, ruhiges Gehen in passenden Situationen aufzubauen, als ihm eine vermeintliche Absicht zu
-            unterstellen. Aufregung, Ablenkung, Unsicherheit oder fehlende Übung können hinter demselben sichtbaren
-            Verhalten stehen. Gute Erziehung beginnt deshalb damit, die jeweilige Situation zu verstehen und die
-            Anforderungen daran anzupassen.</p>
-          <p>Das gilt besonders dann, wenn ein Hund Angst hat. Gewöhnung entsteht nicht dadurch, dass er eine
-            überfordernde Situation einfach aushalten muss. Bewältigbare Schritte lassen Raum für positive Erfahrungen;
-            Abstand und Pausen können dazugehören. Bedrohung und Schreckreize können Unsicherheit verstärken und machen
-            die Ursache eines Problems nicht verständlicher. Wenn Angst oder aggressives Verhalten das Zusammenleben
-            belasten, gehört die fachliche Begleitung durch eine Tierarztpraxis und qualifizierte Verhaltensberatung zur
-            verantwortlichen Vorbereitung.</p>
-        </article>
-        <article class="editorial-spread">
+      <nav id="foundationsTabs" class="knowledge-nav chapter-navigation" aria-label="Grundlagenkapitel">
+        <p class="chapter-navigation-title" aria-hidden="true">Grundlagenkapitel</p>
+        <a href="#einzug">Ein Hund zieht ein</a>
+        <a href="#lernen-verstehen">Verhalten und Lernen</a>
+        <a href="#begegnungen">Begegnungen</a>
+        <a href="#unterwegs">Sicher unterwegs</a>
+        <a href="#gesundheit">Gesundheit</a>
+      </nav>
+      <div class="magazine-body" id="foundationsChapters">
+        <article class="editorial-spread" id="chapter-einzug" data-foundations-chapter>
           <div class="chapter-copy">
+            <p class="eyebrow chapter-kicker">01 / Ankommen</p>
+            <h2 id="einzug">Ein Hund zieht ein</h2>
+            <p>Ein Hund verändert den Alltag lange bevor die erste gemeinsame Runde selbstverständlich geworden ist.
+              Deshalb beginnt gute Vorbereitung mit einem ehrlichen Blick auf das eigene Leben: Wer übernimmt die
+              täglichen Spaziergänge, wie lässt sich Betreuung organisieren und welcher finanzielle Spielraum bleibt für
+              Versorgung und Tierarztbesuche? Entscheidend ist, dass die Bedürfnisse des Hundes und die Möglichkeiten
+              seiner Menschen zusammenpassen. Größe und Aussehen erzählen darüber nur wenig. Auch innerhalb einer Rasse
+              unterscheiden sich Hunde in ihrem Temperament, ihren Erfahrungen und dem, was ihnen Sicherheit gibt.</p>
+            <p>Mit dem Einzug beginnt dann das gegenseitige Kennenlernen. Ein neuer Ort, unbekannte Geräusche und andere
+              Abläufe müssen erst vertraut werden. Ein nachvollziehbarer Tagesrhythmus, ein geschützter Rückzugsort und
+              behutsame gemeinsame Erfahrungen geben diesem Anfang Struktur. Bei jungen Hunden prägen frühe Erfahrungen
+              die Entwicklung besonders stark; verständliche Regeln und passende Kontakte gehören von Anfang an dazu.
+              Lernen bleibt aber ein Leben lang möglich. Auch ein erwachsener Hund kann sich mit Zeit und geduldiger
+              Begleitung in einen neuen Alltag einfinden.</p>
+          </div>
+          <figure class="editorial-photo">
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-ruhe.webp" width="1200" height="675"
+                alt="Eine Hündin liegt zu Hause entspannt." loading="lazy" decoding="async"></div>
+          </figure>
+        </article>
+        <article class="editorial-spread" id="chapter-lernen-verstehen" data-foundations-chapter>
+          <div class="chapter-copy">
+            <p class="eyebrow chapter-kicker">02 / Verstehen</p>
+            <h2 id="lernen-verstehen">Verhalten verstehen und Lernen ermöglichen</h2>
+            <p>Im Zusammenleben lernt ein Hund fortwährend, welches Verhalten sich für ihn lohnt. Wird erwünschtes
+              Verhalten zuverlässig belohnt, kann er leichter erkennen, was sein Mensch von ihm erwartet. Ein Verbot
+              allein erklärt dagegen noch keine Alternative. Zieht der Hund beispielsweise an der Leine, ist es
+              hilfreicher, ruhiges Gehen in passenden Situationen aufzubauen, als ihm eine vermeintliche Absicht zu
+              unterstellen. Aufregung, Ablenkung, Unsicherheit oder fehlende Übung können hinter demselben sichtbaren
+              Verhalten stehen. Gute Erziehung beginnt deshalb damit, die jeweilige Situation zu verstehen und die
+              Anforderungen daran anzupassen.</p>
+            <p>Das gilt besonders dann, wenn ein Hund Angst hat. Gewöhnung entsteht nicht dadurch, dass er eine
+              überfordernde Situation einfach aushalten muss. Bewältigbare Schritte lassen Raum für positive Erfahrungen;
+              Abstand und Pausen können dazugehören. Bedrohung und Schreckreize können Unsicherheit verstärken und machen
+              die Ursache eines Problems nicht verständlicher. Wenn Angst oder aggressives Verhalten das Zusammenleben
+              belasten, gehört die fachliche Begleitung durch eine Tierarztpraxis und qualifizierte Verhaltensberatung zur
+              verantwortlichen Vorbereitung.</p>
+          </div>
+          <figure class="editorial-photo">
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-miteinander.webp" width="1200" height="595"
+                alt="Die Hündin in einer gemeinsamen Alltagssituation." loading="lazy" decoding="async"></div>
+          </figure>
+        </article>
+        <article class="editorial-spread" id="chapter-begegnungen" data-foundations-chapter>
+          <div class="chapter-copy">
+            <p class="eyebrow chapter-kicker">03 / Beobachten</p>
             <h2 id="begegnungen">Begegnungen aufmerksam begleiten</h2>
             <p>Ob ein Hund entspannt, unsicher oder angespannt ist, lässt sich nicht an einem einzelnen Körperteil
               ablesen. Ohren, Rute, Gesicht, Muskelspannung und Bewegung gehören zusammen. Ebenso wichtig ist der
@@ -114,8 +137,9 @@
                 alt="Nahaufnahme des Auges der Hündin." loading="lazy" decoding="async"></div>
           </figure>
         </article>
-        <article class="editorial-spread">
+        <article class="editorial-spread" id="chapter-unterwegs" data-foundations-chapter>
           <div class="chapter-copy">
+            <p class="eyebrow chapter-kicker">04 / Unterwegs</p>
             <h2 id="unterwegs">Sicher unterwegs</h2>
             <p>Ein gemeinsamer Ausflug beginnt mit der Frage, was am jeweiligen Ort möglich und erlaubt ist. Freilauf,
               Leinenführung und ein gegebenenfalls vorgeschriebener Maulkorb hängen nicht nur vom Verhalten des Hundes
@@ -136,8 +160,9 @@
                 decoding="async"></div>
           </figure>
         </article>
-        <article class="editorial-spread">
+        <article class="editorial-spread" id="chapter-gesundheit" data-foundations-chapter>
           <div class="chapter-copy">
+            <p class="eyebrow chapter-kicker">05 / Verantwortung</p>
             <h2 id="gesundheit">Gesundheit und Verantwortung</h2>
             <p>Wohlbefinden entsteht aus vielen aufeinander abgestimmten Bedürfnissen. Ein Hund braucht Bewegung und
               Beschäftigung, zugleich aber auch Ruhe, verlässliche Betreuung und gesundheitliche Versorgung. Welche Form
@@ -173,7 +198,7 @@
             die Regeln zu Eingriffen in <a href="https://www.gesetze-im-internet.de/tierschg/__6.html">§ 6 TierSchG</a>.
             Weitere <a href="hundewissen.html#recht">Rechtstexte und einen Leseplan</a> findest du unter „Haltung &amp; Recht“.
           </p>
-          <p><a class="primary foundations-return" href="lernen.html#trainer">Zu den Fragen →</a></p>
+          <p><a class="primary foundations-return action-link" href="lernen.html#trainer">Zu den Fragen <span class="action-arrow">→</span></a></p>
         </aside>
       </div>
     </section>
@@ -193,8 +218,8 @@
   <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=91" defer></script>
-  <script src="scripts/ui/page-tools.js?v=71" defer></script>
+  <script src="scripts/ui/release.js?v=92" defer></script>
+  <script src="scripts/ui/page-tools.js?v=78" defer></script>
   <script src="scripts/ui/common.js?v=90" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
 </body>

@@ -7,7 +7,7 @@
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
@@ -185,6 +185,15 @@ function start(files) {
   const packs = inputs.flatMap(name => JSON.parse(readFileSync(resolve(name), 'utf8')));
   const result = compileCatalogues(packs);
   if (!check) {
+    /* Eigenständige Lernfragen sind kein Importbestand und bleiben beim Neuaufbau erhalten. */
+    const existing = { window: {} };
+    if (existsSync(target)) {
+      vm.runInNewContext(readFileSync(target, 'utf8'), existing);
+      if (existing.window.LHUNDG_REGIONAL_PACKS?.ownQuestions) {
+        result.ownQuestions = existing.window.LHUNDG_REGIONAL_PACKS.ownQuestions;
+        checkQuestions([...readCatalogueBase().LHUNDG_QUESTIONS, ...result.questions, ...result.ownQuestions], {}, root);
+      }
+    }
     const json = JSON.stringify(result, null, 2).replace(/[\u2028\u2029]/gu, value =>
       value === '\u2028' ? '\\u2028' : '\\u2029');
     const header = '/* scripts/learning/regional-packs.js */\n\n' +

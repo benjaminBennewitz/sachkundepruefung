@@ -86,8 +86,8 @@
    * @returns {void} Kein Rückgabewert.
    */
   function register() {
-    const { questions = [], catalogues = {}, allQuestionIds = [] } = window.LHUNDG_REGIONAL_PACKS || {};
-    const byId = new Map([...(window.LHUNDG_QUESTIONS || []), ...questions].map(question => [question.id, question]));
+    const { questions = [], catalogues = {}, allQuestionIds = [], ownQuestions = [] } = window.LHUNDG_REGIONAL_PACKS || {};
+    const byId = new Map([...(window.LHUNDG_QUESTIONS || []), ...questions, ...ownQuestions].map(question => [question.id, question]));
     const select = document.getElementById('testSelect');
     const grid = document.getElementById('catalogueGrid');
 
@@ -122,7 +122,7 @@
     } else if (grid) {
       window.LHUNDG_REGIONAL_EXAMS?.appendShortcuts(document.querySelector('.test-shortcuts'));
     }
-    if (allQuestionIds.length) updateAllPool(allQuestionIds, byId, select, grid);
+    if (allQuestionIds.length) updateAllPool([...allQuestionIds, ...ownQuestions.map(question => question.id)], byId, select, grid);
   }
 
   /**

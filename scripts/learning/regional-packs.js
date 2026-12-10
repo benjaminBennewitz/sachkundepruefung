@@ -16037,5 +16037,143 @@ window.LHUNDG_REGIONAL_PACKS = {
     57682905,
     2020280520,
     3417331066
+  ],
+  "ownQuestions": [
+    {
+      "id": 5001,
+      "uid": "own-learning-001",
+      "source": "Eigene Lernfrage",
+      "sourceKey": "ownLearning",
+      "sourceId": "EL001",
+      "type": "multi",
+      "topics": [
+        "Verhalten"
+      ],
+      "ownQuestion": true,
+      "prompt": "Zwei Hunde sind in einen ernsten Kampf geraten. Was hat für die umstehenden Menschen Vorrang?",
+      "category": "Verhalten und Erziehung",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answers": {
+        "A": "Die Hunde mit den Händen an den Halsbändern auseinanderziehen.",
+        "B": "Abstand zu den Zähnen halten und andere Menschen aus der Gefahrenzone bringen.",
+        "C": "Die Hunde durch körperliche Bestrafung zur Aufgabe zwingen.",
+        "D": "Bei einem Kampf zwischen gleich großen Hunden ist eine Verletzung von Menschen ausgeschlossen."
+      },
+      "correct": [
+        "B"
+      ],
+      "requiresVisual": false,
+      "images": [],
+      "explanation": "Eigenschutz und die Sicherheit umstehender Personen haben Vorrang. Nicht zwischen die kämpfenden Hunde greifen. Lautes Anschreien oder körperliche Strafen können die Erregung erhöhen. Je nach Lage Hilfe holen; eine allgemeingültige Trenntechnik lässt sich nicht aus der Größe der Hunde ableiten.",
+      "sourceUrl": "https://www.johanniter.de/juh/lv-bb/rv-potsdam-mittelmark-flaeming/dienste-und-leistungen/praxistipps/den-unwissenden-beissen-die-hunde/"
+    },
+    {
+      "id": 5002,
+      "uid": "own-learning-002",
+      "source": "Eigene Lernfrage",
+      "sourceKey": "ownLearning",
+      "sourceId": "EL002",
+      "type": "multi",
+      "topics": [
+        "Gesundheit"
+      ],
+      "ownQuestion": true,
+      "prompt": "Ein Hund hat trotz einer geeigneten Behandlung erneut Flöhe. Welcher Zusammenhang ist bei der weiteren Bekämpfung wichtig?",
+      "category": "Gesundheit",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answers": {
+        "A": "Auch Schlafplätze, Teppiche und andere Aufenthaltsorte können Entwicklungsstadien von Flöhen enthalten.",
+        "B": "Die gesamte Flohpopulation lebt ausschließlich auf dem Hund.",
+        "C": "Die tierärztlich abgestimmte Behandlung und die Reinigung der Umgebung können gemeinsam den Entwicklungszyklus unterbrechen.",
+        "D": "Eine einmalige Reinigung des Fells schließt einen erneuten Befall sicher aus."
+      },
+      "correct": [
+        "A",
+        "C"
+      ],
+      "requiresVisual": false,
+      "images": [],
+      "explanation": "Floheier, Larven und Puppen befinden sich überwiegend in der Umgebung. Bei einem Befall gehören geeignete Mittel für die Tiere und eine an die Situation angepasste Reinigung bzw. Umgebungsbehandlung zusammen.",
+      "sourceUrl": "https://www.esccap.de/parasiten/floehe/"
+    },
+    {
+      "id": 5003,
+      "uid": "own-learning-003",
+      "source": "Eigene Lernfrage",
+      "sourceKey": "ownLearning",
+      "sourceId": "EL003",
+      "type": "multi",
+      "topics": [
+        "Recht"
+      ],
+      "ownQuestion": true,
+      "prompt": "Ein vier Monate alter Hund hat gestern seine vollständige erste Tollwut-Grundimmunisierung erhalten. Ist damit heute bereits ein wirksamer Impfschutz im Sinne der deutschen Tollwut-Verordnung nachgewiesen?",
+      "category": "Recht",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answers": {
+        "A": "Ja, der Eintrag am Impftag genügt.",
+        "B": "Ja, wenn der Hund einen Mikrochip trägt.",
+        "C": "Nein, bei dieser Erstimpfung müssen mindestens 21 Tage nach Abschluss der Grundimmunisierung verstrichen sein.",
+        "D": "Nein, die Wartefrist beträgt bei jeder Tollwutimpfung zwingend sechs Monate."
+      },
+      "correct": [
+        "C"
+      ],
+      "requiresVisual": false,
+      "images": [],
+      "explanation": "Nach § 1 Nr. 3 TollwV setzt wirksamer Schutz bei der Erstimpfung unter anderem ein Mindestalter von zwölf Wochen und mindestens 21 Tage nach Abschluss der Grundimmunisierung voraus. Die Gültigkeitsdauer richtet sich zusätzlich nach dem Impfstoff; fristgerechte Wiederholungsimpfungen werden gesondert geregelt.",
+      "sourceUrl": "https://www.gesetze-im-internet.de/tollwv_1991/__1.html",
+      "legalReference": "§ 1 Nr. 3 Tollwut-Verordnung"
+    },
+    {
+      "id": 5004,
+      "uid": "own-learning-004",
+      "source": "Eigene Lernfrage",
+      "sourceKey": "ownLearning",
+      "sourceId": "EL004",
+      "type": "multi",
+      "topics": [
+        "Recht"
+      ],
+      "ownQuestion": true,
+      "prompt": "Ein 16 Monate alter Hund einer in § 3 Abs. 2 LHundG NRW genannten Rasse besucht regelmäßig eine zugelassene Hundeschule. Welche Aussage zu Leine und Maulkorb ist richtig?",
+      "category": "Recht",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answers": {
+        "A": "Die reguläre Verhaltensprüfung kann nach der NRW-Durchführungsverordnung schon mit 16 Monaten abgelegt werden.",
+        "B": "Das reguläre Mindestalter für die Verhaltensprüfung beträgt 24 Monate.",
+        "C": "Bei nachgewiesener, mindestens alle zwei Wochen stattfindender geeigneter Junghundeausbildung kann vor Erreichen des Mindestalters eine befristete behördliche Befreiung in Betracht kommen.",
+        "D": "Mit der Anmeldung zur Hundeschule entfällt die Leinen- und Maulkorbpflicht automatisch."
+      },
+      "correct": [
+        "B",
+        "C"
+      ],
+      "requiresVisual": false,
+      "images": [],
+      "explanation": "§ 3 Abs. 5 DVO LHundG NRW nennt 24 Monate als Mindestalter. Absatz 6 sieht unter bestimmten Voraussetzungen eine befristete Befreiung vor: Die regelmäßige Junghundeausbildung muss der Behörde durch eine entsprechend erlaubte Trainingsperson oder Hundeschule nachgewiesen werden. Die Anmeldung allein hebt keine Pflicht auf.",
+      "sourceUrl": "https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/",
+      "legalReference": "§ 3 Abs. 5 und 6 DVO LHundG NRW"
+    }
   ]
 };

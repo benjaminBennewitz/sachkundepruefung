@@ -21,14 +21,14 @@
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=62">
-  <link rel="stylesheet" href="styles/interface.css?v=51">
-  <link rel="stylesheet" href="styles/navigation.css?v=81">
-  <link rel="stylesheet" href="styles/character.css?v=63">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=62">
-  <link rel="stylesheet" href="styles/accessibility.css?v=58">
-  <link rel="stylesheet" href="styles/page-tools.css?v=75">
-  <link rel="stylesheet" href="styles/magazine.css?v=84">
+  <link rel="stylesheet" href="styles/tokens.css?v=65">
+  <link rel="stylesheet" href="styles/interface.css?v=52">
+  <link rel="stylesheet" href="styles/navigation.css?v=83">
+  <link rel="stylesheet" href="styles/character.css?v=68">
+  <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
+  <link rel="stylesheet" href="styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="styles/page-tools.css?v=80">
+  <link rel="stylesheet" href="styles/magazine.css?v=93">
 
 </head>
 
@@ -36,15 +36,19 @@
   <header class="site-header wrap" data-layout-src="templates/site-header.html?v=8">
     <a href="./">Startseite</a>
   </header>
-  <main id="inhalt" class="prose wrap magazine" tabindex="-1">
+  <main id="inhalt" class="prose wrap magazine magazine--law" tabindex="-1">
     <!-- BLOCK START: Seitenauftakt -->
     <header class="page-masthead page-masthead--magazine">
       <div class="masthead-copy">
-      <p class="eyebrow">03 / Haltung &amp; Recht</p>
+      <p class="eyebrow">Haltung &amp; Recht</p>
       <h1>Listenhunde &amp; Haltungsauflagen in NRW</h1>
         <p class="masthead-deck">Sachkundenachweis, Wesenstest und Haltungsauflagen.</p>
       </div>
-      <figure class="masthead-image"><img src="assets/public/zwei-hunde.webp" width="1200" height="900" alt="Zwei Hunde, gestromt und schwarzweiß, liegen auf einer sonnigen Terrasse." loading="eager" fetchpriority="high" decoding="async"></figure>
+      <div class="masthead-law-mark" aria-hidden="true">
+        <span class="masthead-law-symbol">§</span>
+        <span class="masthead-law-label">3 / 10 / 11</span>
+        <span class="masthead-law-caption">Landeshundegesetz NRW</span>
+      </div>
     </header>
     <!-- BLOCK END: Seitenauftakt -->
     <!-- BLOCK START: Orientierung -->
@@ -60,55 +64,61 @@
       Dinge: die rechtliche Einordnung des Hundes, Kenntnisse des Menschen und die Beurteilung des Hund-Halter-Gespanns.
       Diese Übersicht bietet allgemeine Orientierung für Nordrhein-Westfalen. Die rechtlichen Erläuterungen und der
       Leseplan wurden am 10. Dezember 2026 überarbeitet. Die Ortsinformationen tragen ihren jeweiligen Quellenstand.</p>
-    <nav class="knowledge-nav" aria-label="Themen zu Haltung und Recht">
-      <a href="grundlagen.html">Grundlagen</a>
-      <a href="#einstufung">Hundekategorien</a>
-      <a href="#lernabdeckung">Was deckt der Trainer ab?</a>
-      <a href="#recht">Rechtstexte und Leseplan</a>
-      <a href="#staedte">Städte und Kreise</a>
-      <a href="#verhalten">Verhaltensprüfung</a>
-      <a href="#vorbereitung">Weg zur Haltungserlaubnis</a>
-    </nav>
 </div>
     <!-- BLOCK END: Orientierung -->
     <!-- BLOCK START: Magazinkapitel -->
-    <div class="magazine-body">
+    <div class="editorial-layout">
+      <nav class="knowledge-nav chapter-navigation" aria-label="Inhaltsverzeichnis">
+        <p class="chapter-navigation-title">Auf dieser Seite</p>
+        <a href="#einstufung">Hundekategorien</a>
+        <a href="#sachkunde">Sachkundenachweis</a>
+        <a href="#verhalten">Wesenstest</a>
+        <a href="#vorbereitung">Weg zur Haltungserlaubnis</a>
+        <a href="#mietwohnung">Vermieterzustimmung</a>
+        <a href="#staedte">Städte und Kreise</a>
+        <a href="#lernweg">Passender Lernweg</a>
+        <a href="#lernabdeckung">Kataloge und Lernbedarf</a>
+        <a href="#recht">Rechtstexte und Leseplan</a>
+        <a href="#rechtsdetails">Rechtsdetails</a>
+        <a href="#quellenstand">Quellenstand und Grenzen</a>
+      </nav>
+      <div class="magazine-body">
       <div class="editorial-chapter editorial-chapter--full editorial-chapter--table">
         <h2 id="einstufung">Was bedeutet „Listenhund“?</h2>
     <p>„Listenhund“ ist eine gebräuchliche Sammelbezeichnung. Das NRW-Gesetz unterscheidet gefährliche Hunde (§ 3),
       Hunde bestimmter Rassen (§ 10) und große Hunde (§ 11). Eine gesetzliche Rassezuordnung ist keine individuelle
       Verhaltensdiagnose. Auch die Einordnung von Kreuzungen und eine etwaige Gefährlichkeitsfeststellung gehören in die
       Hände der zuständigen Behörde.</p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Gruppe</th>
-            <th>Einordnung</th>
-            <th>Wichtige Unterscheidung</th>
+    <div class="table-scroll" role="region" aria-labelledby="einstufung" tabindex="0">
+      <table class="comparison-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Gruppe</th>
+            <th scope="col" role="columnheader">Einordnung</th>
+            <th scope="col" role="columnheader">Wichtige Unterscheidung</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td><strong>Gefährliche Hunde</strong><br>§ 3</td>
-            <td>Pitbull Terrier, American Staffordshire Terrier, Staffordshire Bullterrier und Bullterrier sowie
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><strong>Gefährliche Hunde</strong><br>§ 3</th>
+            <td role="cell"><span class="table-field-label" aria-hidden="true">Einordnung</span>Pitbull Terrier, American Staffordshire Terrier, Staffordshire Bullterrier und Bullterrier sowie
               gesetzlich erfasste Kreuzungen. Zusätzlich im Einzelfall festgestellte gefährliche Hunde unabhängig von
               der Rasse.</td>
-            <td>Haltungserlaubnis beim Ordnungsamt; Sachkundenachweis grundsätzlich über das Veterinäramt,
+            <td role="cell"><span class="table-field-label" aria-hidden="true">Wichtige Unterscheidung</span>Haltungserlaubnis beim Ordnungsamt; Sachkundenachweis grundsätzlich über das Veterinäramt,
               Zuverlässigkeitsprüfung mit Behördenführungszeugnis sowie weitere Nachweise.</td>
           </tr>
-          <tr>
-            <td><strong>Hunde bestimmter Rassen</strong><br>§ 10</td>
-            <td>Alano, American Bulldog, Bullmastiff, Mastiff, Mastín Español, Mastino Napoletano, Fila Brasileiro, Dogo
+          <tr role="row">
+            <th scope="row" role="rowheader"><strong>Hunde bestimmter Rassen</strong><br>§ 10</th>
+            <td role="cell"><span class="table-field-label" aria-hidden="true">Einordnung</span>Alano, American Bulldog, Bullmastiff, Mastiff, Mastín Español, Mastino Napoletano, Fila Brasileiro, Dogo
               Argentino, Rottweiler und Tosa Inu sowie gesetzlich erfasste Kreuzungen.</td>
-            <td>Haltungserlaubnis beim Ordnungsamt; Zuverlässigkeitsprüfung mit Behördenführungszeugnis.
+            <td role="cell"><span class="table-field-label" aria-hidden="true">Wichtige Unterscheidung</span>Haltungserlaubnis beim Ordnungsamt; Zuverlässigkeitsprüfung mit Behördenführungszeugnis.
               Sachkunde auch bei anerkannten Sachverständigen oder Stellen möglich.</td>
           </tr>
-          <tr>
-            <td><strong>Große Hunde (20/40)</strong><br>§ 11</td>
-            <td>Ausgewachsen mindestens 40 cm Widerristhöhe <strong>oder</strong> mindestens 20 kg; soweit keine
+          <tr role="row">
+            <th scope="row" role="rowheader"><strong>Große Hunde (20/40)</strong><br>§ 11</th>
+            <td role="cell"><span class="table-field-label" aria-hidden="true">Einordnung</span>Ausgewachsen mindestens 40 cm Widerristhöhe <strong>oder</strong> mindestens 20 kg; soweit keine
               strengere Einordnung greift.</td>
-            <td>Haltung beim Ordnungsamt anzeigen; Sachkunde, Zuverlässigkeit, Chip und Haftpflicht nachweisen.
+            <td role="cell"><span class="table-field-label" aria-hidden="true">Wichtige Unterscheidung</span>Haltung beim Ordnungsamt anzeigen; Sachkunde, Zuverlässigkeit, Chip und Haftpflicht nachweisen.
               Sachkunde auch bei anerkannten Sachverständigen, Stellen und von der Tierärztekammer benannten
               Tierärzten möglich; Führungszeugnis bei begründeten Zweifeln an der Zuverlässigkeit.</td>
           </tr>
@@ -117,11 +127,23 @@
     </div>
     <p class="source-links"><a
         href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
-        target="_blank" rel="noopener noreferrer external">LHundG NRW: §§ 3, 4, 6, 10 und 11 ↗</a> · <a
+        target="_blank" rel="noopener noreferrer external" class="action-link">LHundG NRW: §§ 3, 4, 6, 10 und 11 <span class="action-arrow">↗</span></a> · <a
         href="https://www.mlv.nrw.de/themen/verbraucherschutz/tierschutz-und-tierhaltung/hobby-tierhaltung/hunde/"
-        target="_blank" rel="noopener noreferrer external">Landwirtschaftsministerium NRW: Hunde ↗</a></p>
+        target="_blank" rel="noopener noreferrer external" class="action-link">Landwirtschaftsministerium NRW: Hunde <span class="action-arrow">↗</span></a></p>
 </div>
-      <div class="editorial-chapter">
+      <!-- BLOCK START: Register für Sachkunde und Wesenstest -->
+      <section class="editorial-chapter--full guide-register law-register" aria-labelledby="nachweise">
+        <header class="law-register-intro">
+          <h2 id="nachweise">Sachkunde und Wesenstest im Vergleich</h2>
+          <p>Der Sachkundenachweis betrifft das Wissen des Menschen. Der Wesenstest beurteilt den Hund und die führende Person. Er ersetzt die Sachkunde nicht. Über eine mögliche Leinen- oder Maulkorbbefreiung entscheidet das Ordnungsamt; für im Einzelfall gefährliche Hunde (§ 3 Abs. 3) ist die reguläre Befreiung nicht vorgesehen.</p>
+        </header>
+        <nav id="lawProofTabs" class="knowledge-nav chapter-navigation law-register-tabs" aria-label="Sachkunde und Wesenstest">
+          <a href="#sachkunde">Sachkundenachweis</a>
+          <a href="#verhalten">Wesenstest</a>
+        </nav>
+        <div id="lawProofChapters" class="law-register-content">
+          <div class="editorial-chapter guide-register-panel" id="law-proof-panel-sachkunde" data-lawproof-chapter>
+        <p class="eyebrow chapter-kicker">Wissen des Menschen</p>
         <h2 id="sachkunde">Sachkundenachweis: Wissen des Menschen</h2>
     <p>Wer sich auf die Sachkunde für Listenhunde (§§ 3 und 10) oder große Hunde (§ 11) vorbereitet, lernt in
       weiten Teilen dasselbe Grundwissen: Verhalten, Gesundheit,
@@ -147,15 +169,16 @@
         href="gut-zu-wissen.html#testreihen">Testreihen entsprechend getrennt</a>.</p>
     <p class="source-links"><a
         href="https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/"
-        target="_blank" rel="noopener noreferrer external">DVO LHundG NRW: § 1 ↗</a> · <a
+        target="_blank" rel="noopener noreferrer external" class="action-link">DVO LHundG NRW: § 1 <span class="action-arrow">↗</span></a> · <a
         href="https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/"
-        target="_blank" rel="noopener noreferrer external">Verwaltungsvorschriften: Nr. 6.2 ↗</a> · <a
+        target="_blank" rel="noopener noreferrer external" class="action-link">Verwaltungsvorschriften: Nr. 6.2 <span class="action-arrow">↗</span></a> · <a
         href="https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen" target="_blank"
-        rel="noopener noreferrer external">Stadt Köln: Prüfungsablauf ↗</a> · <a
+        rel="noopener noreferrer external" class="action-link">Stadt Köln: Prüfungsablauf <span class="action-arrow">↗</span></a> · <a
         href="https://www.tieraerztekammer-nordrhein.de/tierhalter/sachkundebescheinigung-lhundg/" target="_blank"
-        rel="noopener noreferrer external">Tierärztekammer: § 11 ↗</a></p>
+        rel="noopener noreferrer external" class="action-link">Tierärztekammer: § 11 <span class="action-arrow">↗</span></a></p>
 </div>
-      <div class="editorial-chapter">
+          <div class="editorial-chapter guide-register-panel" id="law-proof-panel-verhalten" data-lawproof-chapter>
+        <p class="eyebrow chapter-kicker">Hund und führende Person</p>
         <h2 id="verhalten">Wesenstest / Verhaltensprüfung: Hund und führende Person</h2>
     <p>Die Verhaltensprüfung beurteilt unter anderem Gehorsam und Reaktionen in Alltagssituationen – etwa gegenüber
       Menschen, anderen Hunden, Bewegung oder ungewohnten Reizen. Sie ersetzt nicht den Sachkundenachweis des Menschen.
@@ -179,169 +202,102 @@
       Rechtslage und die Behörde maßgeblich.</p>
     <p class="source-links"><a
         href="https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/"
-        target="_blank" rel="noopener noreferrer external">Aktuelle DVO: § 3 Verhaltensprüfung ↗</a> · <a
+        target="_blank" rel="noopener noreferrer external" class="action-link">Aktuelle DVO: § 3 Verhaltensprüfung <span class="action-arrow">↗</span></a> · <a
         href="https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/"
-        target="_blank" rel="noopener noreferrer external">Verwaltungsvorschriften: Nr. 5.3 ↗</a> · <a
+        target="_blank" rel="noopener noreferrer external" class="action-link">Verwaltungsvorschriften: Nr. 5.3 <span class="action-arrow">↗</span></a> · <a
         href="https://www.stadt-koeln.de/service/produkte/00610/index.html" target="_blank"
-        rel="noopener noreferrer external">Stadt Köln: Verhaltensprüfung/Wesenstest ↗</a></p>
+        rel="noopener noreferrer external" class="action-link">Stadt Köln: Verhaltensprüfung/Wesenstest <span class="action-arrow">↗</span></a></p>
 </div>
-      <!-- BLOCK START: Persönlicher Bildmoment -->
-      <figure class="editorial-interlude"><img src="assets/public/huendin-ruhe.webp" width="1200" height="675" alt="Meine Hündin liegt zu Hause entspannt auf dem Boden." loading="lazy" decoding="async"></figure>
-      <!-- BLOCK END: Persönlicher Bildmoment -->
-      <section aria-labelledby="lernabdeckung" class="editorial-chapter editorial-chapter--full editorial-chapter--table">
-      <h2 id="lernabdeckung">Wie weit bereiten die Fragenkataloge vor?</h2>
-      <p>Die sieben Einstiege auf der Startseite bestehen aus dem gesamten Fragenpool und sechs thematischen
-        Katalogen. Fragen können mehreren Themen zugeordnet sein. Die folgende Übersicht beschreibt die Lernschwerpunkte
-        und ergänzenden Lernbedarf, nicht den verbindlichen Prüfungsstoff einer Behörde. Die Übungsfragen sind
-        redaktionell aufbereitet und ersetzen keine amtliche Prüfung oder aktuelle Rechtsauskunft.</p>
-      <div class="table-scroll">
-        <table>
-          <caption>Kataloge nach Themen und ergänzender Lernbedarf</caption>
-          <thead>
-            <tr>
-              <th scope="col">Katalog</th>
-              <th scope="col">Im Trainer vorhanden</th>
-              <th scope="col">Zusätzlich lernen</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all#trainer">Alle Fragen</a></th>
-              <td>Gesamter Fragenpool; verbindet alle sechs Sachgebiete.</td>
-              <td>Gezielt an Wissenslücken arbeiten und örtliche Prüfungsbedingungen klären.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all&amp;thema=Verhalten#trainer">Verhalten</a></th>
-              <td>Körpersprache, Sozialverhalten und Gefahrensituationen.</td>
-              <td>Signale im Gesamtkontext deuten und auf neue Begegnungen übertragen.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all&amp;thema=Erziehung#trainer">Erziehung</a></th>
-              <td>Lernverhalten, Rückruf, Belohnung und Training.</td>
-              <td>Lernprinzipien und tierschutzgerechte Trainingsmethoden verstehen.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all&amp;thema=Haltung+und+Pflege#trainer">Haltung und Pflege</a></th>
-              <td>Welpenaufzucht, Unterbringung, Fütterung, Pflege und Alltag.</td>
-              <td>Konkrete gesetzliche Anforderungen, Maße, Fristen und Ausnahmen nachlesen.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all&amp;thema=Gesundheit#trainer">Gesundheit</a></th>
-              <td>Erkrankungen, Vorsorge, Warnsignale und Erste Hilfe.</td>
-              <td>Zusammenhänge verstehen; bei Beschwerden tierärztlichen Rat einholen.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all&amp;thema=Recht#trainer">Recht</a></th>
-              <td>Hundekategorien, Haltungspflichten, Sachkunde, Gefährlichkeit und Befreiungen.</td>
-              <td>Aktuelle Rechtsgrundlagen und örtliche Verfahren im Leseplan vertiefen.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="lernen.html?mode=all&amp;thema=Schaubilder#trainer">Schaubilder</a></th>
-              <td>Körperhaltungen und Ausdruckssignale in Bildaufgaben.</td>
-              <td>Körperpartien und Situation gemeinsam betrachten; keine Diagnose aus einem einzelnen Bild ableiten.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p><a href="lernen.html#trainer">Sachkundetest kostenlos üben</a> · <a href="quellen.html">Herkunft und Grenzen der Kataloge</a></p>
-    </section>
-      <!-- BLOCK START: Rechtsgrundlagen und Leseplan -->
-      <section aria-labelledby="recht" class="editorial-chapter editorial-chapter--full legal-reading-plan">
-        <h2 id="recht">Dein Leseplan: gemeinsame Rechtsgrundlagen</h2>
-        <p>Beginne mit den Vorschriften für alle Hunde und vertiefe anschließend die Regeln für deinen eigenen Hund.
-          Die Reihenfolge ist eine Lernempfehlung, keine vorgeschriebene Prüfungsreihenfolge. Sie orientiert sich auch
-          an den <a href="https://www.essen.de/leben/umwelt/veterinaerwesen/hundehaltung.de.html" target="_blank"
-            rel="noopener noreferrer external">Vorbereitungshinweisen der Stadt Essen ↗</a>.</p>
-        <ol class="legal-reading-steps" role="list">
+        </div>
+      </section>
+      <!-- BLOCK END: Register für Sachkunde und Wesenstest -->
+      <!-- BLOCK START: Weg zur Haltungserlaubnis -->
+      <section class="editorial-chapter editorial-chapter--full permit-guide" aria-labelledby="vorbereitung">
+        <div>
+          <p class="eyebrow">Vor der Übernahme klären</p>
+          <h2 id="vorbereitung">Vom Wunschhund zur Haltungserlaubnis</h2>
+          <p>Ein bestandener Sachkundenachweis ist ein Baustein. Für gefährliche Hunde (§ 3) und Hunde bestimmter Rassen
+            (§ 10) brauchst du außerdem die Haltungserlaubnis deiner örtlichen Ordnungsbehörde. Diese ist personen-
+            und in der Regel hundebezogen. Die Erlaubnis muss grundsätzlich vor der Übernahme vorliegen. Eine
+            steuerliche Anmeldung oder Zusage des Tierheims ersetzt sie nicht. Für die Anbahnung einer Tierheimvermittlung
+            gibt es unter bestimmten Voraussetzungen eine befristete Pflegevertragsregelung (§ 5 Abs. 6).</p>
+          <p>Bei einem großen Hund (20/40-Regelung, § 11), der keiner strengeren Kategorie angehört, ist stattdessen
+            die Haltung anzuzeigen und die
+            erforderlichen Nachweise sind vorzulegen. Ob ein Mischling einer strengeren Kategorie zuzuordnen ist,
+            solltest du vor einer Zusage mit dem Ordnungsamt klären.</p>
+          <p class="source-links"><a
+              href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+              target="_blank" rel="noopener noreferrer external" class="action-link">LHundG NRW: §§ 4, 6, 7, 10 und 11 <span class="action-arrow">↗</span></a> · <a
+              href="https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/"
+              target="_blank" rel="noopener noreferrer external" class="action-link">Verwaltungsvorschriften: Nr. 4, 6 und 7 <span class="action-arrow">↗</span></a></p>
+        </div>
+        <ol class="permit-steps" role="list">
           <li>
-            <p class="eyebrow">01 / Grundlagen · Bund</p>
-            <h3>Tierschutzgesetz (TierSchG)</h3>
-            <p>§§ 1–3: Verantwortung, bedarfsgerechte Versorgung und verbotene Handlungen bei Haltung und Ausbildung.</p>
-            <a href="https://www.gesetze-im-internet.de/tierschg/BJNR012770972.html" target="_blank"
-              rel="noopener noreferrer external">Tierschutzgesetz lesen ↗</a>
+            <h3>Zuerst Kategorie und Verfahren abstimmen</h3>
+          <p>Frage das Ordnungsamt am vorgesehenen Haltungsort nach Einstufung, Antrag und Unterlagen. Für die Erlaubnis
+            musst du mindestens 18 Jahre alt, zuverlässig und sachkundig sein und den Hund sicher halten und führen
+            können. Bei rassebezogen gefährlichen Listenhunden (§ 3 Abs. 2) sowie Hunden, die aufgrund einer gezielten
+            Steigerung der Aggressivität oder bestimmter Ausbildungsformen als gefährlich eingestuft wurden
+            (§ 3 Abs. 3 Nr. 1 und 2), verlangt das Gesetz zusätzlich ein besonderes privates oder öffentliches Interesse.
+            Bei einer Vermittlung aus einem Tierheim kann das öffentliche Interesse eine Rolle spielen; eine automatische
+            Erlaubnis folgt daraus nicht. Für Hunde bestimmter Rassen (§ 10, beispielsweise Rottweiler oder American
+            Bulldog) ist dieses besondere Interesse nicht erforderlich.</p>
           </li>
           <li>
-            <p class="eyebrow">02 / Alltag · Bund</p>
-            <h3>Tierschutz-Hundeverordnung (TierSchHuV)</h3>
-            <p>§§ 2–8: Auslauf, Sozialkontakte, Welpen, Zucht, Unterbringung, Anbindung, Fütterung und Pflege.</p>
-            <a href="https://www.gesetze-im-internet.de/tierschhuv/BJNR083800001.html" target="_blank"
-              rel="noopener noreferrer external">Hundeverordnung lesen ↗</a>
+            <h3>Sachkunde und Führungszeugnis vorbereiten</h3>
+          <p>Kläre mit dem Veterinäramt oder der zugelassenen Prüfstelle, welcher Sachkundenachweis für deinen Hund
+            anerkannt wird. Für die Zuverlässigkeitsprüfung bei gefährlichen Hunden und Hunden bestimmter Rassen
+            (§§ 3 und 10) brauchst du ein Führungszeugnis zur Vorlage beim Ordnungsamt. Das einfache
+            Behördenführungszeugnis (Belegart O) unterscheidet sich vom Privatführungszeugnis (Belegart N): Es wird
+            direkt an die angegebene Behörde geschickt. Mönchengladbach verlangt ein aktuelles Behördenführungszeugnis.
+            Erfrage die genaue Belegart, den Empfänger und den Verwendungszweck bei deinem Ordnungsamt, bevor du
+            das Führungszeugnis bei der Meldebehörde oder online beim Bundesamt für Justiz beantragst.</p>
+          <p class="source-links"><a href="https://service.moenchengladbach.de/suche/-/vr-bis-detail/dienstleistung/1914/show"
+              target="_blank" rel="noopener noreferrer external" class="action-link">Mönchengladbach: Erlaubnispflichtige Hunde <span class="action-arrow">↗</span></a> · <a
+              href="https://www.stadt-koeln.de/service/produkte/00421/index.html" target="_blank"
+              rel="noopener noreferrer external" class="action-link">Führungszeugnis: Belegarten <span class="action-arrow">↗</span></a> · <a
+              href="https://bundesjustizamt.de/DE/Themen/ZentraleRegister/Fuehrungszeugnis/Fragen/Fragen_node.html"
+              target="_blank" rel="noopener noreferrer external" class="action-link">Bundesamt für Justiz: Führungszeugnis <span class="action-arrow">↗</span></a></p>
           </li>
           <li>
-            <p class="eyebrow">03 / Pflichten · NRW</p>
-            <h3>Landeshundegesetz (LHundG NRW)</h3>
-            <p>§§ 2–11: Hundekategorien, Haltungserlaubnis, Sachkunde, Zuverlässigkeit, Versicherung, Chip und Anzeige.
-              §§ 13–15 ergänzen Zuständigkeit, Anerkennung und örtliche Regelungen.</p>
-            <a href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/" target="_blank" rel="noopener noreferrer external">Landeshundegesetz lesen ↗</a>
+            <h3>Versicherung, Chip und Unterbringung belegen</h3>
+          <p>Zum Antrag gehören Angaben zum Hund, der Nachweis seiner Kennzeichnung mit einem Mikrochip und eine
+            Haftpflichtversicherung, die gerade diesen Hund und seine Rasse einschließt. Die gesetzliche Mindestdeckung
+            beträgt 500.000 Euro für Personen- und 250.000 Euro für sonstige Schäden. Die Unterbringung muss ausbruchsicher
+            und verhaltensgerecht sein; die Behörde kann hierzu Unterlagen und eine Besichtigung verlangen.</p>
           </li>
           <li>
-            <p class="eyebrow">04 / Verfahren · NRW und Kommune</p>
-            <h3>Prüfung und Behördenwege</h3>
-            <p>Die DVO regelt Sachkunde- und Verhaltensprüfung. Die Verwaltungsvorschriften erläutern das Gesetz.
-              Kläre Anmeldung, Unterlagen und Termine mit deiner örtlichen Behörde.</p>
-            <div class="legal-reading-links">
-              <a href="https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/" target="_blank" rel="noopener noreferrer external">Durchführungsverordnung lesen ↗</a>
-              <a href="https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/" target="_blank" rel="noopener noreferrer external">Verwaltungsvorschriften lesen ↗</a>
-              <a href="#staedte">Örtliche Prüfungsinformationen →</a>
-              <a href="https://service.essen.de/detail/-/vr-bis-detail/dienstleistung/41286/show" target="_blank"
-                rel="noopener noreferrer external">Beispiel Essen: Anzeige und Erlaubnis ↗</a>
-            </div>
+            <h3>Erst mit Erlaubnis übernehmen</h3>
+          <p>Stimme die Übergabe mit Tierheim oder bisheriger Halterin beziehungsweise bisherigem Halter so ab, dass alle
+            Voraussetzungen erfüllt sind. Lies den Bescheid einschließlich seiner Auflagen. Die Sachkunde ersetzt weder
+            die Haltungserlaubnis noch eine gesonderte Entscheidung über Leinen- oder Maulkorbbefreiungen. Weitere Personen,
+            die einen gefährlichen Hund oder einen Hund bestimmter Rassen führen sollen (§§ 3 und 10), müssen ebenfalls
+            volljährig, zuverlässig, sachkundig und zum sicheren Führen in der Lage sein. Für jeden weiteren
+            erlaubnispflichtigen Hund ist grundsätzlich eine eigene, auf diesen Hund bezogene Erlaubnis bzw. eine
+            entsprechende Erweiterung der bestehenden Erlaubnis notwendig.</p>
           </li>
         </ol>
-        <div class="legal-reading-details">
-          <div>
-            <p class="eyebrow">Zum Vertiefen</p>
-            <h3 id="rechtsdetails">Rechtsdetails für den Alltag</h3>
-            <p>Diese Regeln solltest du nicht nur auswendig lernen, sondern auch auf konkrete Situationen anwenden können.</p>
-          </div>
-          <dl class="legal-reading-topics">
-            <div>
-              <dt>Welpen und Sozialkontakt</dt>
-              <dd>Bis zum Alter von 20 Wochen ist täglich mindestens vier Stunden Umgang mit einer Betreuungsperson
-                erforderlich. Die Trennung vom Muttertier ist grundsätzlich erst mit über acht Wochen zulässig;
-                eine tierärztlich begründete Ausnahme ist möglich. <a href="https://www.gesetze-im-internet.de/tierschhuv/__2.html"
-                  target="_blank" rel="noopener noreferrer external">§ 2 TierSchHuV ↗</a></dd>
-            </div>
-            <div>
-              <dt>Trainingsmittel</dt>
-              <dd>Stachelhalsbänder und andere für den Hund schmerzhafte Mittel sind bei Ausbildung, Erziehung oder
-                Training verboten. <a href="https://www.gesetze-im-internet.de/tierschhuv/__2.html" target="_blank"
-                  rel="noopener noreferrer external">§ 2 Abs. 5 TierSchHuV ↗</a></dd>
-            </div>
-            <div>
-              <dt>Zwingerhaltung</dt>
-              <dd>Die erforderliche Mindestfläche richtet sich nach der Widerristhöhe und den Haltungsumständen, nicht
-                allein nach der Rasse. Prüfe Flächen, Seitenlängen, Mehrhundehaltung und Ausnahmen.
-                <a href="https://www.gesetze-im-internet.de/tierschhuv/__6.html" target="_blank"
-                  rel="noopener noreferrer external">§ 6 TierSchHuV ↗</a></dd>
-            </div>
-            <div>
-              <dt>Anbindung und Pflege</dt>
-              <dd>Das Anbindeverbot kennt eine enge Ausnahme bei bestimmten Tätigkeiten unter Begleitung. Die
-                Unterbringung ist mindestens zweimal täglich zu kontrollieren; Kot ist täglich zu entfernen.
-                <a href="https://www.gesetze-im-internet.de/tierschhuv/__7.html" target="_blank"
-                  rel="noopener noreferrer external">§ 7 TierSchHuV ↗</a> ·
-                <a href="https://www.gesetze-im-internet.de/tierschhuv/__8.html" target="_blank"
-                  rel="noopener noreferrer external">§ 8 TierSchHuV ↗</a></dd>
-            </div>
-            <div>
-              <dt>Hundekategorien und Grenzwerte</dt>
-              <dd>Große Hunde erreichen ausgewachsen mindestens 40 cm Widerristhöhe oder mindestens 20 kg.
-                Die Gefährlichkeit im Einzelfall setzt gesetzliche Gründe und eine behördliche Feststellung voraus.
-                <a href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/" target="_blank" rel="noopener noreferrer external">§§ 3 und 11 LHundG NRW ↗</a></dd>
-            </div>
-          </dl>
-        </div>
-        <aside class="legal-reading-note" aria-label="Paragraphen richtig zuordnen">
-          <p><strong>Zwei verschiedene § 11:</strong> Im Landeshundegesetz NRW geht es um große Hunde. Im Tierschutzgesetz
-            regelt § 11 unter anderem Erlaubnisse für bestimmte gewerbsmäßige Tätigkeiten mit Tieren.
-            <a href="https://www.gesetze-im-internet.de/tierschg/__11.html" target="_blank"
-              rel="noopener noreferrer external">§ 11 TierSchG ↗</a></p>
-          <p>Bei abweichenden oder älteren Aussagen aus Quellkatalogen ist die geltende Vorschrift maßgeblich.
-            Die redaktionellen Übungsfassungen und ihre Wertung sind keine Rechtsauskunft.</p>
-        </aside>
       </section>
-      <!-- BLOCK END: Rechtsgrundlagen und Leseplan -->
+      <!-- BLOCK END: Weg zur Haltungserlaubnis -->
+      <!-- BLOCK START: Mietwohnung und Zustimmung -->
+      <section class="editorial-chapter editorial-chapter--full law-housing-note" aria-labelledby="mietwohnung">
+        <h2 id="mietwohnung">Und was ist mit der Vermieterzustimmung?</h2>
+        <p>Die mietrechtliche Zustimmung und die behördliche Haltungserlaubnis sind zwei getrennte Fragen. Kläre bei
+          einer Mietwohnung vor der Übernahme, ob die konkrete Hundehaltung erlaubt ist, und hole die erforderliche
+          Zustimmung möglichst schriftlich ein. Lass dir die Zustimmung zur Haltung für den konkreten Hund geben:
+          mit Rasse oder Mischung und, falls einschlägig, der gesetzlichen Einordnung. Kläre für jeden neuen Hund
+          vorab, ob eine erneute schriftliche Zustimmung erforderlich ist, statt dich auf eine frühere Zusage zu verlassen.</p>
+        <p>Weder erlaubt eine Vermieterzustimmung automatisch die Haltung nach dem Landeshundegesetz, noch ersetzt der
+          behördliche Bescheid die mietrechtliche Klärung. Ob deine Behörde oder das vermittelnde Tierheim zusätzlich eine
+          schriftliche Bestätigung verlangt, solltest du dort erfragen. Suche bei Unklarheiten möglichst früh das
+          Gespräch mit dem Vermieter. Eine einvernehmliche, langfristig tragfähige Lösung schützt auch den Hund vor
+          einem späteren Verlust seines Zuhauses. Ist die Wohnsituation ungeklärt, verschiebe die Übernahme lieber,
+          bis eine verlässliche Lösung gefunden ist.</p>
+        <p class="source-links"><a
+            href="https://www.dortmund.de/dortmund/projekte/rathaus/verwaltung/amt-fuer-wohnen/downloads/mietrecht/mietrecht.pdf"
+            target="_blank" rel="noopener noreferrer external" class="action-link">Amt für Wohnen Dortmund: Leitfaden Wohnraummietrecht <span class="action-arrow">↗</span></a></p>
+      </section>
+      <!-- BLOCK END: Mietwohnung und Zustimmung -->
       <section aria-labelledby="staedte" class="editorial-chapter editorial-chapter--full">
       <h2 id="staedte">Vorbereitung nach Stadt und Kreis</h2>
       <p>Hier stehen ergänzende örtliche Angaben, keine unterschiedlichen Fassungen des NRW-Gesetzes.
@@ -361,7 +317,7 @@
               Übung umfasst 50 Fragen und wertet nur vollständige Lösungen.
               Der amtliche Fragenpool, ein Zeitlimit und eine feste Themenverteilung wurden nicht bestätigt. Die Übung orientiert sich an der Auskunft für gefährliche Hunde (§ 3).
               Ob die Eckdaten auch für § 10 oder § 11 gelten, ist nicht bestätigt.</p>
-            <p><a href="lernen.html?mode=aachenexam#trainer">Übung für Aachen starten →</a> ·
+            <p><a href="lernen.html?mode=aachenexam#trainer" class="action-link">Übung für Aachen starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#regional-aachen">Quelle und Lernkatalog</a></p>
           </div>
         </details>
@@ -375,7 +331,7 @@
               oder per E-Mail. Zum Termin in der Moltkestraße 16, 52351 Düren ist ein gültiges Ausweisdokument
               mitzubringen. Die Prüfung kostet 80,00 €.</p>
             <p>Die Übung umfasst 30 Fragen. Zum Bestehen brauchst du mindestens 20 vollständig richtige Antworten.</p>
-            <p><a href="lernen.html?mode=duerenexam#trainer">Übung für Düren starten →</a> ·
+            <p><a href="lernen.html?mode=duerenexam#trainer" class="action-link">Übung für Düren starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-dueren">Quelle und Stand des Fragenkatalogs</a></p>
           </div>
         </details>
@@ -398,7 +354,7 @@
               <li>Rechtsfragen zum Landeshundegesetz NRW</li>
             </ul>
             <p>Eine ergänzende Auskunft vom 9./10. Dezember 2026 bestätigt einen externen Anbieter für den Online-Test. Der Fragenbestand orientiert sich nicht an öffentlich zugänglichen Katalogen; eine feste Fragenanzahl je Sachgebiet gibt es nicht. Der Anbieter ist nicht benannt. Die Übung verwendet vorhandene Lernfragen und eine eigene Verteilung. Sie prüft die Mindestquote in jedem der acht Sachgebiete.</p>
-            <p><a href="lernen.html?mode=paderbornexam#trainer">Übung für Paderborn starten →</a> ·
+            <p><a href="lernen.html?mode=paderbornexam#trainer" class="action-link">Übung für Paderborn starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-paderborn">Quelle</a></p>
           </div>
         </details>
@@ -408,18 +364,18 @@
             <p>Nach schriftlicher Auskunft vom 9./10. Dezember 2026 und den drei übermittelten Prüfungsbögen zur Sachkunde nach § 6 Abs. 2 LHundG NRW umfasst die Prüfung je nach Variante 33, 36 oder 33 Fragen. Mehrere Antworten können richtig sein. Wissensfragen, Zuordnungen und Hundeschaubilder sind möglich. Die Aufgaben werden mit unterschiedlichen Punktwerten (1–4) gewichtet.</p>
             <p>Es gibt kein Zeitlimit; üblich sind 15–30 Minuten. Die Gebühr beträgt laut Auskunft 80 €, bei Tierheimübernahme mit Nachweis 40 €.</p>
             <p>Die drei vorliegenden Varianten nennen 56 von 84, 67 bzw. 71 von 101 und 59 von 88 Punkten. Beim zweiten Bogen widersprechen sich die Angaben zur Mindestpunktzahl. Unsere einzige Solingen-Übung nutzt 36 vorhandene Lernfragen, eigene Schaubilder und ein bewusst strengeres Übungsziel von 27 vollständig richtigen Antworten (75 %). Keine Teilpunkte, kein Countdown und keine Übertragung der Originalgewichtung. Das Ergebnis ist keine amtliche Bestehensentscheidung.</p>
-            <p><a href="lernen.html?mode=solingenexam#trainer">Übung starten →</a> ·
+            <p><a href="lernen.html?mode=solingenexam#trainer" class="action-link">Übung starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-solingen">Quelle</a></p>
           </div>
         </details>
         <details id="ort-oberhausen" class="city-profile" data-city-dialog>
           <summary>Oberhausen · Computertest und Fachgespräch</summary>
           <div class="city-content">
-            <p>Nach der ergänzenden schriftlichen Auskunft vom 9./10. Dezember 2026 und den <a href="https://www.oberhausen.de/de/index/rathaus/verwaltung/burgerservice-offentliche-ordnung-personal-und-it/oeffentliche-ordnung/veterinaeramt/landeshundegesetz.php" target="_blank" rel="noopener noreferrer external">amtlichen Prüfungsinformationen ↗</a> gelten 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt (35 richtige Antworten) und 60 % je Sachgebiet. Die zuvor genannten 70 % wurden als Zahlendreher korrigiert.</p>
+            <p>Nach der ergänzenden schriftlichen Auskunft vom 9./10. Dezember 2026 und den <a href="https://www.oberhausen.de/de/index/rathaus/verwaltung/burgerservice-offentliche-ordnung-personal-und-it/oeffentliche-ordnung/veterinaeramt/landeshundegesetz.php" target="_blank" rel="noopener noreferrer external" class="action-link">amtlichen Prüfungsinformationen <span class="action-arrow">↗</span></a> gelten 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt (35 richtige Antworten) und 60 % je Sachgebiet. Die zuvor genannten 70 % wurden als Zahlendreher korrigiert.</p>
             <ul><li>Welpenkauf und Aufzucht</li><li>Lernverhalten</li><li>Hund und Öffentlichkeit</li><li>Ausdrucksverhalten</li><li>Haltung, Pflege und Gesundheit</li></ul>
             <p>Die Übung verteilt die Fragen auf diese fünf Sachgebiete mit 7 / 6 / 11 / 10 / 12 Fragen. Das ist unsere eigene Verteilung; die amtliche Verteilung ist nicht bestätigt. Der begrenzte Bestand geeigneter Single-Choice-Aufgaben erlaubt nur wenig Variation.</p>
             <p>Auf den Computertest folgt unabhängig vom Testergebnis ein Fachgespräch. Dabei können besonders falsch beantwortete Fragen besprochen werden; Dauer und Intensität können vom Testergebnis abhängen. Die Übung bildet nur den computergestützten Prüfungsteil ab.</p>
-            <p><a href="lernen.html?mode=oberhausenexam#trainer">Übung starten →</a> ·
+            <p><a href="lernen.html?mode=oberhausenexam#trainer" class="action-link">Übung starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-oberhausen">Quelle</a></p>
           </div>
         </details>
@@ -429,7 +385,7 @@
             <p>Nach schriftlicher Auskunft vom 9./10. Dezember 2026 umfasst die Sachkundeprüfung für gefährliche Hunde und Hunde bestimmter Rassen (§ 3 und § 10) 34 Fragen. Mindestens 24 Antworten müssen richtig sein. Es gibt kein Zeitlimit. Die Gebühr beträgt 80 € pro Person.</p>
             <p>Nach der Prüfung steht ein Tierarzt für offene Fragen zur Verfügung. Ein verpflichtendes mündliches Fachgespräch wurde nicht genannt. Der Kreis empfiehlt seinen offiziellen Fragenkatalog. Die Übung verwendet vorhandene, redaktionell überarbeitete Lernfragen aus dieser Katalogzuordnung und wertet nur vollständige Lösungen.</p>
             <p><a href="quellen.html#regional-rhein-kreis-neuss">Offizieller Vorbereitungskatalog und Herkunft</a></p>
-            <p><a href="lernen.html?mode=neussexam#trainer">Übung starten →</a> ·
+            <p><a href="lernen.html?mode=neussexam#trainer" class="action-link">Übung starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-neuss">Quelle</a></p>
           </div>
         </details>
@@ -445,7 +401,7 @@
             <p>Ein offizieller Münsteraner Übungskatalog ist nicht bekannt. Fragenpool, genaue Kategorien
               und Zeitlimit bleiben offen. Die Übung nutzt acht fachlich passende Sachgebiete
               und läuft ohne Countdown.</p>
-            <p><a href="lernen.html?mode=muensterexam#trainer">Übung für Münster starten →</a> ·
+            <p><a href="lernen.html?mode=muensterexam#trainer" class="action-link">Übung für Münster starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-muenster">Quelle</a></p>
           </div>
         </details>
@@ -462,7 +418,7 @@
               Vorbereitungskatalog können mehrere Antworten richtig sein. Details zur Auswahl und zu
               möglichen Teilpunkten bei der Prüfung sind offen. Die Übung orientiert sich an der Auskunft für gefährliche Hunde (§ 3).
               Ob die Eckdaten auch für § 10 oder § 11 gelten, ist nicht bestätigt.</p>
-            <p><a href="lernen.html?mode=mindenexam#trainer">Übung für Minden-Lübbecke starten →</a> ·
+            <p><a href="lernen.html?mode=mindenexam#trainer" class="action-link">Übung für Minden-Lübbecke starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#regional-minden-luebbecke">Quelle und Lernkatalog</a></p>
           </div>
         </details>
@@ -493,11 +449,25 @@
             <p>Die Simulation deckt alle vier Themen ab und wertet vollständig richtige Antworten. Die Themenverteilung der Prüfung
               wurde nicht mitgeteilt. Die Veterinärämter stellen ihre Prüfungsfragen individuell. Die Korrespondenz erwähnt auch § 10 und § 11. Die Übung bezieht sich auf den angefragten
               Fall nach § 3. Ob die Eckdaten für die anderen Kategorien gleich sind, bleibt offen.</p>
-            <p><a href="lernen.html?mode=recklinghausenexam#trainer">Übung für Recklinghausen starten →</a> ·
+            <p><a href="lernen.html?mode=recklinghausenexam#trainer" class="action-link">Übung für Recklinghausen starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#auskunft-recklinghausen">Quellen und Vorbereitungsmaterialien</a></p>
           </div>
         </details>
         <!-- BLOCK END: Neue regionale Prüfungsangaben -->
+        <!-- BLOCK START: Prüfungsangaben Rhein-Sieg-Kreis -->
+        <details id="ort-rhein-sieg" class="city-profile" data-city-dialog>
+          <summary>Rhein-Sieg-Kreis · Prüfungsumfang und Zeit</summary>
+          <div class="city-content">
+            <p>Schriftliche Behördenauskunft vom 10. Dezember 2026: 38 Fragen, davon mindestens 28 richtig,
+              Bearbeitungszeit eine Stunde. Bei Nichtbestehen ist eine Wiederholung möglich.</p>
+            <p>Der Vorbereitungskatalog MFB-05-02-00, Fassung 04, enthält 114 Aufgaben. Die Übung verwendet fachlich
+              eingeordnete Lernfragen und vier eigenständige Ergänzungen. Zufallsauswahl und die Wertung ohne
+              Teilpunkte sind eigene Regeln; die amtliche Themenverteilung und Teilpunktewertung sind nicht bestätigt.</p>
+            <p><a href="lernen.html?mode=rhein-siegexam#trainer" class="action-link">Übung starten <span class="action-arrow">→</span></a> ·
+              <a href="quellen.html#regional-rhein-sieg">Quelle und Fassung</a></p>
+          </div>
+        </details>
+        <!-- BLOCK END: Prüfungsangaben Rhein-Sieg-Kreis -->
         <!-- BLOCK START: Prüfungsangaben Rheinisch-Bergischer Kreis -->
         <details id="ort-rhein-berg" class="city-profile" data-city-dialog>
           <summary>Rheinisch-Bergischer Kreis · Ablauf und Bestehensgrenze</summary>
@@ -515,7 +485,7 @@
             </ul>
             <p>Die Auskunft lässt die Prüfungsdauer und eine feste Themenverteilung offen. In der
               Simulation bearbeitest du 38 Fragen in wechselnder Zusammenstellung.</p>
-            <p><a href="lernen.html?mode=rbkexam#trainer">Übung für den Rheinisch-Bergischen Kreis starten →</a> ·
+            <p><a href="lernen.html?mode=rbkexam#trainer" class="action-link">Übung für den Rheinisch-Bergischen Kreis starten <span class="action-arrow">→</span></a> ·
               <a href="quellen.html#regional-rhein-berg">Quelle und Fassung</a></p>
           </div>
         </details>
@@ -548,9 +518,9 @@
             <a href="quellen.html#essen">Quelle und Grenzen der Essener Angaben</a>.
           </p>
           <p><a href="https://www.essen.de/leben/umwelt/veterinaerwesen/hundehaltung.de.html" target="_blank"
-              rel="noopener noreferrer external">Essen: Prüfungsvorbereitung ↗</a> ·
+              rel="noopener noreferrer external" class="action-link">Essen: Prüfungsvorbereitung <span class="action-arrow">↗</span></a> ·
             <a href="https://service.essen.de/detail/-/vr-bis-detail/dienstleistung/41286/show" target="_blank"
-              rel="noopener noreferrer external">Essen: Anmeldung und Erlaubnis ↗</a>
+              rel="noopener noreferrer external" class="action-link">Essen: Anmeldung und Erlaubnis <span class="action-arrow">↗</span></a>
           </p>
         </div>
         </details>
@@ -572,7 +542,7 @@
             <a href="quellen.html#auskunft-koeln">Angaben zur Prüfung und zum empfohlenen Katalog</a>.
           </p>
           <p><a href="https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen"
-              target="_blank" rel="noopener noreferrer external">Köln: aktueller Prüfungsablauf ↗</a></p>
+              target="_blank" rel="noopener noreferrer external" class="action-link">Köln: aktueller Prüfungsablauf <span class="action-arrow">↗</span></a></p>
         </div>
         </details>
         <details id="ort-rhein-erft" class="city-profile" data-city-dialog>
@@ -584,7 +554,7 @@
             <a href="quellen.html#rhein203">Herkunft und Zuordnung der Vorlagen</a>.
           </p>
           <p><a href="https://portal.rhein-erft-kreis.de/detail/-/vr-bis-detail/dienstleistung/42735/show"
-              target="_blank" rel="noopener noreferrer external">Rhein-Erft-Kreis: Sachkundenachweis ↗</a></p>
+              target="_blank" rel="noopener noreferrer external" class="action-link">Rhein-Erft-Kreis: Sachkundenachweis <span class="action-arrow">↗</span></a></p>
         </div>
         </details>
         <details id="ort-mg" class="city-profile" data-city-dialog>
@@ -600,8 +570,8 @@
             Themenverteilung oder Wiederholung bestimmter Aufgaben ableiten.</p>
           <p><a
               href="https://www.moenchengladbach.de/rathaus/buergerinfo-a-z/recht-soziales-jugend-gesundheit-verbraucherschutz-dezernat-v/fachbereich-verbraucherschutz-und-tiergesundheit-39/tiergesundheit/sachkundepruefungen-lhundg-nrw"
-              target="_blank" rel="noopener noreferrer external">Mönchengladbach: öffentliche Prüfungsinformationen
-              ↗</a> ·
+              target="_blank" rel="noopener noreferrer external" class="action-link">Mönchengladbach: öffentliche Prüfungsinformationen
+              <span class="action-arrow">↗</span></a> ·
             <a href="gut-zu-wissen.html#simulation">Einordnung der Simulation</a>
           </p>
         </div>
@@ -623,86 +593,12 @@
         </div>
       </details>
     </section>
-      <!-- BLOCK START: Weg zur Haltungserlaubnis -->
-      <section class="editorial-chapter editorial-chapter--full editorial-chapter--split" aria-labelledby="vorbereitung">
-        <div>
-          <p class="eyebrow">Vor der Übernahme klären</p>
-          <h2 id="vorbereitung">Vom Wunschhund zur Haltungserlaubnis</h2>
-          <p>Ein bestandener Sachkundenachweis ist ein Baustein. Für gefährliche Hunde (§ 3) und Hunde bestimmter Rassen
-            (§ 10) brauchst du außerdem die Haltungserlaubnis deiner örtlichen Ordnungsbehörde. Diese ist personen-
-            und in der Regel hundebezogen. Die Erlaubnis muss grundsätzlich vor der Übernahme vorliegen. Eine
-            steuerliche Anmeldung oder Zusage des Tierheims ersetzt sie nicht. Für die Anbahnung einer Tierheimvermittlung
-            gibt es unter bestimmten Voraussetzungen eine befristete Pflegevertragsregelung (§ 5 Abs. 6).</p>
-          <p>Bei einem großen Hund (20/40-Regelung, § 11), der keiner strengeren Kategorie angehört, ist stattdessen
-            die Haltung anzuzeigen und die
-            erforderlichen Nachweise sind vorzulegen. Ob ein Mischling einer strengeren Kategorie zuzuordnen ist,
-            solltest du vor einer Zusage mit dem Ordnungsamt klären.</p>
-          <p class="source-links"><a
-              href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
-              target="_blank" rel="noopener noreferrer external">LHundG NRW: §§ 4, 6, 7, 10 und 11 ↗</a> · <a
-              href="https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/"
-              target="_blank" rel="noopener noreferrer external">Verwaltungsvorschriften: Nr. 4, 6 und 7 ↗</a></p>
-        </div>
-        <div class="chapter-body">
-          <h3>Zuerst Kategorie und Verfahren abstimmen</h3>
-          <p>Frage das Ordnungsamt am vorgesehenen Haltungsort nach Einstufung, Antrag und Unterlagen. Für die Erlaubnis
-            musst du mindestens 18 Jahre alt, zuverlässig und sachkundig sein und den Hund sicher halten und führen
-            können. Bei rassebezogen gefährlichen Listenhunden (§ 3 Abs. 2) sowie Hunden, die aufgrund einer gezielten
-            Steigerung der Aggressivität oder bestimmter Ausbildungsformen als gefährlich eingestuft wurden
-            (§ 3 Abs. 3 Nr. 1 und 2), verlangt das Gesetz zusätzlich ein besonderes privates oder öffentliches Interesse.
-            Bei einer Vermittlung aus einem Tierheim kann das öffentliche Interesse eine Rolle spielen; eine automatische
-            Erlaubnis folgt daraus nicht. Für Hunde bestimmter Rassen (§ 10, beispielsweise Rottweiler oder American
-            Bulldog) ist dieses besondere Interesse nicht erforderlich.</p>
-          <h3>Sachkunde und Führungszeugnis vorbereiten</h3>
-          <p>Kläre mit dem Veterinäramt oder der zugelassenen Prüfstelle, welcher Sachkundenachweis für deinen Hund
-            anerkannt wird. Für die Zuverlässigkeitsprüfung bei gefährlichen Hunden und Hunden bestimmter Rassen
-            (§§ 3 und 10) brauchst du ein Führungszeugnis zur Vorlage beim Ordnungsamt. Das einfache
-            Behördenführungszeugnis (Belegart O) unterscheidet sich vom Privatführungszeugnis (Belegart N): Es wird
-            direkt an die angegebene Behörde geschickt. Mönchengladbach verlangt ein aktuelles Behördenführungszeugnis.
-            Erfrage die genaue Belegart, den Empfänger und den Verwendungszweck bei deinem Ordnungsamt, bevor du
-            das Führungszeugnis bei der Meldebehörde oder online beim Bundesamt für Justiz beantragst.</p>
-          <p class="source-links"><a href="https://service.moenchengladbach.de/suche/-/vr-bis-detail/dienstleistung/1914/show"
-              target="_blank" rel="noopener noreferrer external">Mönchengladbach: Erlaubnispflichtige Hunde ↗</a> · <a
-              href="https://www.stadt-koeln.de/service/produkte/00421/index.html" target="_blank"
-              rel="noopener noreferrer external">Führungszeugnis: Belegarten ↗</a> · <a
-              href="https://bundesjustizamt.de/DE/Themen/ZentraleRegister/Fuehrungszeugnis/Fragen/Fragen_node.html"
-              target="_blank" rel="noopener noreferrer external">Bundesamt für Justiz: Führungszeugnis ↗</a></p>
-          <h3>Versicherung, Chip und Unterbringung belegen</h3>
-          <p>Zum Antrag gehören Angaben zum Hund, der Nachweis seiner Kennzeichnung mit einem Mikrochip und eine
-            Haftpflichtversicherung, die gerade diesen Hund und seine Rasse einschließt. Die gesetzliche Mindestdeckung
-            beträgt 500.000 Euro für Personen- und 250.000 Euro für sonstige Schäden. Die Unterbringung muss ausbruchsicher
-            und verhaltensgerecht sein; die Behörde kann hierzu Unterlagen und eine Besichtigung verlangen.</p>
-          <h3>Erst mit Erlaubnis übernehmen</h3>
-          <p>Stimme die Übergabe mit Tierheim oder bisheriger Halterin beziehungsweise bisherigem Halter so ab, dass alle
-            Voraussetzungen erfüllt sind. Lies den Bescheid einschließlich seiner Auflagen. Die Sachkunde ersetzt weder
-            die Haltungserlaubnis noch eine gesonderte Entscheidung über Leinen- oder Maulkorbbefreiungen. Weitere Personen,
-            die einen gefährlichen Hund oder einen Hund bestimmter Rassen führen sollen (§§ 3 und 10), müssen ebenfalls
-            volljährig, zuverlässig, sachkundig und zum sicheren Führen in der Lage sein. Für jeden weiteren
-            erlaubnispflichtigen Hund ist grundsätzlich eine eigene, auf diesen Hund bezogene Erlaubnis bzw. eine
-            entsprechende Erweiterung der bestehenden Erlaubnis notwendig.</p>
-        </div>
-      </section>
-      <!-- BLOCK END: Weg zur Haltungserlaubnis -->
-      <!-- BLOCK START: Mietwohnung und Zustimmung -->
-      <section class="editorial-chapter" aria-labelledby="mietwohnung">
-        <h2 id="mietwohnung">Und was ist mit der Vermieterzustimmung?</h2>
-        <p>Die mietrechtliche Zustimmung und die behördliche Haltungserlaubnis sind zwei getrennte Fragen. Kläre bei
-          einer Mietwohnung vor der Übernahme, ob die konkrete Hundehaltung erlaubt ist, und hole die erforderliche
-          Zustimmung möglichst schriftlich ein. Lass dir die Zustimmung zur Haltung für den konkreten Hund geben:
-          mit Rasse oder Mischung und, falls einschlägig, der gesetzlichen Einordnung. Kläre für jeden neuen Hund
-          vorab, ob eine erneute schriftliche Zustimmung erforderlich ist, statt dich auf eine frühere Zusage zu verlassen.</p>
-        <p>Weder erlaubt eine Vermieterzustimmung automatisch die Haltung nach dem Landeshundegesetz, noch ersetzt der
-          behördliche Bescheid die mietrechtliche Klärung. Ob deine Behörde oder das vermittelnde Tierheim zusätzlich eine
-          schriftliche Bestätigung verlangt, solltest du dort erfragen. Suche bei Unklarheiten möglichst früh das
-          Gespräch mit dem Vermieter. Eine einvernehmliche, langfristig tragfähige Lösung schützt auch den Hund vor
-          einem späteren Verlust seines Zuhauses. Ist die Wohnsituation ungeklärt, verschiebe die Übernahme lieber,
-          bis eine verlässliche Lösung gefunden ist.</p>
-        <p class="source-links"><a
-            href="https://www.dortmund.de/dortmund/projekte/rathaus/verwaltung/amt-fuer-wohnen/downloads/mietrecht/mietrecht.pdf"
-            target="_blank" rel="noopener noreferrer external">Amt für Wohnen Dortmund: Leitfaden Wohnraummietrecht ↗</a></p>
-      </section>
-      <!-- BLOCK END: Mietwohnung und Zustimmung -->
-      <section class="editorial-chapter" aria-labelledby="lernweg">
+      <!-- BLOCK START: Persönlicher Bildmoment -->
+      <figure class="editorial-interlude"><img src="assets/public/huendin-ruhe.webp" width="1200" height="675" alt="Meine Hündin liegt zu Hause entspannt auf dem Boden." loading="lazy" decoding="async"></figure>
+      <!-- BLOCK END: Persönlicher Bildmoment -->
+      <!-- BLOCK START: Register für Lernvorbereitung und Rechtsgrundlagen -->
+      <section class="editorial-chapter--full guide-register law-register" aria-labelledby="lernweg">
+      <section class="law-register-intro" aria-labelledby="lernweg">
         <h2 id="lernweg">Welcher Lernweg passt dazu?</h2>
         <p>Beginne mit dem Katalog, den deine Prüfstelle empfiehlt. Für § 3 und § 10 findest du hier die vorhandenen
           <a href="quellen.html#rhein203">Quellen aus dem Rhein-Erft-Kreis</a> und
@@ -713,8 +609,171 @@
           Die <a href="gut-zu-wissen.html#testreihen">Testreihen</a> sind unverbindliche, geschätzte Übungssituationen.
           Sie ersetzen weder die örtliche Prüfung noch die Auskunft darüber, welche Bescheinigung du benötigst.</p>
       </section>
-      <div class="editorial-chapter">
-        <h2>Quellenstand und Grenzen</h2>
+        <nav id="lawStudyTabs" class="knowledge-nav chapter-navigation law-register-tabs" aria-label="Kataloge und Rechtsgrundlagen">
+          <a href="#lernabdeckung">Kataloge</a>
+          <a href="#recht">Rechtstexte &amp; Leseplan</a>
+          <a href="#rechtsdetails">Rechtsdetails</a>
+        </nav>
+        <div id="lawStudyChapters" class="law-register-content">
+      <section aria-labelledby="lernabdeckung" class="editorial-chapter guide-register-panel editorial-chapter--table" id="law-study-panel-kataloge" data-lawstudy-chapter>
+      <h2 id="lernabdeckung">Wie weit bereiten die Fragenkataloge vor?</h2>
+      <p>Die sieben Einstiege auf der Startseite bestehen aus dem gesamten Fragenpool und sechs thematischen
+        Katalogen. Fragen können mehreren Themen zugeordnet sein. Die folgende Übersicht beschreibt die Lernschwerpunkte
+        und ergänzenden Lernbedarf, nicht den verbindlichen Prüfungsstoff einer Behörde. Die Übungsfragen sind
+        redaktionell aufbereitet und ersetzen keine amtliche Prüfung oder aktuelle Rechtsauskunft.</p>
+      <div class="table-scroll" role="region" aria-labelledby="lernabdeckung" tabindex="0">
+        <table class="comparison-table" role="table">
+          <caption>Kataloge nach Themen und ergänzender Lernbedarf</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Katalog</th>
+              <th scope="col" role="columnheader">Im Trainer vorhanden</th>
+              <th scope="col" role="columnheader">Zusätzlich lernen</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all#trainer">Alle Fragen</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Gesamter Fragenpool; verbindet alle sechs Sachgebiete.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Gezielt an Wissenslücken arbeiten und örtliche Prüfungsbedingungen klären.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all&amp;thema=Verhalten#trainer">Verhalten</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Körpersprache, Sozialverhalten und Gefahrensituationen.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Signale im Gesamtkontext deuten und auf neue Begegnungen übertragen.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all&amp;thema=Erziehung#trainer">Erziehung</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Lernverhalten, Rückruf, Belohnung und Training.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Lernprinzipien und tierschutzgerechte Trainingsmethoden verstehen.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all&amp;thema=Haltung+und+Pflege#trainer">Haltung und Pflege</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Welpenaufzucht, Unterbringung, Fütterung, Pflege und Alltag.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Konkrete gesetzliche Anforderungen, Maße, Fristen und Ausnahmen nachlesen.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all&amp;thema=Gesundheit#trainer">Gesundheit</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Erkrankungen, Vorsorge, Warnsignale und Erste Hilfe.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Zusammenhänge verstehen; bei Beschwerden tierärztlichen Rat einholen.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all&amp;thema=Recht#trainer">Recht</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Hundekategorien, Haltungspflichten, Sachkunde, Gefährlichkeit und Befreiungen.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Aktuelle Rechtsgrundlagen und örtliche Verfahren im Leseplan vertiefen.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="lernen.html?mode=all&amp;thema=Schaubilder#trainer">Schaubilder</a></th>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Im Trainer vorhanden</span>Körperhaltungen und Ausdruckssignale in Bildaufgaben.</td>
+              <td role="cell"><span class="table-field-label" aria-hidden="true">Zusätzlich lernen</span>Körperpartien und Situation gemeinsam betrachten; keine Diagnose aus einem einzelnen Bild ableiten.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="lernen.html#trainer">Sachkundetest kostenlos üben</a> · <a href="quellen.html">Herkunft und Grenzen der Kataloge</a></p>
+    </section>
+      <section aria-labelledby="recht" class="editorial-chapter guide-register-panel legal-reading-plan" id="law-study-panel-recht" data-lawstudy-chapter>
+        <h2 id="recht">Dein Leseplan: gemeinsame Rechtsgrundlagen</h2>
+        <p>Beginne mit den Vorschriften für alle Hunde und vertiefe anschließend die Regeln für deinen eigenen Hund.
+          Die Reihenfolge ist eine Lernempfehlung, keine vorgeschriebene Prüfungsreihenfolge. Sie orientiert sich auch
+          an den <a href="https://www.essen.de/leben/umwelt/veterinaerwesen/hundehaltung.de.html" target="_blank"
+            rel="noopener noreferrer external" class="action-link">Vorbereitungshinweisen der Stadt Essen <span class="action-arrow">↗</span></a>.</p>
+        <ol class="legal-reading-steps" role="list">
+          <li>
+            <p class="eyebrow">01 / Grundlagen · Bund</p>
+            <h3>Tierschutzgesetz (TierSchG)</h3>
+            <p>§§ 1–3: Verantwortung, bedarfsgerechte Versorgung und verbotene Handlungen bei Haltung und Ausbildung.</p>
+            <a href="https://www.gesetze-im-internet.de/tierschg/BJNR012770972.html" target="_blank"
+              rel="noopener noreferrer external" class="action-link">Tierschutzgesetz lesen <span class="action-arrow">↗</span></a>
+          </li>
+          <li>
+            <p class="eyebrow">02 / Alltag · Bund</p>
+            <h3>Tierschutz-Hundeverordnung (TierSchHuV)</h3>
+            <p>§§ 2–8: Auslauf, Sozialkontakte, Welpen, Zucht, Unterbringung, Anbindung, Fütterung und Pflege.</p>
+            <a href="https://www.gesetze-im-internet.de/tierschhuv/BJNR083800001.html" target="_blank"
+              rel="noopener noreferrer external" class="action-link">Hundeverordnung lesen <span class="action-arrow">↗</span></a>
+          </li>
+          <li>
+            <p class="eyebrow">03 / Pflichten · NRW</p>
+            <h3>Landeshundegesetz (LHundG NRW)</h3>
+            <p>§§ 2–11: Hundekategorien, Haltungserlaubnis, Sachkunde, Zuverlässigkeit, Versicherung, Chip und Anzeige.
+              §§ 13–15 ergänzen Zuständigkeit, Anerkennung und örtliche Regelungen.</p>
+            <a href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/" target="_blank" rel="noopener noreferrer external" class="action-link">Landeshundegesetz lesen <span class="action-arrow">↗</span></a>
+          </li>
+          <li>
+            <p class="eyebrow">04 / Verfahren · NRW und Kommune</p>
+            <h3>Prüfung und Behördenwege</h3>
+            <p>Die DVO regelt Sachkunde- und Verhaltensprüfung. Die Verwaltungsvorschriften erläutern das Gesetz.
+              Kläre Anmeldung, Unterlagen und Termine mit deiner örtlichen Behörde.</p>
+            <div class="legal-reading-links">
+              <a href="https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/" target="_blank" rel="noopener noreferrer external" class="action-link">Durchführungsverordnung lesen <span class="action-arrow">↗</span></a>
+              <a href="https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/" target="_blank" rel="noopener noreferrer external" class="action-link">Verwaltungsvorschriften lesen <span class="action-arrow">↗</span></a>
+              <a href="#staedte" class="action-link">Örtliche Prüfungsinformationen <span class="action-arrow">→</span></a>
+              <a href="https://service.essen.de/detail/-/vr-bis-detail/dienstleistung/41286/show" target="_blank"
+                rel="noopener noreferrer external" class="action-link">Beispiel Essen: Anzeige und Erlaubnis <span class="action-arrow">↗</span></a>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="editorial-chapter guide-register-panel law-detail-panel" id="law-study-panel-details" data-lawstudy-chapter aria-labelledby="rechtsdetails">
+        <div class="legal-reading-details">
+          <div>
+            <p class="eyebrow">Zum Vertiefen</p>
+            <h2 id="rechtsdetails">Rechtsdetails für den Alltag</h2>
+            <p>Diese Regeln solltest du nicht nur auswendig lernen, sondern auch auf konkrete Situationen anwenden können.</p>
+          </div>
+          <dl class="legal-reading-topics">
+            <div>
+              <dt>Welpen und Sozialkontakt</dt>
+              <dd>Bis zum Alter von 20 Wochen ist täglich mindestens vier Stunden Umgang mit einer Betreuungsperson
+                erforderlich. Die Trennung vom Muttertier ist grundsätzlich erst mit über acht Wochen zulässig;
+                eine tierärztlich begründete Ausnahme ist möglich. <a href="https://www.gesetze-im-internet.de/tierschhuv/__2.html"
+                  target="_blank" rel="noopener noreferrer external" class="action-link">§ 2 TierSchHuV <span class="action-arrow">↗</span></a></dd>
+            </div>
+            <div>
+              <dt>Trainingsmittel</dt>
+              <dd>Stachelhalsbänder und andere für den Hund schmerzhafte Mittel sind bei Ausbildung, Erziehung oder
+                Training verboten. <a href="https://www.gesetze-im-internet.de/tierschhuv/__2.html" target="_blank"
+                  rel="noopener noreferrer external" class="action-link">§ 2 Abs. 5 TierSchHuV <span class="action-arrow">↗</span></a></dd>
+            </div>
+            <div>
+              <dt>Zwingerhaltung</dt>
+              <dd>Die erforderliche Mindestfläche richtet sich nach der Widerristhöhe und den Haltungsumständen, nicht
+                allein nach der Rasse. Prüfe Flächen, Seitenlängen, Mehrhundehaltung und Ausnahmen.
+                <a href="https://www.gesetze-im-internet.de/tierschhuv/__6.html" target="_blank"
+                  rel="noopener noreferrer external" class="action-link">§ 6 TierSchHuV <span class="action-arrow">↗</span></a></dd>
+            </div>
+            <div>
+              <dt>Anbindung und Pflege</dt>
+              <dd>Das Anbindeverbot kennt eine enge Ausnahme bei bestimmten Tätigkeiten unter Begleitung. Die
+                Unterbringung ist mindestens zweimal täglich zu kontrollieren; Kot ist täglich zu entfernen.
+                <a href="https://www.gesetze-im-internet.de/tierschhuv/__7.html" target="_blank"
+                  rel="noopener noreferrer external" class="action-link">§ 7 TierSchHuV <span class="action-arrow">↗</span></a> ·
+                <a href="https://www.gesetze-im-internet.de/tierschhuv/__8.html" target="_blank"
+                  rel="noopener noreferrer external" class="action-link">§ 8 TierSchHuV <span class="action-arrow">↗</span></a></dd>
+            </div>
+            <div>
+              <dt>Hundekategorien und Grenzwerte</dt>
+              <dd>Große Hunde erreichen ausgewachsen mindestens 40 cm Widerristhöhe oder mindestens 20 kg.
+                Die Gefährlichkeit im Einzelfall setzt gesetzliche Gründe und eine behördliche Feststellung voraus.
+                <a href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/" target="_blank" rel="noopener noreferrer external" class="action-link">§§ 3 und 11 LHundG NRW <span class="action-arrow">↗</span></a></dd>
+            </div>
+          </dl>
+        </div>
+        <aside class="legal-reading-note" aria-label="Paragraphen richtig zuordnen">
+          <p><strong>Zwei verschiedene § 11:</strong> Im Landeshundegesetz NRW geht es um große Hunde. Im Tierschutzgesetz
+            regelt § 11 unter anderem Erlaubnisse für bestimmte gewerbsmäßige Tätigkeiten mit Tieren.
+            <a href="https://www.gesetze-im-internet.de/tierschg/__11.html" target="_blank"
+              rel="noopener noreferrer external" class="action-link">§ 11 TierSchG <span class="action-arrow">↗</span></a></p>
+          <p>Bei abweichenden oder älteren Aussagen aus Quellkatalogen ist die geltende Vorschrift maßgeblich.
+            Die redaktionellen Übungsfassungen und ihre Wertung sind keine Rechtsauskunft.</p>
+        </aside>
+      </section>
+        </div>
+      </section>
+      <!-- BLOCK END: Register für Lernvorbereitung und Rechtsgrundlagen -->
+      <div class="editorial-chapter editorial-chapter--full law-source-note">
+        <h2 id="quellenstand">Quellenstand und Grenzen</h2>
     <p>Die rechtlichen Erläuterungen, der Leseplan und die Hinweise zur Haltungserlaubnis wurden am 10. Dezember 2026
       anhand der verlinkten Rechtsgrundlagen und Behördeninformationen überarbeitet. Die örtlichen Prüfungsinformationen
       haben jeweils ihren ausgewiesenen Stand. Die DVO gilt in der Fassung vom 9. Dezember 2025, die
@@ -722,6 +781,7 @@
       ihre Lösung ist nicht automatisch eine aktuelle Rechtsauskunft. Für individuelle Entscheidungen wende dich an
       deine zuständige Behörde oder eine qualifizierte Rechtsberatung.</p>
 </div>
+    </div>
     </div>
     <!-- BLOCK END: Magazinkapitel -->
   </main>
@@ -739,8 +799,8 @@
   <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=91" defer></script>
-  <script src="scripts/ui/page-tools.js?v=71" defer></script>
+  <script src="scripts/ui/release.js?v=92" defer></script>
+  <script src="scripts/ui/page-tools.js?v=78" defer></script>
   <script src="scripts/ui/common.js?v=90" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
 </body>

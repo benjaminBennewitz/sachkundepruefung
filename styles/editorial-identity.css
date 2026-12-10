@@ -29,73 +29,110 @@
 
 @media screen {
   .hero--companion {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0;
-    margin-block: 28px 0;
-    padding: 0;
-    border-radius: var(--radius-lg);
-    background: var(--accent-bg);
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    margin-block: 0 var(--editorial-gap);
+    padding-block: clamp(28px, 4vw, 64px) 32px;
+    border-bottom: 1px solid var(--line);
     color: var(--text);
   }
 
   .hero--companion .hero-copy {
     min-width: 0;
-    padding: clamp(28px, 4vw, 56px);
-    align-self: center;
   }
 
-  .hero--companion .eyebrow,
-  .hero--companion .hero-warning {
-    color: var(--text);
+  .hero--companion .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+  }
+
+  .hero--companion .eyebrow::before {
+    content: '';
+    flex: 0 0 28px;
+    height: 3px;
+    background: var(--rust);
   }
 
   .hero--companion h1 {
     max-width: none;
     color: var(--text);
-    font-size: clamp(2.7rem, 4.5vw, 4.5rem);
-    line-height: .98;
-    letter-spacing: -.065em;
-    font-weight: 800;
+    font-family: var(--editorial-font);
+    font-size: clamp(2.4rem, 4.65vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    font-weight: 600;
+    overflow-wrap: break-word;
   }
 
   .hero--companion h1 span {
     display: block;
-    margin-top: 8px;
-    color: inherit;
+    margin-top: 6px;
+    color: var(--accent);
     font: inherit;
+    font-style: italic;
+    font-weight: 500;
   }
 
   .hero--companion .hero-intro {
-    max-width: 43ch;
-    margin-top: 22px;
-    color: inherit;
-    font-size: .94rem;
+    max-width: 49ch;
+    margin-top: 24px;
+    color: var(--text);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.65;
   }
 
   .hero--companion .hero-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 12px;
     margin-top: 24px;
   }
 
   .hero--companion .hero-links .button {
     justify-content: center;
-    min-height: 46px;
-    padding: 10px 16px;
-    font-size: .83rem;
+    min-height: 48px;
+    padding: 12px 18px;
+    font-size: .9rem;
     font-weight: 700;
     text-align: center;
+  }
+
+  .hero--companion .hero-links [hidden] {
+    display: none;
+  }
+
+  .hero--companion .hero-links .primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .hero--companion .hero-links .primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .hero--companion .hero-links .secondary {
+    border-color: var(--control-line);
+    background: transparent;
+    color: var(--text);
+  }
+
+  .hero--companion .hero-links .secondary:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent);
   }
 
   .hero--companion .hero-text-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: 22px;
-    margin-inline-start: 4px;
+    gap: 8px 18px;
+    margin-top: 8px;
   }
 
   .hero--companion .hero-text-actions a {
@@ -104,65 +141,58 @@
     gap: 7px;
     min-height: 44px;
     color: var(--accent);
-    font-size: .83rem;
-    font-weight: 700;
+    font-size: .85rem;
     text-decoration: none;
-  }
-
-  .hero--companion .hero-text-actions a :first-child {
-    border-bottom: 1px solid var(--control-line);
   }
 
   .hero--companion .hero-text-actions a:hover {
     color: var(--accent-hover);
+    text-decoration: none;
   }
 
-  .hero--companion .hero-text-actions a:hover :first-child {
-    border-bottom-color: transparent;
-  }
-
-  .hero--companion .hero-links [hidden] {
-    display: none;
-  }
-
-  .hero--companion .hero-links .primary {
-    padding: 13px 22px;
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-  }
-
-  .hero--companion .hero-links .primary:hover {
-    background: var(--accent-hover);
+  .hero--companion :is(a, button):focus-visible {
+    outline-color: var(--focus);
   }
 
   .hero--companion .hero-warning {
-    margin-top: 18px;
-    font-size: .72rem;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .8rem;
   }
 
   .hero-principles {
-    margin-top: 22px;
-    font-size: .7rem;
-    font-weight: 750;
-    letter-spacing: .02em;
+    margin-top: 16px;
+    font-size: .8rem;
+    font-weight: 650;
+    color: var(--text);
   }
 
   .companion {
+    position: relative;
     display: grid;
-    grid-template-rows: minmax(240px, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
     min-width: 0;
     margin: 0;
-    background: var(--nav-bg);
-    color: var(--text);
-    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 0 16px 0 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .companion::before {
+    content: '';
+    position: absolute;
+    inset: 20px 0 42px 24px;
+    background: var(--accent-bg);
+    border-radius: 2px var(--radius-lg) 2px 2px;
   }
 
   .companion-image {
     position: relative;
-    min-height: 0;
+    aspect-ratio: 5 / 4;
     overflow: hidden;
-    border-radius: 0 var(--radius-lg) 0 0;
+    border-radius: 2px var(--radius-lg) 2px 2px;
   }
 
   .companion-image img {
@@ -171,7 +201,17 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 36%;
+  }
+
+  .companion figcaption {
+    position: relative;
+    justify-self: end;
+    color: var(--muted);
+    font-family: var(--editorial-font);
+    font-style: italic;
+    font-size: .95rem;
+    text-align: right;
   }
 
 }
@@ -200,11 +240,13 @@
   }
 
   .prose .page-masthead h1 {
+    font-family: var(--editorial-font);
     max-width: 22ch;
     margin-top: 20px;
     font-size: clamp(2.4rem, 5vw, 4.8rem);
-    line-height: 1.02;
-    font-weight: 800;
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -.035em;
   }
 
   .prose :is(p, ul, ol, dl) {
@@ -322,6 +364,8 @@
   }
 
   .section-intro h2 {
+    font-family: var(--editorial-font);
+    font-weight: 600;
     max-width: 14ch;
     font-size: clamp(2.2rem, 3.5vw, 3.5rem);
     line-height: 1.05;
@@ -370,7 +414,7 @@
   }
 
   .support-section h2 {
-    font: 800 clamp(2rem, 3.5vw, 3.4rem)/1.05 var(--display-font);
+    font: 600 clamp(2rem, 3.5vw, 3.4rem)/1.12 var(--editorial-font);
     letter-spacing: -.055em;
   }
 
@@ -397,18 +441,31 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .hero--companion {
+    gap: 24px;
+    padding-block: 24px;
+  }
+
   .hero--companion h1 {
-    font-size: clamp(2.6rem, 8vw, 4.2rem);
-    max-width: 15ch;
+    font-size: clamp(2.15rem, 7.3vw, 4rem);
+    max-width: none;
   }
 
   .companion {
-    grid-template-rows: clamp(230px, 50vw, 350px);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding-inline-end: 12px;
+  }
+
+  .companion::before {
+    inset: 12px 0 38px 16px;
   }
 
   .companion-image {
-    border-radius: 0;
+    aspect-ratio: 16 / 9;
+    max-height: 340px;
+  }
+
+  .companion-image img {
+    object-position: center 28%;
   }
 
   .info-section {

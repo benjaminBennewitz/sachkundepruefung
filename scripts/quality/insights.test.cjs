@@ -151,8 +151,7 @@ test('Die beworbenen Katalog- und Testgrößen entsprechen den tatsächlichen Pr
   const cards = [...html.matchAll(/data-catalogue-mode="([^"]+)" data-question-count="(\d+)"/g)];
   assert.deepEqual(cards.map(([, mode]) => mode), ['all']);
   for (const [, mode, count] of cards) {
-    const ids = mode === 'all' ? env.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds : null;
-    assert.equal(Number(count), (ids || env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool]).length);
+    assert.equal(Number(count), env.scope.LHUNDG_DATA[env.trainer.profiles[mode].pool].length);
   }
   const topicCards = [...html.matchAll(/data-catalogue-topic="([^"]+)">[\s\S]*?<strong>(\d+)<\/strong>[\s\S]*?href="([^"]+)"/g)];
   const pool = env.scope.LHUNDG_DATA.allPool;

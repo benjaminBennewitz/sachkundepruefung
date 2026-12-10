@@ -110,7 +110,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   } = readCatalogueBase();
   const scope = { window: {} };
   vm.runInNewContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-packs.js'), 'utf8'), scope);
-  const { questions, catalogues, allQuestionIds } = fixtures.plain(scope.window.LHUNDG_REGIONAL_PACKS);
+  const { questions, catalogues, allQuestionIds, ownQuestions } = fixtures.plain(scope.window.LHUNDG_REGIONAL_PACKS);
   const expectedSections = {
     'koeln-2019': [58, 49, 16],
     'bonn-historisch': [58, 48, 10],
@@ -124,7 +124,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   assert.deepEqual(Object.keys(catalogues).sort(), [...Object.keys(expectedSections), 'minden-luebbecke'].sort());
   const byId = new Map([...originals, ...questions].map(question => [question.id, question]));
   assert.equal(byId.size, originals.length + questions.length);
-  checkQuestions(questions, {}, projectRoot);
+  checkQuestions([...originals, ...questions, ...ownQuestions], {}, projectRoot);
   const used = new Set();
 
   for (const [slug, entries] of Object.entries(catalogues)) {
@@ -156,6 +156,11 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
     assert(used.has(id));
     const key = signature(byId.get(id));
     assert(!known.has(key), `Doppelte Signatur im Gesamtpool: ${id}`);
+    known.add(key);
+  }
+  for (const question of ownQuestions) {
+    const key = signature(question);
+    assert(!known.has(key), `Doppelte Signatur im Gesamtpool: ${question.id}`);
     known.add(key);
   }
   const learningIds = Object.entries(catalogues)
@@ -244,7 +249,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   const restored = fixtures.session(env, query);
   assert.equal(restored.state.answers.size, 27);
   assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
-  assert.equal(fixtures.session(env, '?mode=all').questions.length, 747);
+  assert.equal(fixtures.session(env, '?mode=all').questions.length, 751);
 });
 
 test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {

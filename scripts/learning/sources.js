@@ -14,6 +14,10 @@
 // sourceKey jeder Frage verweist auf genau einen dieser Herkunftsnachweise.
 // label benennt die verwendete Fassung; page führt zur Originalquelle oder zur dokumentierten Herkunft.
 window.LHUNDG_SOURCES = {
+  ownLearning: {
+    label: 'Eigene, unverbindliche Lernfrage',
+    page: 'quellen.html#eigene-lernfragen'
+  },
   essenExample: {
     label: 'Eigene, unverbindliche Rechtsfrage',
     page: 'quellen.html#essen-beispiel'

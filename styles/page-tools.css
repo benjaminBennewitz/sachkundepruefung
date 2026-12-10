@@ -22,6 +22,7 @@
    03   Lokale Schließen-Symbole
    04   Verlinkte Quellenkarte
    05   Fußnavigation
+   06   Redaktionelle Scroll-Reveals
    ========================================================================== */
 
 /* ===========================================================================
@@ -136,11 +137,46 @@
 
   .prose a:not(.button):hover {
     color: var(--accent-hover);
-    background: var(--accent-bg);
+    background-color: var(--accent-bg);
+  }
+
+  /* Eine einzelne dünne Linie erscheint erst bei Interaktion, auch bei mehrzeiligen Links. */
+  a[href]:not(:is(.action-link, .primary, .secondary, .button, .icon-button, .brand, .skip-link, .developer-tag, .header-nav a, .chapter-navigation a, .test-shortcuts a)) {
+    text-decoration: none;
+    padding-block-end: 4px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-position: left calc(100% - 1px);
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  :where(p, li, td, th, dd, dt) a[href]:not(:is(.action-link, .primary, .secondary, .button, .icon-button, .brand, .skip-link, .developer-tag, .header-nav a, .chapter-navigation a, .test-shortcuts a)) {
+    font-weight: 600;
+  }
+
+  a[href]:not(:is(.action-link, .primary, .secondary, .button, .icon-button, .brand, .skip-link, .developer-tag, .header-nav a, .chapter-navigation a, .test-shortcuts a)):is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+  }
+}
+
+@media screen and (forced-colors: active) {
+  a[href]:not(:is(.action-link, .primary, .secondary, .button, .icon-button, .brand, .skip-link, .developer-tag, .header-nav a, .chapter-navigation a, .test-shortcuts a)):is(:hover, :focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
   }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  a[href]:not(:is(.action-link, .primary, .secondary, .button, .icon-button, .brand, .skip-link, .developer-tag, .header-nav a, .chapter-navigation a, .test-shortcuts a)) {
+    transition: background-size 200ms ease, color 200ms ease, background-color 200ms ease;
+  }
+
+  :is(.city-profile, .travel-card)>summary {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
   body:not(.learning-page) > main {
     animation: page-arrival 180ms ease-out both;
   }
@@ -253,13 +289,12 @@
   }
 
   .site-footer nav a:is(:hover, :focus-visible) {
-    background-color: var(--control-hover);
-    color: var(--accent-hover);
+    background-color: color-mix(in srgb, var(--feature-ink) 12%, transparent);
+    color: var(--feature-ink);
   }
 
-  .site-footer :is(.footer-scope, .footer-credit) a:hover {
-    color: var(--accent-hover);
-    text-decoration-color: transparent;
+  .site-footer :is(.footer-scope, .footer-credit) a:is(:hover, :focus-visible) {
+    color: var(--feature-accent);
   }
 }
 
@@ -271,4 +306,34 @@
   .site-footer nav a:hover {
     transform: translateY(-2px);
   }
+}
+
+/* ===========================================================================
+   06   Redaktionelle Scroll-Reveals
+   ========================================================================== */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .editorial-revealed:not(:focus-within):not(:target):not(:has(:target)) {
+    animation: editorial-reveal 360ms cubic-bezier(.2, .65, .25, 1);
+  }
+
+  .permit-steps > li.editorial-revealed:not(:focus-within):not(:target):not(:has(:target)) {
+    animation: permit-step-reveal 420ms cubic-bezier(.2, .65, .25, 1) backwards;
+    animation-delay: calc(var(--permit-reveal-order, 0) * 90ms);
+  }
+
+  .permit-steps > li:nth-child(2) { --permit-reveal-order: 1; }
+  .permit-steps > li:nth-child(3) { --permit-reveal-order: 2; }
+  .permit-steps > li:nth-child(4) { --permit-reveal-order: 3; }
+}
+
+@keyframes editorial-reveal {
+  from { opacity: .78; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+
+@keyframes permit-step-reveal {
+  from { opacity: .78; translate: -12px 0; }
+  to { opacity: 1; translate: 0 0; }
 }

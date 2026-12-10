@@ -878,6 +878,17 @@ screen and (max-height: 719px) {
     color: var(--highlight-ink);
   }
 
+  .learning-page .workspace-footer .pagination #previous:not(:disabled) {
+    border-color: var(--control-line);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .learning-page .workspace-footer .pagination #previous:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
   .learning-page .pagination :is(#previous, #next) {
     display: inline-flex;
     align-items: center;
@@ -931,16 +942,27 @@ screen and (max-height: 719px) {
     border-color: var(--control-line);
   }
 
-  .learning-page .header-tools :is(#importTrigger, #exportProgress, #reset) {
+  .learning-page .header-tools :is(#importTrigger, #exportProgress) {
     border-color: transparent;
     background: transparent;
     color: var(--muted);
   }
 
-  .learning-page .header-tools :is(#importTrigger, #exportProgress, #reset):hover {
+  .learning-page .header-tools :is(#importTrigger, #exportProgress):hover {
     border-color: var(--control-line);
     background: var(--nav-panel);
     color: var(--text);
+  }
+
+  .learning-page .header-tools #reset {
+    border-color: transparent;
+    background: transparent;
+    color: var(--bad);
+  }
+
+  .learning-page .header-tools #reset:is(:hover, :focus-visible) {
+    border-color: var(--bad);
+    background: var(--bad-bg);
   }
 }
 

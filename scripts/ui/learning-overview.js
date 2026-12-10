@@ -16,7 +16,7 @@
   let questionScripts;
   let progressRevision = 0;
 
-  /** Macht weitere Testkarten nach der ersten sichtbaren Reihe zugänglich. */
+  /** Zeigt zwei kompakte Reihen; weitere Prüfungen bleiben direkt aufklappbar. */
   function bindSimulationPreview() {
     const grid = document.getElementById('simulationCards');
     const toggle = document.getElementById('showMoreSimulations');
@@ -31,7 +31,7 @@
     let previewCount = 0;
 
     const showPreviewRow = () => {
-      const rowSize = Number(getComputedStyle(grid).getPropertyValue('--simulation-columns'));
+      const rowSize = Number(getComputedStyle(grid).getPropertyValue('--simulation-columns')) * 2;
       if (!Number.isInteger(rowSize) || rowSize < 1 || rowSize === previewCount) return;
 
       const focusedLink = links.includes(document.activeElement) ? document.activeElement : null;
@@ -156,7 +156,7 @@
       item.append(dom.node('dt', label), dom.node('dd', String(value)));
       values.append(item);
     }
-    const link = dom.node('a', 'Weiterlernen ↗');
+    const link = dom.node('a', 'Weiterlernen ↗', 'action-link');
     link.href = continuationLink(card);
     link.setAttribute('aria-label', `${title.textContent} weiterlernen`);
     article.append(title, values, link);
@@ -260,6 +260,7 @@
     let summary;
     summary = readSummary();
     const card = catalogue(summary);
+    fallback?.toggleAttribute('data-empty', !card);
     root.querySelector('[data-overview-title]').textContent = card ?
       `Zuletzt: ${card.querySelector('h3').textContent}` : 'Dein Lernüberblick';
     for (const name of ['answered', 'correct', 'wrong', 'bookmarked']) {
@@ -269,8 +270,10 @@
     root.querySelector('[data-overview-note]').textContent = card ?
       (summary.checked ? `${summary.checked} Fragen geprüft · ${Math.round(summary.correct / summary.checked * 100)} % davon richtig.` :
         'In diesem Katalog ist noch keine Antwort geprüft.') :
-      'Dein Überblick wird beim nächsten Lernen aus dem aktiven Katalog aktualisiert.';
-    root.querySelector('[data-overview-continue]').href = card ? continuationLink(card) : 'lernen.html';
+      'Sobald du Fragen bearbeitest, erscheint hier dein persönlicher Lernfortschritt.';
+    const continueLink = root.querySelector('[data-overview-continue]');
+    continueLink.href = card ? continuationLink(card) : 'lernen.html';
+    continueLink.textContent = card ? 'Weiterlernen ↗' : 'Lernen starten ↗';
     refreshProgress(summary);
     refreshExamLink();
     compare();

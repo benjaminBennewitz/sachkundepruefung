@@ -28,6 +28,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     card.setAttribute('aria-labelledby', `prompt-${question.id}`);
 
     card.append(this.createHeader(question), this.createPrompt(question));
+    if (question.ownQuestion) card.append(this.dom.node('p', 'Eigene Lernfrage · nicht amtlich', 'question-section microcopy'));
     const section = this.session.config.sections?.find(item => item.id === question.examSection);
     if (section) card.append(this.dom.node('p', section.label, 'question-section microcopy'));
 

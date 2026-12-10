@@ -23,19 +23,19 @@
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=62">
-  <link rel="stylesheet" href="styles/interface.css?v=51">
-  <link rel="stylesheet" href="styles/navigation.css?v=81">
-  <link rel="stylesheet" href="styles/character.css?v=63">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=65">
-  <link rel="stylesheet" href="styles/accessibility.css?v=58">
-  <link rel="stylesheet" href="styles/page-tools.css?v=75">
+  <link rel="stylesheet" href="styles/tokens.css?v=65">
+  <link rel="stylesheet" href="styles/interface.css?v=52">
+  <link rel="stylesheet" href="styles/navigation.css?v=83">
+  <link rel="stylesheet" href="styles/character.css?v=68">
+  <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
+  <link rel="stylesheet" href="styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="styles/page-tools.css?v=80">
   <link rel="stylesheet" href="styles/learner-profiles.css?v=64">
-  <link rel="stylesheet" href="styles/magazine.css?v=84">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=100">
+  <link rel="stylesheet" href="styles/magazine.css?v=93">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=105">
 
 
-  <link rel="stylesheet" href="styles/foundations.css?v=62">
+  <link rel="stylesheet" href="styles/foundations.css?v=67">
   <script
     type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hunde-Sachkundetrainer NRW","applicationCategory":"EducationalApplication","operatingSystem":"Webbrowser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Sachkundenachweis für Hunde in NRW: kostenlos online üben, mit Fragenkatalogen, Sofort-Feedback und Testreihen. Ohne Anmeldung, mit Originalquellen.","url":"https://hunde-sachkundetrainer.de/nrw/"}</script>
 
@@ -57,20 +57,18 @@
       <div class="hero-copy">
         <p class="eyebrow">Sachkundenachweis für Hunde in NRW</p>
         <h1 id="heroTitle">Sachkunde lernen.<span>Hunde verstehen.</span></h1>
-        <p class="hero-intro">Übe kostenlos für deinen Sachkundenachweis in NRW. Lerne nach Themen mit
-          Sofort-Feedback oder probiere eine Simulation nach den Angaben einer Prüfstelle aus.</p>
+        <p class="hero-intro">Lerne nach Themen mit Sofort-Feedback oder bereite dich mit regionalen
+          Prüfungssimulationen auf deinen Sachkundenachweis in NRW vor.</p>
+        <p class="hero-principles">Kostenlos. Ohne Konto. Ohne Werbung.</p>
         <div class="hero-links">
-          <a class="primary button" href="lernen.html#trainer">Jetzt kostenlos üben <span aria-hidden="true">↗</span></a>
-          <a class="secondary button" id="continueExam" hidden>Test fortsetzen ↗</a>
-          <div class="hero-text-actions">
-            <a href="#kataloge"><span>Sachgebiet wählen</span><span aria-hidden="true">↘</span></a>
-            <a href="#geschichte" data-open-story aria-haspopup="dialog">
-              <span>Unsere Geschichte</span><span aria-hidden="true">→</span>
-            </a>
-          </div>
+          <a class="primary button action-link" href="#kataloge">Lernen starten <span aria-hidden="true" class="action-arrow action-arrow--down">↓</span></a>
+          <a class="secondary button action-link" href="#pruefungssimulationen">Prüfung simulieren <span aria-hidden="true" class="action-arrow action-arrow--down">↓</span></a>
+          <a class="secondary button action-link" id="continueExam" hidden>Test fortsetzen <span class="action-arrow">↗</span></a>
+        </div>
+        <div class="hero-text-actions">
+          <a href="#geschichte" data-open-story aria-haspopup="dialog" class="action-link">Unsere Geschichte <span aria-hidden="true" class="action-arrow">→</span></a>
         </div>
         <p class="hero-warning">Unabhängige Lernhilfe · keine behördliche Prüfung oder Bescheinigung.</p>
-        <p class="hero-principles">Kostenlos. Ohne Konto. Ohne Werbung.</p>
       </div>
       <figure class="companion">
         <div class="companion-image">
@@ -78,7 +76,7 @@
             alt="Meine gestromte Hündin genießt Streicheleinheiten in der Sonne."
             fetchpriority="high" decoding="async">
         </div>
-
+        <figcaption>Wissen für Mensch &amp; Hund.</figcaption>
       </figure>
     </section>
     <!-- BLOCK END: Einstieg für Mensch und Hund -->
@@ -96,7 +94,7 @@
         data-core-script="scripts/learning/core.js?v=36">
         <div class="overview-heading"><div><p class="eyebrow">01 / Dein Lernplatz</p>
           <h2 id="trainerTitle" data-overview-title>Dein Lernüberblick</h2></div>
-          <a class="primary button" href="lernen.html" data-overview-continue>Weiterlernen ↗</a></div>
+          <a class="primary button action-link" href="lernen.html" data-overview-continue>Weiterlernen <span class="action-arrow">↗</span></a></div>
         <div id="catalogueProgressGrid" class="catalogue-progress-grid" hidden></div>
         <div id="catalogueProgressFallback">
           <dl class="overview-kpis">
@@ -107,7 +105,7 @@
           </dl>
           <p class="overview-note" data-overview-note>Dein Überblick wird beim nächsten Lernen aktualisiert.</p>
         </div>
-        <p class="microcopy">Ein Katalog, ein Lernstand. Kein Zusammenzählen überlappender Fragen, keine Prüfungsvorhersage.</p>
+        <p class="microcopy overview-context">Ein Katalog, ein Lernstand. Kein Zusammenzählen überlappender Fragen, keine Prüfungsvorhersage.</p>
       </div>
       <section id="testergebnisse" class="exam-history" aria-labelledby="overviewExamHistoryTitle">
         <h3 id="overviewExamHistoryTitle">Testergebnisse</h3>
@@ -131,40 +129,54 @@
         <p>Lerne nach Themen für die Sachkundenachweise nach §§ 3, 10 und 11.
           <a href="hundewissen.html#sachkunde">Die Nachweise im Überblick</a></p></div>
       <div class="catalogue-grid" id="catalogueGrid">
-        <article class="catalogue-card" data-catalogue-mode="all" data-question-count="747">
-          <p class="catalogue-count"><strong>747</strong> Fragen</p>
+        <article class="catalogue-card" data-catalogue-mode="all" data-question-count="751">
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M8 8h4M8 12h4M8 16h3M19 7h2v13a2 2 0 0 1-2 2H7"/></svg>
+          <p class="catalogue-count"><strong>751</strong> Fragen</p>
           <h3>Alle Fragen</h3><p>Übe mit dem gesamten Fragenpool oder wähle im Trainer ein Thema.</p>
-          <a href="lernen.html?mode=all#trainer" data-catalogue-start><span>Lernen starten</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all#trainer" data-catalogue-start class="action-link"><span>Lernen starten</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Verhalten">
-          <p class="catalogue-count"><strong>267</strong> Fragen</p>
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 3 6l5 2a8 8 0 0 1 8 0l5-2-2 5v4a7 7 0 0 1-14 0zM9 13h.01M15 13h.01M10 17l2 1 2-1M12 18v2"/></svg>
+          <p class="catalogue-count"><strong>268</strong> Fragen</p>
           <h3>Verhalten</h3><p>Körpersprache, Sozialverhalten und Signale bei Begegnungen.</p>
-          <a href="lernen.html?mode=all&amp;thema=Verhalten#trainer" data-catalogue-start aria-label="Verhalten üben"><span>Thema üben</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all&amp;thema=Verhalten#trainer" data-catalogue-start aria-label="Verhalten üben" class="action-link"><span>Thema üben</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Erziehung">
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 4l9 5-9 5zM7 12v5c3 2 7 2 10 0v-5M21 9v7"/></svg>
           <p class="catalogue-count"><strong>180</strong> Fragen</p>
           <h3>Erziehung</h3><p>Lernverhalten, Rückruf und Belohnung im Training.</p>
-          <a href="lernen.html?mode=all&amp;thema=Erziehung#trainer" data-catalogue-start aria-label="Erziehung üben"><span>Thema üben</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all&amp;thema=Erziehung#trainer" data-catalogue-start aria-label="Erziehung üben" class="action-link"><span>Thema üben</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Haltung und Pflege">
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11 12 3l9 8M5 10v11h14V10M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
           <p class="catalogue-count"><strong>228</strong> Fragen</p>
           <h3>Haltung und Pflege</h3><p>Welpenkauf, Aufzucht, Pflege und Zusammenleben im Alltag.</p>
-          <a href="lernen.html?mode=all&amp;thema=Haltung+und+Pflege#trainer" data-catalogue-start aria-label="Haltung und Pflege üben"><span>Thema üben</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all&amp;thema=Haltung+und+Pflege#trainer" data-catalogue-start aria-label="Haltung und Pflege üben" class="action-link"><span>Thema üben</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Gesundheit">
-          <p class="catalogue-count"><strong>210</strong> Fragen</p>
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 5.5a5 5 0 0 0-7 0L12 7l-1.5-1.5a5 5 0 0 0-7 7L12 21l8.5-8.5a5 5 0 0 0 0-7Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg>
+          <p class="catalogue-count"><strong>211</strong> Fragen</p>
           <h3>Gesundheit</h3><p>Anzeichen von Erkrankungen und Grundlagen der Vorsorge.</p>
-          <a href="lernen.html?mode=all&amp;thema=Gesundheit#trainer" data-catalogue-start aria-label="Gesundheit üben"><span>Thema üben</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all&amp;thema=Gesundheit#trainer" data-catalogue-start aria-label="Gesundheit üben" class="action-link"><span>Thema üben</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Recht">
-          <p class="catalogue-count"><strong>149</strong> Fragen</p>
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M6 21h12M4 7h16M6 7l-3 7h6zM18 7l-3 7h6z"/></svg>
+          <p class="catalogue-count"><strong>151</strong> Fragen</p>
           <h3>Recht</h3><p>Pflichten in der Öffentlichkeit und das Landeshundegesetz NRW.</p>
-          <a href="lernen.html?mode=all&amp;thema=Recht#trainer" data-catalogue-start aria-label="Recht üben"><span>Thema üben</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all&amp;thema=Recht#trainer" data-catalogue-start aria-label="Recht üben" class="action-link"><span>Thema üben</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <article class="catalogue-card" data-catalogue-topic="Schaubilder">
+          <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="15" cy="8" r="1.5"/></svg>
           <p class="catalogue-count"><strong>28</strong> Fragen</p>
           <h3>Schaubilder</h3><p>Körperhaltungen und Ausdruckssignale in Bildaufgaben lesen.</p>
-          <a href="lernen.html?mode=all&amp;thema=Schaubilder#trainer" data-catalogue-start aria-label="Schaubilder üben"><span>Thema üben</span><span aria-hidden="true">↗</span></a>
+          <a href="lernen.html?mode=all&amp;thema=Schaubilder#trainer" data-catalogue-start aria-label="Schaubilder üben" class="action-link"><span>Thema üben</span><span aria-hidden="true" class="action-arrow">↗</span></a>
         </article>
         <div class="catalogue-notes">
           <p class="microcopy">Fragen können in mehreren Themen vorkommen.</p>
@@ -172,13 +184,14 @@
         </div>
       </div>
       <section class="test-launcher" aria-labelledby="testLauncherTitle">
-        <h3 id="testLauncherTitle">Lieber einen Probelauf?</h3>
+        <p class="eyebrow">Prüfungsvorbereitung</p>
+        <h3 id="testLauncherTitle">Prüfung simulieren.</h3>
         <div class="test-launcher-body" id="pruefungssimulationen">
           <div class="test-launcher-intro">
             <p>Die Simulationen orientieren sich an den Angaben der jeweiligen Prüfstelle. Die als § 3
               gekennzeichneten Tests beziehen sich auf die Sachkundeprüfung nach § 6 für gefährliche Hunde.
-              Die Karten zeigen, für welche Hundekategorie die Angaben gelten.</p>
-            <a href="gut-zu-wissen.html#testreihen">Quellen und Bedingungen der Testreihen →</a>
+              Die Einträge zeigen, für welche Hundekategorie die Angaben gelten.</p>
+            <a href="gut-zu-wissen.html#testreihen" class="action-link">Quellen und Bedingungen der Testreihen <span class="action-arrow">→</span></a>
           </div>
           <div class="test-shortcuts" id="simulationCards">
             <a href="lernen.html?mode=exam11"><strong>Übung für große Hunde</strong>
@@ -213,8 +226,10 @@
           </div>
           <div class="test-shortcuts-control" id="simulationControl" hidden>
             <button class="test-shortcuts-toggle" id="showMoreSimulations" type="button" aria-expanded="false"
-              aria-controls="extraSimulations" aria-labelledby="simulationToggleLabel"></button>
-            <label for="showMoreSimulations" id="simulationToggleLabel">Weitere Simulationen anzeigen</label>
+              aria-controls="extraSimulations" aria-labelledby="simulationToggleLabel">
+              <span class="test-shortcuts-icon" aria-hidden="true"></span>
+              <span id="simulationToggleLabel">Weitere Simulationen anzeigen</span>
+            </button>
           </div>
         </div>
       </section>
@@ -228,7 +243,7 @@
           Unsere Grundlagen verbinden die Themen der Fragenkataloge mit dem Leben mit Hund.</p>
         <ul><li>Fehler gezielt wiederholen.</li><li>Bei ausgewählten Fragen die Antwort verstehen.</li>
           <li>Quellen und kommunale Unterschiede einordnen.</li></ul>
-        <a href="grundlagen.html">In die Grundlagen einlesen →</a></div>
+        <a href="grundlagen.html" class="action-link">In die Grundlagen einlesen <span class="action-arrow">→</span></a></div>
       <figure><img src="assets/public/huendin-miteinander.webp" width="1200" height="900"
           alt="Meine Hündin bei mir auf dem Schoß am Strand."
           loading="lazy" decoding="async"></figure>
@@ -287,8 +302,8 @@
         <p class="eyebrow">05 / Wissen teilen statt verkaufen</p>
         <h2>Für dich kostenlos.<br>Mit deiner Hilfe für viele.</h2>
       </div>
-      <div class="support-action"><a data-paypal class="primary button" href="#" rel="noopener noreferrer external"
-          target="_blank" hidden>Über PayPal unterstützen ↗</a>
+      <div class="support-action"><a data-paypal class="primary button action-link" href="#" rel="noopener noreferrer external"
+          target="_blank" hidden>Über PayPal unterstützen <span class="action-arrow">↗</span></a>
         <p data-support-pending class="microcopy">Eine freiwillige Unterstützung per PayPal wird vorbereitet.</p>
         <p class="microcopy">Externer Zahlungsdienst · Kein PayPal-Inhalt wird hier geladen. Keine Spendenbescheinigung.
         </p>
@@ -303,13 +318,13 @@
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
   <script src="scripts/ui/learner-state.js?v=94" defer></script>
-  <script src="scripts/learning/regional-packs.js?v=13" defer></script>
+  <script src="scripts/learning/regional-packs.js?v=14" defer></script>
   <script src="scripts/learning/profiles.js?v=94" defer></script>
-  <script src="scripts/learning/regional-exams.js?v=5" defer></script>
-  <script src="scripts/learning/regional-catalogues.js?v=12" defer></script>
+  <script src="scripts/learning/regional-exams.js?v=6" defer></script>
+  <script src="scripts/learning/regional-catalogues.js?v=13" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
   <script src="scripts/learning/insights.js?v=100" defer></script>
-  <script src="scripts/ui/learning-overview.js?v=99" defer></script>
+  <script src="scripts/ui/learning-overview.js?v=101" defer></script>
   <script src="scripts/ui/learning-entry.js?v=55" defer></script>
   <script src="scripts/ui/include.js?v=6" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
@@ -322,8 +337,8 @@
   <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=91" defer></script>
-  <script src="scripts/ui/page-tools.js?v=71" defer></script>
+  <script src="scripts/ui/release.js?v=92" defer></script>
+  <script src="scripts/ui/page-tools.js?v=78" defer></script>
   <script src="scripts/ui/learner-panel.js?v=95" defer></script>
   <script src="scripts/ui/common.js?v=90" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>

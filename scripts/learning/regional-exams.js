@@ -66,6 +66,11 @@
       resultNote: 'In Oberhausen folgt unabhängig vom Testergebnis ein Fachgespräch, in dem insbesondere falsch beantwortete Fragen besprochen werden können. Diese Übung bildet ausschließlich den computergestützten Prüfungsteil ab.',
       description: 'Bestätigt: D.O.Q.-Test mit 46 Single-Choice-Fragen in 45 Minuten, mindestens 35 richtig insgesamt und mindestens 60 % je Sachgebiet. Eigene Verteilung 7 / 6 / 11 / 10 / 12, keine amtliche Fragenquote. Das anschließende Fachgespräch ist immer erforderlich und wird nicht simuliert.'
     },
+    'rhein-sieg': {
+      title: 'Rhein-Sieg-Kreis', examCount: 38, passCount: 28, durationMinutes: 60,
+      source: 'regional-rhein-sieg',
+      description: 'Schriftliche Behördenauskunft vom 10. Dezember 2026: 38 Fragen, mindestens 28 richtig, 60 Minuten, eine Wiederholung möglich. Die Übung zieht aus fachlich eingeordneten vorhandenen Lernfragen und vier eigenen Ergänzungen; Zufallsauswahl und Bewertung nur vollständiger Lösungen sind eigene Übungsregeln. Übungsversuche sind nicht begrenzt.'
+    },
     neuss: {
       title: 'Rhein-Kreis Neuss', examCount: 34, passCount: 24, timeWithoutLimit: true,
       certificateScope: 'para3and10', source: 'regional-rhein-kreis-neuss',
@@ -100,7 +105,7 @@
         ...rules, examCount, passCount, sections, sectionRate: sections && (rules.sectionRate ?? sectionRate),
         mode: `${slug}exam`, certificateScope: rules.certificateScope || 'para3',
         learningMode: source === 'mgPool' ? 'mg' : source === 'allPool' ? 'all' : source || 'all',
-        examInfo: ['dueren', 'muenster', 'paderborn', 'solingen', 'oberhausen', 'neuss'].includes(slug)
+        examInfo: ['dueren', 'muenster', 'paderborn', 'solingen', 'oberhausen', 'neuss', 'rhein-sieg'].includes(slug)
           ? `hundewissen.html#ort-${slug}` : `gut-zu-wissen.html#test-${slug}`,
         description
       }
@@ -114,8 +119,15 @@
    * @returns {object[]} Frageobjekte mit ihren unveränderten Schlüsseln.
    */
   function catalogueQuestions(slug, source) {
-    return (window.LHUNDG_DATA[source] || []).filter(question => question.reworded &&
+    const selected = (window.LHUNDG_DATA[source] || []).filter(question => question.reworded &&
       (slug !== 'dueren' || !/^(?:A(?:38|41|49|52)|C\d+)$/u.test(question.sourceId)));
+    if (slug !== 'rhein-sieg') return selected;
+
+    /* Fachlich oder sprachlich offene Altfragen bleiben außerhalb dieser Simulation. */
+    const entries = window.LHUNDG_REGIONAL_PACKS.catalogues['rhein-sieg'] || [];
+    const excluded = new Set(entries.filter(entry => ['A52', 'B12'].includes(entry.sourceId)).map(entry => entry.id));
+    return [...selected.filter(question => !excluded.has(question.id)),
+      ...(window.LHUNDG_REGIONAL_PACKS.ownQuestions || []).filter(question => [5001, 5002, 5003, 5004].includes(question.id))];
   }
 
   /**

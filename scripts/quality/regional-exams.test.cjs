@@ -22,6 +22,7 @@ const newProfiles = {
   solingenexam: [36, 27, 0],
   oberhausenexam: [46, 35, 45, 5],
   neussexam: [34, 24, 0],
+  'rhein-siegexam': [38, 28, 60],
   duerenexam: [30, 20, 0],
   koelnexam: [34, 24, 0]
 };
@@ -46,19 +47,19 @@ function ids(questions) {
   return Array.from(questions, question => question.id);
 }
 
-test('Regionale Prüfungen registrieren elf eigene Varianten und verändern die Lernpools nicht', () => {
+test('Regionale Prüfungen registrieren zwölf Varianten und erweitern den Gesamtpool nur um eigene Fragen', () => {
   const env = setup();
   const data = env.scope.LHUNDG_DATA;
   const pool = data.allPool;
   const before = fixtures.environment(['data', 'regional-packs']);
-  assert.deepEqual(ids(pool), Array.from(before.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds));
-  assert.equal(pool.length, 747);
+  assert.deepEqual(ids(pool), [...before.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds, ...ids(before.scope.LHUNDG_REGIONAL_PACKS.ownQuestions)]);
+  assert.equal(pool.length, 751);
   assert.equal(pool.filter(question => question.requiresVisual).length, 28);
   assert.equal(new Set(env.examOptions).size, env.examOptions.length);
-  assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 19);
+  assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 20);
 
   const sources = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions,
-    ...data.essenExamples.filter(question => question.example)];
+    ...data.essenExamples.filter(question => question.example), ...env.scope.LHUNDG_REGIONAL_PACKS.ownQuestions];
   const byId = new Map(sources.map(question => [question.id, question]));
   for (const [mode, [count, required, minutes, sectionCount]] of Object.entries(newProfiles)) {
     assert(env.examOptions.includes(mode), mode);
@@ -75,7 +76,7 @@ test('Regionale Prüfungen registrieren elf eigene Varianten und verändern die 
       for (const key of ['uid', 'sourceKey', 'sourceId', 'prompt', 'options', 'correct', 'answers', 'images']) {
         assert.deepEqual(question[key], original[key], `${mode} ${question.id} ${key}`);
       }
-      assert(question.reworded || question.example);
+      assert(question.reworded || question.example || question.ownQuestion);
       assert(question.images.every(path => path.endsWith('.svg')));
       if (sectionCount) {
         assert.equal(question.singleChoice, true);
@@ -139,7 +140,7 @@ test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebiet
 
 test('Fehlergrenzen behandeln offene Fragen als Fehler und bleiben einschließlich der Grenze gültig', () => {
   const env = setup();
-  for (const mode of ['unnaexam', 'duerenexam', 'koelnexam', 'neussexam']) {
+  for (const mode of ['unnaexam', 'duerenexam', 'koelnexam', 'neussexam', 'rhein-siegexam']) {
     const current = fixtures.session(env, '?mode=' + mode);
     const results = new env.trainer.Results(current, null);
     const { questions, config, state } = current;
@@ -224,10 +225,37 @@ test('Startseite zeigt jedes neue Profil genau einmal mit den richtigen Quoten u
   const links = [];
   env.scope.document.createElement = () => ({ append(...children) { this.children = children; } });
   env.scope.LHUNDG_REGIONAL_EXAMS.appendShortcuts({ append: link => links.push(link) });
-  for (const slug of ['solingen', 'oberhausen', 'neuss', 'paderborn']) assert.equal(links.filter(link => link.href === `lernen.html?mode=${slug}exam`).length, 1);
+  for (const slug of ['solingen', 'oberhausen', 'neuss', 'paderborn', 'rhein-sieg']) assert.equal(links.filter(link => link.href === `lernen.html?mode=${slug}exam`).length, 1);
   const find = slug => links.find(link => link.href === `lernen.html?mode=${slug}exam`).children;
   assert.match(find('solingen')[2].textContent, /Übungsziel 27 richtig/);
   assert.match(find('oberhausen')[2].textContent, /60 %.*45 Minuten.*Fachgespräch/);
   assert.match(find('neuss')[1].textContent, /§§ 3, 10/);
   assert.match(find('paderborn')[2].textContent, /50 %/);
+});
+
+
+test('Rhein-Sieg: vollständige Quellenzuordnung, gezielte Ausschlüsse und eigene Ergänzungen', () => {
+  const env = setup();
+  const pack = env.scope.LHUNDG_REGIONAL_PACKS;
+  const entries = pack.catalogues['rhein-sieg'];
+  const expected = [['A', 66], ['B', 36], ['C', 12]].flatMap(([prefix, count]) =>
+    Array.from({ length: count }, (_, index) => prefix + (index + 1)));
+  assert.deepEqual(Array.from(entries, entry => entry.sourceId), expected);
+  const session = fixtures.session(env, '?mode=rhein-siegexam');
+  const pool = env.scope.LHUNDG_DATA[session.config.pool];
+  assert.equal(pool.length, 111);
+  assert.equal(new Set(ids(pool)).size, pool.length);
+  const excluded = new Set(['A9', 'A34', 'A38', 'A45', 'A52', 'B12', 'C10']);
+  for (const entry of entries) assert.equal(pool.some(question => question.id === entry.id), !excluded.has(entry.sourceId), entry.sourceId);
+  assert.deepEqual(ids(pool.filter(question => question.ownQuestion)), [5001, 5002, 5003, 5004]);
+  assert.equal(session.config.examCount, 38);
+  assert.equal(session.config.passCount, 28);
+  assert.equal(session.config.durationMinutes, 60);
+  for (const question of pack.ownQuestions) {
+    assert(env.scope.LHUNDG_DATA.allPool.includes(question));
+    assert.equal(question.sourceKey, 'ownLearning');
+    assert(question.explanation && new URL(question.sourceUrl).protocol === 'https:');
+    if (question.topics.includes('Recht')) assert(question.legalReference);
+  }
+  assert.deepEqual(Array.from(pack.ownQuestions, question => Array.from(question.correct)), [['B'], ['A', 'C'], ['C'], ['B', 'C']]);
 });

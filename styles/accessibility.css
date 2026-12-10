@@ -136,6 +136,10 @@
   --nav-muted: var(--high-muted);
   --nav-line: var(--high-line);
   --accent-bg: var(--high-bg);
+  --feature-bg: var(--high-bg);
+  --feature-ink: var(--high-text);
+  --feature-accent: var(--high-accent);
+  --feature-accent-ink: var(--high-on-accent);
 }
 
 :root[data-color-vision=blue-amber] {

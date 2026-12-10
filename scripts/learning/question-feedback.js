@@ -142,7 +142,11 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
    * @returns {HTMLDetailsElement|null} Native, per Tastatur bedienbare Erklärung oder null.
    */
   createExplanation(question) {
-    const entry = window.LHUNDG_EXPLANATIONS[question.uid];
+    const entry = window.LHUNDG_EXPLANATIONS[question.uid] || (question.ownQuestion ? {
+      text: question.explanation,
+      note: question.legalReference || 'Eigene, unverbindliche Lernfrage.',
+      sourceUrl: question.sourceUrl
+    } : null);
     if (!entry) return null;
 
     const details = this.dom.node('details', undefined, 'question-explanation');
@@ -156,7 +160,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     const references = entry.references || (entry.sourceUrl ? [{ url: entry.sourceUrl, label: 'Fachliche Quelle' }] : []);
     for (const reference of references) {
       const paragraph = this.dom.node('p');
-      const link = this.dom.node('a', `${reference.label} ↗`);
+      const link = this.dom.node('a', `${reference.label} ↗`, 'action-link');
       link.href = reference.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer external';
@@ -343,11 +347,11 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     /* Bei Fehlern bleibt die eigene Auswahl neben dem Quellenschlüssel nachvollziehbar. */
     const prefix = `Deine Auswahl: ${selection}. `;
     /* Kennzeichnet eigene Beispiellösungen statt einer angeblich amtlichen Quelle. */
-    const heading = question.example ? 'Lösung zur Beispielfrage' : 'Lösung';
+    const heading = question.example || question.ownQuestion ? 'Lösung zur Beispielfrage' : 'Lösung';
     /* Vollständiger Lösungsschlüssel mit je einer Antwort pro Zeile. */
     const solution = question.correct.map(token => this.formatSolution(question, token)).join('\n');
     /* Optionale fachliche Einordnung, sichtbar erst zusammen mit dem Lösungsfeedback. */
-    const explanation = question.explanation ? `\n\nEinordnung: ${question.explanation}` : '';
+    const explanation = question.explanation && !question.ownQuestion ? `\n\nEinordnung: ${question.explanation}` : '';
 
     return `${prefix}${heading}:\n${solution}${explanation}`;
   }

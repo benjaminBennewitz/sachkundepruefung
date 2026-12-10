@@ -33,12 +33,14 @@ window.LHUNDG_TRAINER.bindFoundations = session => {
       for (const heading of section.querySelectorAll('h2')) {
         const subheading = page.createElement('h3');
         subheading.textContent = heading.textContent;
+        subheading.id = heading.id;
         heading.replaceWith(subheading);
       }
       section.querySelector('.foundations-return')?.closest('p').remove();
       const content = document.importNode(section, true);
       const pageLink = document.createElement('a');
       pageLink.href = 'grundlagen.html';
+      pageLink.className = 'action-link';
       pageLink.textContent = 'Als Seite öffnen →';
       content.prepend(pageLink);
       await window.LHUNDG_UI.modal({

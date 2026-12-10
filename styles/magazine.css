@@ -21,6 +21,10 @@
    02   Kapitel, Bildstrecken und Quellen
    03   Release-Informationen
    04   Kleine Viewports, Dialog und Druck
+   05   Redaktionelle Seitentypen und Inhaltsnavigation
+   06   Gemeinsame redaktionelle Register
+   07   Responsive Vergleichstabellen und Quellenregister
+   08   Mobile Register und kompakte Testreihenauswahl
    ========================================================================== */
 
 /* ===========================================================================
@@ -31,38 +35,42 @@
   .page-masthead--magazine {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: stretch;
-    height: clamp(300px, 22vw, 340px);
-    gap: 0;
-    padding: 0;
-    overflow: hidden;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(24px, 4vw, 56px) 0 clamp(32px, 5vw, 64px);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
   }
 
   .masthead-copy {
     min-width: 0;
-    overflow-wrap: anywhere;
-    padding: clamp(24px, 2.5vw, 36px);
-    align-self: center;
+    overflow-wrap: break-word;
   }
 
   .prose .page-masthead--magazine h1 {
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
     margin-top: 12px;
     max-width: none;
+    font-size: clamp(2.25rem, 4.65vw, 4.6rem);
+    line-height: 1.06;
   }
 
   .prose .masthead-deck {
-    max-width: 38ch;
+    max-width: 45ch;
     margin: 16px 0 0;
-    color: inherit;
+    color: var(--muted);
     font-size: 1.05rem;
     line-height: 1.55;
   }
 
   .masthead-image {
     position: relative;
-    min-height: 0;
     margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 2px var(--radius-lg) 2px 2px;
   }
 
   .masthead-image img {
@@ -70,23 +78,21 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 40%;
+    object-position: center;
   }
 
   .page-masthead--sources {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .45fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(76px, .19fr);
   }
 
   .masthead-source-icon {
     display: grid;
     place-items: center;
-    padding: 24px;
     color: var(--accent);
   }
 
   .masthead-source-icon svg {
-    width: clamp(120px, 16vw, 220px);
+    width: clamp(76px, 10vw, 144px);
     max-width: 100%;
     height: auto;
   }
@@ -452,8 +458,6 @@
 
   .editorial-chapter--table tbody th a {
     color: inherit;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
   }
 
   .editorial-chapter--table tbody th a:hover {
@@ -725,7 +729,7 @@
   }
 
   .masthead-source-icon {
-    padding: 0 24px 24px;
+    padding: 0;
   }
 
   .masthead-source-icon svg {
@@ -738,8 +742,8 @@
 
   .masthead-image {
     min-height: 0;
-    height: clamp(160px, 35vw, 200px);
-    max-height: none;
+    height: auto;
+    max-height: 280px;
   }
 
   .editorial-intro>.legal-disclaimer,
@@ -774,7 +778,6 @@
 @media screen {
   :root:is([data-text-size=large], [data-text-size=larger]) .page-masthead--magazine {
     height: auto;
-    min-height: 300px;
   }
 }
 
@@ -800,5 +803,931 @@
   .editorial-photo,
   .editorial-interlude {
     display: none;
+  }
+}
+/* ===========================================================================
+   05   Redaktionelle Seitentypen und Inhaltsnavigation
+   ========================================================================== */
+
+@media screen {
+  .magazine--foundations .page-masthead--magazine {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .magazine--foundations .masthead-deck {
+    color: var(--accent);
+    font-family: var(--editorial-font);
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  }
+
+  .magazine--guide .page-masthead--magazine {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  }
+
+  .masthead-quicklinks {
+    display: grid;
+    min-width: 0;
+    border-top: 2px solid var(--accent);
+  }
+
+  .masthead-quicklinks a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .masthead-quicklinks a:hover {
+    color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  .masthead-law-mark {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 16px;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border-radius: 50% 50% 2px 2px / 36% 36% 2px 2px;
+  }
+
+  .masthead-law-symbol {
+    font-family: var(--editorial-font);
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .masthead-law-label {
+    font-weight: 750;
+    letter-spacing: .12em;
+  }
+
+  .masthead-law-caption {
+    color: var(--text);
+    font-size: .8rem;
+    text-align: center;
+  }
+
+  .magazine--law .page-masthead--magazine {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .36fr);
+  }
+
+  .magazine .editorial-intro {
+    margin-block: var(--editorial-gap);
+  }
+
+  .magazine .editorial-intro>p {
+    max-width: 76ch;
+  }
+
+  .magazine .editorial-intro>.legal-disclaimer {
+    border-inline-start: 3px solid var(--rust);
+    background: var(--surface);
+  }
+
+  .editorial-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .magazine .chapter-navigation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    align-items: start;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .magazine .chapter-navigation-title {
+    grid-column: 1 / -1;
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .magazine .chapter-navigation a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-size: .86rem;
+    font-weight: 550;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  /* Die Linie wächst unabhängig vom Text; Pfeilaktionen bleiben ohne Unterstreichung. */
+  .magazine .chapter-navigation a:not(.action-link) {
+    position: relative;
+  }
+
+  .magazine .chapter-navigation a:not(.action-link)::after {
+    position: absolute;
+    inset-inline: 10px;
+    inset-block-end: 5px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+    content: '';
+  }
+
+  .magazine .chapter-navigation a:is(:hover, :focus-visible) {
+    background: var(--accent-bg);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .magazine .chapter-navigation a:not(.action-link):is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .magazine .chapter-navigation a {
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .magazine .chapter-navigation a:not(.action-link)::after {
+      transition: transform 200ms ease;
+    }
+  }
+
+  .magazine .magazine-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    column-gap: clamp(20px, 2.4vw, 36px);
+    row-gap: var(--editorial-gap);
+  }
+
+  .magazine :is(.editorial-chapter, .editorial-spread, .chapter-copy)>h2 {
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .magazine .chapter-kicker {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+
+  .magazine--foundations .chapter-navigation {
+    margin-bottom: 36px;
+  }
+
+  .magazine--foundations .magazine-body :is(.editorial-chapter, .chapter-copy)>h2 {
+    font-family: var(--editorial-font);
+    font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+
+  .magazine--foundations .magazine-body>.editorial-chapter {
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .magazine--foundations .magazine-body>.editorial-chapter:first-child {
+    background: var(--accent-bg);
+  }
+
+  .magazine--foundations .editorial-spread {
+    padding: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+
+  .magazine--foundations .editorial-photo-frame img {
+    border-radius: var(--radius-md);
+  }
+
+  .magazine--foundations .editorial-intro>p:first-child {
+    font-family: var(--editorial-font);
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    line-height: 1.65;
+  }
+
+  .magazine--guide .guide-feature {
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .magazine--guide .guide-feature:first-child {
+    background: var(--accent-bg);
+  }
+
+  .magazine--guide .guide-note {
+    grid-column: 1 / -1;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .magazine--guide #simulation {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: clamp(20px, 2.5vw, 32px);
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  }
+
+  .magazine--guide .travel-section>h2 {
+    font-family: var(--editorial-font);
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    font-weight: 600;
+  }
+
+  .magazine--guide .travel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .magazine--guide .travel-card summary {
+    min-height: 60px;
+    padding: 12px 16px;
+  }
+
+  .magazine--law .editorial-interlude {
+    padding: 0;
+    background: transparent;
+  }
+
+  .magazine--law .editorial-interlude img {
+    max-height: 220px;
+    object-position: center 45%;
+  }
+
+  .magazine--law .permit-guide>div>p:not(.eyebrow) {
+    max-width: 80ch;
+  }
+
+  .magazine--law .permit-steps {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    margin: 28px 0 0;
+    list-style: none;
+    counter-reset: permit-step;
+  }
+
+  .magazine--law .permit-steps>li {
+    position: relative;
+    min-width: 0;
+    margin: 0 0 0 23px;
+    padding: 0 0 28px 40px;
+    border-inline-start: 2px solid var(--line);
+    counter-increment: permit-step;
+  }
+
+  .magazine--law .permit-steps>li::before {
+    content: counter(permit-step, decimal-leading-zero);
+    position: absolute;
+    inset-inline-start: -24px;
+    inset-block-start: 0;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: .9rem;
+    font-weight: 700;
+  }
+
+  .magazine--law .permit-steps>li:last-child {
+    border-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .magazine--law .permit-steps h3 {
+    margin: 0 0 10px;
+    padding-top: 8px;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  .magazine--law .permit-steps p {
+    max-width: 80ch;
+    margin: 0 0 12px;
+  }
+
+  .magazine--sources .source-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .magazine--sources .source-cards>.source-card {
+    grid-column: auto;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .magazine--sources .source-card :is(h2, h3) {
+    margin: 0 0 10px;
+    font-size: 1.12rem;
+    line-height: 1.45;
+  }
+
+  .magazine--sources .source-card p,
+  .magazine--sources .source-reference-grid p {
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+
+  .magazine--sources .source-references :is(.source-reference-grid, .source-reference-grid--legal) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .magazine--sources .source-reference-grid>* {
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    line-height: 1.65;
+  }
+
+  .magazine--sources .source-references>h3 {
+    margin-top: 36px;
+    padding: 12px 16px;
+    background: var(--accent-bg);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+  }
+
+  .editorial-layout :is([id], .table-scroll) {
+    scroll-margin-top: 12px;
+  }
+
+  .magazine .table-scroll:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+@media screen and (min-width: 801px) {
+  :root:is([data-text-size=large], [data-text-size=larger]) .editorial-layout [id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+@media screen and (min-width: 1120px) {
+  .editorial-layout {
+    grid-template-columns: minmax(190px, 218px) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 40px);
+  }
+
+  .editorial-layout>.chapter-navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (min-width: 1120px) and (min-height: 700px) {
+  :root:not([data-text-size=large], [data-text-size=larger]) .editorial-layout>.chapter-navigation {
+    position: sticky;
+    top: 148px;
+    max-height: calc(100dvh - 164px);
+    overflow-y: auto;
+  }
+}
+
+@media screen and (min-width: 1281px) and (min-height: 700px) {
+  :root:not([data-text-size=large], [data-text-size=larger]) .editorial-layout>.chapter-navigation {
+    top: 100px;
+    max-height: calc(100dvh - 116px);
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .magazine .page-masthead--magazine {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 16px 32px;
+  }
+
+  .magazine .masthead-copy {
+    padding: 0;
+  }
+
+  .magazine--law .masthead-law-mark,
+  .magazine--sources .masthead-source-icon {
+    display: none;
+  }
+
+  .magazine .magazine-body {
+    gap: 40px;
+  }
+
+  .magazine--guide #simulation,
+  .magazine--guide .travel-grid,
+  .magazine--sources .source-cards,
+  .magazine--sources .source-references :is(.source-reference-grid, .source-reference-grid--legal) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .magazine--law .permit-steps>li {
+    margin-inline-start: 19px;
+    padding-inline-start: 28px;
+  }
+
+  .magazine--law .permit-steps>li::before {
+    inset-inline-start: -20px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media screen and (min-width: 360px) and (max-width: 600px) {
+  :root:not([data-text-size=large], [data-text-size=larger]) .magazine .chapter-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  :root:is([data-text-size=large], [data-text-size=larger]) .magazine .chapter-navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .chapter-navigation {
+    display: none;
+  }
+}
+
+
+/* ===========================================================================
+   06   Gemeinsame redaktionelle Register
+   ========================================================================== */
+
+@media screen {
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    margin-block-end: -1px;
+    padding: 4px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] .chapter-navigation-title {
+    display: none;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+    flex: 1 0 140px;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 10px;
+    border: 1px solid var(--line);
+    border-top: 3px solid transparent;
+    border-radius: 3px 14px 0 0;
+    background: var(--accent-bg);
+    color: var(--text);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a[aria-selected="true"] {
+    border-top-color: var(--accent);
+    border-bottom-color: var(--surface);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -5px;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a::after {
+    content: none;
+  }
+
+  :is(#guideTabs, .law-register-tabs, #travelTabs):not([role="tablist"]) {
+    display: none;
+  }
+
+  .guide-register {
+    min-width: 0;
+  }
+
+  .guide-register-panel {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 0 0 3px 14px;
+    background: var(--surface);
+  }
+
+  .guide-register-panel :is(p, .tv-controls-guide) {
+    max-width: 82ch;
+  }
+
+  .guide-register-panel > :last-child,
+  .guide-register-panel .chapter-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  #guideChapters:not(.guide-tabs-ready) {
+    display: grid;
+    gap: 24px;
+  }
+
+  .magazine :is(#guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+    flex-basis: 164px;
+  }
+
+  /* Rechtliche Orientierung bleibt vor den vertiefenden Registern direkt sichtbar. */
+  .law-register-intro {
+    margin-block-end: 24px;
+  }
+
+  .law-register-intro > h2 {
+    margin-block: 0 16px;
+    font-family: var(--editorial-font);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    line-height: 1.2;
+  }
+
+  .law-register-intro > p {
+    max-width: 82ch;
+  }
+
+  .law-register-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .law-register .guide-register-panel {
+    grid-column: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .law-register .legal-reading-steps {
+    margin-block: 24px 0;
+  }
+
+  .law-detail-panel .legal-reading-details {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .law-detail-panel .legal-reading-topics {
+    margin-block-start: 24px;
+  }
+
+  .magazine--law .law-housing-note {
+    padding: clamp(20px, 3vw, 32px);
+    border: 0;
+    border-inline-start: 4px solid var(--accent);
+    background: var(--accent-bg);
+    border-radius: 3px 14px;
+  }
+
+  .magazine--law :is(.law-housing-note, .law-source-note) > p {
+    max-width: 82ch;
+  }
+
+  .magazine--law .law-housing-note > :last-child,
+  .magazine--law .law-source-note > :last-child {
+    margin-bottom: 0;
+  }
+
+  .magazine--law .editorial-interlude img {
+    max-height: 160px;
+  }
+}
+
+@media screen and (min-width: 1120px) {
+  .magazine--law .permit-steps > li {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
+    column-gap: 24px;
+  }
+
+  .magazine--law .permit-steps > li > h3 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 0;
+  }
+
+  .magazine--law .permit-steps > li > p {
+    grid-column: 2;
+  }
+}
+
+@media screen and (forced-colors: active) {
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a[aria-selected="true"] {
+    border-top-color: Highlight;
+    border-bottom-color: Canvas;
+  }
+}
+
+@media print {
+  :is(.guide-tabs-ready, .lawProof-tabs-ready, .lawStudy-tabs-ready, .sources-tabs-ready, .travel-tabs-ready) > [hidden] {
+    display: block !important;
+  }
+}
+
+
+/* ===========================================================================
+   07   Responsive Vergleichstabellen und Quellenregister
+   ========================================================================== */
+
+.table-field-label {
+  display: none;
+}
+
+@media screen {
+  .editorial-chapter--table .table-scroll {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .editorial-chapter--table .comparison-table {
+    table-layout: fixed;
+    min-width: 720px;
+  }
+
+  .editorial-chapter--table .comparison-table thead th:first-child {
+    width: 25%;
+  }
+
+  .editorial-chapter--table .comparison-table tbody th {
+    min-width: 0;
+    width: auto;
+    overflow-wrap: normal;
+  }
+
+  .editorial-chapter--table .comparison-table :is(th, td) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .source-register {
+    margin-block: 36px 64px;
+  }
+
+  .source-register-panel {
+    overflow-wrap: anywhere;
+  }
+
+  .source-register-panel > .editorial-chapter {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .source-register-panel > .editorial-chapter + .editorial-chapter {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .source-register-panel > h2:first-child,
+  .source-register-panel > .editorial-chapter > h2:first-child {
+    margin-top: 0;
+  }
+
+  .magazine--sources .source-register-panel .source-cards > .source-card {
+    grid-column: auto;
+  }
+
+  .magazine--sources .source-register-panel :is(.source-cards, .source-reference-grid) {
+    gap: 0 32px;
+  }
+}
+
+/* Bei wenig verfügbarem Platz werden die Tabellenzeilen zu beschrifteten Einträgen. */
+@container (max-width: 780px) {
+  .editorial-chapter--table .comparison-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .comparison-table caption {
+    display: block;
+  }
+
+  .comparison-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .comparison-table tbody {
+    display: grid;
+    gap: 0;
+  }
+
+  .comparison-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .comparison-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .editorial-chapter--table .comparison-table tbody :is(th, td) {
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 0;
+  }
+
+  .editorial-chapter--table .comparison-table tbody th {
+    padding-block: 14px;
+    background: var(--accent-bg);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .comparison-table .table-field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 650;
+    color: var(--text);
+  }
+}
+
+@media screen and (min-width: 1250px) {
+  .magazine--sources .source-register-panel :is(.source-cards, .source-reference-grid--regional) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .magazine--sources .source-register-panel :is(.source-cards, .source-reference-grid, .source-reference-grid--legal) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .source-register {
+    margin-block: 24px 40px;
+  }
+}
+
+/* ===========================================================================
+   08   Mobile Register und kompakte Testreihenauswahl
+   ========================================================================== */
+
+.exam-comparison-picker {
+  display: none;
+}
+
+@media screen {
+  .travel-register-panel > h3:first-child {
+    margin-top: 0;
+  }
+
+  #travelChapters:not(.travel-tabs-ready) {
+    display: grid;
+    gap: 24px;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .magazine .chapter-navigation[role="tablist"] {
+    min-width: 0;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  :root .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0 0 8px;
+    margin-bottom: 0;
+    overflow: visible;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+    display: block;
+    align-content: center;
+    min-height: 48px;
+    padding: 9px 8px;
+    overflow-wrap: anywhere;
+    border-radius: var(--action-radius);
+    border-top-width: 1px;
+  }
+
+  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a[aria-selected="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .magazine .chapter-navigation[role="tablist"] a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  :root:is([data-text-size=large], [data-text-size=larger]) .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .magazine .guide-register-panel {
+    padding: 16px;
+  }
+}
+
+@media screen {
+  @container (max-width: 780px) {
+    .exam-comparison-picker {
+      display: grid;
+      gap: 8px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .exam-comparison-picker label {
+      font-weight: 700;
+    }
+
+    .exam-comparison-picker select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      font: inherit;
+    }
+
+    .exam-comparison-ready tbody tr:not([data-comparison-visible]) {
+      display: none;
+    }
   }
 }

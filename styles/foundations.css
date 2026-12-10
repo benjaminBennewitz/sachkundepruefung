@@ -20,6 +20,8 @@
    01   Grundlagen und Zugang
    02   Optionale Frageerklärungen
    03   Grundlagen im gemeinsamen Modal
+   04   Kompakte redaktionelle Bilder
+   05   Kapitel-Tabs
    ========================================================================== */
 
 /* ===========================================================================
@@ -154,7 +156,7 @@
 
 @media screen {
   .magazine--foundations .masthead-image img {
-    object-position: center 18%;
+    object-position: center 45%;
   }
 
   .magazine--foundations .editorial-spread {
@@ -194,5 +196,63 @@
 
   .magazine--foundations .editorial-photo-frame {
     min-height: clamp(220px, 40vw, 320px);
+  }
+}
+
+/* ===========================================================================
+   05   Kapitel-Tabs
+   ========================================================================== */
+
+@media screen {
+  .magazine--foundations .foundations-tabs-ready {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .magazine--foundations .foundations-tabs-ready>[data-foundations-chapter] {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 0 0 3px 14px;
+    background: var(--surface);
+  }
+
+  .magazine--foundations .foundations-tabs-ready>[data-foundations-chapter][hidden] {
+    display: none;
+  }
+
+  .magazine--foundations .foundations-tabs-ready .editorial-photo {
+    order: 0;
+  }
+
+  .magazine--foundations .foundations-tabs-ready .editorial-photo-frame {
+    min-height: 260px;
+  }
+
+  .magazine--foundations .foundations-tabs-ready .editorial-photo-frame img {
+    border-radius: var(--action-radius);
+  }
+
+  .magazine--foundations .foundations-tabs-ready .chapter-copy p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  .magazine--foundations .foundations-tabs-ready>[data-foundations-chapter] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .magazine--foundations .foundations-tabs-ready .editorial-photo-frame {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+  }
+}
+
+@media print {
+  .foundations-tabs-ready>[data-foundations-chapter][hidden] {
+    display: block !important;
   }
 }
