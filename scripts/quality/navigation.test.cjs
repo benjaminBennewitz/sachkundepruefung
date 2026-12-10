@@ -76,7 +76,8 @@ function setup() {
   const display = new Node('div', 'header-display-tools');
   display.append(theme, accessibility);
   tools.append(support);
-  actions.append(tools, display);
+  const learningTools = new Node('div', 'header-learning-tools');
+  actions.append(tools, learningTools, display);
   brand.append(project);
   header.append(brand, navigation, actions);
   document = {
@@ -90,7 +91,7 @@ function setup() {
   const scope = { document, window: { matchMedia: () => viewport } };
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/shared.js'), 'utf8'), scope);
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/navigation.js'), 'utf8'), scope);
-  return { header, brand, project, navigation, tools, support, theme, accessibility, display, actions, document, viewport,
+  return { header, brand, project, navigation, tools, support, theme, accessibility, display, learningTools, actions, document, viewport,
     panel: header.querySelector('.header-navigation-panel'), toggle: header.querySelector('.icon-button header-menu-toggle'),
     overlay: document.body.querySelector('.mobile-navigation-overlay'),
     close: document.body.querySelector('.mobile-navigation-close'), Node };
@@ -100,12 +101,17 @@ test('Mobil öffnet die Originalnavigation als nativen Dialog mit eigenem Schlie
   const ui = setup();
   assert.equal(ui.panel.hidden, true);
   assert.equal(ui.display.parent, ui.actions);
-  assert.equal(ui.actions.parent, ui.header);
+  assert.equal(ui.actions.parent, ui.panel);
   assert.equal(ui.support.parent, ui.tools);
+  assert.deepEqual(ui.actions.children, [ui.display, ui.tools, ui.learningTools]);
+  assert.equal(ui.display.children[0].textContent, 'Einstellungen');
+  assert.equal(ui.learningTools.children[0].textContent, 'Lernstand verwalten');
+  assert.equal(ui.display.children[0].getAttribute('aria-hidden'), 'true');
   assert.equal(ui.project.parent, ui.panel);
   ui.toggle.listeners.click();
   assert.equal(ui.overlay.open, true);
   assert.equal(ui.panel.parent, ui.overlay);
+  assert.equal(ui.actions.parent, ui.panel);
   assert.equal(ui.panel.hidden, false);
   assert.equal(ui.toggle.getAttribute('aria-expanded'), 'true');
   assert.equal(ui.toggle.getAttribute('aria-haspopup'), 'dialog');
@@ -133,7 +139,7 @@ test('Schließen-Taste und Seitennavigation schließen den Dialog ohne Werkzeugk
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.document.activeElement, ui.toggle);
   ui.toggle.listeners.click();
-  ui.navigation.listeners.click({ target: new ui.Node('a') });
+  ui.panel.listeners.click({ target: { closest: selector => selector === 'a[href]' } });
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.toggle.getAttribute('aria-expanded'), 'false');
   assert.equal(ui.theme.parent, ui.display);
@@ -150,6 +156,7 @@ test('Desktop schließt den Dialog, entsperrt die Seite und erhält die Original
   assert.equal(ui.support.parent, ui.tools);
   assert.equal(ui.display.parent, ui.actions);
   assert.equal(ui.tools.parent, ui.actions);
+  assert.deepEqual(ui.actions.children, [ui.tools, ui.learningTools, ui.display]);
   assert(ui.header.children.indexOf(ui.panel) < ui.header.children.indexOf(ui.actions));
   assert.equal(ui.project.parent, ui.brand);
   assert.equal(ui.document.documentElement.classList.contains('navigation-open'), false);
@@ -158,7 +165,8 @@ test('Desktop schließt den Dialog, entsperrt die Seite und erhält die Original
   ui.viewport.matches = true;
   ui.viewport.change();
   assert.equal(ui.panel.hidden, true);
-  assert.equal(ui.document.activeElement, ui.theme);
+  assert.deepEqual(ui.actions.children, [ui.display, ui.tools, ui.learningTools]);
+  assert.equal(ui.document.activeElement, ui.toggle);
 });
 
 test('Ein verspätetes natives close-Ereignis schließt ein erneut geöffnetes Menü nicht', () => {

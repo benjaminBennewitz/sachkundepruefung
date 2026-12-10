@@ -40,7 +40,7 @@
   const depot = document.getElementById('learningToolDepot');
   const modal = document.querySelector('.ui-modal');
   const definitions = {
-    overview: ['Fragenübersicht', 'Wähle eine Frage. Status und Merker gehören zum aktiven Katalog.'],
+    overview: ['Fragenübersicht', 'Wähle eine Frage. Du siehst den Status jeder Frage und welche Fragen du gemerkt hast.'],
     tests: ['Testreihe starten', 'Prüfe Profil, Herkunft und Bedingungen vor dem Start.']
   };
   let opening = false;

@@ -20,6 +20,8 @@
     { id: 'nrw', label: 'Rechtsfragen zum Landeshundegesetz NRW', ids: [4008, 4009, 4012, 4013, 4014, 4015, 4016, 3389489200, 1942766358] }
   ];
 
+  /* Für Oberhausen wird nur der dortige Pool um fachlich passende Bestandsfragen erweitert. */
+  const oberhausenExtraIds = [[4, 2], [1015], [104, 2006, 50], [56], [64, 1210689515, 77]];
   const nrwDraw = [5, 5, 7, 6, 7, 5, 5, 6];
   const standardDraw = [4, 5, 6, 5, 6, 5, 5];
   const sectionRate = 0.5;
@@ -29,7 +31,7 @@
     duesseldorf: {
       title: 'Düsseldorf', examCount: 34, passCount: 24, timeWithoutLimit: true,
       source: 'regional-koeln-2019',
-      description: 'Behördlich mitgeteilt: 34 Fragen ohne Zeitlimit, mindestens 24 vollständig richtig. Mehrere Antworten können richtig sein. Unvollständige Lösungen zählen als falsch, Teilpunkte gibt es nicht. Die Übung zieht aus überarbeiteten Fragen des empfohlenen öffentlichen Kölner Lernkatalogs.'
+      description: 'Behördlich mitgeteilt: 34 Fragen ohne Zeitlimit, mindestens 24 vollständig richtig. Mehrere Antworten können richtig sein. Unvollständige Lösungen zählen als falsch, Teilpunkte gibt es nicht. Düsseldorf empfiehlt den offiziellen Kölner Fragenkatalog zum Lernen.'
     },
     wesel: {
       title: 'Kreis Wesel', durationMinutes: 45, draw: nrwDraw,
@@ -42,7 +44,7 @@
     unna: {
       title: 'Kreis Unna', examCount: 45, durationMinutes: 60, maxWrong: 10,
       source: 'mgPool',
-      description: 'Schriftliche Behördenauskunft vom Dezember 2026: 45 Fragen in 60 Minuten, höchstens zehn falsche Antworten. Zum Bestehen sind mindestens 35 richtige Antworten nötig. Jede richtige Lösung zählt einen Punkt, ohne gesonderte Punktewertung. Einzelne Aufgaben können Buchstaben oder Zahlen zuordnen lassen. Die Prüfungsgebühr beträgt laut Auskunft 40 €. Empfohlen ist der Kölner Fragenkatalog vom Mai 2019. Die Übung zieht weiterhin aus dem vorhandenen Basispool.'
+      description: 'Schriftliche Behördenauskunft vom Dezember 2026: 45 Fragen in 60 Minuten, höchstens zehn falsche Antworten. Zum Bestehen sind mindestens 35 richtige Antworten nötig. Jede richtige Lösung zählt einen Punkt, ohne gesonderte Punktewertung. Einzelne Aufgaben können Buchstaben oder Zahlen zuordnen lassen. Die Prüfungsgebühr beträgt laut Auskunft 40 €. Empfohlen ist der Kölner Fragenkatalog vom Mai 2019.'
     },
     muenster: {
       title: 'Münster', draw: nrwDraw,
@@ -50,15 +52,32 @@
     },
     paderborn: {
       title: 'Kreis Paderborn', durationMinutes: 45, draw: nrwDraw,
-      description: 'Mitgeteilt sind 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt und 50 % in jedem der acht Sachgebiete. Aufgaben und Ziehungsanteile sind eine eigene Übungsauswahl anhand der genannten Sachgebiete.'
+      description: 'Mitgeteilt sind 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt und 50 % in jedem der acht Sachgebiete. Ergänzende Auskunft vom 9./10. Dezember 2026: Externer Online-Anbieter, kein Bezug zu öffentlichen Fragenkatalogen und keine festgelegte Anzahl je Sachgebiet. Die Übung nutzt eigene Ziehungsanteile und vorhandene Lernfragen; der Anbieter ist nicht bekannt.'
+    },
+    solingen: {
+      title: 'Solingen', examCount: 36, passCount: 27, timeWithoutLimit: true,
+      source: 'allPool', resultKind: 'goal',
+      resultNote: 'Eigenes Übungsziel: 27 von 36 vollständig richtig (75 %), ohne Teilpunkte. Die gewichtete Originalprüfung wird nicht nachgebildet. Das Ergebnis ist keine amtliche Bestehensentscheidung.',
+      description: 'Schriftliche Behördenauskunft und drei übermittelte Prüfungsvarianten: 33, 36 oder 33 Fragen, unterschiedliche Punktwerte und kein Zeitlimit. Unsere Orientierung umfasst 36 vorhandene Lernfragen, auch Zuordnungen und Schaubilder. Eigenes strengeres Übungsziel: 27 vollständig richtige Lösungen (75 %), ohne Teilpunkte; nicht die amtliche Bestehensgrenze.'
+    },
+    oberhausen: {
+      title: 'Oberhausen', durationMinutes: 45, draw: [7, 6, 11, 10, 12], sectionRate: 0.6,
+      resultKind: 'written',
+      resultNote: 'In Oberhausen folgt unabhängig vom Testergebnis ein Fachgespräch, in dem insbesondere falsch beantwortete Fragen besprochen werden können. Diese Übung bildet ausschließlich den computergestützten Prüfungsteil ab.',
+      description: 'Bestätigt: D.O.Q.-Test mit 46 Single-Choice-Fragen in 45 Minuten, mindestens 35 richtig insgesamt und mindestens 60 % je Sachgebiet. Eigene Verteilung 7 / 6 / 11 / 10 / 12, keine amtliche Fragenquote. Das anschließende Fachgespräch ist immer erforderlich und wird nicht simuliert.'
+    },
+    neuss: {
+      title: 'Rhein-Kreis Neuss', examCount: 34, passCount: 24, timeWithoutLimit: true,
+      certificateScope: 'para3and10', source: 'regional-rhein-kreis-neuss',
+      description: 'Schriftliche Behördenauskunft vom 9./10. Dezember 2026 für § 3 und § 10: 34 schriftliche Fragen, mindestens 24 richtig, kein Zeitlimit, 80 € pro Person. Der Kreis empfiehlt seinen offiziellen Fragenkatalog. Die Übung nutzt vorhandene neu formulierte Lernfragen aus dieser Katalogzuordnung und wertet vollständige Lösungen. Ein verpflichtendes Fachgespräch wurde nicht genannt.'
     },
     dueren: {
       title: 'Kreis Düren', examCount: 30, maxWrong: 10, source: 'koeln',
-      description: 'Mitgeteilt sind 25 bis 30 Fragen und höchstens zehn Fehler. Die Übung nutzt 30 überarbeitete Fragen aus der älteren Kölner Fassung, deren Lösungen mit Dürens zugesandter Vorlage abgeglichen wurden. Offene oder unvollständige Lösungen zählen als Fehler. Die amtliche Zeitvorgabe ist unbekannt.'
+      description: 'Mitgeteilt sind 25 bis 30 Fragen und höchstens zehn Fehler. Die Übung umfasst 30 Fragen. Offene oder unvollständige Lösungen zählen als Fehler. Die amtliche Zeitvorgabe ist unbekannt.'
     },
     koeln: {
       title: 'Köln', examCount: 34, passCount: 24, source: 'regional-koeln-2019',
-      description: 'Schriftliche Auskunft der Stadt Köln vom Dezember 2026: etwa 34 Fragen, höchstens zehn falsche Antworten. Die Übung zieht genau 34 Fragen aus der überarbeiteten Fassung des empfohlenen offiziellen Kölner Fragenkatalogs. Zum Bestehen sind mindestens 24 vollständig richtige Antworten nötig. Die amtliche Zeitvorgabe ist unbekannt, die Übung läuft ohne Countdown.'
+      description: 'Schriftliche Auskunft der Stadt Köln vom Dezember 2026: etwa 34 Fragen, höchstens zehn falsche Antworten. Die Stadt empfiehlt ihren offiziellen Fragenkatalog zur Vorbereitung. Die Übung umfasst genau 34 Fragen. Zum Bestehen sind mindestens 24 vollständig richtige Antworten nötig. Die amtliche Zeitvorgabe ist unbekannt, die Übung läuft ohne Countdown.'
     }
   };
 
@@ -78,10 +97,10 @@
     return {
       title, source,
       exam: {
-        ...rules, examCount, passCount, sections, sectionRate: sections && sectionRate,
-        mode: `${slug}exam`, certificateScope: 'para3',
-        learningMode: source === 'mgPool' ? 'mg' : source || 'all',
-        examInfo: ['dueren', 'muenster', 'paderborn'].includes(slug)
+        ...rules, examCount, passCount, sections, sectionRate: sections && (rules.sectionRate ?? sectionRate),
+        mode: `${slug}exam`, certificateScope: rules.certificateScope || 'para3',
+        learningMode: source === 'mgPool' ? 'mg' : source === 'allPool' ? 'all' : source || 'all',
+        examInfo: ['dueren', 'muenster', 'paderborn', 'solingen', 'oberhausen', 'neuss'].includes(slug)
           ? `hundewissen.html#ort-${slug}` : `gut-zu-wissen.html#test-${slug}`,
         description
       }
@@ -100,6 +119,20 @@
   }
 
   /**
+   * Verwendet den bestehenden Gesamtpool ohne identische Fragetexte in derselben Übung.
+   * @param {Map<number, object>} questions Vorhandene Aufgaben.
+   * @returns {object[]} Redaktionell überarbeitete Lernfragen.
+   */
+  function solingenQuestions(questions) {
+    const seen = new Set();
+    return window.LHUNDG_REGIONAL_PACKS.allQuestionIds.map(id => questions.get(id)).filter(question => {
+      if (!question?.reworded || seen.has(question.prompt)) return false;
+      seen.add(question.prompt);
+      return true;
+    });
+  }
+
+  /**
    * Registriert neue Prüfungen über denselben Weg wie die übrigen regionalen Tests.
    * @param {Function} registerExam Registrierungsfunktion des Trainers.
    * @param {Map<number, object>} byId Vorhandene Katalogfragen.
@@ -115,16 +148,36 @@
       const pool = `exam-${slug}`;
       const sections = profile.exam.sections;
       const selected = sections
-        ? sections.flatMap((section, index) => subjects[index].ids.map(id => {
-          const question = questions.get(id);
-          if (!question?.reworded && !question?.example) return null;
-          if (question.type !== 'multi' || question.options.length !== 4 || question.correct.length !== 1) return null;
-          return { ...question, examSection: section.id, singleChoice: true };
-        }))
-        : catalogueQuestions(slug, profile.source);
+        ? sections.flatMap((section, index) => {
+          const ids = slug === 'oberhausen'
+            ? [...subjects[index].ids, ...oberhausenExtraIds[index]] : subjects[index].ids;
+          return ids.map(id => {
+            const question = questions.get(id);
+            if (!question?.reworded && !question?.example) return null;
+            if (question.type !== 'multi' || question.options.length !== 4 || question.correct.length !== 1) return null;
+            return { ...question, examSection: section.id, singleChoice: true };
+          });
+        })
+        : slug === 'solingen'
+          ? solingenQuestions(questions)
+          : catalogueQuestions(slug, profile.source);
       if (selected.some(question => !question) || new Set(selected.map(question => question.id)).size !== selected.length ||
           sections?.some(section => selected.filter(question => question.examSection === section.id).length < section.drawCount)) continue;
 
+      if (slug === 'solingen') {
+        /* Die Orientierung enthält auch bei Zufallsauswahl die bekannten Aufgabenarten. */
+        const groups = [
+          question => question.type === 'mapping',
+          question => question.type === 'multi' && question.requiresVisual,
+          question => question.type === 'multi' && question.correct.length > 1 && !question.requiresVisual,
+          question => question.topics.includes('Recht'),
+          question => question.topics.includes('Gesundheit'),
+          question => question.topics.includes('Erziehung'),
+          question => question.topics.includes('Haltung und Pflege')
+        ].map(matches => selected.filter(matches).map(question => question.id));
+        if (groups.some(group => !group.length)) continue;
+        profile.exam.requiredQuestionGroups = groups;
+      }
       window.LHUNDG_DATA[pool] = selected;
       const learning = window.LHUNDG_TRAINER.profiles[profile.source];
       registerExam(profile, pool, selected.length, learning?.catalogueEntries ? {
@@ -149,10 +202,12 @@
       const parameters = document.createElement('span');
       parameters.className = 'test-parameters';
       const threshold = exam.maxWrong ? `max. ${exam.maxWrong} falsche/offene`
-        : `ab ${exam.passCount} richtig${exam.sections ? ' und je Sachgebiet 50 %' : ''}`;
+        : `ab ${exam.passCount} richtig${exam.sections ? ` und je Sachgebiet ${exam.sectionRate * 100} %` : ''}`;
       const time = exam.durationMinutes ? `${exam.durationMinutes} Minuten`
         : exam.timeWithoutLimit ? 'Kein Zeitlimit' : 'Übung ohne Countdown';
-      parameters.textContent = `${exam.examCount} Fragen · ${threshold} · ${time}`;
+      parameters.textContent = exam.resultKind === 'goal'
+        ? `${exam.examCount} Übungsfragen · Übungsziel ${exam.passCount} richtig · ${time}`
+        : `${exam.examCount} Fragen · ${threshold} · ${time}${exam.resultKind === 'written' ? ' · Anschließendes Fachgespräch' : ''}`;
       link.append(name, category, parameters);
       container.append(link);
     }
@@ -167,7 +222,7 @@
     const slug = typeof mode === 'string' && mode.endsWith('exam') ? mode.slice(0, -4) : '';
     if (!Object.hasOwn(editions, slug)) return null;
     const { title, exam } = definition(slug, editions[slug]);
-    return { title, examCount: exam.examCount };
+    return { title, examCount: exam.examCount, resultKind: exam.resultKind };
   }
 
   window.LHUNDG_REGIONAL_EXAMS = { register, appendShortcuts, historyProfile };

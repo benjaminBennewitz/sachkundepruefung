@@ -73,6 +73,24 @@
     object-position: center 40%;
   }
 
+  .page-masthead--sources {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .45fr);
+    align-items: center;
+  }
+
+  .masthead-source-icon {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: var(--accent);
+  }
+
+  .masthead-source-icon svg {
+    width: clamp(120px, 16vw, 220px);
+    max-width: 100%;
+    height: auto;
+  }
+
   .editorial-intro {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -173,6 +191,90 @@
     min-width: 0;
   }
 
+  .tv-controls-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+    margin-block: 20px;
+  }
+
+  .tv-controls-guide .keyboard-guide {
+    margin: 0;
+  }
+
+  .tv-remote {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 18px;
+    inline-size: 112px;
+    padding: 14px 10px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--control-line);
+    background: var(--text);
+    color: var(--surface);
+  }
+
+  .tv-remote::before {
+    content: "";
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--warm);
+  }
+
+  .tv-remote::after {
+    content: "";
+    inline-size: 30px;
+    block-size: 14px;
+    border-block: 1px solid currentColor;
+    border-radius: 4px;
+    opacity: .35;
+  }
+
+  .tv-remote-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas: ". up ." "left ok right" ". down .";
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .tv-remote-up {
+    grid-area: up;
+  }
+
+  .tv-remote-left {
+    grid-area: left;
+  }
+
+  .tv-remote-right {
+    grid-area: right;
+  }
+
+  .tv-remote-down {
+    grid-area: down;
+  }
+
+  .tv-remote-ok {
+    grid-area: ok;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: .64rem;
+    font-weight: 750;
+  }
+
   .editorial-spread {
     align-items: center;
     padding-block: 16px;
@@ -252,8 +354,211 @@
     line-height: 1.75;
   }
 
+  /* Links im Fließtext bleiben Teil des Satzes; eigenständige Quellenlinks behalten ihre Darstellung. */
+  .magazine .source-card p a {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+  }
+
+  .source-references>p {
+    max-width: 85ch;
+  }
+
+  .source-references>h3 {
+    margin-block: 32px 16px;
+    font-size: 1.15rem;
+  }
+
+  .source-references .source-reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .source-references .source-reference-grid--legal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .source-reference-grid>* {
+    min-width: 0;
+    margin: 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow-wrap: anywhere;
+  }
+
+  .source-reference-grid>li>a {
+    font-weight: 650;
+  }
+
+  .source-reference-grid--regional>p>strong:first-child,
+  .source-reference-grid--regional>div>p:first-child>strong:first-child {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .source-reference-grid--regional>div>p:first-child {
+    margin-top: 0;
+  }
+
+  .source-reference-grid--regional>div>p:last-child {
+    margin-bottom: 0;
+  }
+
   .editorial-chapter--table>p {
     max-width: 64rem;
+  }
+
+  /* Die Katalogtabelle nutzt einen hellen Kopf und eine lesbare erste Spalte statt vollflächiger Akzentblöcke. */
+  .editorial-chapter--table .table-scroll {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .editorial-chapter--table table {
+    margin: 0;
+    font-size: .875rem;
+  }
+
+  .editorial-chapter--table caption {
+    padding: 12px 16px 10px;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  .editorial-chapter--table thead th {
+    background: var(--accent-bg);
+    color: var(--text);
+    border-color: var(--line);
+    font-weight: 700;
+  }
+
+  .editorial-chapter--table tbody th {
+    width: 12rem;
+    min-width: 12rem;
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--line);
+    font-weight: 700;
+    vertical-align: top;
+  }
+
+  .editorial-chapter--table tbody th a {
+    color: inherit;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .editorial-chapter--table tbody th a:hover {
+    color: var(--accent-hover);
+  }
+
+  /* Der Leseplan verbindet eine nummerierte Lernfolge mit thematischen Vertiefungen. */
+  .legal-reading-plan>p {
+    max-width: 76ch;
+  }
+
+  .legal-reading-plan .legal-reading-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    margin-block: 28px 40px;
+    list-style: none;
+  }
+
+  .legal-reading-plan .legal-reading-steps>li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(16px, 2vw, 24px);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-reading-plan .legal-reading-steps :is(h3, p) {
+    margin: 0;
+  }
+
+  .legal-reading-plan .legal-reading-steps .eyebrow,
+  .legal-reading-details .eyebrow {
+    color: var(--muted);
+    font-size: .75rem;
+  }
+
+  .legal-reading-plan .legal-reading-steps h3 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .legal-reading-plan .legal-reading-steps>li>:last-child {
+    margin-top: auto;
+  }
+
+  .legal-reading-links {
+    display: grid;
+    gap: 8px;
+  }
+
+  .legal-reading-details {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 24px 40px;
+    padding-block: 24px;
+    border-block: 1px solid var(--line);
+  }
+
+  .legal-reading-details h3 {
+    margin-top: 8px;
+  }
+
+  .legal-reading-topics {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .legal-reading-topics>div+div {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal-reading-topics dt {
+    font-weight: 700;
+  }
+
+  .legal-reading-topics dd {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-reading-note {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent-bg);
+  }
+
+  .legal-reading-note p:first-child {
+    margin-top: 0;
+  }
+
+  .legal-reading-note p:last-child {
+    margin-bottom: 0;
   }
 
   .travel-lead {
@@ -415,6 +720,22 @@
     gap: 24px;
   }
 
+  .page-masthead--sources {
+    gap: 0;
+  }
+
+  .masthead-source-icon {
+    padding: 0 24px 24px;
+  }
+
+  .masthead-source-icon svg {
+    width: clamp(96px, 24vw, 144px);
+  }
+
+  .source-references :is(.source-reference-grid, .source-reference-grid--legal) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .masthead-image {
     min-height: 0;
     height: clamp(160px, 35vw, 200px);
@@ -440,6 +761,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .legal-reading-plan .legal-reading-steps,
+  .legal-reading-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .magazine .travel-card summary {
     padding-inline: 16px;
   }
@@ -452,9 +778,25 @@
   }
 }
 
+@media screen and (max-width: 620px) {
+  .tv-controls-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tv-remote {
+    grid-row: 1;
+    justify-self: center;
+  }
+}
+
 @media print {
+  .tv-remote {
+    display: none;
+  }
+
 
   .masthead-image,
+  .masthead-source-icon,
   .editorial-photo,
   .editorial-interlude {
     display: none;

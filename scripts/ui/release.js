@@ -15,19 +15,19 @@
     title: 'Neue Hundebilder und mehr Überblick über deinen Lernfortschritt.',
     message: 'Beim Lernen kannst du Merkmale direkt am Bild einblenden. Auf der Startseite findest du jetzt deine Katalogstände und Testverläufe.',
     features: [
-      ['Zwölf neu gezeichnete Aufgabenbilder.', 'Die Illustrationen für Köln, Rhein-Erft und Rhein-Sieg sind jetzt als skalierbare SVGs eingebunden. Auch beim Vergrößern bleiben die Linien scharf.'],
+      ['Zwölf neu gezeichnete Aufgabenbilder.', 'Die Illustrationen sind als skalierbare SVGs eingebunden. Auch beim Vergrößern bleiben die Linien scharf.'],
       ['Körpersprache Schritt für Schritt erkennen.', 'Über „Merkmale anzeigen“ am Bild markieren Kreise nacheinander zum Beispiel Ohren, Lefzen und Rute. Die Erklärung steht am Desktop neben dem Bild und auf dem Handy darunter.'],
       ['Testversuche vergleichen.', 'Auf der Startseite siehst du pro Testreihe dein letztes Ergebnis, deinen Bestwert und bei mehreren Versuchen deinen Verlauf.'],
       ['Alle begonnenen Lernkataloge im Blick.', 'Die Startseite zeigt den Fortschritt für jeden begonnenen Katalog deines Profils. Von jeder Karte kannst du direkt weiterlernen.'],
-      ['Kreis Minden-Lübbecke jetzt im Trainer.', 'Der regionale Lernkatalog und die Übungssimulation sind verfügbar. Die Simulation umfasst 50 Fragen, von denen mindestens 35 vollständig richtig beantwortet werden müssen.']
+      ['Neue Übung für den Kreis Minden-Lübbecke.', 'Die Simulation umfasst 50 Fragen, von denen mindestens 35 vollständig richtig beantwortet werden müssen.']
     ]
   }, {
     version: '2026.12.07',
     date: '7. Dezember 2026',
     title: 'Neue Aachen-Simulation und sieben neu illustrierte Hundeposen.',
-    message: 'Der Aachener Lernkatalog hat jetzt auch eine eigene Prüfungssimulation.',
+    message: 'Die neue Simulation orientiert sich an den Prüfungsangaben der StädteRegion Aachen.',
     features: [
-      ['50 Fragen für Aachen.', 'Mit mindestens 35 vollständig richtigen Antworten bestehst du die Übung. Die Zufallsauswahl aus dem Aachener Lernkatalog ist eine Regel des Trainers.'],
+      ['50 Fragen für Aachen.', 'Mit mindestens 35 vollständig richtigen Antworten bestehst du die Übung. Die Fragen werden für jeden neuen Durchlauf gemischt.'],
       ['Weitere örtliche Prüfungsangaben.', 'Unter „Haltung & Recht“ findest du Angaben zu Düren, Paderborn und Münster. In Münster werden ausschließlich Single-Choice-Fragen gestellt.'],
       ['Sieben neue Einzelillustrationen.', 'Die Hundeposen zur Körpersprache sind als skalierbare Zeichnungen im Trainer hinterlegt.']
     ]
@@ -37,19 +37,19 @@
     title: 'Neue Prüfungssimulation für den Rheinisch-Bergischen Kreis.',
     message: 'Die neue Übung greift die bestätigten Eckdaten des örtlichen Veterinäramtes auf.',
     features: [
-      ['38 Fragen zum Üben.', 'Die Simulation zieht zufällige Fragen aus der abgeglichenen Fassung für den Rheinisch-Bergischen Kreis.'],
+      ['38 Fragen zum Üben.', 'Die Fragen werden für jeden neuen Durchlauf gemischt.'],
       ['27 vollständig richtige Antworten.', 'Die bestätigte Bestehensgrenze liegt bei 27 von 38 Fragen. Mehrfachantworten geben keine Teilpunkte.'],
       ['Örtliche Hinweise zur Prüfung.', 'Unter „Haltung & Recht“ stehen Terminvereinbarung, Ausweis, Gebühren, Barzahlung und die Möglichkeit zur einmaligen Wiederholung.']
     ]
   }, {
     version: '2026.12.04',
     date: '4. Dezember 2026',
-    title: 'Sechs neue Lernkataloge für NRW.',
-    message: 'Du kannst jetzt mit sechs weiteren regionalen Fragenkatalogen lernen oder sie im Gesamtpool üben.',
+    title: 'Weitere Vorbereitungsmaterialien für NRW.',
+    message: 'Auf der Quellenseite findest du zusätzliche Vorbereitungsmaterialien.',
     features: [
-      ['Regionale Kataloge einzeln auswählen.', 'Bonn, StädteRegion Aachen, Leverkusen, Köln (Mai 2019), Rhein-Sieg-Kreis und Rhein-Kreis Neuss findest du in der Katalogauswahl. Jede Fassung zeigt ihre eigenen Fragennummern und Lösungen.'],
-      ['750 Fragen unter „Alle Quellen“.', '350 Fragen und Fassungsvarianten ergänzen den bisherigen Gesamtpool. Bei der Erweiterung überspringen wir identische Fragen. Dein bisheriger Lernstand bleibt erhalten.'],
-      ['Kataloge und Quellen schnell finden.', 'Auf der Startseite siehst du die ersten drei Kartenreihen. Weitere Kataloge findest du beim Scrollen. Die Quellenseite führt zu den Originalunterlagen.']
+      ['Regionale Vorbereitungsmaterialien finden.', 'Die Quellenseite führt zu den Herausgebern in Bonn, Aachen, Leverkusen und Köln sowie im Rhein-Sieg-Kreis und im Rhein-Kreis Neuss.'],
+      ['Zusätzliche Übungsfragen.', 'Der Lernbereich wurde erweitert.'],
+      ['Kataloge und Quellen schnell finden.', 'Auf der Startseite findest du den Einstieg zum Lernen und die Quellenseite führt zu den Originalunterlagen.']
     ]
   }, {
     version: '2026.11.20',
@@ -79,7 +79,7 @@
     features: [
       ['Eine eigene visuelle Identität.', 'Aufeinander abgestimmte Naturfarben, klare Typografie und ein einheitliches Erscheinungsbild für helle und dunkle Darstellung.'],
       ['Ein eigenständiger Lernbereich.', 'Fragen und Antworten erhalten mehr Raum. Suche, Filter, Fragenübersicht, Sofortfeedback sowie Zwischen- und Gesamtauswertung sind im Lernbereich gebündelt.'],
-      ['Fortschritt im Blick.', 'Katalogbezogene Kennzahlen zeigen beantwortete Fragen, geprüfte richtige Antworten, Fehler und Merker.'],
+      ['Fortschritt im Blick.', 'Katalogbezogene Kennzahlen zeigen beantwortete Fragen, geprüfte richtige Antworten, Fehler und gemerkte Fragen.'],
       ['Wissen im Magazinformat.', 'Die Infoseiten verbinden zusammenhängende Texte, wechselnde Spalten und persönliche Hundebilder.'],
       ['Lesen und Lernen erleichtern.', 'Textvergrößerung, zusätzliche Kontraste, alternative Statusfarben und Vorlesen mit einer lokalen deutschen Systemstimme, sofern verfügbar.']
     ]

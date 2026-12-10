@@ -19,6 +19,9 @@ const newProfiles = {
   unnaexam: [45, 35, 60],
   muensterexam: [46, 35, 0, 8],
   paderbornexam: [46, 35, 45, 8],
+  solingenexam: [36, 27, 0],
+  oberhausenexam: [46, 35, 45, 5],
+  neussexam: [34, 24, 0],
   duerenexam: [30, 20, 0],
   koelnexam: [34, 24, 0]
 };
@@ -43,7 +46,7 @@ function ids(questions) {
   return Array.from(questions, question => question.id);
 }
 
-test('Regionale Prüfungen registrieren acht eigene Varianten und verändern die Lernpools nicht', () => {
+test('Regionale Prüfungen registrieren elf eigene Varianten und verändern die Lernpools nicht', () => {
   const env = setup();
   const data = env.scope.LHUNDG_DATA;
   const pool = data.allPool;
@@ -52,7 +55,7 @@ test('Regionale Prüfungen registrieren acht eigene Varianten und verändern die
   assert.equal(pool.length, 747);
   assert.equal(pool.filter(question => question.requiresVisual).length, 28);
   assert.equal(new Set(env.examOptions).size, env.examOptions.length);
-  assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 16);
+  assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 19);
 
   const sources = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions,
     ...data.essenExamples.filter(question => question.example)];
@@ -60,7 +63,7 @@ test('Regionale Prüfungen registrieren acht eigene Varianten und verändern die
   for (const [mode, [count, required, minutes, sectionCount]] of Object.entries(newProfiles)) {
     assert(env.examOptions.includes(mode), mode);
     const current = fixtures.session(env, '?mode=' + mode);
-    assert.equal(current.config.certificateScope, 'para3', mode);
+    assert.equal(current.config.certificateScope, mode === 'neussexam' ? 'para3and10' : 'para3', mode);
     assert.equal(current.questions.length, count, mode);
     assert.equal(current.config.passCount, required, mode);
     assert.equal(current.timeLimit, minutes * 60_000, mode);
@@ -102,7 +105,7 @@ test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebiet
     for (const section of sections) {
       const inSection = queries.filter(question => question.examSection === section.id);
       assert.equal(inSection.length, section.drawCount);
-      for (const question of inSection.slice(0, Math.ceil(section.drawCount / 2))) {
+      for (const question of inSection.slice(0, Math.ceil(section.drawCount * current.config.sectionRate))) {
         current.state.answers.set(question.id, new Set(question.correct));
         additional--;
       }
@@ -127,8 +130,8 @@ test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebiet
     assert(!failed.sectionScore.passed);
 
     const other = env.scope.LHUNDG_DATA[pool].filter(question => question.examSection !== weak);
-    assert(other.length >= examCount);
-    const invalid = `?mode=${mode}&ids=${ids(other.slice(0, examCount)).join(',')}`;
+    const invalidIds = ids(other.slice(0, examCount));
+    const invalid = `?mode=${mode}&ids=${invalidIds.join(',')}`;
     const redrawn = fixtures.session(env, invalid);
     assert.equal(redrawn.questions.filter(question => question.examSection === weak).length, sections[0].drawCount);
   }
@@ -136,7 +139,7 @@ test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebiet
 
 test('Fehlergrenzen behandeln offene Fragen als Fehler und bleiben einschließlich der Grenze gültig', () => {
   const env = setup();
-  for (const mode of ['unnaexam', 'duerenexam', 'koelnexam']) {
+  for (const mode of ['unnaexam', 'duerenexam', 'koelnexam', 'neussexam']) {
     const current = fixtures.session(env, '?mode=' + mode);
     const results = new env.trainer.Results(current, null);
     const { questions, config, state } = current;
@@ -155,4 +158,76 @@ test('Fehlergrenzen behandeln offene Fragen als Fehler und bleiben einschließli
     const attempts = env.trainer.ExamHistory.read(current).filter(attempt => attempt.mode === mode);
     assert.deepEqual(Array.from(attempts, attempt => attempt.passed), [true, false]);
   }
+});
+
+
+test('Oberhausen: 60 Prozent je Gebiet und 35 insgesamt; Fachgespräch bleibt außerhalb der Simulation', () => {
+  const env = setup();
+  const current = fixtures.session(env, '?mode=oberhausenexam');
+  const results = new env.trainer.Results(current, null);
+  assert.equal(current.config.sectionRate, 0.6);
+  assert.deepEqual(Array.from(current.config.sections, section => section.drawCount), [7, 6, 11, 10, 12]);
+  assert.deepEqual(Array.from(results.calculate(current.questions).sectionScore.sections, section => section.required), [5, 4, 7, 6, 8]);
+  assert.match(current.config.resultNote, /unabhängig vom Testergebnis ein Fachgespräch/);
+  for (const section of current.config.sections) {
+    current.state.answers.clear();
+    const items = current.questions.filter(question => question.examSection === section.id);
+    const required = Math.ceil(items.length * current.config.sectionRate);
+    const excluded = new Set(items.slice(required - 1).map(question => question.id));
+    for (const question of current.questions) {
+      if (!excluded.has(question.id)) current.state.answers.set(question.id, new Set(question.correct));
+    }
+    let score = results.calculate(current.questions);
+    assert(score.correct >= 35);
+    assert(!score.sectionScore.passed, section.id);
+    assert.match(results.title(score, false), /nicht bestanden/);
+    current.state.answers.set(items[required - 1].id, new Set(items[required - 1].correct));
+    score = results.calculate(current.questions);
+    assert(score.sectionScore.passed, section.id);
+    assert.match(results.title(score, false), /^Computergestützten Übungsteil bestanden/);
+  }
+  current.state.answers.clear();
+  for (const section of current.config.sections) {
+    const items = current.questions.filter(question => question.examSection === section.id);
+    for (const question of items.slice(0, Math.ceil(items.length * 0.6))) current.state.answers.set(question.id, new Set(question.correct));
+  }
+  assert(!results.calculate(current.questions).sectionScore.passed);
+  for (const question of current.questions.filter(question => !current.state.answers.has(question.id)).slice(0, 5)) current.state.answers.set(question.id, new Set(question.correct));
+  assert.equal(results.calculate(current.questions).correct, 35);
+  assert(results.calculate(current.questions).sectionScore.passed);
+});
+
+test('Solingen: eigene Übungswertung, Aufgabenarten, keine doppelten Fragetexte', () => {
+  const env = setup();
+  const current = fixtures.session(env, '?mode=solingenexam');
+  const results = new env.trainer.Results(current, null);
+  const pool = env.scope.LHUNDG_DATA[current.config.pool];
+  assert.equal(new Set(pool.map(question => question.prompt)).size, pool.length);
+  for (let i = 0; i < 30; i++) {
+    const run = fixtures.session(env, '?mode=solingenexam');
+    assert.equal(run.questions.length, 36);
+    assert(run.questions.some(question => question.type === 'mapping'));
+    assert(run.questions.some(question => question.requiresVisual));
+    assert(run.questions.some(question => question.type === 'multi' && question.correct.length > 1));
+    assert(!run.questions.some(question => question.singleChoice));
+    for (const group of run.config.requiredQuestionGroups) assert(run.questions.some(question => group.includes(question.id)));
+  }
+  for (const question of current.questions.slice(0, 26)) current.state.answers.set(question.id, new Set(question.correct));
+  assert.equal(results.title(results.calculate(current.questions), false), 'Übungsziel noch nicht erreicht.');
+  current.state.answers.set(current.questions[26].id, new Set(current.questions[26].correct));
+  assert.equal(results.title(results.calculate(current.questions), false), 'Übungsziel erreicht.');
+  assert.match(current.config.resultNote, /keine amtliche Bestehensentscheidung/);
+});
+
+test('Startseite zeigt jedes neue Profil genau einmal mit den richtigen Quoten und der passenden Kategorie', () => {
+  const env = setup();
+  const links = [];
+  env.scope.document.createElement = () => ({ append(...children) { this.children = children; } });
+  env.scope.LHUNDG_REGIONAL_EXAMS.appendShortcuts({ append: link => links.push(link) });
+  for (const slug of ['solingen', 'oberhausen', 'neuss', 'paderborn']) assert.equal(links.filter(link => link.href === `lernen.html?mode=${slug}exam`).length, 1);
+  const find = slug => links.find(link => link.href === `lernen.html?mode=${slug}exam`).children;
+  assert.match(find('solingen')[2].textContent, /Übungsziel 27 richtig/);
+  assert.match(find('oberhausen')[2].textContent, /60 %.*45 Minuten.*Fachgespräch/);
+  assert.match(find('neuss')[1].textContent, /§§ 3, 10/);
+  assert.match(find('paderborn')[2].textContent, /50 %/);
 });

@@ -221,3 +221,7 @@ Ein gemeinsamer amtlicher Fragenpool oder die gemeinsame Verwendung
 derselben Software ist nicht belegt. Zur Ziehung und Wertung siehe
 [Prüfungszuordnung](PRUEFUNGSZUORDNUNG.md) und
 [Paderborn](PADERBORN_PRUEFUNG.md).
+
+## Ergänzungen vom 9./10. Dezember 2026
+
+Solingen, Oberhausen und Rhein-Kreis Neuss nutzen vorhandene Lernfragen, ohne neue Originalfragen oder Bilder zu importieren. Paderborn nutzt einen externen, nicht namentlich bekannten Anbieter ohne öffentliche Referenzkataloge; die eigene Fragenverteilung bleibt bestehen. Siehe [Prüfungszuordnung](PRUEFUNGSZUORDNUNG.md).

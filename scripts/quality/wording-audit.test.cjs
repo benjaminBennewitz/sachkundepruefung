@@ -25,7 +25,7 @@ test('Der historische Auditnachweis referenziert den Basisbestand und den aktuel
     assert.equal(row.number, index + 1);
     assert.equal(row.reviewed, true);
     if (row.action !== 'none') assert(scope.LHUNDG_EXPLANATIONS[row.uid]?.text);
-    if (row.caution) assert.equal(scope.LHUNDG_EXPLANATIONS[row.uid].caution, row.caution);
+    if (row.caution) assert.equal(scope.LHUNDG_EXPLANATIONS[row.uid].caution, row.publishedCaution ?? row.caution);
   }
   assert.equal(Object.values(audit.counts).reduce((sum, value) => sum + value, 0), 398);
 });

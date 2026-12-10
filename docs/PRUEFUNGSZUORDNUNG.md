@@ -31,11 +31,15 @@ sind in [Gut zu wissen](../gut-zu-wissen.html#testreihen) je Ort ausgewiesen.
 | Mettmann | Übermittelte Standard-Prüfungsordnung D.O.Q.-Test 2.0 mit 36 Single-Choice-Fragen, 45 Minuten, sieben Sachgebieten, 75 % insgesamt und 50 % je Gebiet. | Standardfassung dient als Orientierung für § 3. Ob im Kreis eine Variante eingesetzt wird, ist offen. |
 | Unna | Persönliche schriftliche Behördenauskunft vom Dezember 2026. Bestätigt sind 45 Fragen, 60 Minuten, höchstens zehn falsche Antworten und ein Punkt je richtiger Lösung ohne gesonderte Punktewertung. Laut Auskunft kostet die Prüfung 40,00 €. Der Kreis empfiehlt den offiziellen Kölner Katalog vom Mai 2019. Einzelne Aufgaben können Buchstaben- oder Zahlenzuordnungen enthalten. Eine frühere Auskunft nennt eine einmalige Wiederholung. | 45 Fragen aus dem bestehenden Basispool, mindestens 35 vollständig richtig. Offene oder unvollständige Lösungen zählen in der Übung als falsch. Die konkrete Ausgestaltung der Zuordnungen ist offen. Wiederholungen im Trainer bleiben frei. |
 | Münster | Behördenauskunft, 46 Single-Choice-Fragen, acht Kategorien, 75 % insgesamt und 50 % je Kategorie. | Übungsverteilung orientiert sich an den acht dokumentierten Paderborner Sachgebieten. Kein Beleg für übereinstimmende Kategorien, Prüfungssoftware, Fragenpool oder amtliche Dauer. Kein Countdown. |
-| Paderborn | Behördenauskunft für § 3, 46 Single-Choice-Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Bestehende Fragen und eigene Ziehungsquoten. Katalog und amtliche Gewichte bleiben offen. |
+| Paderborn | Behördenauskunft für § 3, 46 Single-Choice-Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Bestehende Fragen und eigene Ziehungsquoten. Externer Online-Anbieter; keine öffentlichen Referenzkataloge, keine feste amtliche Anzahl je Gebiet. |
 | Düren | Behördenauskunft im §-3-Kontext, 25 bis 30 Fragen und maximal zehn Fehler. Schlüsselvergleich mit der übersandten Fassung. | Fix 30, mindestens 20 vollständig richtig. Referenziert überarbeitete, abgeglichene Fragen der älteren Kölner Fassung, ohne die Dürener Vorlage zu übernehmen. Amtliche Dauer offen. |
 | Köln | Persönliche schriftliche Auskunft der Stadt vom Dezember 2026. Etwa 34 Fragen, höchstens zehn falsche Antworten und ausdrückliche Empfehlung des offiziellen Kölner Katalogs. Nach damaligem Auskunftsstand war eine Anmeldung frühestens ab Ende Januar 2027 möglich. Die öffentliche Stadtseite stellt den Katalog für § 3 und § 10 bereit. | Fest 34 überarbeitete Fragen aus dem empfohlenen Katalog, mindestens 24 vollständig richtig. Dieselben Prüfungsbedingungen für § 10 sind offen. Die amtliche Dauer ist unbestätigt. |
 
-Die vier Übungen mit Sachgebietsquoten nutzen ausschließlich bereits vorhandene
+| Solingen | Schriftliche Auskunft und drei nicht veröffentlichte Prüfungsbögen: 33/36/33 Fragen, kein Zeitlimit, gewichtete Punkte, Gebühr 80 € bzw. 40 € bei nachgewiesener Tierheimübernahme. Grenzen: 56/84, widersprüchlich 67 oder 71/101, 59/88. | Eine Übung, 36 vorhandene Lernfragen, eigenes Ziel 27 richtig, ohne Teilpunkte. Mindestens eine Zuordnung, Bildfrage und Mehrfachantwort. Keine Reproduktion oder Übertragung der Originalwertung. |
+| Oberhausen | Schriftliche Korrektur und [amtliche Website](https://www.oberhausen.de/de/index/rathaus/verwaltung/burgerservice-offentliche-ordnung-personal-und-it/oeffentliche-ordnung/veterinaeramt/landeshundegesetz.php): D.O.Q.-Test, 46 Single-Choice-Fragen, 45 Minuten, 75 % insgesamt und 60 % je Sachgebiet; Fachgespräch immer. | Eigene Verteilung 7/6/11/10/12 auf fünf Sachgebiete, 35 insgesamt und 5/4/7/6/8 je Gebiet. 47 geeignete Fragen, daher begrenzte Variation. Nur computergestützter Übungsteil. |
+| Rhein-Kreis Neuss | Schriftliche Auskunft für § 3 und § 10: 34 Fragen schriftlich, 24 richtig, kein Zeitlimit, 80 € pro Person, offizieller Katalog empfohlen. | 34 aus vorhandenen umformulierten Fragen des Neusser Katalogpools, vollständige Lösungen, keine Zuordnung zu § 11. Kein verpflichtendes Fachgespräch bestätigt. |
+
+Die fünf regionalen Übungen mit Sachgebietsquoten nutzen ausschließlich bereits vorhandene
 Fragen mit vier Antworten und genau einem richtigen Schlüssel. Aufgaben mit
 Bezug zu einschlägigen Rechtsnormen greifen auch auf vorhandene eigene
 Rechtsbeispiele aus dem Essen-Pool zurück. Die 16 eigenen Essen-Fragen und
@@ -45,7 +49,7 @@ Die Verteilung pro Sachgebiet ist ein Übungsmodell. Für Wesel, Münster und
 Paderborn werden 5 / 5 / 7 / 6 / 7 / 5 / 5 / 6 Fragen gezogen, für Mettmann
 4 / 5 / 6 / 5 / 6 / 5 / 5. Die Reihenfolge folgt der in der
 [Paderborn-Dokumentation](PADERBORN_PRUEFUNG.md) aufgeführten Liste. Im
-Mettmanner Standard entfällt der zusätzliche Abschnitt zum LHundG NRW.
+Mettmanner Standard entfällt der zusätzliche Abschnitt zum LHundG NRW. Oberhausen verwendet die ersten fünf Sachgebiete mit eigener Verteilung und abweichender Teilgrenze von 60 %.
 In Münster sind auch die vier Optionen pro Frage eine Übungsfestlegung.
 Insgesamt und je Sachgebiet wird auf die nächste ganze richtige Antwort
 aufgerundet. Münster, Aachen, Rheinisch-Bergischer Kreis, Minden-Lübbecke,
@@ -54,7 +58,7 @@ Countdown, da für diese Eckdaten kein amtliches Limit bestätigt ist.
 Die örtliche Zuordnung richtet sich nach dem jeweils belegten Anwendungsfall.
 Begriffe und Hundekategorien folgen dem [Landeshundegesetz NRW](https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/).
 
-Siegen-Wittgenstein, Oberhausen, Gelsenkirchen, Mülheim an der Ruhr und
+Siegen-Wittgenstein, Gelsenkirchen, Mülheim an der Ruhr und
 Borken sind in der [örtlichen Übersicht](../hundewissen.html#sachkunde)
 mit den bekannten Teilangaben aufgeführt.
 

@@ -161,12 +161,12 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
   for (const text of ['Zwölf neu gezeichnete Aufgabenbilder', 'Merkmale anzeigen', 'Testversuche vergleichen',
     'Alle begonnenen Lernkataloge', 'Minden-Lübbecke']) assert(currentText.includes(text));
   const aachenText = nodes(entries[1]).map(node => node.text).join(' ');
-  for (const text of ['Aachener Lernkatalog', '35 vollständig richtigen Antworten', 'Single-Choice-Fragen']) assert(aachenText.includes(text));
+  for (const text of ['Prüfungsangaben der StädteRegion Aachen', '35 vollständig richtigen Antworten', 'Single-Choice-Fragen']) assert(aachenText.includes(text));
   const rbkText = nodes(entries[2]).map(node => node.text).join(' ');
   for (const text of ['Rheinisch-Bergischen Kreis', '27 von 38 Fragen', 'keine Teilpunkte']) assert(rbkText.includes(text));
   const previousText = nodes(entries[3]).map(node => node.text).join(' ');
-  for (const text of ['Bonn', 'StädteRegion Aachen', 'Leverkusen', 'Köln (Mai 2019)', 'Rhein-Sieg-Kreis',
-    'Rhein-Kreis Neuss', '750 Fragen', '350 Fragen']) assert(previousText.includes(text));
+  for (const text of ['Bonn', 'Aachen', 'Leverkusen', 'Köln', 'Rhein-Sieg-Kreis',
+    'Rhein-Kreis Neuss', 'Zusätzliche Übungsfragen', 'Originalunterlagen']) assert(previousText.includes(text));
   assert.match(nodes(entries[4]).map(node => node.text).join(' '), /Meine Fehler/);
   const historyText = nodes(entries.at(-1)).map(node => node.text).join(' ');
   for (const text of ['2026.11.17', 'Design-Refactoring', 'Naturfarben', 'Magazinformat', 'eigenständiger Lernbereich']) {

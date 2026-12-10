@@ -29,8 +29,7 @@ nennt die Prüfung der Sachkunde für gefährliche Hunde als Aufgabe des Veterin
 
 ## Orientierungssimulation
 
-Der amtliche Fragenpool, seine Nutzungsmöglichkeiten und die Ziehungsanteile
-je Sachgebiet sind offen. Die Übung zieht 46 bestehende Single-Choice-Aufgaben
+Die ergänzende schriftliche Auskunft vom 9./10. Dezember 2026 bestätigt einen externen Online-Anbieter ohne namentliche Zuordnung. Der Fragenbestand orientiert sich nicht an öffentlichen Fragenkatalogen. Eine feste Anzahl je Sachgebiet gibt es nicht. Die Übung zieht 46 bestehende Single-Choice-Aufgaben
 mit jeweils vier Optionen und genau einem richtigen Schlüssel. Die Zuordnung
 der Aufgaben und die Verteilung 5 / 5 / 7 / 6 / 7 / 5 / 5 / 6 sind eigene
 Übungsannahmen in der obigen Sachgebietsreihenfolge.

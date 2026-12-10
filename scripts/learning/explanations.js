@@ -91,7 +91,7 @@ window.LHUNDG_EXPLANATIONS = {
   },
   "legacy-15": {
     "text": "Kreuze A an. Die gesuchte Ausrüstung dient dem Führen und Sichern. Ein Kopfhalfter kommt bei Bedarf ergänzend hinzu und muss passend und sanft eingesetzt werden.",
-    "caution": "Vergleich: Im 97er-Bogen zählt Originalfrage 58 Leinenruck mit. Hier wird nach sinnvollen Hilfsmitteln gefragt; dort nach Tadel. Die Schlüssel nicht vermischen."
+    "caution": "Achte darauf, was gefragt ist. Hier geht es um sinnvolle Hilfsmittel für das Training."
   },
   "legacy-16": {
     "text": "Kreuze B an. Das drohende Maul passt nicht zu „friedfertig“. Gleichzeitig wirken Ohren und Körperhaltung zurückgenommen: zurückgelegte Ohren und gebeugte Beine. Der Katalog liest das als Drohen aus Unsicherheit. Zum Vergleich: Sicheres Drohen wirkt stärker aufgerichtet und nach vorn gerichtet."
@@ -519,7 +519,7 @@ window.LHUNDG_EXPLANATIONS = {
   },
   "legacy-174": {
     "text": "Kreuze B und C an. § 2 Abs. 5 der Tierschutz-Hundeverordnung erfasst Stachelhalsbänder und andere für den Hund schmerzhafte Mittel beim Ausbilden, Erziehen oder Trainieren.",
-    "caution": "Vergleich: Der 97er-Bogen zählt in Originalfrage 58 Leinenruck und Schnauzengriff mit. Das ist ein Katalogwiderspruch; es ändert die hier richtige Auswahl B und C nicht.",
+    "caution": "Achte darauf, was gefragt ist. B und C passen zu den in der Aufgabe gesuchten Hilfsmitteln.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
@@ -4253,7 +4253,7 @@ window.LHUNDG_EXPLANATIONS = {
   },
   "kammer-15": {
     "text": "Kreuze A an. Die gesuchte Ausrüstung dient dem Führen und Sichern. Ein Kopfhalfter kommt bei Bedarf ergänzend hinzu und muss passend und sanft eingesetzt werden.",
-    "caution": "Vergleich: Im 97er-Bogen zählt Originalfrage 58 Leinenruck mit. Hier wird nach sinnvollen Hilfsmitteln gefragt; dort nach Tadel. Die Schlüssel nicht vermischen."
+    "caution": "Achte darauf, was gefragt ist. Hier geht es um sinnvolle Hilfsmittel für das Training."
   },
   "kammer-16": {
     "text": "Kreuze B an. Das drohende Maul passt nicht zu „friedfertig“. Gleichzeitig wirken Ohren und Körperhaltung zurückgenommen: zurückgelegte Ohren und gebeugte Beine. Der Katalog liest das als Drohen aus Unsicherheit. Zum Vergleich: Sicheres Drohen wirkt stärker aufgerichtet und nach vorn gerichtet."
@@ -4835,7 +4835,7 @@ window.LHUNDG_EXPLANATIONS = {
   },
   "kammer-174": {
     "text": "Kreuze B und C an. § 2 Abs. 5 der Tierschutz-Hundeverordnung erfasst Stachelhalsbänder und andere für den Hund schmerzhafte Mittel beim Ausbilden, Erziehen oder Trainieren.",
-    "caution": "Vergleich: Der 97er-Bogen zählt in Originalfrage 58 Leinenruck und Schnauzengriff mit. Das ist ein Katalogwiderspruch; es ändert die hier richtige Auswahl B und C nicht.",
+    "caution": "Achte darauf, was gefragt ist. B und C passen zu den in der Aufgabe gesuchten Hilfsmitteln.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",

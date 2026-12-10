@@ -266,7 +266,11 @@
     const list = dom.node('ol', undefined, 'exam-history-list');
     for (const row of rows) {
       const item = dom.node('li');
-      const status = row.passed === null ? 'Lernquote' : row.passed ? 'Bestanden' : 'Nicht bestanden';
+      const kind = historyProfile(row.mode, trainer.profiles)?.resultKind;
+      const status = row.passed === null ? 'Lernquote'
+        : kind === 'goal' ? (row.passed ? 'Übungsziel erreicht' : 'Übungsziel nicht erreicht')
+          : kind === 'written' ? (row.passed ? 'Übungsteil bestanden' : 'Übungsteil nicht bestanden')
+            : row.passed ? 'Bestanden' : 'Nicht bestanden';
       const date = dom.node('time', dateFormat.format(row.time));
       date.dateTime = new Date(row.time).toISOString();
       item.append(date, dom.node('strong', `${row.correct} / ${row.total} · ${Math.round(percent(row))} %`), dom.node('span', status));

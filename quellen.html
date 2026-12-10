@@ -23,28 +23,35 @@
   <script src="scripts/ui/theme.js?v=38"></script>
   <link rel="stylesheet" href="styles/tokens.css?v=62">
   <link rel="stylesheet" href="styles/interface.css?v=51">
-  <link rel="stylesheet" href="styles/navigation.css?v=74">
+  <link rel="stylesheet" href="styles/navigation.css?v=81">
   <link rel="stylesheet" href="styles/character.css?v=63">
   <link rel="stylesheet" href="styles/editorial-identity.css?v=62">
   <link rel="stylesheet" href="styles/accessibility.css?v=58">
-  <link rel="stylesheet" href="styles/page-tools.css?v=72">
-  <link rel="stylesheet" href="styles/magazine.css?v=80">
+  <link rel="stylesheet" href="styles/page-tools.css?v=75">
+  <link rel="stylesheet" href="styles/magazine.css?v=84">
 
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header class="site-header wrap" data-layout-src="templates/site-header.html?v=5">
+  <header class="site-header wrap" data-layout-src="templates/site-header.html?v=8">
     <a href="./">Startseite</a>
   </header>
   <main id="inhalt" class="prose wrap magazine" tabindex="-1">
     <!-- BLOCK START: Seitenauftakt -->
-    <header class="page-masthead page-masthead--magazine">
+    <header class="page-masthead page-masthead--magazine page-masthead--sources">
       <div class="masthead-copy">
       <p class="eyebrow">04 / Nachlesen</p>
       <h1>Quellen &amp; Originalunterlagen</h1>
         <p class="masthead-deck">Fragenkataloge zur Sachkundeprüfung für Hunde in NRW.</p>
       </div>
-      <figure class="masthead-image"><img src="assets/public/huendin-auge.webp" width="1100" height="825" alt="Nahaufnahme des Auges der Hündin." loading="eager" fetchpriority="high" decoding="async"></figure>
+      <div class="masthead-source-icon" aria-hidden="true">
+        <svg width="180" height="180" viewBox="0 0 120 120" fill="none" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="M60 28C47 17 30 17 12 23v70c18-6 35-6 48 5 13-11 30-11 48-5V23c-18-6-35-6-48 5Z" />
+          <path d="M60 28v70M24 39c9-2 17-1 25 3M24 53c9-2 17-1 25 3M24 67c9-2 17-1 25 3
+            M71 42c8-4 16-5 25-3M71 56c8-4 16-5 25-3M71 70c8-4 16-5 25-3" />
+        </svg>
+      </div>
     </header>
     <!-- BLOCK END: Seitenauftakt -->
     <!-- BLOCK START: Orientierung -->
@@ -56,14 +63,12 @@
         Recht und die Auskunft deiner zuständigen Behörde. Ein gutes Übungsergebnis garantiert kein Bestehen. <a
           href="impressum.html#haftung">Hinweise zur Haftung</a></p>
     </aside>
-    <p>Hier findest du die Herkunft der Fragen, die veröffentlichten Originalunterlagen und die Grenzen dieser
-      Lernhilfe. Die Quellenkarten benennen die jeweilige Katalogfassung und verlinken, soweit verfügbar,
-      die Seite des Herausgebers, auf der die Vorlage zu finden ist. Neu formulierte Aufgaben sind am
-      Hinweis „Neu formulierte Übungsfrage“ erkennbar. Sie verwenden den hinterlegten Lösungsschlüssel
-      ihrer Fassung. Öffentliche Kataloge und örtliche Prüfungsbedingungen können sich ändern.</p>
+    <p>Hier findest du veröffentlichte Vorbereitungskataloge, Informationen der Prüfstellen und ergänzende
+      Fach- und Rechtsquellen. Die Links führen zu den jeweiligen Herausgebern. Schriftliche Auskünfte, die
+      öffentlich nicht zugänglich sind, fassen wir an der passenden Stelle zusammen.</p>
     <p class="context-note"><strong>§ 3 ist nicht § 11.</strong> Die Tierärztekammern veröffentlichen ihren Katalog für
-      die Sachkunde großer Hunde nach § 11. Die Übungsfassung dient der Vorbereitung und ersetzt nicht die amtstierärztliche Prüfung
-      für gefährliche Hunde nach § 3. Zuständigkeit und Prüfungsvorgaben bitte bei deinem Veterinäramt klären.</p>
+      die Sachkunde großer Hunde nach § 11. Für gefährliche Hunde nach § 3 ist die amtstierärztliche
+      Sachkundeprüfung maßgeblich. Zuständigkeit und Prüfungsvorgaben bitte bei deinem Veterinäramt klären.</p>
 </div>
     <!-- BLOCK END: Orientierung -->
     <!-- BLOCK START: Magazinkapitel -->
@@ -71,7 +76,7 @@
     <div class="source-cards">
       <article class="source-card" id="rhein203">
         <h2>Rhein-Erft-Kreis · 203</h2>
-        <p>Fragen zur Vorbereitung für § 3 / § 10. Grundlage des bisherigen 203er-Lernbereichs. Das offizielle PDF
+        <p>Fragen zur Vorbereitung für § 3 und § 10. Das offizielle PDF
           enthält auch die Lösungen. Seine einleitenden Angaben zu 34 Fragen / mindestens 24 richtigen Antworten gelten
           für den dort beschriebenen Prüfungskontext.</p>
         <p>Das zuständige Veterinäramt des Rhein-Erft-Kreises sitzt in Bergheim. Die Ortsangabe bezeichnet die
@@ -84,34 +89,22 @@
         <p>Dieser Übungsbogen wurde dem Betreiber als PDF zur Verfügung gestellt. Er enthält 97 Fragen, darunter
           vier Zuordnungsaufgaben, und einen eigenen Lösungsteil. Ein öffentlicher Original-Downloadlink für genau diese
           Fassung ist bisher nicht dokumentiert.</p>
-        <p>Die im Trainer hinterlegten Schlüssel bleiben dieser Fassung zugeordnet. Einzelne Antworten zu Erziehung,
-          Gesundheit und Recht sind unpräzise oder stehen im Widerspruch zu anderen Katalogen beziehungsweise aktuellen
-          Fach- und Rechtsquellen. Bekannte Auffälligkeiten kennzeichnet der Trainer nach dem Prüfen mit „Quelle beachten“.
-          Die aktuelle Verwendung dieses Bogens als behördliche Prüfungsgrundlage ist damit nicht bestätigt.</p>
-        <p>Der <a href="#rhein203">öffentliche 203er-Katalog des Rhein-Erft-Kreises</a> ist eine andere Fassung.
-          Er wird dem zugesandten 97er-Bogen deshalb nicht als identische Quelle zugeordnet.</p>
+        <p>Der <a href="#rhein203">öffentlich zugängliche Vorbereitungskatalog des Rhein-Erft-Kreises</a>
+          ist eine andere Fassung.</p>
       </article>
       <article class="source-card" id="koeln">
         <h2>Köln · A / B / C</h2>
         <p>Der zugesandte Übungsbogen enthält 115 aktive Fragen. A11 ist darin als „entfällt“ markiert.
           Die Lösungsschlüssel gehören zu dieser Fassung.</p>
-        <p><strong>Andere Referenzfassung:</strong> Das öffentlich erreichbare Kölner PDF (Mai 2019) ist nicht
-          identisch, etwa bei A1. Es wird zur Einordnung verlinkt; seine Fragenummern und Lösungen dürfen nicht auf den
-          importierten Katalog übertragen werden. Die von der Kreisjägerschaft Essen und von der Hunde-Uni-Ruhr veröffentlichten Fassungen stimmen
-          in den 115 aktiven Fragetexten und Lösungsschlüsseln mit dem importierten Bestand überein.</p><a href="https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen"
+        <p>Die Stadt veröffentlicht außerdem den
+          <a href="#regional-koeln-2019">Vorbereitungskatalog vom Mai 2019</a> als eigene Fassung.</p><a href="https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen"
           target="_blank" rel="external noopener noreferrer">Stadt Köln · Sachkundenachweis ↗</a>
-
-
-        <a href="#regional-koeln-2019">Zur getrennten Kölner Fassung vom Mai 2019 →</a>
       </article>
       <article class="source-card" id="bochum">
         <h2>Bochum · Vorbereitung</h2>
-        <p>Das Ordnungs- und Veterinäramt der Stadt Bochum
-          empfiehlt den öffentlich zugänglichen Kölner Fragenkatalog zur Orientierung an den relevanten Themen.
-          Fragen und Antworten sollen verstanden und nicht nur wörtlich auswendig gelernt werden. Bochum verwendet
-          einen eigenen Fragenkatalog, der nicht zur Weiterverwendung bereitgestellt wurde. Die Empfehlung bestätigt
-          weder die hier importierte Kölner Fassung noch identische Prüfungsfragen, Fragenzahlen oder
-          Bestehensbedingungen.</p>
+        <p>Das Ordnungs- und Veterinäramt der Stadt Bochum empfiehlt den öffentlich zugänglichen
+          <a href="#regional-koeln-2019">Kölner Fragenkatalog</a> zur Themenorientierung. Die Stadt stellt für
+          ihre Prüfung eigene Fragen.</p>
         <p class="microcopy">Quelle: persönliche E-Mail-Auskunft der Stadt Bochum an den Betreiber vom
           <time datetime="2026-11-10">10. November 2026</time>; nicht öffentlich abrufbar. Die Auskunft ist keine
           Freigabe
@@ -149,9 +142,7 @@
           </article>
           <article class="source-card" id="regional-minden-luebbecke">
             <h3>Kreis Minden-Lübbecke</h3>
-            <p>52 abgeglichene Aufgaben aus einem vom Kreis empfohlenen Katalog mit 116 Fragen und
-              markierten Lösungen. Der Trainer nutzt bereits vorhandene Fragen und führt die Nummern
-              und Seiten des Kreisbogens als Quellenverweise.</p>
+            <p>Der Kreis empfiehlt seinen Vorbereitungskatalog mit 116 Fragen und markierten Lösungen.</p>
             <a href="https://www.minden-luebbecke.de/unsere-aemter/veterinaer-und-lebensmittelueberwachungsamt/landeshundegesetz/" target="_blank"
               rel="external noopener noreferrer">Amtliche Seite mit Fragenkatalog ↗</a> ·
             <a href="#auskunft-minden-luebbecke">Schriftliche Prüfungsangaben</a>
@@ -164,7 +155,7 @@
           </article>
           <article class="source-card" id="regional-koeln-2019">
             <h3>Köln · Mai 2019</h3>
-            <p>123 Fragen mit Lösungen zur Vorbereitung für § 3 und § 10. Die Fassung unterscheidet sich vom bisherigen Köln-Lernkatalog.</p>
+            <p>123 Fragen mit Lösungen zur Vorbereitung für § 3 und § 10.</p>
             <a href="https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen"
               target="_blank" rel="external noopener noreferrer">Amtliche Seite mit Fragenkatalog ↗</a>
           </article>
@@ -193,24 +184,21 @@
       <figure class="editorial-interlude"><img src="assets/public/huendin-draussen.webp" width="960" height="638" alt="Meine Hündin auf einem felsigen Weg im Grünen." loading="lazy" decoding="async"></figure>
       <!-- BLOCK END: Persönlicher Bildmoment -->
       <div class="editorial-chapter">
-        <h2>Wie werden die Fragen zusammengestellt?</h2>
-    <p>Der gemeinsame Themenpool umfasst derzeit 747 Fragen. Dafür wurden 398 aktive Basisfragen um 349 Fragen und
-      Fassungsvarianten aus den regionalen Katalogen ergänzt. Beim Ergänzen werden identische Fragen übersprungen.
-      Im Trainer übst du nach Themen. Weitere Fachquellen findest du bei den Erklärungen zu einzelnen Fragen.</p>
-    <p>Übertragungsfehler wurden anhand der offiziellen Lösungen berichtigt. Inhaltlich ältere Aussagen der Originale
-      werden nicht stillschweigend modernisiert; ergänzende Hinweise helfen bei der Einordnung.</p>
+        <h2>Sachkunde nach Themen üben</h2>
+    <p>Im Trainer kannst du <a href="index.html#kataloge">nach Themen üben</a>. Erläuterungen zu einzelnen Fragen
+      verlinken bei Bedarf weiterführende Fachquellen.</p>
 </div>
-      <aside class="editorial-chapter" id="simulation"><h2>Vom Katalog zur Übung</h2>
-        <p>Die Quellen beschreiben die Herkunft der Fragen. Wie wir daraus unverbindliche Prüfungssimulationen
-          zusammenstellen und welche Annahmen dabei gelten, erklären wir unter
-          <a href="gut-zu-wissen.html#simulation">Prüfungssimulationen und ihre Grenzen</a>.</p></aside>
-      <section aria-labelledby="rechtsquellen" class="editorial-chapter editorial-chapter--full editorial-chapter--split">
-      <h2 id="rechtsquellen">Rechtstexte und ergänzende Vorbereitung</h2>
-<div class="chapter-body">
+      <aside class="editorial-chapter" id="simulation"><h2>Welche Prüfungsbedingungen gelten?</h2>
+        <p>Unter <a href="gut-zu-wissen.html#simulation">Gut zu wissen</a> erklären wir, was dir die
+          Testreihen bringen und woran sich die Simulationen orientieren.</p></aside>
+      <!-- BLOCK START: Rechtstexte und ergänzende Vorbereitung -->
+      <section aria-labelledby="rechtsquellen" class="editorial-chapter editorial-chapter--full source-references">
+        <h2 id="rechtsquellen">Rechtstexte und ergänzende Vorbereitung</h2>
       <p>Ergänzender Abgleich am <time datetime="2026-11-11">11. November 2026</time>. Die Rechtstexte helfen
         bei Lücken und verkürzten Formulierungen älterer Fragebögen. Die folgenden Links führen zu den Originalquellen.
       </p>
-      <ul>
+        <h3>Gesetze und Verordnungen</h3>
+        <ul class="source-reference-grid source-reference-grid--legal">
         <li><a href="https://www.gesetze-im-internet.de/tierschg/BJNR012770972.html" target="_blank"
             rel="noopener noreferrer external">Tierschutzgesetz, besonders §§ 1–3 ↗</a> – Grundpflichten und Verbote.
         </li>
@@ -221,16 +209,18 @@
             href="https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
             target="_blank" rel="noopener noreferrer external">LHundG NRW ↗</a> – Hundekategorien, Nachweise und
           Pflichten.</li>
+        </ul>
+        <h3>Ergänzende Behördeninformationen</h3>
+        <ul class="source-reference-grid">
         <li><a href="https://service.essen.de/detail/-/vr-bis-detail/dienstleistung/41286/show" target="_blank"
             rel="noopener noreferrer external">Stadt Essen: Meldung und Haltungserlaubnis ↗</a> – örtliches Verfahren,
           kein Prüfungskatalog.</li>
         <li><a href="https://www.essen.de/leben/umwelt/veterinaerwesen/hundehaltung.de.html" target="_blank"
             rel="noopener noreferrer external">Stadt Essen: Vorbereitung auf die Sachkundeprüfung ↗</a> – Themen und
           Originalrechtstexte zusätzlich zu Fragenkatalogen.</li>
-      </ul>
-      <p id="illustrationen-koerpersprache">Sieben Einzelabbildungen zur Körpersprache sind eigene Illustrationen
-        nach der Haltung in der jeweiligen Originalfrage. Die Quellenangaben führen weiterhin zum zugrunde
-        liegenden Fragenkatalog.</p>
+        </ul>
+        <h3>Schriftliche Auskünfte der Prüfstellen</h3>
+        <div class="source-reference-grid source-reference-grid--regional">
       <!-- BLOCK START: Schriftliche regionale Prüfungsangaben -->
       <p id="auskunft-duesseldorf"><strong>Düsseldorf:</strong> Behördenauskunft zu § 3 mit ausdrücklicher
         Empfehlung des Kölner Lernkatalogs. Die öffentliche Dienstleistungsseite erläutert den örtlichen Ablauf.
@@ -268,18 +258,20 @@
       <p id="auskunft-dueren"><strong>Kreis Düren:</strong> Schriftliche Auskunft des Veterinäramtes vom
         <time datetime="2026-12-07">7. Dezember 2026</time> und übersandter 23-seitiger Vorbereitungskatalog.
         Er enthält 115 aktive Fragen, A11 entfällt. Der Lösungsschlüssel steht auf den Seiten 21 bis 23.
-        Der zugesandte Katalog bleibt unveröffentlicht. Die Übung verwendet ausschließlich bereits vorhandene,
-        überarbeitete Fragen der älteren Kölner Fassung mit abgeglichenem Lösungsschlüssel.
+        Der zugesandte Vorbereitungskatalog ist öffentlich nicht zugänglich.
         <a href="https://www.kreis-dueren.de/vv/oe/d2/39/" target="_blank"
           rel="external noopener noreferrer">Veterinäramt Kreis Düren ↗</a> ·
         <a href="hundewissen.html#ort-dueren">Örtliche Prüfungsangaben</a>.
       </p>
       <p id="auskunft-paderborn"><strong>Kreis Paderborn:</strong> Schriftliche Auskunft des Bereichs Tierschutz
-        vom <time datetime="2026-12-04">4. Dezember 2026</time>.
+        vom <time datetime="2026-12-04">4. Dezember 2026</time> und ergänzende Auskunft vom 9./10. Dezember 2026: externer Online-Anbieter, keine Orientierung an öffentlichen Fragenkatalogen und keine feste Anzahl je Sachgebiet.
         <a href="https://www.kreis-paderborn.de/kreis_paderborn/buergerservice/lebenslagen/dienstleistungen/39-tierschutz.php"
           target="_blank" rel="external noopener noreferrer">Amtliche Seite zum Tierschutz ↗</a> ·
         <a href="hundewissen.html#ort-paderborn">Örtliche Prüfungsangaben</a>.
       </p>
+      <p id="auskunft-solingen"><strong>Solingen:</strong> Schriftliche Auskunft des Bergischen Veterinär- und Lebensmittelüberwachungsamts vom 9./10. Dezember 2026 und drei übermittelte Prüfungsbögen mit Lösungen als Referenz für Umfang, Aufgabenarten und Punktewertung. Die Bögen nennen eine gemeinsame Entwicklung durch Solingen, Remscheid und Wuppertal; daraus folgen keine bestätigten aktuellen Bedingungen für die beiden anderen Städte. <a href="hundewissen.html#ort-solingen">Örtliche Prüfungsangaben und eigene Übungswertung</a>.</p>
+      <p id="auskunft-oberhausen"><strong>Oberhausen:</strong> Ergänzende schriftliche Auskunft vom 9./10. Dezember 2026; die vorherige Angabe von 70 % wurde berichtigt. <a href="https://www.oberhausen.de/de/index/rathaus/verwaltung/burgerservice-offentliche-ordnung-personal-und-it/oeffentliche-ordnung/veterinaeramt/landeshundegesetz.php" target="_blank" rel="external noopener noreferrer">Amtliche Angaben zu Computertest und Fachgespräch ↗</a> · <a href="hundewissen.html#ort-oberhausen">Örtliche Prüfungsangaben</a>.</p>
+      <p id="auskunft-neuss"><strong>Rhein-Kreis Neuss:</strong> Schriftliche Auskunft des Veterinär- und Lebensmittelüberwachungsamts vom 9./10. Dezember 2026 zur Sachkunde für § 3 und § 10. <a href="#regional-rhein-kreis-neuss">Amtlicher Vorbereitungskatalog</a> · <a href="hundewissen.html#ort-neuss">Örtliche Prüfungsangaben</a>.</p>
       <p id="auskunft-muenster"><strong>Stadt Münster:</strong> Schriftliche Auskunft des Veterinäramtes vom
         <time datetime="2026-12-07">7. Dezember 2026</time> und ergänzende Bestätigung zum Single-Choice-Format.
         <a href="https://www.stadt-muenster.de/ordnungsamt/allgemeines-ordnungswesen/landeshundegesetz"
@@ -320,6 +312,7 @@
         <a href="hundewissen.html#ort-rhein-berg">Örtlicher Ablauf und Gebühren</a>.
       </p>
       <!-- BLOCK END: Quelle Rheinisch-Bergischer Kreis -->
+      <div class="source-reference-entry">
       <p id="essen"><strong>Ergänzende Essener Prüfungsangaben:</strong> Persönliche E-Mail-Auskünfte der Stadt
         Essen vom 11. November 2026 bestätigen die Prüfungszuständigkeit für §-3-Hunde sowie ca. 50 schriftliche
         Fragen, grundsätzlich ohne Zeitlimit. Die drei ungefähr gleichmäßig berücksichtigten Teile „Biologie und
@@ -329,26 +322,24 @@
         nicht öffentlich abrufbar und stellen keine behördliche Anerkennung des Trainers dar.
         <a href="hundewissen.html#ort-essen">Ablauf, Nachgespräch und Hinweise für Essen</a>.
       </p>
-      <p id="essen-beispiel"><strong>Eigene Essen-Beispielsimulation:</strong> 50 Fragen mit selbst gewählter
-        Verteilung 17 / 17 / 16; keine Essener Originalfragen. 34 Fragen stammen unverändert aus dem
-        <a href="#rhein203">Rhein-Erft-203-Katalog</a>. Die 16 gekennzeichneten Rechtsfragen und ihre Erläuterungen
-        wurden für diesen Trainer verfasst und am 11. November 2026 mit den oben verlinkten Originalrechtstexten
-        abgeglichen. Jede eigene Frage nennt ihre Vorschrift und einen Direktlink zum Herausgeber.
-        Die angenommene Themenauswahl ist nicht behördlich bestätigt. Keine Rechtsberatung oder Prüfungsgarantie.
-        Die Übung vergibt keine Teilpunkte; das nicht veröffentlichte Essener Bewertungsschema wird nicht rekonstruiert.
-        <a href="gut-zu-wissen.html#essen-beispiel">Übungswertung und Grenzen</a>.
+      <p id="essen-beispiel">Die Essener Übung orientiert sich an den mitgeteilten Themen und Bewertungsgrenzen.
+        Die Verteilung der 50 Fragen auf die drei Bereiche und die Wertung ohne Teilpunkte sind Übungsregeln.
+        <a href="gut-zu-wissen.html#testreihen">Übersicht der Testreihen</a>.
       </p>
+      </div>
+        </div>
+        <h3>Abbildungen und weiterführende Lerninhalte</h3>
+      <p id="illustrationen-koerpersprache">Sieben Einzelabbildungen zur Körpersprache wurden für diese Lernhilfe illustriert und zeigen verschiedene Körperhaltungen von Hunden.</p>
       <p><a href="hundewissen.html#lernabdeckung">Welche Themen deckt der Trainer ab?</a> ·
         <a href="hundewissen.html#recht">Leseplan und rechtliche Präzisierungen</a> ·
         <a href="hundewissen.html#staedte">Vorbereitung nach Stadt und Kreis</a>
       </p>
-    </div></section>
+      </section>
+      <!-- BLOCK END: Rechtstexte und ergänzende Vorbereitung -->
       <div class="editorial-chapter">
         <h2>Originale und Nutzungsrechte</h2>
-    <p>Die Rechte an den Fragen und Abbildungen verbleiben bei den jeweiligen Rechteinhabern. Die Bereitstellung eines
-      PDFs zum Download bedeutet nicht automatisch eine freie Lizenz zur Wiederveröffentlichung in einem Online-Trainer.
-      Für die sechs importierten regionalen Fassungen liegen dem Betreiber Freigaben vor. Die verlinkten Originaldateien
-      liegen bei den Herausgebern.</p>
+    <p>Die Rechte an den Fragen und Abbildungen verbleiben bei den jeweiligen Rechteinhabern.
+      Die verlinkten Vorbereitungsunterlagen sind bei den jeweiligen Herausgebern abrufbar.</p>
     <p><a class="primary button" href="lernen.html#trainer">Sachkundefragen kostenlos üben →</a></p>
 </div>
     </div>
@@ -357,7 +348,7 @@
   <footer class="site-footer wrap" data-layout-src="templates/site-footer.html">
     <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </footer>
-  <script src="scripts/ui/include.js?v=3" defer></script>
+  <script src="scripts/ui/include.js?v=6" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
   <script src="scripts/ui/shared.js?v=67" defer></script>
   <script src="scripts/ui/modal.js?v=89" defer></script>
@@ -365,13 +356,13 @@
   <script src="scripts/ui/toast-item.js?v=67" defer></script>
   <script src="scripts/ui/toasts.js?v=38" defer></script>
   <script src="scripts/ui/support.js?v=38" defer></script>
-  <script src="scripts/ui/navigation.js?v=72" defer></script>
+  <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=90" defer></script>
+  <script src="scripts/ui/release.js?v=91" defer></script>
   <script src="scripts/ui/page-tools.js?v=71" defer></script>
   <script src="scripts/learning/regional-packs.js?v=13" defer></script>
-  <script src="scripts/learning/regional-catalogues.js?v=11" defer></script>
+  <script src="scripts/learning/regional-catalogues.js?v=12" defer></script>
   <script src="scripts/ui/common.js?v=90" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
 </body>

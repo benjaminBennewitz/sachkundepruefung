@@ -15,11 +15,11 @@ function bindHeaderNavigation() {
   const header = document.querySelector('.site-header');
   const navigation = header?.querySelector('.header-nav');
   const actions = header?.querySelector('.header-actions');
-  const tools = actions?.querySelector('.header-utilities');
-  if (!header || !navigation || !actions || !tools) return;
+  if (!header || !navigation || !actions) return;
 
   const viewport = window.matchMedia('(max-width: 800px)');
   const project = header.querySelector('.header-project');
+  const displayTools = actions.querySelector('.header-display-tools');
   const panel = document.createElement('div');
   const toggle = document.createElement('button');
   const overlay = document.createElement('dialog');
@@ -46,8 +46,20 @@ function bindHeaderNavigation() {
   topbar.append(title, close);
   overlay.append(topbar);
   document.body.append(overlay);
-  header.append(panel, toggle);
+  header.append(panel);
+  header.insertBefore(toggle, actions);
   panel.append(navigation);
+
+  /* Die bereits benannten Werkzeuggruppen erhalten sichtbare mobile Überschriften. */
+  const learningTools = actions.querySelector('.header-learning-tools');
+  for (const [group, label] of [[displayTools, 'Einstellungen'], [learningTools, 'Lernstand verwalten']]) {
+    if (!group) continue;
+    const groupTitle = document.createElement('span');
+    groupTitle.className = 'mobile-navigation-group-title';
+    groupTitle.textContent = label;
+    groupTitle.setAttribute('aria-hidden', 'true');
+    group.prepend(groupTitle);
+  }
 
   /**
    * Öffnet das native Menü mit Fokusbegrenzung oder stellt Header und Scrollen wieder her.
@@ -83,10 +95,13 @@ function bindHeaderNavigation() {
     const activeElement = document.activeElement;
     header.classList.toggle('has-mobile-navigation', viewport.matches);
     if (viewport.matches) {
-      panel.append(tools);
+      /* Visuelle Reihenfolge und Tab-Reihenfolge bleiben identisch. */
+      if (displayTools) actions.prepend(displayTools);
+      panel.append(actions);
       if (project) panel.append(project);
     } else {
-      actions.prepend(tools);
+      if (displayTools) actions.append(displayTools);
+      header.append(actions);
       if (project) projectHome.after(project);
     }
     setExpanded(false);
@@ -103,8 +118,8 @@ function bindHeaderNavigation() {
   overlay.addEventListener('close', () => {
     if (!overlay.open) setExpanded(false);
   });
-  navigation.addEventListener('click', event => {
-    if (viewport.matches && event.target.closest('a')) setExpanded(false);
+  panel.addEventListener('click', event => {
+    if (viewport.matches && event.target.closest('a[href]')) setExpanded(false);
   });
   viewport.addEventListener('change', syncViewport);
   syncViewport();

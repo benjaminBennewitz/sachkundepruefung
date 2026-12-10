@@ -21,7 +21,7 @@
         examCount: 50,
         passCount: 35,
         learningMode: 'regional-aachen',
-        description: 'Unverbindliche Übungssimulation. Das Amt bestätigt 50 Fragen und mindestens 35 vollständig richtige Antworten (70 %). Die Zufallsauswahl aus dem veröffentlichten Aachener Lernkatalog und die Übungswertung ohne Teilpunkte sind eigene Annahmen. Ein amtliches Zeitlimit wurde nicht bestätigt.'
+        description: 'Unverbindliche Übungssimulation. Das Amt bestätigt 50 Fragen und mindestens 35 vollständig richtige Antworten (70 %). Die Zufallsauswahl und die Wertung ohne Teilpunkte sind Übungsregeln. Ein amtliches Zeitlimit wurde nicht bestätigt.'
       }
     },
     leverkusen: { title: 'Leverkusen', count: 116, scope: 'Vorbereitung einschließlich § 3' },
@@ -39,7 +39,7 @@
         examCount: 38,
         passCount: 27,
         learningMode: 'all',
-        description: 'Unverbindliche Übungssimulation. Das Veterinäramt bestätigt 38 Fragen und mindestens 27 vollständig richtige Antworten (71,05 %) ohne Teilpunkte. Die Zufallsauswahl aus dem zugesandten Katalog ist eine Regel dieser Lernhilfe. Ein amtliches Zeitlimit wurde nicht bestätigt.'
+        description: 'Unverbindliche Übungssimulation. Das Veterinäramt bestätigt 38 Fragen und mindestens 27 vollständig richtige Antworten (71,05 %) ohne Teilpunkte. In der Übung werden die Fragen zufällig zusammengestellt. Ein amtliches Zeitlimit wurde nicht bestätigt.'
       }
     },
     'minden-luebbecke': {
@@ -52,7 +52,7 @@
         examCount: 50,
         passCount: 35,
         learningMode: 'regional-minden-luebbecke',
-        description: 'Unverbindliche Übungssimulation. Der Kreis bestätigt 50 Fragen und mindestens 35 richtige Antworten (70 %). Die Übung zieht zufällig aus 52 abgeglichenen Aufgaben und wertet nur vollständige Lösungen. Ein amtliches Zeitlimit wurde nicht bestätigt. Die Übung läuft ohne Countdown.'
+        description: 'Unverbindliche Übungssimulation. Der Kreis bestätigt 50 Fragen und mindestens 35 richtige Antworten (70 %). Die Übung stellt die Fragen zufällig zusammen und wertet vollständige Lösungen. Ein amtliches Zeitlimit wurde nicht bestätigt. Die Übung läuft ohne Countdown.'
       }
     },
     'heinsberg-verein': { title: 'Heinsberg · Vereinsfassung', count: 115, scope: '§ 3 und § 10; keine bestätigte amtliche Prüfungsfassung' }

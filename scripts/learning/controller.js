@@ -31,7 +31,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.timer?.start();
     this.session.rememberExam();
     this.session.showStorageWarning();  // Meldet beim Wiederherstellen bereits erkannte Speicherprobleme.
-    this.handleRequestedTool();         // Fokussiert ein per URL angefordertes Werkzeug, ohne es automatisch auszuführen.
+    this.handleRequestedTool();         // Öffnet oder markiert ein über den Header angefordertes Werkzeug.
   }
 
   /** Initialisiert die zum aktiven Lern- und Prüfungsmodus passenden Controls. */
@@ -224,10 +224,11 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     location.assign(url);
   }
 
-  /** Markiert ein per URL angefordertes Werkzeug, ohne Dateiaktionen automatisch auszulösen. */
+  /** Öffnet die Rücksetzbestätigung oder markiert das angeforderte Dateiwerkzeug. */
   handleRequestedTool() {
     const actions = { import: 'importTrigger', export: 'exportProgress', reset: 'reset' };  // Zuordnung erlaubter URL-Aktionen zu ihren Bedienelementen.
-    const button = actions[this.session.params.get('action')];                              // Zum angeforderten Werkzeug gehörende Element-ID.
+    const action = this.session.params.get('action');
+    const button = actions[action];
 
     // Ohne zugeordnetes Werkzeug wird weder der Fokus verschoben noch ein Auftrag ausgeführt.
     if (!button) return;
@@ -236,11 +237,23 @@ window.LHUNDG_TRAINER.Controller = class Controller {
 
     url.searchParams.delete('action');
     history.replaceState(null, '', url);  // Aktualisiert die Adresse ohne Seitenreload und ohne zusätzlichen Verlaufseintrag.
-    // Verlangt für Import, Export oder Löschen weiterhin eine ausdrückliche Benutzeraktion.
+    const control = this.dom.get(button);
+    const menuToggle = document.querySelector('.header-menu-toggle[aria-expanded="false"]');
+    const inClosedMenu = control.closest('.header-navigation-panel[hidden]');
+
+    if (inClosedMenu && menuToggle) {
+      if (action === 'reset') menuToggle.focus();
+      else menuToggle.click();
+    }
+    if (!inClosedMenu || action !== 'reset') control.focus();
+    if (action === 'reset') {
+      this.reset();
+      return;
+    }
+
     window.LHUNDG_UI.toast(
       'Das gewünschte Werkzeug ist oben in der Navigation markiert. Klicke darauf, um fortzufahren.'
     );
-    this.dom.get(button).focus();
   }
 };
 

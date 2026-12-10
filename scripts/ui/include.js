@@ -32,50 +32,46 @@
           <path d="M4 8h16m-8 0v6m0 0-4 7m4-7 4 7M8 8l1 6m7-6-1 6" />
         </svg><span class="tool-tip" aria-hidden="true">Barrierefreiheit</span></button>
     </div>
+    <div class="header-learning-tools" role="group" aria-label="Lernstandswerkzeuge">
+      <!-- BLOCK START: Lernstandswerkzeuge -->
+      <a class="icon-button" aria-label="Lernstand laden – im Trainer" href="lernen.html?action=import"><svg
+          class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m-4 4 4-4 4 4M5 16v5h14v-5" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernstand laden</span></a><a class="icon-button"
+        aria-label="Lernstand sichern – im Trainer" href="lernen.html?action=export"><svg class="" width="20"
+          height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernstand sichern</span></a><a class="icon-button"
+        aria-label="Lernbereich zurücksetzen" aria-haspopup="dialog" href="lernen.html?action=reset" data-header-reset><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernbereich zurücksetzen</span></a>
+      <!-- BLOCK END: Lernstandswerkzeuge -->
+    </div>
   `;
 
   /**
-   * Ergänzt die gemeinsamen Bedienelemente und übernimmt die vorhandenen Lernstandswerkzeuge.
-   * @param {HTMLElement} header Geladenes Header-Fragment.
-   * @returns {HTMLElement|null} Werkzeuggruppe für lokale Trainer-Controls.
-   */
-  function prepareHeaderActions(header) {
-    const tools = header.querySelector('.header-utilities') || header.querySelector('.header-tools');
-    if (!tools) return null;
-    let actions = header.querySelector('.header-actions');
-    if (!actions) {
-      actions = document.createElement('div');
-      actions.className = 'header-tools header-actions';
-      tools.before(actions);
-      tools.className = 'header-utilities';
-      tools.setAttribute('aria-label', 'Werkzeuge');
-      actions.append(tools);
-    }
-
-    /* Auch bei einer älteren HTML-Vorlage bleiben die Einstellungen eindeutig. */
-    for (const old of actions.querySelectorAll('.header-display-tools, [data-open-support], #themeToggle, [data-open-accessibility]')) {
-      old.remove();
-    }
-    const settings = document.createElement('template');
-    settings.innerHTML = headerSettings;
-    tools.append(settings.content.firstElementChild);
-    actions.append(settings.content.firstElementChild);
-    return tools;
-  }
-
-  /**
-   * Erhält die direkten Lernstandswerkzeuge und kennzeichnet den aktuellen Navigationslink.
+   * Setzt die gemeinsamen Werkzeuge ein und übernimmt im Trainer die lokalen Bedienelemente.
    * @param {HTMLElement} slot Kopfbereich der aktuellen Seite.
-   * @param {HTMLElement} header Geladener Kopfbereich mit gemeinsamen Links und Werkzeugen.
+   * @param {HTMLElement} header Geladenes Header-Fragment.
    * @returns {void} Kein Rückgabewert.
    */
   function prepareHeader(slot, header) {
     const localTools = slot.querySelector('.header-tools');
-    const tools = prepareHeaderActions(header);
-    if (localTools && tools) {
-      for (const link of tools.querySelectorAll('a[href^="lernen.html?action="]')) link.remove();
-      tools.prepend(...localTools.children);
-    }
+    const actions = header.querySelector('.header-actions, .header-tools') || document.createElement('div');
+    actions.classList.add('header-tools', 'header-actions');
+    const settings = document.createElement('template');
+    settings.innerHTML = headerSettings;
+    const [support, display, learningTools] = settings.content.children;
+    const utilities = document.createElement('div');
+    utilities.className = 'header-utilities';
+    utilities.append(support);
+    if (localTools) learningTools.replaceChildren(...localTools.children);
+    actions.replaceChildren(utilities, learningTools, display);
+    header.append(actions);
 
     const current = new URL(location.href);
     const currentPath = current.pathname.replace(/\/index\.html$/, '/');

@@ -69,7 +69,7 @@
       const person = people.list().find(item => item.id === id);
       if (!person) return;
       const first = await window.LHUNDG_UI.confirm({ title: `Profil „${person.name}“ löschen?`,
-        message: 'Damit werden die Antworten, Merker, Bewertungen und Lernstände dieser Person in allen Katalogen entfernt. Sichere den Lernstand vorher, wenn du ihn behalten möchtest.',
+        message: 'Damit werden die Antworten, gemerkten Fragen, Bewertungen und Lernstände dieser Person in allen Katalogen entfernt. Sichere den Lernstand vorher, wenn du ihn behalten möchtest.',
         confirmLabel: 'Weiter zum Löschen', danger: true });
       if (!first) return;
       const second = await window.LHUNDG_UI.confirm({ title: 'Endgültig löschen?',
@@ -179,7 +179,7 @@
       });
       try {
         const result = await modal.open({ title: 'Wer lernt heute?',
-          message: 'Jede Person hat eigene Lernstände und Merker. Alles bleibt in diesem Browser – ohne Konto und ohne Zugriffsschutz.',
+          message: 'Jede Person hat eigene Lernstände und gemerkte Fragen. Alles bleibt in diesem Browser – ohne Konto und ohne Zugriffsschutz.',
           content, closeButton: true, returnFocus: origin, actions: [] });
         if (result.startsWith('delete:')) await deletePerson(result.slice(7), origin);
         else if (result.startsWith('saved:')) await activate(result.slice(6), true);

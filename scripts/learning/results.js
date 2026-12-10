@@ -176,8 +176,13 @@ window.LHUNDG_TRAINER.Results = class Results {
     // Die Kammerübung zeigt eine Lernquote ohne verbindliche Bestehensgrenze.
     if (this.session.config.passCount === null) return 'Deine §-11-Lernquote';
 
+    const passed = score.sectionScore?.passed ?? score.correct >= this.session.config.passCount;
+    if (this.session.config.resultKind === 'goal') return passed ? 'Übungsziel erreicht.' : 'Übungsziel noch nicht erreicht.';
+    if (this.session.config.resultKind === 'written') return passed
+      ? 'Computergestützten Übungsteil bestanden.' : 'Computergestützter Übungsteil nicht bestanden.';
+
     // Nur das Erreichen der im Profil festgelegten Grenze führt zum Titel Übungstest bestanden.
-    return (score.sectionScore?.passed ?? score.correct >= this.session.config.passCount)
+    return passed
       ? 'Übungstest bestanden.'
       : 'Noch ein bisschen üben.';
   }
@@ -212,6 +217,9 @@ window.LHUNDG_TRAINER.Results = class Results {
       this.dom.node('p', this.description(score, intermediate)),
       this.createStats(score)
     );
+    if (!intermediate && this.session.config.resultNote) {
+      result.append(this.dom.node('p', this.session.config.resultNote));
+    }
     // Nur Profile mit Abschnitten erhalten zusätzlich die getrennten Teilergebnisse.
     if (score.sectionScore) this.appendSections(result, score.sectionScore);
     // Fehlernavigation erscheint nur, wenn es falsche oder offene Fragen gibt.

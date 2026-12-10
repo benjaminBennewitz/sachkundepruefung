@@ -2936,7 +2936,8 @@
         ]
       },
       "reason": "Vorhandene Erklärung berücksichtigt; kein zusätzlicher Wortlauthinweis erforderlich.",
-      "caution": "Vergleich: Im 97er-Bogen zählt Originalfrage 58 Leinenruck mit. Hier wird nach sinnvollen Hilfsmitteln gefragt; dort nach Tadel. Die Schlüssel nicht vermischen."
+      "caution": "Vergleich: Im 97er-Bogen zählt Originalfrage 58 Leinenruck mit. Hier wird nach sinnvollen Hilfsmitteln gefragt; dort nach Tadel. Die Schlüssel nicht vermischen.",
+      "publishedCaution": "Achte darauf, was gefragt ist. Hier geht es um sinnvolle Hilfsmittel für das Training."
     },
     {
       "number": 16,
@@ -5638,7 +5639,8 @@
         ]
       },
       "reason": "Vorhandene Erklärung berücksichtigt; kein zusätzlicher Wortlauthinweis erforderlich.",
-      "caution": "Vergleich: Der 97er-Bogen zählt in Originalfrage 58 Leinenruck und Schnauzengriff mit. Das ist ein Katalogwiderspruch; es ändert die hier richtige Auswahl B und C nicht."
+      "caution": "Vergleich: Der 97er-Bogen zählt in Originalfrage 58 Leinenruck und Schnauzengriff mit. Das ist ein Katalogwiderspruch; es ändert die hier richtige Auswahl B und C nicht.",
+      "publishedCaution": "Achte darauf, was gefragt ist. B und C passen zu den in der Aufgabe gesuchten Hilfsmitteln."
     },
     {
       "number": 175,
