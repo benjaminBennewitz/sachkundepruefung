@@ -251,10 +251,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
     min-height: 44px;
-    padding: 8px 0;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--utility-radius);
     background: transparent;
     color: inherit;
     text-align: start;
@@ -265,8 +267,16 @@
 
   .workspace-panel-toggle span:last-child {
     margin-inline-start: auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: end;
     font-size: .75rem;
-    font-weight: 400;
+    font-weight: 500;
+  }
+
+  .workspace-panel-toggle:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    background: var(--surface);
   }
 
   .workspace-panel-toggle::after {
@@ -303,8 +313,17 @@
     gap: 8px 16px;
     padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background: var(--surface);
+  }
+
+  .workspace-mode-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
   }
 
   .workspace-toolbar .filters {
@@ -359,14 +378,28 @@
   }
 
   .learning-page .question-card-head {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .learning-page .question-card-head .bookmark {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: var(--utility-radius);
+  }
+
+  .learning-page .question-card-head .bookmark:not([aria-pressed=true]):is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    background: var(--accent-bg);
   }
 
   .learning-page .question-prompt {
     max-inline-size: 64ch;
-    margin-block-end: 18px;
-    font-size: clamp(1.13rem, 1.6vw, 1.32rem);
-    line-height: 1.45;
+    margin-block-end: 16px;
+    font-size: clamp(1.22rem, 1.75vw, 1.52rem);
+    line-height: 1.4;
   }
 
   .learning-page .question-section {
@@ -381,8 +414,8 @@
   .learning-page .answer-option {
     padding: 12px clamp(10px, 1.4vw, 18px);
     min-height: 50px;
-    font-size: .9rem;
-    line-height: 1.6;
+    font-size: .9375rem;
+    line-height: 1.55;
   }
 
   .learning-page .question-images img {
@@ -402,7 +435,7 @@
     gap: 8px 16px;
     padding: 8px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background: var(--surface);
   }
 
@@ -533,6 +566,28 @@ screen and (scripting: enabled) and (max-height: 719px) {
 
 @media screen and (max-width: 999px),
 screen and (max-height: 719px) {
+  .learning-page .trainer {
+    padding-block: 12px;
+  }
+
+  .learning-page .learning-layout {
+    gap: 8px;
+  }
+
+  .learning-page .workspace {
+    gap: 8px;
+  }
+
+  .learning-page .sidebar,
+  .learning-page .workspace-toolbar {
+    padding: 6px 8px;
+    gap: 8px;
+  }
+
+  .learning-page .workspace-panel-content {
+    padding: 6px 6px 10px;
+  }
+
   .learning-page .workspace-footer {
     justify-content: center;
   }
@@ -583,6 +638,38 @@ screen and (max-height: 719px) {
 
   .learning-page .workspace-toolbar {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .learning-page .question-card {
+    padding: 16px;
+  }
+
+  .learning-page .question-card-head {
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .learning-page .question-card .status-pill {
+    padding: 4px 6px;
+  }
+
+  .learning-page .question-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .learning-page .question-actions .question-check {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .learning-page .workspace-footer .learning-actions button {
+    min-width: 0;
+    white-space: normal;
   }
 }
 
@@ -724,7 +811,7 @@ screen and (max-height: 719px) {
     padding: 10px 12px;
     border-color: var(--control-line);
     border-radius: var(--radius-sm);
-    background: var(--nav-panel);
+    background: var(--surface);
     text-align: start;
   }
 
@@ -764,7 +851,7 @@ screen and (max-height: 719px) {
 
   .learning-page .sidebar-progress {
     margin-block: 4px;
-    padding: 12px;
+    padding: 14px 12px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--surface);
@@ -772,6 +859,15 @@ screen and (max-height: 719px) {
 
   .learning-page .sidebar-progress .progress-meta {
     margin: 0;
+  }
+
+  .learning-page .sidebar-progress progress {
+    height: 8px;
+    background: var(--line);
+  }
+
+  .learning-page .sidebar-progress progress::-webkit-progress-bar {
+    background: var(--line);
   }
 
   .learning-page .sidebar-learning-actions {
@@ -783,30 +879,21 @@ screen and (max-height: 719px) {
     justify-content: center;
     padding: 8px 12px;
     border-color: var(--control-line);
-    background: var(--nav-panel);
+    background: var(--surface);
     color: var(--text);
-    font-weight: 700;
+    font-weight: 650;
   }
 
-  .learning-page .sidebar #showErrors,
-  .learning-page .sidebar #showErrors[aria-pressed=true] {
-    border-color: var(--accent);
-    background: var(--highlight);
-    color: var(--highlight-ink);
-  }
-
-  .learning-page .sidebar #showErrors:hover {
-    background: var(--highlight-hover);
-  }
-
-  .learning-page .sidebar #showBookmarks:hover {
+  .learning-page .sidebar .bookmark-access:not([aria-pressed=true]):is(:hover, :focus-visible) {
     background: var(--control-hover);
     border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
   }
 
   .learning-page .sidebar .bookmark-access[aria-pressed=true] {
     border-color: var(--accent);
-    box-shadow: inset 3px 0 0 var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   .learning-page .workspace-shortcuts {
@@ -859,11 +946,24 @@ screen and (max-height: 719px) {
   }
 
   .learning-page .question-card .status-pill {
-    padding: 2px 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--utility-radius);
+    background: var(--surface);
     font-size: .75rem;
+    white-space: normal;
+  }
+
+  .learning-page .question-card.correct .status-pill {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .learning-page .question-card.wrong .status-pill {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
   }
 
   .learning-page .workspace-footer .pagination {
@@ -873,9 +973,9 @@ screen and (max-height: 719px) {
 
   .learning-page .workspace-footer .pagination button {
     min-height: 44px;
-    border: 1px solid var(--warm);
-    background: var(--warm);
-    color: var(--highlight-ink);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   .learning-page .workspace-footer .pagination #previous:not(:disabled) {
@@ -911,10 +1011,15 @@ screen and (max-height: 719px) {
     transform: rotate(-135deg);
   }
 
-  .learning-page .sidebar-test-actions .secondary:hover:not(:disabled),
-  .learning-page .workspace-footer .pagination button:hover:not(:disabled) {
+  .learning-page .sidebar-test-actions .secondary:hover:not(:disabled) {
     border-color: var(--rust);
-    background: color-mix(in srgb, var(--warm) 92%, black);
+    background: var(--rust-bg);
+    color: var(--rust);
+  }
+
+  .learning-page .workspace-footer .pagination #next:hover:not(:disabled) {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
   }
 
   .learning-page .workspace-footer .pagination button:disabled {
@@ -1255,26 +1360,40 @@ screen and (max-height: 719px) {
 
 .question-answer-hint {
   color: var(--muted);
-  font-size: .75rem;
+  font-size: .8rem;
+  font-weight: 550;
+  margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
 
-.question-action-copy:has(.feedback:not([hidden])) .question-answer-hint {
+.question-action-copy:not(:has(.feedback:not([hidden]))) {
+  display: none;
+}
+
+.question-actions:not(:has(.feedback:not([hidden]))) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
+}
+
+.question-actions:not(:has(.feedback:not([hidden]), .question-check:not([hidden]))) {
   display: none;
 }
 
 .question-action-copy:has(.feedback:not([hidden])) {
   padding-inline: 12px;
-  border-radius: 6px;
-  background: linear-gradient(to right, var(--answer-status-bg), transparent 95%);
+  border-inline-start: 3px solid currentColor;
+  border-radius: var(--utility-radius);
+  background: var(--answer-status-bg);
 }
 
 .correct .question-action-copy {
   --answer-status-bg: var(--ok-bg);
+  color: var(--ok);
 }
 
 .wrong .question-action-copy {
   --answer-status-bg: var(--bad-bg);
+  color: var(--bad);
 }
 
 .question-action-copy .feedback {
@@ -1354,6 +1473,18 @@ screen and (max-height: 719px) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .learning-page :is(.answer-option, .bookmark, .workspace-panel-toggle) {
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+  }
+
+  .learning-page .bookmark-icon {
+    transition: transform 160ms ease;
+  }
+
+  .learning-page .bookmark:is(:hover, :focus-visible) .bookmark-icon {
+    transform: scale(1.14);
+  }
+
   .learning-page .pagination :is(#previous, #next)::before,
   .learning-page .pagination :is(#previous, #next)::after {
     transition: translate 160ms ease-out;

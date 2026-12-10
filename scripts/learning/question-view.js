@@ -132,7 +132,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   createFieldset(question) {
     const fieldset = this.dom.node('fieldset');
     fieldset.append(
-      this.dom.node('legend', this.answerInstruction(question), 'visually-hidden'),
+      this.dom.node('legend', this.answerInstruction(question), 'question-answer-hint'),
       this.createAnswerGrid(question)
     );
 
@@ -244,10 +244,8 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     check.hidden = this.session.isExam ? !this.state.finished || Boolean(this.session.timeLimit) : !this.state.instant;
     const copy = this.dom.node('div', undefined, 'question-action-copy');
     const feedback = this.dom.node('span', undefined, 'feedback');
-    const hint = this.dom.node('span', this.answerInstruction(question), 'question-answer-hint');
     feedback.setAttribute('role', 'status');
-    hint.setAttribute('aria-hidden', 'true');
-    copy.append(feedback, hint);
+    copy.append(feedback);
     actions.append(copy, check);
 
     return actions;

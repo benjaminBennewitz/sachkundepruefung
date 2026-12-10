@@ -204,7 +204,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
 
     const topic = this.state.category === 'all' ? '' : this.state.category;
     this.dom.get('filterToggleSummary').textContent = topic ? `${topic} · ${this.state.items.length}` :
-      active ? `${this.state.items.length} Treffer · aktiv` : 'Alle Fragen';
+      active ? `${this.state.items.length} Treffer · aktiv` : this.session.config.title;
     this.dom.get('clearFilters').hidden = !active;
     this.dom.get('filterResults').hidden = !active;
     this.dom.get('matchCount').hidden = !active;
