@@ -170,9 +170,10 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
    * @param {number} id Stabile Frage-ID des gewählten Ziels.
    * @param {object} [options] Kontext des Direktsprungs.
    * @param {boolean} [options.keepFilters] Bestehende Suche und Merkliste erhalten.
+   * @param {boolean} [options.persist] Lernposition dauerhaft speichern.
    * @returns {void} Kein Rückgabewert.
    */
-  goTo(id, { keepFilters = false } = {}) {
+  goTo(id, { keepFilters = false, persist = true } = {}) {
     if (this.review?.choosing) this.review.choosing = false;
     // Trefferverweise erhalten Suchbegriff und Merkliste; sonstige Direktsprünge öffnen den ganzen Katalog.
     if (!keepFilters) this.clearFilters();                                      // Setzt Filtermodell und sichtbare Controls auf alle Fragen zurück.
@@ -184,7 +185,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
     this.dom.get('result').hidden = true;
     this.applyFilters({ reset: false });  // Rendert die gezielt gewählte Frage, ohne ihren eben gesetzten Index zurückzusetzen.
-    this.session.persist();               // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
+    if (persist) this.session.persist();   // Ein reiner Direktlink überschreibt nicht den Lernstand eines anderen Tabs.
 
     this.revealQuestion(id);  // Fokussiert nach dem Rendern genau das gewählte Ziel innerhalb seiner Seite.
   }

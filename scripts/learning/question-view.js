@@ -83,10 +83,41 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   /** @param {SachkundeQuestion} question Bildfrage. @returns {HTMLElement} Responsiver Bildbereich. */
   createImages(question) {
     const images = this.dom.node('div', undefined, 'question-images');                                      // Gemeinsamer Bereich für alle nötigen Teilabbildungen dieser Frage.
-    question.images.forEach((source, index) => images.append(
-      this.feedback.annotateImage(source, this.createImage(question, source, index))
-    ));
+    question.images.forEach((source, index) => {
+      const zoom = this.dom.button('⤢', 'image-zoom', () => this.zoomImage(question, source, index, zoom));
+      zoom.title = 'Schaubild vergrößern';
+      zoom.setAttribute('aria-haspopup', 'dialog');
+      zoom.setAttribute('aria-label', `Abbildung ${index + 1} vergrößern`);
+      images.append(this.feedback.annotateImage(source, this.createImage(question, source, index), zoom));
+    });
     return images;
+  }
+
+  /** Öffnet dieselbe Abbildung im vorhandenen Dialog, ohne Antworten oder Lernposition zu ändern. */
+  zoomImage(question, source, index, trigger) {
+    const content = this.dom.node('div', undefined, 'image-zoom-content');
+    const image = this.createImage(question, source, index);
+    image.loading = 'eager';
+    const figure = this.feedback.annotateImage(source, image);
+    const scroll = this.dom.node('div', undefined, 'image-zoom-scroll');
+    const detail = this.dom.button('Details vergrößern', 'secondary image-detail-zoom', () => {
+      const enlarged = scroll.classList.toggle('is-enlarged');
+      detail.setAttribute('aria-pressed', String(enlarged));
+      detail.textContent = enlarged ? 'An Fenster anpassen' : 'Details vergrößern';
+      if (!enlarged) scroll.scrollLeft = 0;
+    });
+    detail.setAttribute('aria-pressed', 'false');
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', 'Vergrößerte Abbildung');
+    scroll.append(figure);
+    content.append(detail, scroll);
+    const originalToggle = trigger.closest('.feature-frame')?.querySelector('.feature-toggle');
+    if (originalToggle?.getAttribute('aria-expanded') === 'true' && !originalToggle.hidden) {
+      figure.querySelector('.feature-toggle')?.click();
+    }
+    void window.LHUNDG_UI.modal({ title: 'Schaubild', message: question.prompt, content,
+      returnFocus: trigger, closeButton: true, actions: [] });
   }
 
   /**
@@ -100,7 +131,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const part = question.images.length > 1 ? `, Teil ${index + 1}` : '';  // Zusätzliche Teilnummer im Alternativtext nur bei mehreren Bildern.
     const size = window.LHUNDG_IMAGE_SIZES?.[source];                      // Bekannte Originalmaße zur Vermeidung von Layoutsprüngen.
 
-    image.src = `${source}?v=26`;
+    image.src = `${source}?v=27`;
     image.alt = `Abbildung zur Frage${part}`;
     image.loading = 'lazy';
     image.decoding = 'async';
@@ -153,11 +184,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
 
       for (const key of question.mappingKeys) grid.append(this.createMappingRow(question, key));
     } else {
-      const run = this.session.learningRun || (this.session.isExam && this.session.examStorageId());
-      const options = run
-        ? window.LHUNDG_CORE.shuffledForRun(question.options, `${run}:${question.id}`)
-        : question.options;
-      for (const letter of options) {
+      for (const letter of [...question.options].sort()) {
         grid.append(this.createOption(question, letter, question.answers[letter]));
       }
     }

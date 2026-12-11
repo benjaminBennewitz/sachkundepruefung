@@ -53,15 +53,40 @@ test('Regionale Prüfungen registrieren zwölf Varianten und referenzieren den g
   const pool = data.allPool;
   const before = fixtures.environment(['data', 'regional-packs']);
   assert.deepEqual(ids(pool), Array.from(before.scope.LHUNDG_REGIONAL_PACKS.learningQuestionIds));
-  assert.equal(pool.length, 587);
-  assert.equal(pool.filter(question => question.requiresVisual).length, 26);
+  assert.equal(pool.length, 531);
+  for (const id of [4233976654, 115440899]) {
+    assert.equal(env.scope.LHUNDG_CORE.questionGroupId(id), 2002);
+    assert(!pool.some(question => question.id === id));
+  }
+  assert.equal(pool.filter(question => question.requiresVisual).length, 15);
+  const bellyQuestion = pool.find(question => question.id === 2055);
+  const postureQuestion = pool.find(question => question.id === 75);
+  assert.equal(env.scope.LHUNDG_CORE.questionGroupId(1249469114), 2055);
+  assert(!pool.some(question => question.id === 1249469114));
+  assert(bellyQuestion.sourceReferences.some(ref => ref.id === 1249469114));
+  assert.equal(bellyQuestion.requiresVisual, false);
+  assert.deepEqual(Array.from(bellyQuestion.correct), ['A', 'B']);
+  assert.equal(postureQuestion.requiresVisual, true);
+  assert.deepEqual(Array.from(postureQuestion.correct), ['A']);
+  const tailQuestion = pool.find(question => question.id === 2005);
+  assert.deepEqual(Array.from(tailQuestion.correct), ['A:2', 'B:5', 'C:3', 'D:1', 'E:4']);
+  for (const id of [1013, 3935932129, 1964381782]) {
+    assert.equal(env.scope.LHUNDG_CORE.questionGroupId(id), 2005);
+    assert(!pool.some(question => question.id === id));
+    assert(tailQuestion.sourceReferences.some(ref => ref.id === id));
+  }
+  for (const id of [380925582, 790371873, 2648817247]) {
+    assert.equal(env.scope.LHUNDG_CORE.questionGroupId(id), 2008);
+    assert(!pool.some(question => question.id === id));
+  }
+  assert(pool.some(question => question.id === 2543630663));
   assert.equal(new Set(env.examOptions).size, env.examOptions.length);
   assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 20);
 
   const sources = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions,
     ...data.essenExamples.filter(question => question.example), ...env.scope.LHUNDG_REGIONAL_PACKS.ownQuestions];
   const byId = new Map(sources.map(question => [question.id, question]));
-  assert.equal(byId.size, 986);
+  assert.equal(byId.size, 968);
   assert.equal(new Set(pool.flatMap(question => question.sourceReferences.map(ref => ref.id))).size, byId.size);
   for (const original of byId.values()) {
     const matches = pool.filter(question => question.sourceReferences.some(ref => ref.id === original.id &&
@@ -71,7 +96,7 @@ test('Regionale Prüfungen registrieren zwölf Varianten und referenzieren den g
   assert(pool.every(question => question.topics.length));
   assert(pool.some(question => question.id === 2089));
   assert(pool.some(question => question.id === 1500506066));
-  assert.equal(pool.filter(question => question.example).length, 16);
+  assert.equal(pool.filter(question => question.example).length, 0);
   assert.notEqual(env.scope.LHUNDG_CORE.questionGroupId(1003), env.scope.LHUNDG_CORE.questionGroupId(1020));
   for (const [mode, [count, required, minutes, sectionCount]] of Object.entries(newProfiles)) {
     assert(env.examOptions.includes(mode), mode);
@@ -97,7 +122,7 @@ test('Regionale Prüfungen registrieren zwölf Varianten und referenzieren den g
       }
     }
   }
-  assert.equal(data.essenExamples.filter(question => question.example).length, 16);
+  assert.equal(data.essenExamples.filter(question => question.example).length, 0);
   assert(!pool.some(question => question.singleChoice || question.examSection));
   assert(data['exam-dueren'].every(question => question.sourceReferences.some(ref => ref.sourceKey === 'koeln' &&
     !/^(?:A(?:38|41|49|52)|C\d+)$/u.test(ref.sourceId))));
@@ -118,6 +143,7 @@ test('Alle Prüfungsprofile ziehen nur eindeutige bestätigte Fragengruppen und 
   for (const [mode, config] of Object.entries(env.trainer.profiles)) {
     if (!config.examCount) continue;
     const pool = data[config.pool];
+    assert(!(pool.some(question => question.id === 2008) && pool.some(question => question.id === 2543630663)), mode);
     const unique = uniqueQuestionGroups(pool);
     assert(unique.length >= config.examCount, mode);
     // Profile mit Pflichtgruppen oder festen Teilquoten benötigen eine konfliktfreie Gruppenbelegung.
@@ -294,14 +320,17 @@ test('Rhein-Sieg: vollständige Quellenzuordnung, gezielte Ausschlüsse und eige
   assert.deepEqual(Array.from(entries, entry => entry.sourceId), expected);
   const session = fixtures.session(env, '?mode=rhein-siegexam');
   const pool = env.scope.LHUNDG_DATA[session.config.pool];
-  assert.equal(pool.length, 111);
+  assert.equal(pool.length, 108);
   assert.equal(new Set(ids(pool)).size, pool.length);
   const excluded = new Set(['A9', 'A34', 'A38', 'A45', 'A52', 'B12', 'C10']);
   const groupId = env.scope.LHUNDG_CORE.questionGroupId;
   const expectedIds = new Set([...entries.filter(entry => !excluded.has(entry.sourceId)).map(entry => groupId(entry.id)),
     ...pack.ownQuestions.map(question => groupId(question.id))]);
-  assert.deepEqual(new Set(ids(pool)), expectedIds);
-  assert.deepEqual(ids(pool.filter(question => question.ownQuestion)), [5001, 5002, 5003, 5004]);
+  const variants = pack.examVariantGroups;
+  const testGroupId = id => variants[id] ?? id;
+  assert.deepEqual(new Set(ids(pool).map(testGroupId)), new Set([...expectedIds].map(testGroupId)));
+  assert(ids(pool).every(id => expectedIds.has(id)));
+  assert.deepEqual(ids(pool.filter(question => question.ownQuestion)), [5001, 5002]);
   assert.equal(session.config.examCount, 38);
   assert.equal(session.config.passCount, 28);
   assert.equal(session.config.durationMinutes, 60);
@@ -311,7 +340,7 @@ test('Rhein-Sieg: vollständige Quellenzuordnung, gezielte Ausschlüsse und eige
     assert(question.explanation && new URL(question.sourceUrl).protocol === 'https:');
     if (question.topics.includes('Recht')) assert(question.legalReference);
   }
-  assert.deepEqual(Array.from(pack.ownQuestions, question => Array.from(question.correct)), [['B'], ['A', 'C'], ['C'], ['B', 'C']]);
+  assert.deepEqual(Array.from(pack.ownQuestions, question => Array.from(question.correct)), [['B'], ['A', 'C']]);
 });
 
 /** Identische Antwortoptionen können mitsamt Bewertung und Merker sicher übernommen werden. */
@@ -330,4 +359,141 @@ test('Quellenvarianten übernehmen nur nachweislich passende Lernstände', () =>
   assert.deepEqual(Array.from(result.meta.bookmarks), [1]);
   const invalid = core.migrateLearningState({ 3001: ['INVALID'] }, {}, pool);
   assert.equal(invalid.answers[1], undefined);
+});
+
+
+test('Gleiche Angst-Drohbilder teilen eine Lernfrage mit erhaltenen Quellen und Direktlinks', () => {
+  const env = setup();
+  const canonical = env.scope.LHUNDG_CANONICAL_QUESTIONS.get(2007);
+  assert.deepEqual(Array.from(canonical.correct), ['A', 'B']);
+  assert.match(canonical.answers.C, /ohne erkennbare Anzeichen von Angst/);
+  for (const id of [2007, 1021, 2807774208, 3425863156, 478018673, 987597249]) {
+    assert(canonical.sourceReferences.some(ref => ref.id === id));
+    assert.equal(env.scope.LHUNDG_CORE.parseQuestionId(String(id)), 2007);
+  }
+  vm.runInContext(readFileSync(resolve(__dirname, '../learning/controller.js'), 'utf8'), env.context);
+  const controller = Object.create(env.trainer.Controller.prototype);
+  const jumps = [];
+  controller.view = { goTo: (id, options) => { assert.equal(options.persist, false); jumps.push(id); } };
+  controller.session = fixtures.session(env, '?mode=all&frage=2807774208');
+  controller.openRequestedQuestion();
+  assert.deepEqual(jumps, [2007]);
+  controller.session = fixtures.session(env, '?mode=exam34&frage=2007');
+  controller.openRequestedQuestion();
+  assert.deepEqual(jumps, [2007]);
+});
+
+
+test('Die fünfteilige Körperhaltungsvariante verweist auf die vollständige Sechseraufgabe', () => {
+  const env = setup();
+  const { LHUNDG_CANONICAL_QUESTIONS: pool, LHUNDG_CORE: core, LHUNDG_REGIONAL_PACKS: packs } = env.scope;
+  const question = pool.get(2002);
+  const original = packs.questions.find(item => item.id === 1268405881);
+  assert.equal(core.parseQuestionId('1268405881'), 2002);
+  assert(!pool.has(1268405881));
+  assert(question.sourceReferences.some(ref => ref.id === original.id));
+  assert.deepEqual(Array.from(question.correct), ['A:1', 'B:6', 'C:3', 'D:4', 'E:2', 'F:5']);
+  assert.deepEqual(Array.from(original.correct), ['A:1', 'B:5', 'C:3', 'D:4', 'E:2']);
+  assert.equal(question.answerAliases[original.id], undefined);
+  const migrated = core.migrateLearningState({ [original.id]: Array.from(original.correct) }, { bookmarks: [original.id] }, [question]);
+  assert.equal(migrated.answers[2002], undefined);
+  assert.deepEqual(Array.from(migrated.meta.bookmarks), [2002]);
+});
+
+
+test('Rechtsfragen nutzen zentrale IDs, vollständige Erklärungen und gültige Querverweise', () => {
+  const env = setup();
+  const { scope } = env;
+  const pool = scope.LHUNDG_DATA.allPool;
+  const law = pool.filter(question => question.topics.includes('Recht'));
+  const groups = {"1028":[199],"1010":[2103,3109968873,839005348,1386845999],"104":[3822197351],"69":[4225498140],"79":[1237331329],"50":[1590325920],"2078":[476872736],"1040":[2115],"2083":[3748570045],"2084":[13446582],"2257700140":[1076],"1050478809":[1002,2110,1150762371,2693442015],"120":[1154185041],"3389489200":[2112,673541658],"1018":[57682905],"1990014422":[1460948534,3784977298],"3963574175":[2109,1632779339],"2912597015":[3814947357],"2164614368":[1097]};
+  assert.equal(law.length, 80);
+  assert(law.every(question => !question.example && !question.ownQuestion && question.sourceReferences.some(ref => ref.sourceKey !== 'ownLearning' && ref.sourceKey !== 'essenExample' && ref.sourceId)));
+  for (const [mode, config] of Object.entries(env.trainer.profiles)) {
+    if (!config.examCount) continue;
+    assert(scope.LHUNDG_DATA[config.pool].every(question => !question.example && !(question.ownQuestion && question.topics.includes('Recht'))), mode);
+  }
+  for (const [central, aliases] of Object.entries(groups)) {
+    const question = pool.find(item => item.id === Number(central));
+    assert(question);
+    for (const alias of aliases) {
+      assert.equal(scope.LHUNDG_CORE.questionGroupId(alias), Number(central));
+      assert(!pool.some(item => item.id === alias));
+      assert(question.sourceReferences.some(ref => ref.id === alias));
+    }
+  }
+  vm.runInContext(readFileSync(resolve(__dirname, '../learning/explanations.js'), 'utf8'), env.context);
+  for (const question of law) {
+    const entry = scope.LHUNDG_EXPLANATIONS[question.uid];
+    assert(entry?.text || question.explanation, question.uid);
+    const text = [entry?.text, entry?.caution, entry?.note, question.explanation].filter(Boolean).join(' ');
+    for (const match of text.matchAll(/\bID (\d+)\b/gu)) {
+      assert(pool.some(item => item.id === Number(match[1])), question.uid + ': ' + match[0]);
+    }
+    assert.doesNotMatch(text, /\b(?:Katalogschlüssel|Originalfrage|Kölner Fragenkatalog|Rhein-Erft|Rhein-Sieg)\b/u);
+  }
+  const rabiesArea = pool.find(question => question.id === 3963574175);
+  assert.deepEqual(Array.from(rabiesArea.correct), ['A', 'D']);
+  assert.match(rabiesArea.prompt, /spazieren.*zusätzlich.*Landeshundegesetzes NRW/);
+  assert.match(scope.LHUNDG_EXPLANATIONS[rabiesArea.uid].text, /A beschreibt die allgemeine Regel, D die Ausnahme/);
+  const rabiesVaccination = pool.find(question => question.id === 1050478809);
+  assert.deepEqual(Array.from(rabiesVaccination.correct), ['D']);
+  assert.match(rabiesVaccination.prompt, /Impfpass \(EU-Heimtierausweis\)/);
+  const historic = pool.find(question => question.id === 2592664377);
+  assert.deepEqual(Array.from(historic.correct), ['B', 'C']);
+  assert.match(historic.answers.C, /Staffordshire Bullterrier/);
+  const disputed = pool.find(question => question.id === 766967669);
+  assert.deepEqual(Array.from(disputed.correct), ['C']);
+  assert.match(disputed.answers.B, /Dogo Argentino/);
+  assert.match(scope.LHUNDG_EXPLANATIONS[disputed.uid].caution, /nicht mit der historischen Rechtslage identisch/);
+  const statutory = pool.find(question => question.id === 1285984317);
+  assert.match(statutory.answers.C, /Muskel-und Beißkraft/);
+  assert.deepEqual(Array.from(statutory.correct), ['A', 'B', 'C']);
+  for (const config of Object.values(env.trainer.profiles).filter(item => item.examCount)) {
+    const questions = scope.LHUNDG_DATA[config.pool];
+    const variants = scope.LHUNDG_REGIONAL_PACKS.examVariantGroups;
+    const groupIds = questions.map(item => variants[item.id] ?? item.id);
+    assert.equal(new Set(groupIds).size, groupIds.length, config.pool);
+  }
+});
+
+
+test('Quellengebundene Rechtsfragen behalten Fragestellung, Antworttexte und Bewertung der gespeicherten Fassung', () => {
+  const env = setup();
+  const { scope } = env;
+  const originals = new Map([...scope.LHUNDG_QUESTIONS, ...scope.LHUNDG_REGIONAL_PACKS.questions,
+    ...scope.LHUNDG_REGIONAL_PACKS.ownQuestions].map(question => [question.id, question]));
+  for (const question of scope.LHUNDG_DATA.allPool.filter(item => item.topics.includes('Recht') && !item.example)) {
+    const original = originals.get(question.id);
+    assert(original, question.uid);
+    const restoredFields = { 35: ['prompt', 'answers'], 60: ['prompt', 'answers'], 1037: ['answers'], 1043: ['prompt'], 2060: ['prompt', 'answers'] };
+    for (const field of ['prompt', 'options', 'answers', 'correct']) {
+      if (restoredFields[question.id]?.includes(field)) continue;
+      assert.deepEqual(question[field], original[field], `${question.id}: ${field}`);
+    }
+  }
+  const byId = new Map(scope.LHUNDG_DATA.allPool.map(question => [question.id, question]));
+  assert.equal(byId.get(35).prompt, 'Warum ist es sinnvoll, einen Hund mit einem Chip zu kennzeichnen?');
+  assert.equal(byId.get(35).answers.A, 'Bei aktueller Registrierung kann der Hund über die Chipnummer seinem Halter zugeordnet werden. In NRW ist ein Chip für Hunde Pflicht, die ausgewachsen mindestens 40 cm Schulterhöhe oder 20 kg Gewicht erreichen.');
+  assert.equal(byId.get(35).answers.B, 'Ein Chip nach ISO-Standard kann auch im Ausland mit einem passenden Lesegerät ausgelesen werden.');
+  assert.equal(byId.get(35).answers.C, 'Im Vergleich zur Tätowierung ist das Einsetzen eines Chips in der Regel weniger schmerzhaft und ohne Narkose möglich.');
+  assert.equal(byId.get(35).answers.D, 'Ein Chip schadet grundsätzlich der Gesundheit des Hundes und ist deshalb nicht sinnvoll.');
+  assert.deepEqual(Array.from(byId.get(35).correct), ['A', 'B', 'C']);
+  vm.runInContext(readFileSync(resolve(__dirname, '../learning/explanations.js'), 'utf8'), env.context);
+  const chipExplanation = scope.LHUNDG_EXPLANATIONS['legacy-35'];
+  assert.equal(chipExplanation.caution, undefined);
+  assert.match(chipExplanation.text, /^Kreuze A, B und C an\./);
+  assert.match(chipExplanation.text, /Kontaktdaten aktuell zu halten/);
+  assert.doesNotMatch(chipExplanation.text, /zu pauschal|garantierte Zuordnung/);
+  assert.equal(byId.get(60).prompt, "Welche Rechtsgebiete und Vorschriften sind für Hundehalter wichtig?");
+  assert.deepEqual({ ...byId.get(60).answers }, {"A": "Strafrecht, Zivilrecht, Ordnungswidrigkeitenrecht und Tierschutzrecht.", "B": "Landeshundegesetze und kommunale Vorschriften.", "C": "Tierschutz-Hundeverordnung.", "D": "Keine. Wer die Gesetze nicht kennt, muss sie auch nicht beachten."});
+  assert.deepEqual(Array.from(byId.get(60).correct), ['A', 'B', 'C']);
+  assert.match(scope.LHUNDG_EXPLANATIONS['legacy-60'].text, /Strafrecht.*Zivilrecht.*Ordnungswidrigkeitenrecht.*Tierschutzrecht.*Tierschutz-Hundeverordnung/);
+  assert.match(byId.get(1037).answers.A, /beantragt/);
+  assert.match(byId.get(1043).prompt, /Rottweilers/);
+  assert.doesNotMatch(byId.get(1043).prompt, /65 cm/);
+  assert.match(byId.get(2060).answers.B, /achten Lebenswoche/);
+  for (const id of [822134745, 766967669, 2114, 1027769061, 60, 1351333889, 64, 1043, 2078797853, 167687431, 2060]) {
+    assert(scope.LHUNDG_DATA.allPool.some(question => question.id === id));
+  }
 });

@@ -36,20 +36,17 @@ Verbindliche Frageobjekte, Lösungstokens, Quellenlinks und Erläuterungen stehe
 Die öffentlichen Erklärungen stehen direkt in den Root-Seiten. Diese Datei enthält keine
 zweite vollständige Fassung der Fragen und Antworten.
 
-Der Beispielpool enthält 34 kopierte Rhein-Erft-203-Fragen, je 17 zu Biologie/Gesundheit
-und Verhalten/Erziehung, sowie 16 eigene Rechtsfragen. Die Auswahl bestehender Fragen ist
-eine eigene Zusammenstellung. Originalwortlaut, ursprüngliche Schlüssel und Quellkataloge
-werden nicht verändert; nur Kopien erhalten ihre Teilzuordnung.
+Der Beispielpool enthält ausschließlich 50 kataloggebundene Fragen aus Rhein-Erft 203:
+17 zu Biologie/Gesundheit, 17 zu Verhalten/Erziehung und 16 zu Recht. Die Auswahl
+und Teilzuordnung sind eigene Übungsregeln. Die gespeicherten Lösungsschlüssel bleiben
+unverändert. Die früheren selbst erstellten Rechtsfragen (IDs 4001–4016) sind nicht mehr aktiv.
+Die Wertung erlaubt keinen Ausgleich zwischen nicht bestandenen Teilen. Prüfungsstände
+bleiben von Kataloglernständen getrennt im Sitzungsspeicher. Auswahl und Themen bilden
+weder das vollständige Recht noch den unbekannten Essener Originaltest ab.
 
-Eigene Fragen sind als geschätzte, nicht verbindliche Beispiele gekennzeichnet. Jede nennt
-Rechtsgrundlage, amtlichen Quellenlink und Erläuterung; Lösungen erscheinen erst nach der
-Gesamtauswertung. Die Wertung erlaubt keinen Ausgleich zwischen nicht bestandenen Teilen.
-Prüfungsstände bleiben von Kataloglernständen getrennt im Sitzungsspeicher.
-Auswahl und Themen bilden weder das vollständige Recht noch den unbekannten Originaltest ab.
+## Historischer Nachweis der Rechtsgrundlagen (entfernte Beispielfragen)
 
-## Nachweis der Rechtsgrundlagen
-
-Der ursprüngliche Rechtsabgleich ist für den 11.11.2026 dokumentiert. Bei Änderungen erneut
+Die folgenden Rechtsgrundlagen betreffen die entfernten eigenen Beispiele, nicht aktive Prüfungsfragen. Der ursprüngliche Rechtsabgleich ist für den 11.11.2026 dokumentiert. Bei Änderungen erneut
 amtliche Originaltexte lesen; die Tabelle dient der Herkunft, nicht als zweite Lösungsliste.
 
 | Eigene Frage | Dokumentierte Rechtsgrundlage |

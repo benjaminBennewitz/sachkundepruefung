@@ -75,6 +75,13 @@
     return root.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
   }
 
+  /** @param {string} value Sucheingabe. @returns {number|null} Zentrale ID bei einer vollständigen ID-Angabe. */
+  function parseQuestionId(value) {
+    const match = /^(?:id\s*[:#]?\s*)?(\d+)$/iu.exec(String(value ?? '').trim());
+    const id = match ? Number(match[1]) : NaN;
+    return Number.isSafeInteger(id) && id > 0 ? questionGroupId(id) : null;
+  }
+
   /**
    * Behält je bestätigter Fragengruppe höchstens eine zum Ausgangspool gehörende Frage.
    * @param {SachkundeQuestion[]} pool Zulässige Fragen des Profils.
@@ -276,6 +283,7 @@
     exact,
     randomQuestions,
     questionGroupId,
+    parseQuestionId,
     uniqueQuestionGroups,
     shuffledForRun,
     learningTopics,

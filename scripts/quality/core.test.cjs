@@ -92,7 +92,7 @@ function assertOriginalCopies(pool) {
 
     assert.notEqual(question, original);
     assert.equal(JSON.stringify(copy), JSON.stringify(original));
-    assert(['biology', 'behavior'].includes(examSection));
+    assert(['biology', 'behavior', 'law'].includes(examSection));
   }
 }
 
@@ -190,24 +190,11 @@ test('Essen-Beispiel enthält 50 eindeutige Fragen in 17/17/16, ohne Originale z
   }
 });
 
-test('Eigene Rechtsfragen sind markiert und besitzen gültige Schlüssel und amtliche Quellen', () => {
-  const own = loadEssen().questions.filter(question => question.example);  // Die 16 eigenen Rechtsbeispiele; kopierte Originalfragen sind hier ausgeschlossen.
-
-  assert.equal(own.length, 16);
-
-  // Metadatenprüfung bestätigt die Kennzeichnung und Quellenadresse, keine neue juristische Bewertung.
-  for (const question of own) {
-    assert.equal(question.sourceKey, 'essenExample');
-    assert.equal(question.examSection, 'law');
-    assert.equal(question.options.length, 4);
-    assert(question.correct.length > 0 && question.correct.length < 4);
-    assert.equal(new Set(question.correct).size, question.correct.length);
-    assert(question.correct.every(token => question.options.includes(token)));
-    assert(question.options.every(token => typeof question.answers[token] === 'string'));
-    assert(['www.gesetze-im-internet.de', 'recht.nrw.de'].includes(new URL(question.sourceUrl).hostname));
-    assert(question.legalReference.startsWith('§'));
-    assert(question.explanation.length > 30);
-  }
+test('Essen-Recht nutzt ausschließlich kataloggebundene Fragen', () => {
+  const pool = loadEssen();
+  const law = pool.questions.filter(question => question.examSection === 'law');
+  assert.equal(law.length, 16);
+  assert(law.every(question => question.sourceKey === 'legacy203' && question.topics.includes('Recht') && !question.example));
 });
 
 test('Essen-Übungswertung besteht exakt an den eigenen Grenzen 13/17, 13/17 und 12/16', () => {

@@ -252,13 +252,17 @@
   function unifyPools(canonical) {
     const groupId = id => window.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
     window.LHUNDG_CANONICAL_QUESTIONS = canonical;
+    const examPools = new Set(Object.values(window.LHUNDG_TRAINER.profiles)
+      .filter(config => config.examCount).map(config => config.pool));
+    const examVariants = window.LHUNDG_REGIONAL_PACKS.examVariantGroups || {};
     for (const [key, pool] of Object.entries(window.LHUNDG_DATA)) {
       if (key === 'allPool') continue;
       const seen = new Set();
       window.LHUNDG_DATA[key] = pool.flatMap(question => {
         const id = groupId(question.id);
-        if (seen.has(id)) return [];
-        seen.add(id);
+        const testGroup = examPools.has(key) ? (examVariants[id] ?? id) : id;
+        if (seen.has(testGroup)) return [];
+        seen.add(testGroup);
         const target = canonical.get(id);
         if (!target) throw new Error(`Fehlende Lernreferenz: ${id}`);
         if (question.singleChoice && (target.correct.length !== 1 || target.options.length !== 4)) {
@@ -271,7 +275,14 @@
     window.LHUNDG_DATA.allPool = [...canonical.values()];
     const entryMaps = new Map();
     for (const config of Object.values(window.LHUNDG_TRAINER.profiles)) {
-      if (config.requiredQuestionGroups) config.requiredQuestionGroups = config.requiredQuestionGroups.map(group => [...new Set(group.map(groupId))]);
+      if (config.requiredQuestionGroups) {
+        const pool = window.LHUNDG_DATA[config.pool];
+        const byGroup = new Map(pool.map(question => [examVariants[question.id] ?? question.id, question.id]));
+        config.requiredQuestionGroups = config.requiredQuestionGroups.map(group => [...new Set(group.map(id => {
+          const central = groupId(id);
+          return byGroup.get(examVariants[central] ?? central) ?? central;
+        }))]);
+      }
       if (config.catalogueEntries) {
         const original = config.catalogueEntries;
         if (!entryMaps.has(original)) entryMaps.set(original, Object.fromEntries(Object.entries(original)

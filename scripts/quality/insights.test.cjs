@@ -248,7 +248,8 @@ test('Importierte Testabschlüsse behalten ihre Kennung und überschreiben keine
 test('Gespeicherte Katalogstände werten nur weiterhin passende Prüfungen und Fragen', () => {
   const env = setup();
   const current = session(env, 'mode=rhein97');
-  const [first, second] = current.questions.filter(question => question.type === 'multi' && question.correct.length);
+  const [first, second] = current.questions.filter(question => question.type === 'multi' && question.correct.length &&
+    env.scope.LHUNDG_CORE.questionGroupId(question.id) === question.id);
   const answers = { [first.id]: first.correct, [second.id]: second.correct, 999999: ['Z'] };
   const meta = { checked: { [first.id]: env.scope.LHUNDG_CORE.answerSignature(first.correct), [second.id]: 'alt' },
     bookmarks: [second.id, 999999] };

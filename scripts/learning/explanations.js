@@ -7,6 +7,37 @@
  */
 
 window.LHUNDG_EXPLANATIONS = {
+  "r97-74": {
+    "text": "Kreuze B und C an. Das Ordnungsamt kann örtliche Regeln zur Leinenpflicht und zur Gefahrenabwehr durchsetzen. Erhebliche Lärmbelästigungen können ebenfalls ein ordnungsrechtliches Thema sein. Tierschutzrechtliche Fragen, etwa zur Mindestfläche eines Zwingers, fallen regelmäßig in den Aufgabenbereich der zuständigen Tierschutzbehörde; die konkrete Organisation kann örtlich unterschiedlich sein.",
+    "references": [
+      {
+        "label": "§§ 13 und 15 LHundG NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "legacy-182": {
+    "text": "Kreuze A und B an. Prüfe vor der Reise nicht nur die Regeln des Ziellands, sondern auch die Vorgaben der Durchreiseländer und für die Rückkehr. Dazu gehören die erforderlichen Nachweise, Kennzeichnung und gültige Impfungen sowie geeigneter Schutz vor regionalen Erkrankungen. Eine Hundesteueranmeldung genügt an der Grenze nicht. Vergleiche ID 1061.",
+    "references": [
+      {
+        "label": "EU · Reisen mit Haustieren",
+        "url": "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_de.htm"
+      }
+    ]
+  },
+  "legacy-194": {
+    "text": "Kreuze A, B und D an. Wer ein Tier hält, trägt Verantwortung für sein Leben und Wohlbefinden. Seine Bewegung darf nicht so stark eingeschränkt werden, dass Schmerzen oder vermeidbare Leiden oder Schäden entstehen. Die dafür notwendigen Kenntnisse und Fähigkeiten sind ebenfalls vorgeschrieben.",
+    "references": [
+      {
+        "label": "§ 1 TierSchG · Grundsatz",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__1.html"
+      },
+      {
+        "label": "§ 2 TierSchG · Tierhaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__2.html"
+      }
+    ]
+  },
   "r97-3": {
     "text": "Kreuze C an. Der entscheidende Schritt ist das Anleinen vor dem Vorbeilaufen. Eine Zusicherung, der Hund beiße nicht, gibt dem Jogger keinen verlässlichen Abstand."
   },
@@ -94,7 +125,13 @@ window.LHUNDG_EXPLANATIONS = {
     "caution": "Achte darauf, was gefragt ist. Hier geht es um sinnvolle Hilfsmittel für das Training."
   },
   "legacy-16": {
-    "text": "Kreuze B an. Das drohende Maul passt nicht zu „friedfertig“. Gleichzeitig wirken Ohren und Körperhaltung zurückgenommen: zurückgelegte Ohren und gebeugte Beine. Der Katalog liest das als Drohen aus Unsicherheit. Zum Vergleich: Sicheres Drohen wirkt stärker aufgerichtet und nach vorn gerichtet."
+    "text": "Kreuze B an. Das drohende Maul zusammen mit den weit zurückgelegten Ohren und der abgesenkten, angespannten Körperhaltung spricht für eine defensive Drohung mit deutlichen Angstsignalen. Der Hund versucht vermutlich, Abstand zu schaffen. Der Katalog bezeichnet dies als Drohen aus Unsicherheit. Angst ist hier eine naheliegende, aber anhand einer Zeichnung nicht sicher beweisbare Ursache. Vergleiche ID 6: Dort ist die Drohhaltung stärker aufgerichtet und nach vorne gerichtet.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "legacy-18": {
     "text": "Kreuze B an. Der Hund duckt sich und knurrt bereits. Das weitere Annähern der Hand kann er deshalb als Bedrohung erleben. In A macht „muss früher geschlagen worden sein“ eine bloße Vermutung zur Gewissheit. Die beschriebene Situation reicht auch nicht für die Diagnose „grundsätzlich verhaltensgestört“ in C."
@@ -130,7 +167,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B und C an. Die entscheidende Einschränkung ist die ausschließliche Unterbringung im Garten. Positive Kontakte und häusliche Alltagsreize brauchen dort gezielte Gelegenheiten."
   },
   "legacy-35": {
-    "text": "Kreuze A, B und C an. Die 20/40-Grenze bezieht sich auf den ausgewachsenen Hund und wird einschließlich der Grenzwerte angewandt. Die Registrierung in einem Heimtierregister erleichtert eine Rückvermittlung.",
+    "text": "Kreuze A, B und C an. Jeder Chip besitzt eine eindeutige Kennnummer. Wird dein Hund vermisst und später gefunden, kann diese Nummer helfen, ihn dir wieder zuzuordnen. Dafür ist es wichtig, den Hund zu registrieren und deine Kontaktdaten aktuell zu halten. Der Chip selbst speichert keine Adresse und ermöglicht keine GPS-Ortung.\n\nDie Kennzeichnung ist in NRW auch für gefährliche Hunde und Hunde bestimmter Rassen vorgeschrieben.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -160,7 +197,13 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, C und D an. Vor dem Kauf sind Platzbedarf, Erlaubnis in der Mietwohnung und mögliche Konflikte durch Bellen zu klären. In B steckt „jeder Hund passt sich an“: Damit werden unterschiedliche Bedürfnisse der Hunde einfach ausgeblendet."
   },
   "legacy-46": {
-    "text": "Kreuze D an. Die gesuchte Antwort verbindet zwei Signale: eine zurückgenommene, unterwürfige Haltung und den Ansatz einer Spielaufforderung. Das Bild ist deshalb nicht einfach als Erschöpfung oder als Drohen einzuordnen."
+    "text": "Kreuze D an. Der Hund beugt seine Vorderbeine, senkt den Brustkorb fast bis zum Boden und hält sein Hinterteil oben. Das erinnert an eine Spielverbeugung. Zusammen mit den angelegten Ohren, der tiefen Rute und dem geschlossenen Fang spricht das hier für eine beschwichtigende Spielaufforderung. Anders als bei einer offensiven Drohung sind die Ohren nicht nach vorne aufgerichtet, der Körper ist nicht steif aufgerichtet und die Zähne werden nicht gefletscht. Angelegte Ohren allein schließen eine defensive Drohung jedoch nicht aus; entscheidend ist das Gesamtbild.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "legacy-47": {
     "text": "Kreuze A und C an. Der gesuchte Vorteil ist der soziale Kontakt zu einem passenden Artgenossen. C nennt dafür ausdrücklich die Bedingung, dass die Hunde sich verstehen. B und D versprechen dagegen ohne Grundlage ständiges Spielen beziehungsweise doppelt so schnelles Lernen. Die Gesellschaft eines Hundes ersetzt nicht die Betreuung durch Menschen."
@@ -194,15 +237,21 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-56": {
-    "text": "Kreuze C an. Drohen und Unsicherheit können zusammen auftreten. Die aufrechte Rute allein macht daraus kein sicheres Drohen. Die Quelle ordnet die gesamte Zeichnung als unsicher und erregt ein. Nutze den Bildvergleich unten: Einzelne Ohren- oder Rutenmerkmale reichen hier zum Unterscheiden nicht aus.",
+    "text": "Kreuze C an. Die Quelle ordnet die Zeichnung als erregtes Drohen aus Unsicherheit ein. Die aufrechte Rute zeigt nicht automatisch Unsicherheit oder Selbstsicherheit; sie kann auf erhöhte Erregung hinweisen. Auch ein ängstlicher Hund kann beim Drohen die Rute anheben. Vergleiche ID 6 und ID 16: Die defensive Haltung in ID 16 zeigt deutlichere Angstsignale, während ID 6 stärker offensiv wirkt. Zwischen ID 6 und ID 56 ist die emotionale Motivation anhand der statischen Zeichnungen nicht eindeutig unterscheidbar.",
     "comparisons": [
       {
         "uid": "legacy-6",
-        "caption": "Frage 6 · Laut Quelle: sicheres Drohen. Ohren nach vorn, aufgerichtete Haltung."
+        "caption": "ID 6 · Laut Quelle: sicheres Drohen. Ohren nach vorne, aufgerichtete Körperhaltung."
       },
       {
         "uid": "legacy-16",
-        "caption": "Frage 16 · Laut Quelle: Drohen aus Unsicherheit. Ohren zurück, Körper abgesenkt."
+        "caption": "ID 16 · Defensives Drohen mit deutlichen Angstsignalen. Laut Quelle: Drohen aus Unsicherheit."
+      }
+    ],
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
       }
     ]
   },
@@ -254,7 +303,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-75": {
-    "text": "Kreuze A an. Der Katalog wertet die Rückenlage mit angewinkelten Beinen als ängstlich und unterwürfig. B ist der Stolperstein: Ein gezeigter Bauch bedeutet nicht automatisch „Bitte streicheln“. Lies das Bild hier als Unterwerfungsgeste."
+    "text": "Kreuze A an. Die angewinkelten Beine und nach hinten gelegten Ohren sprechen hier zusammen mit der Rückenlage für Angst oder Unsicherheit und beschwichtigendes Verhalten. Der Hund versucht möglicherweise, einen Konflikt zu vermeiden. Gib ihm Raum und bedränge ihn nicht. Eine Rückenlage allein bedeutet jedoch nicht Angst oder Unterordnung: Ein entspannter Hund kann damit auch zu einer Berührung am Bauch einladen. Achte auf Körperspannung, Gesichtsausdruck und Situation. Vergleiche ID 2055 für die unterschiedlichen Bedeutungen der Rückenlage sowie ID 1092 (Bild A) und ID 2002 (Bild 5) für weitere beschwichtigende Körperhaltungen."
   },
   "legacy-78": {
     "text": "Kreuze A und C an. Ein gelerntes Wort kann dem Hund eine Handlung anzeigen. Das erklärt den Unterschied zwischen einem trainierten Signal und dem Verstehen einer ausführlichen menschlichen Begründung."
@@ -339,11 +388,15 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B, C und D an. Die drei gewerteten Möglichkeiten beginnen mit Kontrolle über den eigenen Hund. Eine Annäherung kommt erst nach Absprache und bei voraussichtlich ruhiger Begegnung infrage."
   },
   "legacy-120": {
-    "text": "Kreuze A und B an. Bei großen Hunden zählt nach § 11 die erreichte Widerristhöhe oder das Gewicht im ausgewachsenen Zustand. Daneben regelt das Gesetz die Versicherung für Hunde nach § 3 und § 10.",
+    "text": "Kreuze A und B an. Auch ein gut erzogener Hund kann einen Schaden verursachen, für den seine Halterin oder sein Halter haftet. In NRW ist eine Hundehaftpflicht für gefährliche Hunde, Hunde bestimmter Rassen und große Hunde vorgeschrieben. Bei großen Hunden genügt im ausgewachsenen Zustand bereits eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg.",
     "references": [
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "§§ 5, 10 und 11 LHundG NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      },
+      {
+        "label": "§ 833 BGB · Tierhalterhaftung",
+        "url": "https://www.gesetze-im-internet.de/bgb/__833.html"
       }
     ]
   },
@@ -677,10 +730,10 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-201": {
-    "text": "Kreuze B und C an. § 5 regelt das Mitführen der Erlaubnis und die Vorgaben zum Führen. In einem Mehrfamilienhaus werden auch gemeinschaftlich genutzte Zugänge und Treppenhäuser erfasst.",
+    "text": "Kreuze B und C an. Beim Führen außerhalb des gesicherten Grundstücks ist die Erlaubnis oder eine Kopie mitzuführen. Gefährliche Hunde sind grundsätzlich anzuleinen, auch in gemeinschaftlich genutzten Fluren, Aufzügen, Treppenhäusern und Zuwegen eines Mehrfamilienhauses. Eine Erlaubnis gilt nicht automatisch in anderen Bundesländern. Vergleiche ID 1039.",
     "references": [
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "§ 4 Abs. 6 und § 5 Abs. 2 LHundG NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
@@ -717,8 +770,8 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-6": {
-    "text": "Kreuze A, B und D an. § 2 Abs. 2 LHundG NRW nennt unter anderem innerörtliche Bereiche mit viel Publikumsverkehr. Im Schutzgebiet gelten die örtlichen Bestimmungen. In Fahrzeugen sind auch die Beförderungsbedingungen zu beachten.",
-    "caution": "Die Übungsfassung präzisiert den Geltungsbereich der Katalogfrage. Der Lösungsschlüssel bleibt erhalten.",
+    "text": "Kreuze A, B und D an. § 2 Abs. 2 LHundG NRW nennt unter anderem innerörtliche Bereiche mit viel Publikumsverkehr. Im Schutzgebiet gelten die örtlichen Bestimmungen. In Fahrzeugen sind auch die Beförderungsbedingungen zu beachten. Zusatzwissen: Die ältere Formulierung „alle Hunde immer“ war weiter gefasst. Eine ausnahmslose landesweite Pflicht in jeder dieser Situationen lässt sich daraus nicht ableiten.",
+    "caution": "Örtliche Schutzgebietsregeln und Beförderungsbedingungen können sich unterscheiden; prüfe sie für deinen konkreten Weg.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -741,33 +794,38 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B an. Die frühe Gewöhnung nutzt verträgliche Eindrücke. Eine kurze positive Begegnung, aus der sich der Welpe zurückziehen darf, ist für die Übung aussagekräftiger als möglichst viele Reize gleichzeitig."
   },
   "r97-13": {
-    "text": "Die verlangte Zuordnung lautet A → 2, B → 5, C → 3, D → 1 und E → 4. Vergleiche vor allem die Stellung der Rute zum Hinterkörper. Die stark eingeklemmte Rute in Bild 5 ist der deutlichste Unterschied. Die Bilder 2 bis 5 zeigen nur Ausschnitte: Ohren oder Kopf kannst du dort nicht zum Vergleichen heranziehen.",
+    "text": "Die verlangte Zuordnung lautet A → 2, B → 5, C → 3, D → 1 und E → 4. Vergleiche die Rutenstellung zum Hinterkörper. In Bild 5 ist die Rute deutlich zwischen die Hinterbeine gezogen. Die Bilder 2 bis 5 zeigen nur Ausschnitte; Kopf und Ohren sind dort nicht sichtbar.",
     "extra": {
       "title": "Bildhilfe: Diese Merkmale passen zur Zuordnung",
       "items": [
         {
           "label": "A → 2 · drohend",
-          "text": "Die Rute ist fast waagerecht nach hinten gestreckt. Der Bogen ordnet sie dem Drohen zu. Eine Bewegung lässt sich im Standbild nicht erkennen."
+          "text": "Die Rute liegt auf Rückenhöhe oder bildet annähernd eine Linie mit dem Rücken. In dieser Aufgabe steht sie für Drohen. Ob der Hund angespannt ist, lässt sich an der Rute allein nicht erkennen."
         },
         {
           "label": "B → 5 · Angst",
-          "text": "Die Rute ist deutlich zwischen die Beine geklemmt und zum Bauch hin eingezogen."
+          "text": "Die Rute ist deutlich zwischen die Hinterbeine gezogen. Das ist ein starkes Anzeichen für Angst."
         },
         {
           "label": "C → 3 · Normalhaltung",
-          "text": "Die Rute hängt im Vergleich am lockersten nach unten; die Hinterbeine wirken nicht stark zusammengezogen."
+          "text": "Die Rute hängt bei entspannter Haltung locker nach unten."
         },
         {
           "label": "D → 1 · aufmerksam",
-          "text": "Die Rute ist hochgetragen; Kopf und Ohren sind aufgerichtet. Hier ist als einzigem Teilbild auch der Vorderkörper gut zu sehen."
+          "text": "Die Rute ist aufrecht und reicht deutlich über den Rücken. Kopf und Ohren sind aufgerichtet."
         },
         {
           "label": "E → 4 · Demut",
-          "text": "Der Hinterkörper wirkt abgesenkt. Die Rute ist tief und körpernah eingezogen, aber weniger stark unter den Bauch gezogen als bei Bild 5."
+          "text": "Die Rute hängt nach unten und wird nah am Körper getragen, aber nicht so stark zwischen die Beine gezogen wie bei Bild 5. Das kann Beschwichtigung oder Unsicherheit anzeigen."
         }
       ],
-      "note": "Das sind Vergleichshilfen für diese Zeichnung. Die tatsächliche Stimmung eines Hundes wird nicht allein aus der Rute bestimmt."
-    }
+      "note": "Die Zuordnungen gelten für diese Zeichnungen. Beurteile bei einem echten Hund immer die gesamte Körpersprache, seine natürliche Rutenhaltung und die Situation."
+    },
+    "sourceUrl": "https://www.vier-pfoten.de/unseregeschichten/ratgeber-hund/die-sprache-des-hundes"
+  },
+  "koeln-a5": {
+    "text": "Die Zuordnung lautet A → 2, B → 5, C → 3, D → 1 und E → 4. Die Rute hilft dir zu erkennen, wie ein Hund auf seine Umgebung reagiert. Eine aufgerichtete Rute kann Aufmerksamkeit oder Anspannung anzeigen. Eine locker getragene Rute spricht eher für Entspannung. Wenn ein Hund die Rute eng am Körper hält oder sie zwischen die Beine zieht, kann er sich unsicher fühlen oder Angst haben. Gib ihm in diesem Fall Abstand und bedränge ihn nicht. Eine waagerechte Rute allein ist kein Zeichen für Drohen; dafür musst du auch auf die Körperspannung, den Gesichtsausdruck und die Situation achten. Die natürliche Rutenhaltung unterscheidet sich zudem je nach Hund.",
+    "sourceUrl": "https://www.vier-pfoten.de/unseregeschichten/ratgeber-hund/die-sprache-des-hundes"
   },
   "r97-14": {
     "text": "Kreuze A, B, C, D und E an. Die Frage nennt mehrere Rechtsbereiche. Zivilrecht betrifft etwa Ersatzansprüche nach einem Schaden. Ordnungsrecht regelt unter anderem Pflichten beim Führen im öffentlichen Raum.",
@@ -921,14 +979,22 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-37": {
-    "text": "Kreuze A und B an. Ein Antrag allein berechtigt nicht zur Übernahme. Die Erlaubnis für den konkreten Hund muss erteilt sein. Die bisherige Halterperson muss die Abgabe nach § 8 anzeigen.",
-    "caution": "Für eine tatsächliche Abgabe muss die aufnehmende Person die nötige Erlaubnis haben. „Beantragt“ allein reicht nicht als Übergabevoraussetzung.",
+    "text": "Kreuze A und B an. Der dokumentierte Lösungsschlüssel nennt eine berechtigte Privatperson und ein geeignetes Tierheim. Zusatzwissen: Eine beantragte Erlaubnis allein reicht nicht aus. Nach § 5 Abs. 6 LHundG NRW muss die erforderliche Erlaubnis bei der privaten Übernahme vorliegen; die Abgabe ist nach § 8 anzuzeigen. Aussetzen oder Einschläfern allein wegen des fehlenden Platzes ist keine zulässige Lösung. Vergleiche ID 1027769061.",
     "references": [
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "§ 5 Abs. 6 und § 8 LHundG NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      },
+      {
+        "label": "§ 3 TierSchG · Verbot des Aussetzens",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__3.html"
+      },
+      {
+        "label": "§ 1 TierSchG · Vernünftiger Grund",
+        "url": "https://www.gesetze-im-internet.de/tierschg/__1.html"
       }
-    ]
+    ],
+    "caution": "A gibt die erwartete Prüfungsantwort wieder. Für die tatsächliche Abgabe muss die aufnehmende Person die erforderliche Erlaubnis bereits besitzen."
   },
   "r97-38": {
     "text": "Kreuze B an. Anleinen ist eine Maßnahme für die jeweilige Begegnung. Sie kann Rücksicht erleichtern, selbst wenn an dem Ort keine allgemeine Leinenpflicht gilt."
@@ -955,13 +1021,14 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-43": {
-    "text": "Kreuze A an. Für die Auswahl zählt die angegebene Widerristhöhe. Aus der Rassebezeichnung allein lässt sich der Flächenwert nicht ablesen. § 6 enthält außerdem Sonderregeln, etwa bei regelmäßiger längerer Zeit außerhalb des Zwingers.",
+    "text": "Kreuze A an. Die erwartete Antwort ist acht Quadratmeter. Zusatzwissen: Nach § 6 TierSchHuV richtet sich die Mindestfläche nicht allein nach der Rasse. Bis 50 cm Widerristhöhe sind es grundsätzlich 6 m², über 50 bis einschließlich 65 cm 8 m², darüber 10 m². Weitere Anforderungen und Ausnahmen gelten ebenfalls.",
     "references": [
       {
         "label": "§ 6 TierSchHuV · Zwingerhaltung",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
       }
-    ]
+    ],
+    "caution": "Die Rassebezeichnung allein reicht rechtlich nicht aus, um die Mindestfläche festzulegen. Der dokumentierte Lösungsschlüssel bleibt erhalten."
   },
   "r97-46": {
     "text": "Kreuze B an. Sehr harter Kot kann unter anderem mit einer großen Knochenmenge zusammenhängen. Anhaltende Probleme mit dem Kotabsatz oder Schmerzen sollten tierärztlich abgeklärt werden.",
@@ -985,7 +1052,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-57": {
-    "text": "Kreuze D an. Das entscheidende Wort ist „hauptsächlich“: Gesucht ist hier die Nase als besonders wichtiger Wahrnehmungsweg. Das bestreitet nicht, dass Hunde auch hören, sehen und fühlen. Die fast gleiche Frage 311 verlangt ebenfalls nur D. Im Gesamtpool ist keine entsprechende Frage hinterlegt, die hier mehrere Sinne als Lösung zählt. Frage 244 betrifft dagegen das Einüben von Kommandos über mehrere Wege; das ist eine andere Fragestellung als die hauptsächliche Wahrnehmung."
+    "text": "Kreuze D an. Das entscheidende Wort ist „hauptsächlich“: Gesucht ist hier die Nase als besonders wichtiger Wahrnehmungsweg. Das bestreitet nicht, dass Hunde auch hören, sehen und fühlen. Die fast gleiche ID 2012 verlangt ebenfalls nur D. Im Gesamtpool ist keine entsprechende Frage hinterlegt, die hier mehrere Sinne als Lösung zählt. ID 1041 betrifft dagegen das Einüben von Kommandos über mehrere Wege; das ist eine andere Fragestellung als die hauptsächliche Wahrnehmung."
   },
   "r97-58": {
     "text": "Kreuze B, C und D laut Katalogschlüssel an. Leinenruck und Schnauzengriff können einen Hund belasten oder verletzen. § 2 Abs. 5 TierSchHuV verbietet schmerzhafte Mittel beim Training. Klare Signale, Abstand und eine belohnte Alternative sind die tierschutzgerechte Grundlage.",
@@ -1067,18 +1134,18 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze D an. D enthält einen Schritt, der in C fehlt: zuerst versuchen auszuweichen, erst andernfalls zügig weitergehen. A legt sich sofort auf Hochnehmen fest, B auf Vertreiben. Der Katalog verlangt hier D, obwohl Ort, Abstand und Verhalten des fremden Hundes kaum beschrieben sind."
   },
   "koeln-a7": {
-    "text": "Kreuze A und B laut Katalogschlüssel an. Der angespannte Fang und die zurückgenommenen Ohren können zusammen ein unsicheres Drohen darstellen. Die Zeichnung allein zeigt nicht, wie sicher der Hund sich fühlt. Der Bogen wertet A und B, obwohl auch eine Drohung erkennbar sein kann.",
+    "text": "Kreuze A und B an. Die nach hinten gelegten Ohren und die sichtbaren Zähne sprechen für ein Drohen aus Angst oder Unsicherheit. Der Hund versucht vermutlich, Abstand zu schaffen. Auch eine Drohung ist hier erkennbar – deshalb war das ursprüngliche C (droht er) nicht eindeutig falsch. In unserer Lernfassung ist C ausdrücklich auf Drohen ohne erkennbare Angstsignale beschränkt. D unterschätzt das Warnsignal. Vergleiche ID 2008: Dort sind die Ohren nach vorne gerichtet. Beurteile in einer echten Begegnung immer den gesamten Hund und die Situation.",
     "comparisons": [
       {
         "uid": "koeln-a7",
-        "caption": "Frage 306 · Kölner Vorlage: A + B. Ohren nach hinten; als aggressiv und ängstlich gewertet."
+        "caption": "ID 2007 · Drohen mit deutlichen Angstsignalen (A + B). Ohren nach hinten."
       },
       {
         "uid": "koeln-a8",
-        "caption": "Frage 307 · Kölner Vorlage: A + C. Aufrechte Ohren; als aggressiv und drohend gewertet."
+        "caption": "ID 2008 · Aggressives Drohen (A + C). Ohren nach vorne."
       }
     ],
-    "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen.",
+    "caution": "Die ursprünglichen Bewertungen des gleichen Ausdrucks unterschieden sich (A und B bzw. A, B und C). In dieser Lernfassung beschreibt C ausdrücklich Drohen ohne erkennbare Angstsignale; deshalb sind nur A und B richtig.",
     "references": [
       {
         "label": "VIER PFOTEN: Körpersprache, Erregung und Warnsignale",
@@ -1087,15 +1154,22 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-a8": {
-    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten.",
+    "text": "Kreuze A und C an. Drohen ist eine Form der Kommunikation: Der Hund warnt sein Gegenüber und versucht, eine unerwünschte Annäherung zu verhindern. Die angehobenen Lefzen und sichtbaren Zähne sind ein ernst zu nehmendes Warnsignal. Anders als bei ID 2007 weisen die nach vorne gerichteten Ohren hier nicht vorrangig auf Angst hin. Das bedeutet nicht, dass der Hund sicher keine Angst empfindet. Respektiere seine Distanz und beurteile in einer echten Begegnung den ganzen Körper und die Situation.",
     "comparisons": [
       {
         "uid": "koeln-a7",
-        "caption": "Frage 306 · Kölner Vorlage: A + B. Ohren nach hinten; als aggressiv und ängstlich gewertet."
+        "caption": "ID 2007 · Drohen mit deutlichen Angstsignalen (A + B). Ohren nach hinten."
       },
       {
         "uid": "koeln-a8",
-        "caption": "Frage 307 · Kölner Vorlage: A + C. Aufrechte Ohren; als aggressiv und drohend gewertet."
+        "caption": "ID 2008 · Aggressives Drohen (A + C). Ohren nach vorne."
+      }
+    ],
+    "note": "Aufgabenvariante mit zusätzlicher Antwortmöglichkeit: ID 2543630663. Beide Aufgaben verwenden dasselbe Schaubild.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
       }
     ]
   },
@@ -1180,7 +1254,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A an. Drohen und Abwehr gehören zum Verhaltensrepertoire. Sobald ein Verhalten Menschen oder Tiere gefährdet oder wiederholt eskaliert, muss der Einzelfall eingeordnet werden."
   },
   "koeln-a56": {
-    "text": "Kreuze A und B an. Die Lage allein unterscheidet Entspannung und Unterordnung nicht. Achte zusätzlich auf Körperspannung, Kopf und Reaktion auf Annäherung, bevor du den Hund berührst."
+    "text": "Kreuze A und B an. Ein Hund kann sich in vertrauter Umgebung entspannt auf den Rücken drehen und eine Berührung am Bauch genießen. In einer angespannten Begegnung kann dieselbe Haltung dazu dienen, einen Konflikt zu vermeiden. Achte darauf, ob der Hund locker wirkt und freiwillig Kontakt sucht. Wenn er sich anspannt, ausweicht oder sich abwendet, lass ihm Abstand. Die Rückenlage allein ist weder eine Aufforderung zum Streicheln noch ein Zeichen einer höheren Stellung. Vergleiche ID 75 für eine Rückenlage mit Angstsignalen."
   },
   "koeln-a58": {
     "text": "Kreuze B und C an. Kurze, gleichbleibende Signale sind die gesuchte Grundlage: Dieselbe Übung soll denselben Ausdruck haben. A baut das Signal in wechselnde Wortsätze ein und erschwert damit seine Erkennung. Gefragt ist nach gut unterscheidbaren Kommandos, nicht nach der Fähigkeit, einzelne Wörter überhaupt zu hören."
@@ -1199,13 +1273,14 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b3": {
-    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
+    "text": "Kreuze B an. Die erwartete Antwort bezeichnet die achte Lebenswoche. Zusatzwissen: § 2 Abs. 4 TierSchHuV erlaubt die reguläre Trennung vom Muttertier erst im Alter von über acht Wochen. Die laufende achte Lebenswoche ist nicht gleichbedeutend mit acht vollendeten Wochen. Eine frühere Trennung setzt die in der Verordnung genannte tierärztliche Schutzindikation voraus. Vergleiche ID 1042.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
       }
-    ]
+    ],
+    "caution": "Die erwartete Antwort ist B; für die tatsächliche Trennung gilt die gesetzliche Altersgrenze."
   },
   "koeln-b6": {
     "text": "Kreuze B an. Ein Rückzugsplatz erfüllt ein anderes Bedürfnis als gemeinsamer Familienalltag. Der Hund soll sich von sich aus für einen ruhigen Ort entscheiden können."
@@ -1247,13 +1322,19 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b26": {
-    "text": "Kreuze A und C an. Ausbruchsicherung betrifft die Oberkante ebenso wie den Boden. Die nötige Ausführung richtet sich danach, was der individuelle Hund überwinden kann."
-  },
-  "koeln-b27": {
-    "text": "Kreuze A an. § 8 regelt sowohl die Wasserversorgung am gewöhnlichen Aufenthaltsort als auch dessen Sauberkeit. Kot muss täglich entfernt werden.",
+    "text": "Kreuze A und C an. Die Einfriedung muss zur Größe, Kraft und Sprung- oder Grabfähigkeit des Hundes passen. Wichtig sind eine ausreichende Höhe und ein sicherer Abschluss am Boden. Bei gefährlichen Hunden verlangt § 5 Abs. 1 LHundG NRW, dass sie das gesicherte Grundstück nicht gegen den Willen ihrer Bezugsperson verlassen können; eine Pflicht zu Stacheldraht gibt es nicht.",
     "references": [
       {
-        "label": "§ 8 TierSchHuV · Fütterung und Pflege",
+        "label": "§ 5 Abs. 1 LHundG NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
+  },
+  "koeln-b27": {
+    "text": "Kreuze A an. Der gewöhnliche Aufenthaltsbereich muss sauber und frei von Ungeziefer gehalten werden. Kot ist täglich zu entfernen. Die Betreuungsperson muss außerdem die Unterbringung mindestens zweimal täglich prüfen; das ist eine eigenständige Pflicht.",
+    "references": [
+      {
+        "label": "§ 8 Abs. 2 TierSchHuV",
         "url": "https://www.gesetze-im-internet.de/tierschhuv/__8.html"
       }
     ]
@@ -1332,7 +1413,25 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c1": {
-    "text": "Kreuze A, B, C, D und E an. Die Aufgaben fragen nach mehreren Rechtsbereichen. Örtliche Vorschriften können dazugehören, decken aber zum Beispiel bundesweit geltendes Haftungs- und Tierschutzrecht nicht ab."
+    "text": "Kreuze A, B, C, D und E an. Hundehaltung berührt unterschiedliche Rechtsbereiche: Tierschutz, Haftung bei Schäden, Gefahrenabwehr, Straf- und Bußgeldvorschriften sowie örtliche Regeln etwa zu Lärm und Leinenpflicht. Landesrecht und kommunale Vorschriften ergänzen das Bundesrecht, ersetzen es aber nicht. Zusatzwissen: Die ursprüngliche Formulierung der letzten Antwort war mehrdeutig. Örtlich geltende kommunale Vorschriften sind durchaus relevant; nur die Beschränkung auf kommunale Regeln allein ist falsch.",
+    "references": [
+      {
+        "label": "LHundG NRW · insbesondere § 15",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      },
+      {
+        "label": "§ 833 BGB · Tierhalterhaftung",
+        "url": "https://www.gesetze-im-internet.de/bgb/__833.html"
+      },
+      {
+        "label": "Tierschutzgesetz",
+        "url": "https://www.gesetze-im-internet.de/tierschg/BJNR012770972.html"
+      },
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/BJNR083800001.html"
+      }
+    ]
   },
   "koeln-c4": {
     "text": "Kreuze D an. § 8 Abs. 3 verlangt für die Ausnahme nachweislich wirksamen Impfschutz und zuverlässigen Gehorsam gegenüber der Begleitperson. Andere einschlägige Leinenpflichten gelten weiterhin.",
@@ -1371,7 +1470,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c9": {
-    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens.",
+    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens. Vergleiche ID 1039.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1407,13 +1506,25 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-88": {
-    "text": "Die Zuordnung lautet 1 → C, 2 → A und 3 → B. In C ist der Vorderkörper abgesenkt, der Hinterkörper angehoben. In A steht der Hund aufrecht mit nach vorn gerichtetem Kopf. In B stechen die gestreckte Rute und der vorgereckte Kopf hervor."
+    "text": "Die Zuordnung lautet 1 → C, 2 → A und 3 → B. Hunde zeigen ihre Absichten durch das Zusammenspiel vieler Körpersignale. Der Hund in A beobachtet seine Umgebung, ohne die deutliche Anspannung von B zu zeigen. B versucht mit einer defensiven Drohung vermutlich, Abstand zu schaffen. Die Spielverbeugung in C lädt dagegen zur Interaktion ein. Beurteile Ohren, Fang, Rute und Körperhaltung immer gemeinsam; in einer realen Begegnung helfen auch Bewegung und Situation bei der Einordnung.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "r97-92": {
-    "text": "Die Zuordnung lautet 1 → C, 2 → B und 3 → A. In C machen der tiefe Kopf und die eingezogene Rute den Körper klein. Für B zählt die aufrechte Sitzhaltung. In A liegt der Hund auf dem Rücken. Die Körperlage allein ist keine Einladung zum Kraulen."
+    "text": "Die Zuordnung lautet 1 → C, 2 → B und 3 → A. Ein Hund, der Angst hat, versucht häufig, sich einer unangenehmen Situation zu entziehen oder eine Begegnung zu entschärfen. Bei der geduckten Haltung in Bild C solltest du deshalb Abstand geben und den Hund nicht bedrängen. Bild B ist hier als ruhige Haltung gemeint; aufrechtes Sitzen kann aber auch Aufmerksamkeit oder Anspannung bedeuten. Mit der Rückenlage in Bild A kann ein Hund signalisieren, dass er keinen Konflikt möchte. In vertrauter Umgebung kann dieselbe Haltung auch Entspannung ausdrücken. Sie ist also nicht automatisch eine Einladung zum Streicheln. Entscheidend ist, wie locker oder angespannt der Hund wirkt und was gerade um ihn herum passiert.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "koeln-a2": {
-    "text": "Die verlangte Zuordnung lautet A → 1, B → 6, C → 3, D → 4, E → 2 und F → 5. Bild 1 wirkt aufrecht und aufmerksam. Bild 6 ist stark geduckt, mit tiefem Kopf und eingezogener Rute. Bild 3 zeigt die Spielverbeugung: vorne tief, hinten hoch. Bild 4 zeigt ruhiges Sitzen. Bild 2 wirkt angespannt, mit vorgestrecktem Kopf und fast waagerechter Rute. Bild 5 zeigt die Rückenlage, die der Katalog als unterwürfig wertet. Vergleiche bei der Zuordnung jeweils die gesamte Körperhaltung."
+    "text": "Die Zuordnung lautet A → 1, B → 6, C → 3, D → 4, E → 2 und F → 5. Ein aufmerksamer Hund (1) beobachtet seine Umgebung, während ein drohender Hund (2) sein Gegenüber warnen kann. Die Spielaufforderung (3) und das entspannte Sitzen (4) unterscheiden sich deutlich von der geduckten Haltung (6). Die Rückenlage (5) wird hier als Unterordnung eingeordnet, bedeutet aber nicht automatisch Unterordnung oder eine Einladung zum Streicheln. Beurteile immer die gesamte Körperhaltung und die Situation."
   },
   "koeln-a3": {
     "text": "Die verlangte Zuordnung lautet A → 3, B → 1 und C → 2. Bild 3 → ängstlich: Die Ohren liegen nach hinten zurück. Bild 1 → aufmerksam: Die Ohren stehen aufrecht und der Kopf ist nach vorn ausgerichtet. Bild 2 → drohend: Maul geöffnet, Zähne sichtbar und Lefzen hochgezogen. Das sind die im Bogen gesuchten Unterschiede der Zeichnungen, keine vollständige Beurteilung eines echten Hundes allein nach einem Kopfmerkmal."
@@ -1434,10 +1545,10 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, B und D an. Kinder und Hunde können beide ein Spiel anders erleben als das Gegenüber. Wer aufmerksam beaufsichtigt, kann Pausen ermöglichen, bevor der Hund durch Abwehr Abstand schaffen muss."
   },
   "legacy-50": {
-    "text": "Kreuze B an. Das Verbot betrifft das Führen vom Kraftfahrzeug aus im öffentlichen Verkehr. Die Vorschrift behandelt das Führen vom Fahrrad gesondert.",
+    "text": "Kreuze B an. Im öffentlichen Straßenverkehr ist es verboten, einen Hund vom Kraftfahrzeug aus zu führen. Zeitdruck, ein Feldweg oder eine Gehbehinderung begründen für sich genommen keine allgemeine Ausnahme. Das Führen vom Fahrrad ist gesondert geregelt; dabei muss die Sicherheit gewährleistet sein.",
     "references": [
       {
-        "label": "§ 28 StVO · Tiere im Straßenverkehr",
+        "label": "§ 28 Abs. 1 StVO",
         "url": "https://www.gesetze-im-internet.de/stvo_2013/__28.html"
       }
     ]
@@ -1488,7 +1599,13 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-106": {
-    "text": "Kreuze B an. Die Lösung behandelt das Vorbeigehen. Beim Anleinen kann dein Hund nicht unvermittelt zu den spielenden Kindern laufen."
+    "text": "Kreuze B an. Leine deinen Hund rechtzeitig an und gehe mit Abstand an den spielenden Kindern vorbei. In öffentlich zugänglichen, umfriedeten Grünanlagen einschließlich Kinderspielplätzen gilt in NRW eine allgemeine Leinenpflicht. Örtlich kann das Mitbringen von Hunden auf Spielplätze untersagt sein.",
+    "references": [
+      {
+        "label": "§ 2 Abs. 2 LHundG NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      }
+    ]
   },
   "regional-q-b9cec4040805f5721e545450": {
     "text": "Kreuze C und D an. Bei großen Hunden zählt nach § 11 die erreichte Widerristhöhe oder das Gewicht im ausgewachsenen Zustand. Daneben regelt das Gesetz die Versicherung für Hunde nach § 3 und § 10.",
@@ -1512,10 +1629,10 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Zwei Tage mit starkem Durchfall und Erbrechen sind Anlass zur tierärztlichen Abklärung. In der Praxis wird auch beurteilt, wie der Hund Flüssigkeit wieder aufnehmen kann."
   },
   "r97-28": {
-    "text": "Kreuze A an. § 5 Abs. 4 untersagt das gleichzeitige Führen mehrerer gefährlicher Hunde durch eine Person. Ein bestandener Verhaltenstest ändert diese Vorgabe nicht.",
+    "text": "Kreuze A an. Eine Person darf nicht mehrere gefährliche Hunde gleichzeitig außerhalb des gesicherten Grundstücks führen. Das gilt entsprechend für Hunde bestimmter Rassen nach § 10. Auch eine bestandene Verhaltensprüfung ändert daran nichts. Vergleiche ID 2912597015 zur sicheren Führung von zwei Hunden.",
     "references": [
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "§ 5 Abs. 4 und § 10 LHundG NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
@@ -1539,19 +1656,27 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-e6c104e3a2b31197e64a48cf": {
-    "text": "Kreuze D an. Entscheidend ist der Gültigkeitszeitraum des tatsächlich verwendeten Impfstoffs. Bei der Erstimpfung kommen die gesetzlichen Voraussetzungen zum Beginn des wirksamen Schutzes hinzu.",
+    "text": "Kreuze D an. Wie lange die Tollwutimpfung gültig ist, hängt vom verwendeten Impfstoff ab. Die Tierarztpraxis trägt die Gültigkeitsdauer in das Impfdokument ein. Je nach Impfstoff sind zum Beispiel ein oder drei Jahre möglich. Der EU-Heimtierausweis dient unter anderem als Impfnachweis bei Reisen und ist nicht mit einem einfachen Impfpass gleichzusetzen. Zusatzwissen: Nach der Tollwut-Verordnung müssen Welpen bei der Erstimpfung mindestens zwölf Wochen alt sein. Seit Abschluss der Grundimmunisierung müssen mindestens 21 Tage vergangen sein. Die Impfung ist also nicht unbedingt sofort wirksam. Vergleiche ID 573074400.",
     "references": [
       {
-        "label": "§ 1 Tollwut-Verordnung · Wirksamer Impfschutz",
+        "label": "§ 1 Tollwut-Verordnung",
         "url": "https://www.gesetze-im-internet.de/tollwv_1991/__1.html"
+      },
+      {
+        "label": "Paul-Ehrlich-Institut · Immunitätsdauer der Tollwutimpfstoffe",
+        "url": "https://www.pei.de/SharedDocs/Downloads/DE/arzneimittel/immunitaetsdauer-tollwutimpfstoffe-veterinaer.html"
       }
     ]
   },
   "r97-10": {
-    "text": "Kreuze A an. § 3 Nr. 11 TierSchG setzt dem Einsatz von Geräten, die mittels direkter Stromeinwirkung Verhalten erzwingen oder die Bewegungsfähigkeit erheblich einschränken, eine gesetzliche Grenze.",
+    "text": "Kreuze A an. Stromreize können Schmerzen und Angst auslösen. Der Hund kann sie außerdem mit zufälligen Personen, Tieren oder Situationen verbinden. § 2 Abs. 5 TierSchHuV verbietet schmerzhafte Trainingsmittel. § 3 Nr. 11 TierSchG verbietet zudem bestimmte Geräte, die durch direkte Stromeinwirkung Bewegungen erheblich einschränken oder erzwingen und dadurch nicht unerhebliche Schmerzen, Leiden oder Schäden verursachen, soweit keine gesetzliche Ausnahme greift. Ein schwer erziehbarer Hund ist keine solche Ausnahme.",
     "references": [
       {
-        "label": "§ 3 TierSchG · Verbotene Handlungen",
+        "label": "§ 2 Abs. 5 TierSchHuV",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
+      },
+      {
+        "label": "§ 3 Nr. 11 TierSchG",
         "url": "https://www.gesetze-im-internet.de/tierschg/__3.html"
       }
     ]
@@ -1650,11 +1775,15 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-ee7c87383a408b8b0697db72": {
-    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält Anforderungen an Unterbringung, Bewegung und Pflege. Die Haltungserlaubnis für bestimmte Hunde ist davon getrennt im Landeshundegesetz geregelt.",
+    "text": "Kreuze C an. Die Tierschutz-Hundeverordnung enthält die Anforderungen an die Haltung im Freien. Zusatzwissen: Sie regelt auch die Zwingerhaltung und weitere Haltungsformen. Vergleiche ID 1351333889.",
     "references": [
       {
-        "label": "Tierschutz-Hundeverordnung",
-        "url": "https://www.gesetze-im-internet.de/tierschhuv/"
+        "label": "§ 4 TierSchHuV · Haltung im Freien",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__4.html"
+      },
+      {
+        "label": "§ 6 TierSchHuV · Zwingerhaltung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__6.html"
       }
     ]
   },
@@ -1686,16 +1815,41 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-0774cb7f17aa5a1f528945f9": {
-    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+    "text": "Kreuze A und C an. Drohen ist eine Form der Kommunikation: Der Hund warnt sein Gegenüber und versucht, eine unerwünschte Annäherung zu verhindern. Die angehobenen Lefzen und sichtbaren Zähne sind ein ernst zu nehmendes Warnsignal. Anders als bei ID 2007 weisen die nach vorne gerichteten Ohren hier nicht vorrangig auf Angst hin. Das bedeutet nicht, dass der Hund sicher keine Angst empfindet. Respektiere seine Distanz und beurteile in einer echten Begegnung den ganzen Körper und die Situation.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "regional-q-b1bad35b665ce9173d92729d": {
-    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+    "text": "Kreuze A und C an. Drohen ist eine Form der Kommunikation: Der Hund warnt sein Gegenüber und versucht, eine unerwünschte Annäherung zu verhindern. Die angehobenen Lefzen und sichtbaren Zähne sind ein ernst zu nehmendes Warnsignal. Anders als bei ID 2007 weisen die nach vorne gerichteten Ohren hier nicht vorrangig auf Angst hin. Das bedeutet nicht, dass der Hund sicher keine Angst empfindet. Respektiere seine Distanz und beurteile in einer echten Begegnung den ganzen Körper und die Situation.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "regional-q-f0bae70dae7440f7f89a7463": {
-    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+    "text": "Kreuze A und C an. Der Hund signalisiert mit seiner Drohmimik, dass sein Gegenüber Abstand halten soll. Diese Warnung gehört zum aggressiven Ausdrucksverhalten, bedeutet aber nicht, dass der Hund zwangsläufig angreift. Für eine unterwürfige oder vor allem ängstliche Haltung bietet diese Zeichnung keine deutlichen Anzeichen. Vergleiche ID 2007: Dort sind die Ohren nach hinten gelegt und Angstsignale deutlicher erkennbar. In beiden Situationen solltest du Abstand gewähren und den gesamten Hund beachten.",
+    "note": "Aufgabenvariante zu ID 2008: gleiches Schaubild, aber eine zusätzliche Antwort zur unterwürfigen Haltung.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "regional-q-85078318b865048eca56d741": {
-    "text": "Kreuze A und C an. Achte in dieser Zeichnung auf die aufgerichteten Ohren und den angespannten Fang. Der Katalog wertet die gezeigte Drohhaltung zugleich als aggressives Ausdrucksverhalten."
+    "text": "Kreuze A und C an. Drohen ist eine Form der Kommunikation: Der Hund warnt sein Gegenüber und versucht, eine unerwünschte Annäherung zu verhindern. Die angehobenen Lefzen und sichtbaren Zähne sind ein ernst zu nehmendes Warnsignal. Anders als bei ID 2007 weisen die nach vorne gerichteten Ohren hier nicht vorrangig auf Angst hin. Das bedeutet nicht, dass der Hund sicher keine Angst empfindet. Respektiere seine Distanz und beurteile in einer echten Begegnung den ganzen Körper und die Situation.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "regional-q-87304f8cb933f606a8016bb8": {
     "text": "Kreuze C an. Die Unterbrechung folgt auf das zu heftige Schnappen, damit der Welpe die Folge seinem Verhalten zuordnen kann. Dafür ist keine körperliche Strafe nötig."
@@ -1710,10 +1864,10 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze C an. Der Schlüssel erwartet, das heftige Schnappen zu begrenzen. Eine verständliche Reaktion ist, das Spiel direkt zu unterbrechen."
   },
   "regional-q-7d809fbeaa9c643ae3bbabc0": {
-    "text": "Kreuze A und B an. Die Lage allein unterscheidet Entspannung und Unterordnung nicht. Achte zusätzlich auf Körperspannung, Kopf und Reaktion auf Annäherung, bevor du den Hund berührst."
+    "text": "Kreuze A und B an. Ein Hund kann sich in vertrauter Umgebung entspannt auf den Rücken drehen und eine Berührung am Bauch genießen. In einer angespannten Begegnung kann dieselbe Haltung dazu dienen, einen Konflikt zu vermeiden. Achte darauf, ob der Hund locker wirkt und freiwillig Kontakt sucht. Wenn er sich anspannt, ausweicht oder sich abwendet, lass ihm Abstand. Die Rückenlage allein ist weder eine Aufforderung zum Streicheln noch ein Zeichen einer höheren Stellung. Vergleiche ID 75 für eine Rückenlage mit Angstsignalen."
   },
   "regional-q-05d03fe7b03d501d97682fa1": {
-    "text": "Kreuze A und B an. Die Lage allein unterscheidet Entspannung und Unterordnung nicht. Achte zusätzlich auf Körperspannung, Kopf und Reaktion auf Annäherung, bevor du den Hund berührst."
+    "text": "Kreuze A und B an. Ein Hund kann sich in vertrauter Umgebung entspannt auf den Rücken drehen und eine Berührung am Bauch genießen. In einer angespannten Begegnung kann dieselbe Haltung dazu dienen, einen Konflikt zu vermeiden. Achte darauf, ob der Hund locker wirkt und freiwillig Kontakt sucht. Wenn er sich anspannt, ausweicht oder sich abwendet, lass ihm Abstand. Die Rückenlage allein ist weder eine Aufforderung zum Streicheln noch ein Zeichen einer höheren Stellung. Vergleiche ID 75 für eine Rückenlage mit Angstsignalen."
   },
   "regional-q-311fa3c7a19629dee7a3a91d": {
     "text": "Kreuze A und C an. Ausbruchsicherung betrifft die Oberkante ebenso wie den Boden. Die nötige Ausführung richtet sich danach, was der individuelle Hund überwinden kann."
@@ -2025,7 +2179,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-812bd9bc548c2ff1946d0fae": {
-    "text": "Kreuze B an. Vor einer privaten Übernahme muss die konkrete Erlaubnisfrage geklärt sein. Ein geeignetes Tierheim kann nach Absprache eine geregelte Aufnahme ermöglichen.",
+    "text": "Kreuze B an. Vor einer privaten Übernahme muss die konkrete Erlaubnisfrage geklärt sein. Ein geeignetes Tierheim kann nach Absprache eine geregelte Aufnahme ermöglichen. Vergleiche ID 1037.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2088,7 +2242,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-104": {
-    "text": "Kreuze B an. Bei der Frage zur eigenen Hundehaltung ist die Halterperson gefragt. Örtliche Vorschriften können auch die Person verpflichten, die den Hund gerade ausführt."
+    "text": "Kreuze B an. Wer einen Hund hält oder ausführt, sollte seine Hinterlassenschaften aufnehmen. So bleiben Wege und Grünflächen sauber und andere Menschen werden nicht belästigt. Die konkreten Pflichten und möglichen Bußgelder richten sich nach den örtlichen Vorschriften. Hundesteuer ersetzt die Reinigung nicht."
   },
   "r97-91": {
     "text": "Kreuze B an. Bei der Frage zur eigenen Hundehaltung ist die Halterperson gefragt. Örtliche Vorschriften können auch die Person verpflichten, die den Hund gerade ausführt."
@@ -2268,16 +2422,20 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze C an. Die Verantwortung des Halters folgt anderen Voraussetzungen als die Haftung einer vertraglichen Tieraufsicht nach § 834 BGB. Entscheidend sind Aufsicht und Haftungstatbestand im Einzelfall.",
     "references": [
       {
-        "label": "§ 833 BGB · Haftung der Tierhalterperson",
+        "label": "§ 833 BGB · Tierhalterhaftung",
         "url": "https://www.gesetze-im-internet.de/bgb/__833.html"
+      },
+      {
+        "label": "§ 834 BGB · Haftung des Tieraufsehers",
+        "url": "https://www.gesetze-im-internet.de/bgb/__834.html"
       }
     ]
   },
   "r97-39": {
-    "text": "Kreuze A und B an. Für die Befreiung gelten die Voraussetzungen des § 5 Abs. 3 und bei § 10 die dortigen Besonderheiten. Für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde schließt das Gesetz diese Befreiung aus.",
+    "text": "Kreuze A und B an. Für Hunde nach § 3 Abs. 2 und § 10 kann die Behörde auf Antrag eine Befreiung von der Leinen- oder Maulkorbpflicht erteilen, wenn die Voraussetzungen erfüllt sind. Für Hunde, deren Gefährlichkeit im Einzelfall nach § 3 Abs. 3 festgestellt wurde, ist eine solche Befreiung nach § 5 Abs. 3 nicht vorgesehen. Auch bei einer Befreiung bleiben bestimmte Leinenpflichten bestehen.",
     "references": [
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "§ 5 Abs. 3 und § 10 Abs. 2 LHundG NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
@@ -2790,10 +2948,10 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-008ffc6c1b107a48ff0f14c0": {
-    "text": "Kreuze A und D an. § 8 Abs. 3 verlangt für die Ausnahme nachweislich wirksamen Impfschutz und zuverlässigen Gehorsam gegenüber der Begleitperson. Andere einschlägige Leinenpflichten gelten weiterhin.",
+    "text": "Kreuze A und D an. A beschreibt die allgemeine Regel, D die Ausnahme. In einem Gebiet, das die Behörde wegen Tollwut als gefährdet ausgewiesen hat, sollen Hunde die Krankheit nicht weiterverbreiten. Nach § 8 Abs. 3 der Tollwut-Verordnung darf ein Hund dort nur dann frei laufen, wenn sein Impfschutz nachweislich wirksam ist und er von einer Person begleitet wird, auf die er zuverlässig hört. Eine Impfung allein reicht also nicht aus (B). Bestehen andere Leinenpflichten, etwa nach dem Landeshundegesetz NRW, musst du sie weiterhin beachten. Wie lange der Impfschutz gilt, erfährst du in ID 1050478809.",
     "references": [
       {
-        "label": "§ 8 Tollwut-Verordnung · Schutzmaßnahmen im gefährdeten Bezirk",
+        "label": "§ 8 Abs. 3 Tollwut-Verordnung",
         "url": "https://www.gesetze-im-internet.de/tollwv_1991/__8.html"
       }
     ]
@@ -2934,7 +3092,13 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b21": {
-    "text": "Kreuze B an. Die Tierarztpraxis dokumentiert die von ihr durchgeführte Impfung. Für die eigenständige Ausstellung eines EU-Heimtierausweises braucht die Tierärztin oder der Tierarzt die entsprechende Ermächtigung."
+    "text": "Kreuze B an. Die Impfung wird von der impfenden Tierärztin oder dem impfenden Tierarzt dokumentiert. Für das Ausstellen eines EU-Heimtierausweises ist eine entsprechende Ermächtigung erforderlich. Vergleiche ID 1575471310.",
+    "references": [
+      {
+        "label": "EU · Heimtierausweis und Tollwutimpfung",
+        "url": "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_de.htm"
+      }
+    ]
   },
   "regional-q-0dc0d238ca411396378b255d": {
     "text": "Kreuze B an. Die Tierarztpraxis dokumentiert die von ihr durchgeführte Impfung. Für die eigenständige Ausstellung eines EU-Heimtierausweises braucht die Tierärztin oder der Tierarzt die entsprechende Ermächtigung."
@@ -3674,20 +3838,36 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze D an. Abstand zu schaffen gibt beiden Hunden Raum. Geh ruhig und lass den fremden Hund nicht näher heran, wenn du sicher ausweichen kannst."
   },
   "regional-q-7992546a8fa453b4826a7aa2": {
-    "text": "Kreuze C an. § 4 Abs. 5 der damaligen Landeshundeverordnung erfasste unter anderem die Rassen der Anlage 1. Das heutige LHundG NRW unterscheidet in § 9 zwischen dem Zuchtverbot für im Einzelfall gefährliche Hunde und der Pflicht, Verpaarungen gefährlicher Hunde zu verhindern.",
+    "text": "Kreuze C an. Der Bullterrier gehörte zu den in Anlage 1 der Verordnung von 2000 aufgeführten Rassen. Diese historische Regelung ist nicht mit der heutigen Rechtslage gleichzusetzen. Vergleiche ID 2592664377 und ID 766967669.",
     "references": [
       {
-        "label": "NRW-Gesetzblatt · Landeshundeverordnung vom 30. Juni 2000",
+        "label": "Historisch · § 4 Abs. 5 LHV NRW (2000)",
         "url": "https://recht.nrw.de/gvnrw/2000-s518/"
+      },
+      {
+        "label": "Historisch · Anlage 1 LHV NRW (2000)",
+        "url": "https://recht.nrw.de/system/files/VA/2654-177-gv_2000_35a-1anl1.pdf"
+      },
+      {
+        "label": "Heute · §§ 3, 9 und 10 LHundG NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
   },
   "regional-q-21d15ab8482e666e5248ea27": {
-    "text": "Kreuze B und C an. § 4 Abs. 5 der damaligen Landeshundeverordnung erfasste unter anderem die Rassen der Anlage 1. Das heutige LHundG NRW unterscheidet in § 9 zwischen dem Zuchtverbot für im Einzelfall gefährliche Hunde und der Pflicht, Verpaarungen gefährlicher Hunde zu verhindern.",
+    "text": "Kreuze B und C an. Die Verordnung von 2000 führte Pitbull Terrier und Staffordshire Bullterrier in Anlage 1 auf. Ergänzend: Auch Bullterrier und Dogo Argentino gehörten dazu. Die Verordnung wurde 2003 durch das LHundG NRW abgelöst; für die heutige Rechtslage ist § 9 maßgeblich. Vergleiche ID 822134745 und ID 766967669.",
     "references": [
       {
-        "label": "NRW-Gesetzblatt · Landeshundeverordnung vom 30. Juni 2000",
+        "label": "Historisch · § 4 Abs. 5 LHV NRW (2000)",
         "url": "https://recht.nrw.de/gvnrw/2000-s518/"
+      },
+      {
+        "label": "Historisch · Anlage 1 LHV NRW (2000)",
+        "url": "https://recht.nrw.de/system/files/VA/2654-177-gv_2000_35a-1anl1.pdf"
+      },
+      {
+        "label": "Heute · §§ 3, 9 und 10 LHundG NRW",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
   },
@@ -3705,7 +3885,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-5a263336656c313ff3070b75": {
-    "text": "Kreuze A, B und C an. Die Verhaltensprüfung liefert den Nachweis für den Antrag. Die Ordnungsbehörde entscheidet über die Befreiung. Wo § 2 Abs. 2 oder § 11 Abs. 6 LHundG NRW die Leine vorschreibt, gilt die Pflicht auch nach einer Befreiung.",
+    "text": "Kreuze A, B und C an. Die Verhaltensprüfung liefert den Nachweis für den Antrag. Die Ordnungsbehörde entscheidet über die Befreiung. Wo § 2 Abs. 2 oder § 11 Abs. 6 LHundG NRW die Leine vorschreibt, gilt die Pflicht auch nach einer Befreiung. Zusatzwissen: Das reguläre Mindestalter für die Verhaltensprüfung beträgt 24 Monate. Vorher kann bei nachgewiesener geeigneter Junghundeausbildung mindestens alle zwei Wochen eine befristete behördliche Befreiung in Betracht kommen. Die Teilnahme muss durch eine entsprechend erlaubte Trainingsperson oder Hundeschule bescheinigt werden. Die bloße Anmeldung zur Hundeschule reicht nicht.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -3714,6 +3894,10 @@ window.LHUNDG_EXPLANATIONS = {
       {
         "label": "NRW · Verwaltungsvorschriften zum Landeshundegesetz",
         "url": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/"
+      },
+      {
+        "label": "§ 3 Abs. 5 und 6 DVO LHundG NRW",
+        "url": "https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/"
       }
     ]
   },
@@ -4035,6 +4219,15 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und B laut Katalogschlüssel an. Der angespannte Fang und die zurückgenommenen Ohren können zusammen ein unsicheres Drohen darstellen. Die Zeichnung allein zeigt nicht, wie sicher der Hund sich fühlt. Der Bogen wertet A und B, obwohl auch eine Drohung erkennbar sein kann.",
     "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen."
   },
+  "regional-q-ea1e45b40cd23cb1965c9e98": {
+    "text": "Kreuze A und B an. Der weit geöffnete Fang mit sichtbaren Zähnen und die eng nach hinten gelegten Ohren sprechen gemeinsam für eine aggressive Abwehrreaktion mit Anzeichen von Angst. Der Hund droht vermutlich, um Abstand zu schaffen. C ist nicht richtig, weil dort eine bloße Drohung ohne weitere erkennbare emotionale Signale beschrieben wird. D verkennt das Warnsignal. Respektiere den Abstand des Hundes; aus einem einzelnen Gesichtsausdruck lässt sich seine Motivation nicht mit Sicherheit bestimmen.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
+  },
   "regional-q-f48d74e0f2490afa3d09bdca": {
     "text": "Kreuze A und B laut Katalogschlüssel an. Der angespannte Fang und die zurückgenommenen Ohren können zusammen ein unsicheres Drohen darstellen. Die Zeichnung allein zeigt nicht, wie sicher der Hund sich fühlt. Der Bogen wertet A und B, obwohl auch eine Drohung erkennbar sein kann.",
     "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen."
@@ -4162,32 +4355,32 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-9f21b850b44e6d482345bffe": {
-    "text": "Kreuze C laut Katalogschlüssel an. Die amtliche Anlage 1 der Verordnung von 2000 nennt sowohl Bullterrier als auch Dogo Argentino. § 4 Abs. 5 erfasste beide. Dieser Bogen zählt nur den Bullterrier. Beim Lernen gilt die im Gesetzblatt dokumentierte historische Regelung.",
-    "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen.",
+    "text": "Kreuze C an. Für die Prüfungsvorbereitung zählt hier nur der Bullterrier als erwartete Antwort. Zusatzwissen: Nach § 4 Abs. 5 in Verbindung mit Anlage 1 der Verordnung von 2000 war auch B (Dogo Argentino) erfasst. Der historische Lösungsschlüssel ist daher unvollständig. Heute gilt das LHundG NRW, insbesondere § 9. Vergleiche ID 2592664377 und ID 822134745.",
+    "caution": "Der dokumentierte Prüfungsschlüssel bleibt erhalten. Er ist hier nicht mit der historischen Rechtslage identisch; für die tatsächliche Hundehaltung gelten die aktuellen Vorschriften.",
     "references": [
       {
-        "label": "NRW-Gesetzblatt · Landeshundeverordnung vom 30. Juni 2000",
+        "label": "Historisch · § 4 Abs. 5 LHV NRW (2000)",
         "url": "https://recht.nrw.de/gvnrw/2000-s518/"
       },
       {
-        "label": "NRW-Gesetzblatt · Anlage 1 der Landeshundeverordnung von 2000",
+        "label": "Historisch · Anlage 1 LHV NRW (2000)",
         "url": "https://recht.nrw.de/system/files/VA/2654-177-gv_2000_35a-1anl1.pdf"
       },
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "Heute · §§ 3, 9 und 10 LHundG NRW",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
     ]
   },
   "regional-q-e1b035160d954dd4412f63a6": {
-    "text": "Kreuze A, B und C laut Katalogschlüssel an. Das Gesetz unterscheidet die Vermutung aufgrund der Rassezugehörigkeit von der Feststellung einer Gefährlichkeit im Einzelfall. § 3 nennt keine pauschalen Messwerte für Beißhemmung, Schmerzempfindlichkeit oder Beißkraft.",
-    "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen.",
+    "text": "Kreuze A, B und C an. Diese Auswahl entspricht dem dokumentierten Lösungsschlüssel. Zusatzwissen: § 3 LHundG NRW unterscheidet die gesetzliche Gefährlichkeitsvermutung bei bestimmten Rassen und Kreuzungen von der Feststellung einer Gefährlichkeit im Einzelfall. Daraus lassen sich keine pauschalen Aussagen über Beißhemmung, Reaktion auf Angriffe oder Muskel- und Beißkraft jedes einzelnen Hundes ableiten. Die Eigenschaften eines Hundes müssen individuell beurteilt werden. Vergleiche ID 198 und ID 2007725449.",
     "references": [
       {
-        "label": "Landeshundegesetz NRW",
+        "label": "§ 3 LHundG NRW · Gefährliche Hunde",
         "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
       }
-    ]
+    ],
+    "caution": "Die erwarteten Antworten geben den dokumentierten Prüfungsschlüssel wieder, nicht eine wissenschaftlich bestätigte Eigenschaft jeder erfassten Rasse."
   },
   "regional-q-37901112a1dda0ff70b005fe": {
     "text": "Kreuze D und E laut Katalogschlüssel an. Soweit möglich, bei einem unbekannten Hund frühzeitig Abstand schaffen und die Situation ruhig einschätzen. Das Hineinwerfen von Futter ist ohne nähere Kenntnis des fremden Hundes keine allgemeine Sicherheitsmaßnahme.",
@@ -4256,7 +4449,13 @@ window.LHUNDG_EXPLANATIONS = {
     "caution": "Achte darauf, was gefragt ist. Hier geht es um sinnvolle Hilfsmittel für das Training."
   },
   "kammer-16": {
-    "text": "Kreuze B an. Das drohende Maul passt nicht zu „friedfertig“. Gleichzeitig wirken Ohren und Körperhaltung zurückgenommen: zurückgelegte Ohren und gebeugte Beine. Der Katalog liest das als Drohen aus Unsicherheit. Zum Vergleich: Sicheres Drohen wirkt stärker aufgerichtet und nach vorn gerichtet."
+    "text": "Kreuze B an. Das drohende Maul zusammen mit den weit zurückgelegten Ohren und der abgesenkten, angespannten Körperhaltung spricht für eine defensive Drohung mit deutlichen Angstsignalen. Der Hund versucht vermutlich, Abstand zu schaffen. Der Katalog bezeichnet dies als Drohen aus Unsicherheit. Angst ist hier eine naheliegende, aber anhand einer Zeichnung nicht sicher beweisbare Ursache. Vergleiche ID 6: Dort ist die Drohhaltung stärker aufgerichtet und nach vorne gerichtet.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "kammer-18": {
     "text": "Kreuze B an. Der Hund duckt sich und knurrt bereits. Das weitere Annähern der Hand kann er deshalb als Bedrohung erleben. In A macht „muss früher geschlagen worden sein“ eine bloße Vermutung zur Gewissheit. Die beschriebene Situation reicht auch nicht für die Diagnose „grundsätzlich verhaltensgestört“ in C."
@@ -4337,7 +4536,13 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, C und D an. Vor dem Kauf sind Platzbedarf, Erlaubnis in der Mietwohnung und mögliche Konflikte durch Bellen zu klären. In B steckt „jeder Hund passt sich an“: Damit werden unterschiedliche Bedürfnisse der Hunde einfach ausgeblendet."
   },
   "kammer-46": {
-    "text": "Kreuze D an. Die gesuchte Antwort verbindet zwei Signale: eine zurückgenommene, unterwürfige Haltung und den Ansatz einer Spielaufforderung. Das Bild ist deshalb nicht einfach als Erschöpfung oder als Drohen einzuordnen."
+    "text": "Kreuze D an. Der Hund beugt seine Vorderbeine, senkt den Brustkorb fast bis zum Boden und hält sein Hinterteil oben. Das erinnert an eine Spielverbeugung. Zusammen mit den angelegten Ohren, der tiefen Rute und dem geschlossenen Fang spricht das hier für eine beschwichtigende Spielaufforderung. Anders als bei einer offensiven Drohung sind die Ohren nicht nach vorne aufgerichtet, der Körper ist nicht steif aufgerichtet und die Zähne werden nicht gefletscht. Angelegte Ohren allein schließen eine defensive Drohung jedoch nicht aus; entscheidend ist das Gesamtbild.",
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
+      }
+    ]
   },
   "kammer-47": {
     "text": "Kreuze A und C an. Der gesuchte Vorteil ist der soziale Kontakt zu einem passenden Artgenossen. C nennt dafür ausdrücklich die Bedingung, dass die Hunde sich verstehen. B und D versprechen dagegen ohne Grundlage ständiges Spielen beziehungsweise doppelt so schnelles Lernen. Die Gesellschaft eines Hundes ersetzt nicht die Betreuung durch Menschen."
@@ -4379,15 +4584,21 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "kammer-56": {
-    "text": "Kreuze C an. Drohen und Unsicherheit können zusammen auftreten. Die aufrechte Rute allein macht daraus kein sicheres Drohen. Die Quelle ordnet die gesamte Zeichnung als unsicher und erregt ein. Nutze den Bildvergleich unten: Einzelne Ohren- oder Rutenmerkmale reichen hier zum Unterscheiden nicht aus.",
+    "text": "Kreuze C an. Die Quelle ordnet die Zeichnung als erregtes Drohen aus Unsicherheit ein. Die aufrechte Rute zeigt nicht automatisch Unsicherheit oder Selbstsicherheit; sie kann auf erhöhte Erregung hinweisen. Auch ein ängstlicher Hund kann beim Drohen die Rute anheben. Vergleiche ID 6 und ID 16: Die defensive Haltung in ID 16 zeigt deutlichere Angstsignale, während ID 6 stärker offensiv wirkt. Zwischen ID 6 und ID 56 ist die emotionale Motivation anhand der statischen Zeichnungen nicht eindeutig unterscheidbar.",
     "comparisons": [
       {
         "uid": "legacy-6",
-        "caption": "Frage 6 · Laut Quelle: sicheres Drohen. Ohren nach vorn, aufgerichtete Haltung."
+        "caption": "ID 6 · Laut Quelle: sicheres Drohen. Ohren nach vorne, aufgerichtete Körperhaltung."
       },
       {
         "uid": "legacy-16",
-        "caption": "Frage 16 · Laut Quelle: Drohen aus Unsicherheit. Ohren zurück, Körper abgesenkt."
+        "caption": "ID 16 · Defensives Drohen mit deutlichen Angstsignalen. Laut Quelle: Drohen aus Unsicherheit."
+      }
+    ],
+    "references": [
+      {
+        "label": "TASSO: Körpersprache bei Hunden",
+        "url": "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund"
       }
     ]
   },
@@ -4460,7 +4671,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "kammer-75": {
-    "text": "Kreuze A an. Der Katalog wertet die Rückenlage mit angewinkelten Beinen als ängstlich und unterwürfig. B ist der Stolperstein: Ein gezeigter Bauch bedeutet nicht automatisch „Bitte streicheln“. Lies das Bild hier als Unterwerfungsgeste."
+    "text": "Kreuze A an. Die angewinkelten Beine und nach hinten gelegten Ohren sprechen hier zusammen mit der Rückenlage für Angst oder Unsicherheit und beschwichtigendes Verhalten. Der Hund versucht möglicherweise, einen Konflikt zu vermeiden. Gib ihm Raum und bedränge ihn nicht. Eine Rückenlage allein bedeutet jedoch nicht Angst oder Unterordnung: Ein entspannter Hund kann damit auch zu einer Berührung am Bauch einladen. Achte auf Körperspannung, Gesichtsausdruck und Situation. Vergleiche ID 2055 für die unterschiedlichen Bedeutungen der Rückenlage sowie ID 1092 (Bild A) und ID 2002 (Bild 5) für weitere beschwichtigende Körperhaltungen."
   },
   "kammer-78": {
     "text": "Kreuze A und C an. Ein gelerntes Wort kann dem Hund eine Handlung anzeigen. Das erklärt den Unterschied zwischen einem trainierten Signal und dem Verstehen einer ausführlichen menschlichen Begründung."
@@ -4990,5 +5201,35 @@ window.LHUNDG_EXPLANATIONS = {
   },
   "kammer-197": {
     "text": "Kreuze B und C an. Rassetypische Veranlagungen können auch an Mischlinge weitergegeben werden. A verspricht Gesundheit „nur mit einem Mischling“, D gesunde Welpen „in jedem Fall“. Beide schließen Erkrankungen unzulässig sicher aus. Gesund wirkende Eltern sind kein solcher Nachweis."
+  },
+  "legacy-60": {
+    "text": "Kreuze A, B und C an. Das Strafrecht betrifft Straftaten, das Zivilrecht beispielsweise Schadensersatz nach einem Hundebiss. Das Ordnungswidrigkeitenrecht regelt Verstöße, die mit einem Bußgeld geahndet werden können. Das Tierschutzrecht schützt das Wohl des Hundes; die Tierschutz-Hundeverordnung legt konkrete Anforderungen an seine Haltung fest. Das Landeshundegesetz NRW und kommunale Vorschriften regeln unter anderem, wo Hunde angeleint werden müssen. Diese Regeln können nebeneinander gelten. Wer eine Vorschrift nicht kennt, ist dadurch nicht automatisch von seiner Verantwortung befreit. Vergleiche auch ID 2106.",
+    "references": [
+      {
+        "label": "LHundG NRW · insbesondere § 15",
+        "url": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/"
+      },
+      {
+        "label": "§ 833 BGB · Tierhalterhaftung",
+        "url": "https://www.gesetze-im-internet.de/bgb/__833.html"
+      },
+      {
+        "label": "Tierschutzgesetz",
+        "url": "https://www.gesetze-im-internet.de/tierschg/BJNR012770972.html"
+      },
+      {
+        "label": "Tierschutz-Hundeverordnung",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/BJNR083800001.html"
+      }
+    ]
+  },
+  "regional-q-54ed6ab579af40116343deef": {
+    "text": "Kreuze A an. Schmerzhafte Trainingsmittel sind verboten.",
+    "references": [
+      {
+        "label": "§ 2 Abs. 5 TierSchHuV",
+        "url": "https://www.gesetze-im-internet.de/tierschhuv/__2.html"
+      }
+    ]
   }
 };

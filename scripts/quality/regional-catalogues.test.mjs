@@ -225,7 +225,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   assert.equal(first.kind, 'sessionStorage');
   assert.equal(first.questions.length, 38);
   assert.equal(new Set(first.questions.map(question => question.id)).size, 38);
-  assert.equal(pool.length, 114);
+  assert.equal(pool.length, 113);
   assert.equal(new Set(Object.values(first.config.catalogueEntries).map(entry => entry.sourceId[0])).size, 3);
   assert.deepEqual(examOptions.map(option => option.value), ['aachenexam', 'rbkexam', 'mindenexam', 'recklinghausenexam']);
 
@@ -249,7 +249,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   const restored = fixtures.session(env, query);
   assert.equal(restored.state.answers.size, 27);
   assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
-  assert.equal(fixtures.session(env, '?mode=all').questions.length, 587);
+  assert.equal(fixtures.session(env, '?mode=all').questions.length, 531);
 });
 
 test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {

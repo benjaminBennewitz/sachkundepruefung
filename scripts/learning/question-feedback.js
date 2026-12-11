@@ -46,31 +46,87 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
   }
 
   /** Ergänzt beschriftete Markierungen in Bildkoordinaten, die mit der Abbildung skalieren. */
-  annotateImage(source, image) {
+  annotateImage(source, image, zoom) {
     const features = window.LHUNDG_IMAGE_FEATURES?.[source];
-    if (!features?.length) return image;
+    if (!features?.length) {
+      const frame = this.dom.node('div', undefined, 'image-frame');
+      frame.append(image);
+      if (zoom) frame.append(zoom);
+      return frame;
+    }
     const figure = this.dom.node('figure', undefined, 'feature-figure');
     const plate = this.dom.node('div', undefined, 'feature-plate');
     const frame = this.dom.node('div', undefined, 'feature-frame');
     const toggle = this.dom.node('button', 'Merkmale anzeigen', 'question-help feature-toggle');
     const panel = this.dom.node('div', undefined, 'feature-panel');
     const list = this.dom.node('ol', undefined, 'feature-list');
+    list.tabIndex = 0;
+    list.setAttribute('aria-label', 'Merkmalsbeschreibungen');
+    const wide = window.LHUNDG_IMAGE_WIDE?.[source];
+    const overlayId = QuestionFeedback.nextOverlayId++;
+    const markers = [];
+    const overlays = [[source, 'feature-overlay']];
+    if (wide) {
+      const picture = this.dom.node('picture');
+      const alternative = this.dom.node('source');
+      alternative.media = '(min-width: 1000px)';
+      alternative.srcset = `${wide}?v=27`;
+      [alternative.width, alternative.height] = window.LHUNDG_IMAGE_SIZES[wide];
+      picture.append(alternative, image);
+      plate.append(picture);
+      figure.classList.add('feature-figure--wide');
+      overlays.push([wide, 'feature-overlay feature-overlay--wide']);
+    } else plate.append(image);
+    for (const [path, className] of overlays) {
+      const result = this.createOverlay(window.LHUNDG_IMAGE_FEATURES[path], className, window.LHUNDG_IMAGE_SIZES[path]);
+      plate.append(result.overlay);
+      markers.push(...result.markers);
+    }
+    for (const feature of features) list.append(this.dom.node('li', feature[4]));
+    panel.id = `feature-panel-${overlayId}`;
+    panel.setAttribute('inert', '');
+    toggle.type = 'button';
+    toggle.hidden = this.session.isExam && !this.state.finished;
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.textContent = open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('inert', !open);
+      if (open) this.drawMarkers(markers);
+    });
+    const actions = this.dom.node('div', undefined, 'image-actions');
+    actions.append(toggle);
+    if (zoom) actions.append(zoom);
+    frame.append(plate, actions);
+    panel.append(list);
+    figure.append(frame, panel);
+    return figure;
+  }
+
+  /** Erzeugt ein eigenes Overlay je Bildformat mit kollisionsfreien Masken-IDs. */
+  createOverlay(features, className, [width, height] = [100, 100]) {
     const markers = [];
     const ns = 'http://www.w3.org/2000/svg';
     const overlay = document.createElementNS(ns, 'svg');
+    overlay.setAttribute('class', className);
     overlay.setAttribute('viewBox', '0 0 100 100');
     overlay.setAttribute('preserveAspectRatio', 'none');
     overlay.setAttribute('aria-hidden', 'true');
     const definitions = document.createElementNS(ns, 'defs');
     overlay.append(definitions);
     const overlayId = QuestionFeedback.nextOverlayId++;
-    features.forEach(([x, y, rx, ry, description], index) => {
+    /* Mehrere Teilmarkierungen können zur gleichen nummerierten Beschreibung gehören. */
+    const regions = features.flatMap(([x, y, rx, ry, , extra = []], index) =>
+      [[x, y, rx, ry, index, true], ...extra.map(region => [...region, index, false])]);
+    regions.forEach(([x, y, rx, ry, index, primary], regionIndex) => {
       const marker = document.createElementNS(ns, 'g');
       const ellipse = document.createElementNS(ns, 'ellipse');
       const outline = document.createElementNS(ns, 'ellipse');
       const mask = document.createElementNS(ns, 'mask');
       const reveal = document.createElementNS(ns, 'ellipse');
-      const maskId = `feature-mask-${overlayId}-${index}`;
+      const maskId = `feature-mask-${overlayId}-${regionIndex}`;
       mask.id = maskId;
       mask.setAttribute('maskUnits', 'userSpaceOnUse');
       Object.entries({ x: 0, y: 0, width: 100, height: 100 })
@@ -92,39 +148,20 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       }
       outline.setAttribute('class', 'feature-outline');
       const number = document.createElementNS(ns, 'text');
-      number.setAttribute('x', Math.max(4, x - rx));
-      number.setAttribute('y', Math.max(8, y - ry + 1));
-      number.textContent = String(index + 1);
-      markers.push([reveal, number]);
+      number.setAttribute('transform', `translate(${Math.max(4, x - rx)} ${Math.max(8, y - ry + 1)}) scale(${height / width} 1)`);
+      number.textContent = primary ? String(index + 1) : '';
+      markers.push([reveal, number, index]);
       marker.append(number);
       overlay.append(marker);
-      list.append(this.dom.node('li', description));
     });
-    panel.id = `feature-panel-${overlayId}`;
-    panel.setAttribute('inert', '');
-    toggle.type = 'button';
-    toggle.hidden = this.session.isExam && !this.state.finished;
-    toggle.setAttribute('aria-controls', panel.id);
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.textContent = open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
-      toggle.setAttribute('aria-expanded', String(open));
-      panel.toggleAttribute('inert', !open);
-      if (open) this.drawMarkers(markers);
-    });
-    plate.append(image, overlay);
-    frame.append(plate, toggle);
-    panel.append(list);
-    figure.append(frame, panel);
-    return figure;
+    return { overlay, markers };
   }
 
-  /** @param {Array<[SVGEllipseElement, SVGTextElement]>} markers Masken und Nummern der Merkmalliste. */
+  /** @param {Array<[SVGEllipseElement, SVGTextElement, number]>} markers Masken und Nummern der Merkmalliste. */
   drawMarkers(markers) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const duration = 360;
-    markers.forEach(([marker, number], index) => {
+    markers.forEach(([marker, number, index]) => {
       [...marker.getAnimations(), ...number.getAnimations()].forEach(animation => animation.cancel());
       marker.animate(
         [{ strokeDasharray: '100 100', strokeDashoffset: '100' },
@@ -148,7 +185,6 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       sourceUrl: question.sourceUrl
     } : null);
     if (!entry) return null;
-
     const details = this.dom.node('details', undefined, 'question-explanation');
     const content = this.dom.node('div', undefined, 'explanation-content');
     details.hidden = true;
@@ -159,8 +195,8 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     if (entry.extra) content.append(this.createExtra(entry.extra));
     const references = entry.references || (entry.sourceUrl ? [{ url: entry.sourceUrl, label: 'Fachliche Quelle' }] : []);
     for (const reference of references) {
-      const paragraph = this.dom.node('p');
-      const link = this.dom.node('a', `${reference.label} ↗`, 'action-link');
+      const paragraph = this.dom.node('p', undefined, 'explanation-source');
+      const link = this.dom.node('a', `${reference.label} ↗`);
       link.href = reference.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer external';
@@ -192,7 +228,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
   }
 
   /**
-   * Hebt einzelne Antwortbuchstaben hervor und behandelt alle anderen Inhalte als reinen Text.
+   * Hebt Antwortbuchstaben nur in der Lösungsangabe hervor und verlinkt bekannte Fragen-IDs.
    * @param {string} tag Absatz, Textabschnitt oder Bildunterschrift.
    * @param {string} text Redaktioneller Text ohne HTML oder Markdown.
    * @param {string} [className] Vorhandene Stilklasse für einen ergänzenden Hinweis.
@@ -200,9 +236,24 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
    */
   explanationText(tag, text, className) {
     const paragraph = this.dom.node(tag, undefined, className);
-    text.split(/\b([A-F])\b/u).forEach((part, index) => {
-      if (part) paragraph.append(index % 2 ? this.dom.node('strong', part) : part);
-    });
+    const solution = /^(?:Kreuze |Die (?:verlangte )?Zuordnung lautet )[^.]+\./u.exec(text)?.[0] || '';
+    let offset = 0;
+    for (const part of text.split(/(\bID\s+\d+\b|\b[A-F]\b)/gu)) {
+      const inSolution = offset < solution.length;
+      offset += part.length;
+      if (!part) continue;
+      const id = /^ID\s/u.test(part) ? window.LHUNDG_CORE.parseQuestionId(part) : null;
+      const known = id !== null && (window.LHUNDG_CANONICAL_QUESTIONS?.has(id) ??
+        window.LHUNDG_QUESTIONS.some(question => question.id === id));
+      if (known) {
+        const link = this.dom.node('a', `ID ${id}`, 'explanation-question-link');
+        link.title = `Frage ${id} in neuem Tab öffnen`;
+        link.href = `lernen.html?mode=all&frage=${id}#trainer`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        paragraph.append(link);
+      } else paragraph.append(inSolution && /^[A-F]$/u.test(part) ? this.dom.node('strong', part) : part);
+    }
     return paragraph;
   }
 
@@ -244,31 +295,28 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     /* Bestehender Rückmeldebereich für die geprüfte Auswahl. */
     const feedback = card.querySelector('.feedback');
     const solution = card.querySelector('.answer-solution');
-
     const hideNotes = this.session.isExam && !this.state.finished;
     for (const help of card.querySelectorAll('.question-help')) help.hidden = hideNotes;
     this.updateAnswers(question, card, checked);
     card.classList.toggle('correct', checked && right);
     card.classList.toggle('wrong', checked && !right);
     card.querySelector('.status-pill').textContent = this.statusText(question, selected, checked, right);
-
     /* Die Einzelprüfung verlangt mindestens eine Auswahl oder eine vollständige Zuordnung. */
-
     check.disabled = !window.LHUNDG_CORE.complete(question, selected);
     /* Eine bereits ausgewertete Auswahl kann über denselben Button erneut geprüft werden. */
-
     check.textContent = checked ? 'Erneut prüfen' : 'Antwort prüfen';
-
     const details = card.querySelector('.question-explanation');
     if (details) {
       details.hidden = !checked;
       if (!checked) details.open = false;
     }
-    const hasSolution = checked && (!right || Boolean(window.LHUNDG_EXPLANATIONS[question.uid]?.caution));
+    const hasSolution = checked && !right;
     feedback.hidden = !checked;
-    if (checked) feedback.textContent = right ? 'Richtig!' : 'Falsch.';
+    feedback.textContent = checked ? (right ? 'Richtig!' : 'Falsch.') : '';
+    if (checked && right && details && window.LHUNDG_EXPLANATIONS[question.uid]?.caution)
+      feedback.append(this.dom.node('span', ' Lies auch den fachlichen Hinweis unter „Antwort verstehen“.', 'feedback-hint'));
     solution.hidden = !hasSolution;
-    if (hasSolution) solution.textContent = this.feedbackText(question, selected, right);
+    if (hasSolution) solution.textContent = this.feedbackText(question, selected);
   }
 
   /**
@@ -313,34 +361,25 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
   /** Formuliert den Kartenstatus; Bewertung hat Vorrang vor bloßer Vollständigkeit. */
   statusText(question, selected, checked, right) {
     /* Eine vorhandene Bewertung hat Vorrang vor den Zuständen beantwortet, teilweise und offen. */
-
     if (checked) return right ? '✓ Richtig' : '× Falsch';
     
     /* Vollständige, aber ungeprüfte Antworten werden noch nicht als richtig oder falsch bezeichnet. */
-
     if (window.LHUNDG_CORE.complete(question, selected)) return '● Beantwortet';
-
     /* Eine unvollständige Auswahl heißt teilweise, eine leere Auswahl bleibt offen. */
-
     return selected.size ? 'Teilweise' : '○ Offen';
   }
 
   /** Formatiert eine Lösung als Zuordnungspaar oder als Antwortbuchstabe mit Antworttext. */
   formatSolution(question, token) {
     /* Zuordnungen erhalten Pfeile; normale Antworten enthalten Buchstabe und Antworttext. */
-
     return question.type === 'mapping'
       ? token.replace(':', ' → ')
       : `${token}: ${question.answers[token]}`;
   }
 
-  /** Formuliert das aufgelöste Ergebnis mit klarer Trennung von Original- und Beispiellösung. */
-  feedbackText(question, selected, right) {
-    if (right) return window.LHUNDG_EXPLANATIONS[question.uid]?.caution
-      ? 'Richtig! Lies auch den fachlichen Hinweis unter „Antwort verstehen“.'
-      : 'Richtig!';
+  /** Formuliert die Lösung bei falscher Auswahl mit klarer Trennung von Original- und Beispiellösung. */
+  feedbackText(question, selected) {
     /* Lesbare Auswahl mit Zuordnungspfeilen; ohne Tokens steht ausdrücklich keine. */
-
     const selection = selected.size
       ? [...selected].map(value => value.replace(':', ' → ')).join(', ')
       : 'keine';
@@ -352,7 +391,6 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     const solution = question.correct.map(token => this.formatSolution(question, token)).join('\n');
     /* Optionale fachliche Einordnung, sichtbar erst zusammen mit dem Lösungsfeedback. */
     const explanation = question.explanation && !question.ownQuestion ? `\n\nEinordnung: ${question.explanation}` : '';
-
     return `${prefix}${heading}:\n${solution}${explanation}`;
   }
 };

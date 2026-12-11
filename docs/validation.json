@@ -1,6 +1,6 @@
 {
   "version": 36,
-  "date": "2026-12-07",
+  "date": "2026-12-11",
   "referenceDate": "2026-11-06",
   "verification": "Lokaler Struktur- und Referenzvergleich; keine erneute PDF- oder Rechtsprüfung.",
   "counts": {
@@ -9,10 +9,11 @@
     "koeln": 115,
     "mgPool": 398,
     "allPool": 398,
+    "kammer197": 197,
     "essenExamples": 50
   },
-  "canonicalQuestions": 415,
-  "exampleQuestions": 16,
+  "canonicalQuestions": 612,
+  "exampleQuestions": 0,
   "missingKeys": 0,
   "invalidKeys": 0,
   "missingAssets": 0,

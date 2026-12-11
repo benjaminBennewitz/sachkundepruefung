@@ -211,3 +211,15 @@ test('Optionaler Dialog-Schließen-Button ist beschriftet und schließt dieselbe
   assert.equal(sticky.children[0].children.at(-1), legend);
   assert.equal(sticky.children[1].className, 'learning-tool-content');
 });
+
+/** Prüft die gemeinsame Sticky-Regel unabhängig von Bildtyp, ID und geöffneten Merkmalen. */
+test('Schaubilder verwenden eine zustandsunabhängige Fixierung und begrenzen lange Merkmallisten', () => {
+  const css = readFileSync(resolve(__dirname, '../../styles/workspace.css'), 'utf8');
+  const stickyRules = [...css.matchAll(/([^{}]+)\{([^{}]*position:\s*sticky;[^{}]*)\}/g)]
+    .filter(([, selector]) => selector.includes('.question-images'));
+  assert.equal(stickyRules.length, 1);
+  assert.equal(stickyRules[0][1].trim(), '.learning-page .question-images');
+  assert.match(stickyRules[0][2], /top:\s*var\(--image-sticky-top\)/);
+  assert.match(css, /\.question-images \.feature-panel:not\(\[inert\]\) \.feature-list\s*\{[^}]*max-block-size:[^}]*overflow-y:\s*auto;/);
+  assert.doesNotMatch(css, /#q-\d+[^{}]*\{/);
+});

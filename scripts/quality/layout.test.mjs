@@ -2,7 +2,7 @@
 
 /**
  * @file Regressionstests für die gemeinsamen Layoutvorlagen.
- * @description Prüft SSI-Varianten, Navigationsanker und den zentralen Austausch eines Fragments.
+ * @description Prüft Browser-Includes, Navigationsanker, Traineraktionen und zentral gepflegte Fragmente.
  * @author Benjamin Bennewitz [B²]
  */
 import { test } from 'node:test';
@@ -12,37 +12,52 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { projectRoot } from '../config.mjs';
 import { elements } from './markup.mjs';
-import { readLayoutPage } from './layout-includes.mjs';
+import { readLayoutFragment } from './layout-includes.mjs';
 import { edit, snapshot } from './quality-fixtures.mjs';
 
-test('Layoutvorlagen erhalten aktive Navigation und direkte Traineraktionen', () => {
+const navigationLinks = ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html', 'hundewissen.html', 'quellen.html'];
+
+test('Root-Seiten referenzieren gemeinsame Layoutvorlagen und erhalten die Traineraktionen', () => {
   const pages = snapshot(projectRoot);
   for (const [name, html] of pages) {
-    assert.match(html.toString('utf8'), /<!--#include virtual="templates\/site-header\.html" -->/);
-    const tags = elements(readLayoutPage(join(projectRoot, name)));
-    assert.equal(tags.filter(tag => tag.attributes.class === 'site-header wrap').length, 1, name);
-    const current = tags.filter(tag => tag.attributes['aria-current'] === 'page');
+    const source = html.toString('utf8');
+    const tags = elements(source);
     const isWorkspace = name === 'lernen.html';
-    const expectedHref = {
-      'index.html': './',
-      'lernen.html': 'lernen.html#trainer',
-      'grundlagen.html': 'grundlagen.html',
-      'gut-zu-wissen.html': 'gut-zu-wissen.html',
-      'hundewissen.html': 'hundewissen.html',
-      'quellen.html': 'quellen.html'
-    }[name];
-    assert.deepEqual(current.map(tag => tag.attributes.href), expectedHref ? [expectedHref] : [], name);
+    const headers = tags.filter(tag => tag.name === 'header' && tag.attributes.class === 'site-header wrap');
+    const footers = tags.filter(tag => tag.name === 'footer' && tag.attributes.class === 'site-footer wrap');
+    assert.equal(headers.length, 1, name);
+    assert.match(headers[0].attributes['data-layout-src'], /^templates\/site-header\.html(?:\?v=\d+)?$/, name);
+    assert.equal(footers.length, isWorkspace ? 0 : 1, name);
+    if (!isWorkspace) {
+      assert.match(footers[0].attributes['data-layout-src'], /^templates\/site-footer\.html(?:\?v=\d+)?$/, name);
+      const footer = elements(readLayoutFragment(join(projectRoot, name), 'footer'));
+      assert.equal(footer[0].name, 'footer', name);
+      assert.equal(footer[0].attributes.class, 'site-footer wrap', name);
+    }
+    const includes = tags.filter(tag => tag.name === 'script' && /^scripts\/ui\/include\.js(?:\?v=\d+)?$/.test(tag.attributes.src ?? ''));
+    assert.equal(includes.length, 1, name);
+    assert(Object.hasOwn(includes[0].attributes, 'defer'), name);
+    assert.doesNotMatch(source, /<!--#(?:include|if|else|endif)\b/, name);
+
+    const header = readLayoutFragment(join(projectRoot, name), 'header');
+    const headerTags = elements(header);
+    assert.equal(headerTags[0].name, 'header', name);
+    assert.equal(headerTags[0].attributes.class, 'site-header wrap', name);
+    const nav = header.match(/<nav\b[^>]*class="header-nav"[^>]*>[\s\S]*?<\/nav>/);
+    assert(nav, name);
+    const links = elements(nav[0]).filter(tag => tag.name === 'a');
+    assert.deepEqual(links.map(tag => tag.attributes.href), navigationLinks, name);
+    assert(!links.some(tag => Object.hasOwn(tag.attributes, 'aria-current')), name);
 
     for (const id of ['importTrigger', 'importProgress', 'exportProgress', 'reset', 'previous', 'next']) {
       assert.equal(tags.filter(tag => tag.attributes.id === id).length, isWorkspace ? 1 : 0, `${name}: ${id}`);
     }
     assert.equal(tags.filter(tag => tag.attributes.id === 'geschichte').length, name === 'index.html' || isWorkspace ? 1 : 0, name);
-    assert.equal(tags.filter(tag => tag.attributes.class === 'site-footer wrap').length, isWorkspace ? 0 : 1, name);
     assert.equal(tags.filter(tag => tag.attributes.class === 'workspace-footer').length, isWorkspace ? 1 : 0, name);
   }
 });
 
-test('Eine Änderung an der Vorlage wirkt auf die Seiten, ohne deren Quelldateien zu ändern', context => {
+test('Eine Änderung an der referenzierten Vorlage wirkt zentral, ohne Root-HTML zu verändern', context => {
   const root = mkdtempSync(join(tmpdir(), 'lhundg-layout-'));
   context.after(() => rmSync(root, { force: true, recursive: true }));
   for (const name of ['index.html', 'quellen.html', 'templates']) {
@@ -54,7 +69,7 @@ test('Eine Änderung an der Vorlage wirkt auf die Seiten, ohne deren Quelldateie
 
   for (const name of original.keys()) {
     const file = join(root, name);
-    assert.match(readLayoutPage(file), /Quellen ansehen<\/a>/);
+    assert.match(readLayoutFragment(file, 'footer'), /Quellen ansehen<\/a>/);
     assert.deepEqual(readFileSync(file), original.get(name));
   }
 });

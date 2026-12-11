@@ -17,8 +17,14 @@ const { environment, session } = require('./learning-fixtures.cjs');
 function setup(query = '') {
   const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'regional-packs', 'explanations', 'question-feedback', 'foundations']);
   const current = session(env, query || '?mode=mg');
+  const feedbackNode = {
+    children: [],
+    set textContent(text) { this.children = [text]; },
+    get textContent() { return this.children.map(node => typeof node === 'string' ? node : node.textContent).join(''); },
+    append(node) { this.children.push(node); }
+  };
   const fields = {
-    '.status-pill': {}, '.question-check': {}, '.feedback': {}, '.answer-solution': {},
+    '.status-pill': {}, '.question-check': {}, '.feedback': feedbackNode, '.answer-solution': {},
     '.question-explanation': { hidden: true, open: false }
   };
   const classes = new Set();
@@ -88,13 +94,13 @@ test('Alle Erklärungen sind an vorhandene Original-UIDs gebunden und ändern ke
       assert.equal(new URL(reference.url).protocol, 'https:');
       assert.ok(reference.label.length > 0);
     }
-    env.feedback.feedbackText(question, new Set(question.correct), true);
+    env.feedback.feedbackText(question, new Set(question.correct));
   }
   assert.equal(env.feedback.createExplanation({ uid: 'unbekannt' }), null);
   assert.equal(JSON.stringify(env.scope.LHUNDG_QUESTIONS), before);
 });
 
-test('Der Kölner Bildvergleich zeigt beide Originale mit sichtbarer Quellenbewertung', () => {
+test('Der Bildvergleich zeigt beide Lernfragen mit verlinkten IDs ohne Katalognamen', () => {
   const env = setup();
   env.feedback.dom = {
     node: (tag, text, className) => ({ tag, text, className, children: [], append(...nodes) { this.children.push(...nodes); } })
@@ -108,16 +114,33 @@ test('Der Kölner Bildvergleich zeigt beide Originale mit sichtbarer Quellenbewe
     for (const figure of comparison.children) {
       assert.ok(figure.children[0].src.startsWith('assets/sources/koeln/'));
       assert.equal(figure.children[1].tag, 'figcaption');
-      assert.ok(paragraphText(figure.children[1]).includes('Kölner Vorlage:'));
+      assert.doesNotMatch(paragraphText(figure.children[1]), /Köln|Vorlage/u);
+      const link = figure.children[1].children.find(node => node.tag === 'a');
+      assert.match(link.href, /^lernen\.html\?mode=all&frage=200[78]#trainer$/); assert.equal(link.target, '_blank');
     }
   }
+});
+
+test('Schaubild 1092 markiert alle vier Körperbereiche pro Figur; Erklärungen nennen keine Katalognamen', () => {
+  const { scope } = setup();
+  const features = scope.LHUNDG_IMAGE_FEATURES['assets/sources/rhein97/92-v2.svg'];
+  assert.equal(features.length, 3);
+  assert(features.every(feature => feature[5].length === 3));
+  const catalogueName = /Köln(?:er)?|Rhein-Erft|Rhein-Sieg|StädteRegion Aachen|Mönchengladbach|Tierärztekammern|Rheinisch-Bergischer Kreis/u;
+  for (const entry of Object.values(scope.LHUNDG_EXPLANATIONS)) {
+    const visible = [entry.text, entry.caution, entry.note, entry.extra?.note,
+      ...Array.from(entry.comparisons || [], item => item.caption)];
+    for (const text of visible.filter(Boolean)) assert.doesNotMatch(text, catalogueName);
+  }
+  assert.match(scope.LHUNDG_EXPLANATIONS['koeln-a8'].note, /ID 2543630663/u);
+  assert.match(scope.LHUNDG_EXPLANATIONS['regional-q-f0bae70dae7440f7f89a7463'].note, /ID 2008/u);
 });
 
 test('Problematische Schlüssel werden als Katalogtreffer eingeordnet und verraten im Test keine Lösung', () => {
   const env = setup('mode=exam34');
   const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === 'r97-58');
   const selected = new Set(question.correct);
-  assert.match(env.feedback.feedbackText(question, selected, true), /Richtig! Lies auch den fachlichen Hinweis/);
+  env.feedback.dom = { node: (tag, textContent, className) => ({ tag, textContent, className }) };
   env.current.state.answers.set(question.id, selected);
   env.current.state.checked.set(question.id, env.current.signature(question));
   env.feedback.update(question, env.card);
@@ -125,8 +148,24 @@ test('Problematische Schlüssel werden als Katalogtreffer eingeordnet und verrat
   assert.equal(env.fields['.question-explanation'].hidden, true);
   env.current.state.finished = true;
   env.feedback.update(question, env.card);
-  assert.match(env.fields['.answer-solution'].textContent, /fachlichen Hinweis/);
+  const feedback = env.fields['.feedback'];
+  const solution = env.fields['.answer-solution'];
+  assert.equal(feedback.textContent, 'Richtig! Lies auch den fachlichen Hinweis unter „Antwort verstehen“.');
+  assert.equal(feedback.children[1].className, 'feedback-hint');
+  assert.equal(solution.hidden, true);
   assert.equal(env.fields['.question-explanation'].hidden, false);
+  env.feedback.update(question, env.card);
+  assert.equal(feedback.children.length, 2);
+  env.current.state.answers.set(question.id, new Set());
+  env.feedback.update(question, env.card);
+  assert.equal(feedback.textContent, 'Falsch.');
+  assert.equal(solution.hidden, false);
+  assert.match(solution.textContent, /Lösung:/);
+  env.current.state.checked.delete(question.id);
+  env.feedback.update(question, env.card);
+  assert.equal(feedback.hidden, true);
+  assert.equal(feedback.textContent, '');
+  assert.equal(solution.hidden, true);
 });
 
 test('Quellenhinweise bleiben getrennt von Originalantworten und verlinken benannte Fachquellen', () => {
@@ -301,7 +340,6 @@ test('Jedes Prüfungsprofil zeigt dieselbe unverbindliche Simulationseinordnung 
   }
 });
 
-
 test('Zuordnungen behalten kompakte Symbole mit vollständig zugänglicher Bewertung', () => {
   const env = setup();
   const { options, question } = answerFields(env, ['A', 'E']);
@@ -319,7 +357,6 @@ test('Zuordnungen behalten kompakte Symbole mit vollständig zugänglicher Bewer
   env.feedback.updateAnswers(question, env.card, false);
   assert(options.every(option => option.children.length === 0));
 });
-
 
 /** @param {object} paragraph Minimales Test-DOM. @returns {string} Sichtbarer Absatztext. */
 function paragraphText(paragraph) {
@@ -350,10 +387,13 @@ test('Antwortbuchstaben werden fett; andere Inhalte bleiben wörtlicher Text ohn
   const paragraph = env.feedback.explanationText('p', text);
   assert.equal(paragraphText(paragraph), text);
   const formatted = paragraph.children.filter(node => typeof node !== 'string');
-  assert.deepEqual(formatted.map(node => node.text), ['A', 'C', 'B']);
+  assert.deepEqual(formatted.map(node => node.text), ['A', 'C']);
+  const mapping = env.feedback.explanationText('p', 'Die Zuordnung lautet 1 → C, 2 → B und 3 → A. Für B zählt die Sitzhaltung.');
+  assert.deepEqual(mapping.children.filter(node => node.tag === 'strong').map(node => node.text), ['C', 'B', 'A']);
   assert(formatted.every(node => node.tag === 'strong'));
+  const direct = env.feedback.explanationText('p', 'Vergleiche ID 6 und ID 2807774208.');
+  assert.deepEqual(Array.from(direct.children.filter(node => node.tag === 'a'), node => node.href), ['lernen.html?mode=all&frage=6#trainer', 'lernen.html?mode=all&frage=2007#trainer']);
 });
-
 
 test('Zusatzwissen ist getrennt beschriftet und bleibt bis zur ausdrücklichen Prüfung verborgen', () => {
   const env = setup();
@@ -378,4 +418,35 @@ test('Zusatzwissen ist getrennt beschriftet und bleibt bis zur ausdrücklichen P
   env.current.state.checked.delete(question.id);
   env.feedback.update(question, env.card);
   assert.equal(details.hidden, true);
+});
+
+/** Prüft die neuen Lernhinweise und die stabile Identität der Bildvergleiche. */
+test('Angstsignale und Erregung werden von den dokumentierten Lösungen unterschieden', () => {
+  const env = setup();
+  const { LHUNDG_QUESTIONS, LHUNDG_REGIONAL_PACKS, LHUNDG_EXPLANATIONS } = env.scope;
+  const question = LHUNDG_REGIONAL_PACKS.questions.find(item => item.id === 2807774208);
+  assert.equal(question.prompt, 'Wie beurteilst du den dargestellten Ausdruck des Hundes?');
+  assert.deepEqual(Array.from(question.correct), ['A', 'B']);
+  assert.match(LHUNDG_EXPLANATIONS[question.uid].text, /Abwehrreaktion mit Anzeichen von Angst/);
+  for (const id of [56, 3056]) {
+    const source = LHUNDG_QUESTIONS.find(item => item.id === id);
+    const entry = LHUNDG_EXPLANATIONS[source.uid];
+    assert.deepEqual(Array.from(source.correct), ['C']);
+    assert.match(entry.text, /nicht eindeutig unterscheidbar/);
+    assert.match(entry.comparisons[0].caption, /^ID 6 ·/);
+    assert.match(entry.comparisons[1].caption, /^ID 16 ·.*Angstsignalen/);
+  }
+});
+
+test('Rückenlage unterscheidet konkrete Bildinterpretation und allgemeine Bedeutung mit Direktverweisen', () => {
+  const { scope } = setup();
+  const entries = scope.LHUNDG_EXPLANATIONS;
+  for (const uid of ['legacy-75', 'kammer-75']) {
+    assert.match(entries[uid].text, /^Kreuze A an\./u);
+    for (const id of [2055, 1092, 2002]) assert.match(entries[uid].text, new RegExp(`ID ${id}\\b`, 'u'));
+  }
+  for (const uid of ['koeln-a56', 'regional-q-05d03fe7b03d501d97682fa1', 'regional-q-7d809fbeaa9c643ae3bbabc0']) {
+    assert.match(entries[uid].text, /^Kreuze A und B an\./u);
+    assert.match(entries[uid].text, /ID 75\b/u);
+  }
 });

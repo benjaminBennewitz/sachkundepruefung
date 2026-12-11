@@ -158,7 +158,11 @@ Status: **Abgedeckt** = vorhandene Lernfrage bzw. gleichwertiger Sachverhalt; **
 | C11 | 25 | 3749454492 | Abgedeckt | § 10 LHundG NRW: Rassen und Kreuzungen, besondere Anforderungen, anerkannte sachverständige Stellen; kein pauschales Zuchtverbot. |
 | C12 | 25 | 2007725449 | Abgedeckt | § 3 LHundG NRW: vier Rassen und erfasste Kreuzungen sowie amtlich festgestellte Gefährlichkeit im Einzelfall. |
 
-## Eigene Lernfragen
+## Eigene Lernfragen (historisch)
+
+Seit 11.12.2026 sind die beiden Rechtsbeispiele 5003 und 5004 entfernt; das Zusatzwissen
+steht bei 1050478809 und 600238711. Die beiden nichtrechtlichen Beispiele bleiben bestehen.
+Die ursprüngliche Bestandsaufnahme und die damaligen Entscheidungen unten sind historisch.
 
 | ID | Themengebiet | Lernziel | Quelle |
 | --- | --- | --- | --- |

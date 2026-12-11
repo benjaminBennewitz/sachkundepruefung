@@ -10,19 +10,19 @@
 
   /* Die Zuordnung folgt dem Inhalt einzelner Fragen. Zahlen je Gebiet sind Übungsannahmen. */
   const subjects = [
-    { id: 'puppies', label: 'Welpenkauf und Aufzucht', ids: [11, 63, 73, 112, 4003] },
+    { id: 'puppies', label: 'Welpenkauf und Aufzucht', ids: [11, 63, 73, 112, 4] },
     { id: 'learning', label: 'Lernverhalten', ids: [15, 136, 141, 165, 1041] },
     { id: 'public', label: 'Hund und Öffentlichkeit', ids: [53, 102, 106, 111, 116, 122, 128, 3500607564] },
     { id: 'expression', label: 'Ausdrucksverhalten', ids: [6, 16, 26, 41, 46, 51, 65, 75, 76, 1051] },
-    { id: 'care', label: 'Haltung, Pflege und Gesundheit', ids: [101, 115, 124, 127, 140, 4005, 96213885, 1274190750, 2691468189] },
-    { id: 'law', label: 'Hund und Recht', ids: [50, 1036, 4002, 4007, 1050478809, 3822197351, 1770259903] },
+    { id: 'care', label: 'Haltung, Pflege und Gesundheit', ids: [101, 115, 124, 127, 140, 1057, 96213885, 1274190750, 2691468189] },
+    { id: 'law', label: 'Hund und Recht', ids: [50, 1036, 64, 1050478809, 3822197351, 1770259903, 2257700140] },
     { id: 'human', label: 'Hund und Mensch', ids: [18, 33, 82, 170, 1085, 2369081525] },
-    { id: 'nrw', label: 'Rechtsfragen zum Landeshundegesetz NRW', ids: [4008, 4009, 4012, 4013, 4014, 4015, 4016, 3389489200, 1942766358] }
+    { id: 'nrw', label: 'Rechtsfragen zum Landeshundegesetz NRW', ids: [3389489200, 1942766358, 822134745, 1027769061] }
   ];
 
   /* Für Oberhausen wird nur der dortige Pool um fachlich passende Bestandsfragen erweitert. */
-  const oberhausenExtraIds = [[4, 2], [1015], [104, 2006, 50], [56], [64, 1210689515, 77]];
-  const nrwDraw = [5, 5, 7, 6, 7, 5, 5, 6];
+  const oberhausenExtraIds = [[2, 1083], [1015], [104, 2006, 50], [56], [64, 1210689515, 77]];
+  const nrwDraw = [5, 5, 8, 7, 7, 5, 5, 4];
   const standardDraw = [4, 5, 6, 5, 6, 5, 5];
   const sectionRate = 0.5;
   const totalRate = 0.75;
@@ -69,7 +69,7 @@
     'rhein-sieg': {
       title: 'Rhein-Sieg-Kreis', examCount: 38, passCount: 28, durationMinutes: 60,
       source: 'regional-rhein-sieg',
-      description: 'Schriftliche Behördenauskunft vom 10. Dezember 2026: 38 Fragen, mindestens 28 richtig, 60 Minuten, eine Wiederholung möglich. Die Übung zieht aus fachlich eingeordneten vorhandenen Lernfragen und vier eigenen Ergänzungen; Zufallsauswahl und Bewertung nur vollständiger Lösungen sind eigene Übungsregeln. Übungsversuche sind nicht begrenzt.'
+      description: 'Schriftliche Behördenauskunft vom 10. Dezember 2026: 38 Fragen, mindestens 28 richtig, 60 Minuten, eine Wiederholung möglich. Die Übung zieht aus fachlich eingeordneten vorhandenen Lernfragen und zwei eigenen nichtrechtlichen Ergänzungen; Zufallsauswahl und Bewertung nur vollständiger Lösungen sind eigene Übungsregeln. Übungsversuche sind nicht begrenzt.'
     },
     neuss: {
       title: 'Rhein-Kreis Neuss', examCount: 34, passCount: 24, timeWithoutLimit: true,
@@ -127,7 +127,7 @@
     const entries = window.LHUNDG_REGIONAL_PACKS.catalogues['rhein-sieg'] || [];
     const excluded = new Set(entries.filter(entry => ['A52', 'B12'].includes(entry.sourceId)).map(entry => entry.id));
     return [...selected.filter(question => !excluded.has(question.id)),
-      ...(window.LHUNDG_REGIONAL_PACKS.ownQuestions || []).filter(question => [5001, 5002, 5003, 5004].includes(question.id))];
+      ...(window.LHUNDG_REGIONAL_PACKS.ownQuestions || []).filter(question => !question.topics.includes('Recht'))];
   }
 
   /**

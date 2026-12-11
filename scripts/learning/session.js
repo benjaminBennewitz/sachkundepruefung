@@ -15,7 +15,7 @@ window.LHUNDG_TRAINER.Session = class Session {
     this.namedLearner = window.LHUNDG_LEARNERS?.has?.(this.learnerId) || false;
     this.learnerGeneration = window.LHUNDG_LEARNERS?.current().generation || 'legacy';
     this.params = params;
-    this.resumeLearning = !params.has('mode') || params.get('fortsetzen') === '1';
+    this.resumeLearning = !params.has('mode') || params.get('fortsetzen') === '1' || params.has('frage');
     this.profiles = window.LHUNDG_TRAINER.profiles;                                             // Vorhandene Katalog- und Prüfungskonfigurationen.
     this.storageFailed = false;
     this.storageWarningShown = false;
@@ -262,7 +262,7 @@ window.LHUNDG_TRAINER.Session = class Session {
   restoreView(saved) {
     // Ein ausdrücklicher TV-Parameter hat Vorrang vor der gespeicherten Ansicht.
     if (this.params.get('tv') === '1') return 'tv';
-
+    if (!this.isExam && this.params.has('frage')) return 'focus';
     return ['focus', 'list', 'tv'].includes(saved) ? saved : 'focus';
   }
 

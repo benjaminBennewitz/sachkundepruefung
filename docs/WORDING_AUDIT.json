@@ -1829,8 +1829,8 @@
       "r97-95",
       "r97-97"
     ],
-    "activeDataSha256": "5c9d1cc538dbf2c5904e1070f7750b2faed4ed7e5aa37f74a1d1b70b8cf5722e",
-    "regionalDataSha256": "d68e2629b682df3ac04d9b1291fc0abf1d4dff86089f8d127d1c9851926de7ef",
+    "activeDataSha256": "2d7ee6159796355c9fbac0bdd491277d8b43b79fa6081ae0369deb84b62e7e79",
+    "regionalDataSha256": "999fccd9137dd424ebc9e1ea1807d3d789c15678b86c148c5a57076ddea9f122",
     "openCases": [
       {
         "id": 48,
@@ -6184,7 +6184,8 @@
       "action": "added",
       "signals": {},
       "reason": "Der Schlüssel zählt A, B und D. Die Kombination „alle Hunde immer“ macht die Frage jedoch rechtlich zu weit. § 2 Absatz 2 LHundG NRW nennt bestimmte Orte und Situationen, kein ausnahmsloses Anleingebot in jedem bebauten Gebiet. Für große Hunde sowie Hunde nach §§ 3 und 10 gelten zusätzliche Regeln. Schutzgebietsregeln, örtliche Vorschriften und Beförderungsbedingungen sind gesondert zu beachten.",
-      "caution": "Die Übungsfassung präzisiert den Geltungsbereich der Katalogfrage. Der Lösungsschlüssel bleibt erhalten."
+      "caution": "Die Übungsfassung präzisiert den Geltungsbereich der Katalogfrage. Der Lösungsschlüssel bleibt erhalten.",
+      "publishedCaution": "Örtliche Schutzgebietsregeln und Beförderungsbedingungen können sich unterscheiden; prüfe sie für deinen konkreten Weg."
     },
     {
       "number": 210,
@@ -6535,7 +6536,8 @@
       "action": "existing",
       "signals": {},
       "reason": "Vorhandene Erklärung berücksichtigt; kein zusätzlicher Wortlauthinweis erforderlich.",
-      "caution": "Für eine tatsächliche Abgabe muss die aufnehmende Person die nötige Erlaubnis haben. „Beantragt“ allein reicht nicht als Übergabevoraussetzung."
+      "caution": "Für eine tatsächliche Abgabe muss die aufnehmende Person die nötige Erlaubnis haben. „Beantragt“ allein reicht nicht als Übergabevoraussetzung.",
+      "publishedCaution": "A gibt die erwartete Prüfungsantwort wieder. Für die tatsächliche Abgabe muss die aufnehmende Person die erforderliche Erlaubnis bereits besitzen."
     },
     {
       "number": 241,
@@ -7339,7 +7341,8 @@
       "action": "existing",
       "signals": {},
       "reason": "Vorhandene Erklärung berücksichtigt; kein zusätzlicher Wortlauthinweis erforderlich.",
-      "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen."
+      "caution": "Der Trainer wertet weiterhin nach dem dokumentierten Katalogschlüssel. Die Frage bleibt fachlich zur Klärung offen.",
+      "publishedCaution": "Die ursprünglichen Bewertungen des gleichen Ausdrucks unterschieden sich (A und B bzw. A, B und C). In dieser Lernfassung beschreibt C ausdrücklich Drohen ohne erkennbare Angstsignale; deshalb sind nur A und B richtig."
     },
     {
       "number": 307,
@@ -8336,10 +8339,19 @@
     "reviewedEntries": 221,
     "goal": "Prüfungsantwort zuerst; entscheidende Wörter und Antwortunterschiede in einfacher Sprache erklären. Schlüssel unverändert."
   },
+  "imageReview": {
+    "date": "2026-12-11",
+    "questionIds": [
+      2005,
+      1013
+    ],
+    "scope": "Fünf Rutenstellungen einzeln beschrieben und in beiden Bildformaten markiert; Erklärung fachlich ergänzt, Lösungsschlüssel unverändert.",
+    "sourceUrl": "https://www.vier-pfoten.de/unseregeschichten/ratgeber-hund/die-sprache-des-hundes"
+  },
   "sourceReview": {
     "date": "2026-11-20",
     "language": "de",
-    "reviewedEntries": 745,
+    "reviewedEntries": 752,
     "policy": "Sichtbare Quellen nur auf Deutsch. Keine Linkpflicht für reine Wortlauterklärungen oder eigene Beobachtungen der Originalzeichnung. Fachliche Zusatzinformationen und konkrete Rechtsbezüge erhalten gezielte Belege.",
     "approvedUrls": [
       "https://bib.vetmed.fu-berlin.de/pubdb/pub/31880-leitlinie-zur-impfung-von-kleintieren-auflage/",
@@ -8356,6 +8368,7 @@
       "https://recht.nrw.de/lrgv/gesetz/01042025-landesforstgesetz-fuer-das-land-nordrhein-westfalen-landesforstgesetz-lfog/",
       "https://recht.nrw.de/lrgv/gesetz/01042025-landesjagdgesetz-nordrhein-westfalen/",
       "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+      "https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/",
       "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
       "https://recht.nrw.de/system/files/VA/2654-177-gv_2000_35a-1anl1.pdf",
       "https://s3.eu-central-1.amazonaws.com/coverpubl-erv-01/55288/SP/9783497031351_Checkliste_Stressanzeichen.pdf",
@@ -8394,18 +8407,23 @@
       "https://www.fci.be/Nomenclature/Standards/331g02-de.pdf",
       "https://www.fci.be/de/nomenclature/",
       "https://www.gesetze-im-internet.de/bgb/__833.html",
+      "https://www.gesetze-im-internet.de/bgb/__834.html",
       "https://www.gesetze-im-internet.de/hundverbreinfg/__2.html",
       "https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html",
       "https://www.gesetze-im-internet.de/owig_1968/__117.html",
       "https://www.gesetze-im-internet.de/stgb/__229.html",
       "https://www.gesetze-im-internet.de/stvo_2013/__22.html",
       "https://www.gesetze-im-internet.de/stvo_2013/__28.html",
+      "https://www.gesetze-im-internet.de/tierschg/BJNR012770972.html",
+      "https://www.gesetze-im-internet.de/tierschg/__1.html",
       "https://www.gesetze-im-internet.de/tierschg/__2.html",
       "https://www.gesetze-im-internet.de/tierschg/__3.html",
       "https://www.gesetze-im-internet.de/tierschg/__6.html",
       "https://www.gesetze-im-internet.de/tierschhuv/",
+      "https://www.gesetze-im-internet.de/tierschhuv/BJNR083800001.html",
       "https://www.gesetze-im-internet.de/tierschhuv/__2.html",
       "https://www.gesetze-im-internet.de/tierschhuv/__3.html",
+      "https://www.gesetze-im-internet.de/tierschhuv/__4.html",
       "https://www.gesetze-im-internet.de/tierschhuv/__6.html",
       "https://www.gesetze-im-internet.de/tierschhuv/__7.html",
       "https://www.gesetze-im-internet.de/tierschhuv/__8.html",
@@ -8421,6 +8439,7 @@
       "https://www.pro-hun.de/wp-content/uploads/2024/11/Stellungnahme_Kastration_Huendinnen_und_Rueden__September_2024_.pdf",
       "https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/T/Tollwut/Tollwut.html",
       "https://www.santevet.de/artikel/deckakt-hund",
+      "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund",
       "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Berichte/Positionspapier_DTSchB_Position_Umgang_mit_dem_Hund.pdf",
       "https://www.tierspital.uzh.ch/kleintiere/kleintierchirurgie/weichteil-tumorchirurgie-bei-hunden-und-katzen/magendrehung-beim-hund/",
       "https://www.tiho-hannover.de/kliniken-institute/institute/institut-fuer-tierernaehrung/dienstleistungen",

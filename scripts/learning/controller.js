@@ -28,10 +28,19 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.bindTools();                   // Verbindet Auswertung, Rücksetzen und Lernstandsicherungen mit der Oberfläche.
     this.keyboard.bind();               // Ergänzt TV-Tasten und die gesonderte Navigation in den Fragenrastern.
     this.view.initialize();             // Baut Filter, Fragenübersicht und die gespeicherte Lernposition auf.
+    this.openRequestedQuestion();
     this.timer?.start();
     this.session.rememberExam();
     this.session.showStorageWarning();  // Meldet beim Wiederherstellen bereits erkannte Speicherprobleme.
     this.handleRequestedTool();         // Öffnet oder markiert ein über den Header angefordertes Werkzeug.
+  }
+
+  /** Öffnet einen direkten Fragenlink nur im Lernbereich und löst frühere IDs auf. */
+  openRequestedQuestion() {
+    if (this.session.isExam || !this.session.params.has('frage')) return;
+    const id = window.LHUNDG_CORE.parseQuestionId(this.session.params.get('frage'));
+    if (this.session.questions.some(question => question.id === id)) this.view.goTo(id, { persist: false });
+    else window.LHUNDG_UI.toast('Die verlinkte Frage wurde nicht gefunden.');
   }
 
   /** Initialisiert die zum aktiven Lern- und Prüfungsmodus passenden Controls. */
@@ -109,7 +118,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
   /** Hält Prüfungen und TV-Varianten außerhalb der Suchmaschinenindexierung. */
   configureIndexing() {
     // Prüfungsfolgen und TV-Varianten sollen keine eigenen Suchmaschinentreffer erzeugen.
-    if (this.session.isExam || this.session.params.has('tv')) {
+    if (this.session.isExam || this.session.params.has('tv') || this.session.params.has('frage')) {
       document.querySelector('meta[name=robots]').content = 'noindex,follow';
     }
   }

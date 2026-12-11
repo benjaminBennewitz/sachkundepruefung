@@ -67,6 +67,13 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     clearTimeout(this.searchTimer);
     this.searchTimer = setTimeout(() => {
       this.state.search = this.dom.get('search').value.trim().toLocaleLowerCase('de');
+      const id = this.core.parseQuestionId(this.state.search);
+      if (!this.session.isExam && id !== null && this.session.questions.some(question => question.id === id)) {
+        this.view.review?.stop();
+        this.state.category = this.state.status = 'all';
+        this.dom.get('categoryFilter').value = this.dom.get('statusFilter').value = 'all';
+        this.syncTopicUrl();
+      }
       this.apply();  // Die bestehende Einzelfragenansicht erhält ausdrücklich benannte Treffer-Navigation.
     }, 140);
   }
@@ -95,7 +102,9 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    */
   matches(question) {
     const text = `${question.prompt} ${Object.values(question.answers).join(' ')}`;
-    const search = !this.state.search || text.toLocaleLowerCase('de').includes(this.state.search);        // Unveränderte deutsche Kleinschreibung.
+    const id = this.core.parseQuestionId(this.state.search);
+    const search = id !== null ? this.core.questionGroupId(question.id) === id :
+      !this.state.search || text.toLocaleLowerCase('de').includes(this.state.search);
     const category = this.state.category === 'all' || window.LHUNDG_CORE.learningTopics(question).includes(this.state.category);          // Thema grenzt die gleiche Trefferfolge ein.
 
     return search && category && this.matchesStatus(question);
@@ -239,6 +248,8 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     const query = this.dom.get('search').value.trim();  // Sichtbare Originalschreibweise statt normalisierter Vergleichsform.
 
     // Der Suchumfang nennt ausdrücklich Antworten, damit ein Treffer ohne Begriff in der Überschrift verständlich bleibt.
+    if (this.core.parseQuestionId(this.state.search) !== null)
+      return `${count} Treffer für die Fragen-ID ${this.core.parseQuestionId(this.state.search)}.`;
     if (this.state.search)
       return `${count} Treffer für „${query}“ in Fragen und Antworten. Weitere Filter werden berücksichtigt.`;
     // Merker sind nicht mit dem Gesamtbestand anderer Kataloge vermischt.

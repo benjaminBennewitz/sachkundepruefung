@@ -50,14 +50,18 @@ function moveHash(source) {
 }
 
 /**
- * Lädt eine unabhängige Kopie einer echten eigenen Rechtsfrage als Testeingabe.
+ * Erzeugt eine synthetische eigene Rechtsfrage ausschließlich als Testeingabe.
  *
  * @returns {object} Einzelne eigene Rechtsfrage mit lokalen Objektprototypen.
  */
 function example() {
-  const { scope } = fixtures.environment(['data', 'essen']);  // Isolierte echte Datenmodule als Quelle einer unabhängigen Rechtsfrage.
+  const { scope } = fixtures.environment(['data', 'essen']);  // Isolierte Datenmodule als Basis für die synthetische Testfrage.
 
-  return fixtures.plain(scope.LHUNDG_DATA.essenExamples.find(question => question.example));
+  const question = fixtures.plain(scope.LHUNDG_DATA.essenExamples.find(question => question.examSection === 'law'));
+  return { ...question, id: 4001, uid: 'essen-example-test', sourceKey: 'essenExample', sourceId: 'E01',
+    options: ['A', 'B', 'C', 'D'], answers: { A: 'A', B: 'B', C: 'C', D: 'D' }, correct: ['A'],
+    example: true, legalReference: '§ 2 TierSchG', sourceUrl: 'https://www.gesetze-im-internet.de/tierschg/__2.html',
+    explanation: 'Ausschließlich synthetische Eingabe zur Prüfung der Validatorregeln.' };
 }
 
 test('Markup trennt echte Attribute von data-id, Kommentaren und Rohtext', () => {
@@ -217,7 +221,7 @@ test('Der Datenvalidator erfasst Essen und verändert im Standardlauf weder Beri
   const result = run(root, 'quality/validate-data.mjs');  // Ausgabe und Exitstatus des tatsächlich ausgeführten Prüfeinstiegs.
 
   expectStatus(result);
-  assert.equal(JSON.parse(result.stdout).exampleQuestions, 16);
+  assert.equal(JSON.parse(result.stdout).exampleQuestions, 0);
   assert.equal(JSON.parse(result.stdout).counts.essenExamples, 50);
   assert.deepEqual(readFileSync(resolve(root, 'docs/validation.json')), before);
   assert.equal(statSync(resolve(root, 'docs/validation.json')).mtimeMs, modified);
@@ -233,7 +237,7 @@ test('Nur --write-report aktualisiert den Prüfbericht einschließlich Herkunfts
 
   const report = readFileSync(resolve(root, 'docs/validation.json'), 'utf8');  // Ausdrücklich neu geschriebene Prüfaufnahme zur Inhalts- und CRLF-Kontrolle.
 
-  assert.equal(JSON.parse(report).exampleQuestions, 16);
+  assert.equal(JSON.parse(report).exampleQuestions, 0);
   assert.match(report, /keine erneute PDF-/);
   assert(!/(?<!\r)\n/.test(report), 'Bericht muss CRLF verwenden.');
 });
@@ -245,10 +249,10 @@ test('Release-Prüfung erhält die vorhandene manuelle Rechtefreigabe als Pflich
   assert.match(result.stderr, /Freigabe zur öffentlichen Übernahme/);
 });
 
-test('Der echte Daten-CLI verwirft eine ungültige Lösung im Essen-Modul', context => {
+test('Der echte Daten-CLI verwirft eine ungültige Lösung im Quelldatenmodul', context => {
   const root = fixture(context);  // Temporäre Projektwurzel; alle Änderungen dieses Tests bleiben in dieser Kopie.
 
-  edit(root, 'scripts/learning/essen.js', source => source.replace(/("correct":\s*\[)[\s\S]*?\]/, '$1"X"]'));
+  edit(root, 'scripts/learning/data.js', source => source.replace(/("correct":\s*\[)[\s\S]*?\]/, '$1"X"]'));
 
   const result = run(root, 'quality/validate-data.mjs');  // Ausgabe und Exitstatus des tatsächlich ausgeführten Prüfeinstiegs.
 

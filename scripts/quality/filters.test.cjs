@@ -35,8 +35,19 @@ function control() {
  *
  * @returns {object} Aktive Sitzung, Filtersteuerung und beobachtbare Darstellungsaufrufe.
  */
-function environment() {
-  const env = fixtures.environment(['data', 'essen', 'core', 'profiles', 'session', 'filter-view']);  // Echte Produktionsmodule.
+function environment(unified = false) {
+  const files = ['data', 'essen', 'sources', 'core', 'profiles', 'session', 'filter-view'];
+  if (unified) files.push('regional-packs', 'regional-exams');
+  const env = fixtures.environment(files);
+  if (unified) {
+    env.scope.document = {
+      getElementById: name => name === 'testSelect' ? { append() {} } : null,
+      createElement: () => ({})
+    };
+    const { readFileSync } = require('node:fs');
+    const { resolve } = require('node:path');
+    require('node:vm').runInContext(readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'), env.context);
+  }
   env.scope.clearTimeout = clearTimeout;                                                              // Derselbe Timerzugang wie im Browser; ein leerer Such-Timer bleibt gefahrlos löschbar.
   env.scope.setTimeout = setTimeout;
   const session = fixtures.session(env);  // Unveränderter Gesamtpool mit eigenem Testspeicher.
@@ -217,4 +228,29 @@ test('Der kompakte Filterkopf macht auch eingeklappte Einschränkungen erkennbar
   assert.equal(p.get('filterToggleSummary').textContent, 'Alle Fragen');
   p.filters.setFilter('status', 'bookmarked');
   assert.equal(p.get('filterToggleSummary').textContent, '0 Treffer · aktiv');
+});
+
+
+test('Fragen-ID-Suche ist exakt, löst Aliasse auf und öffnet den ganzen Lernpool', async () => {
+  const { session, filters, get } = environment(true);
+  const question = session.questions.find(item => item.id === 2007);
+  assert(question);
+  for (const search of ['2007', 'id 2007', 'id: 2807774208', '3425863156', '1021']) {
+    session.state.search = search;
+    assert.deepEqual(Array.from(session.questions.filter(item => filters.matches(item)), item => item.id), [2007]);
+  }
+  for (const search of ['ID 1268405881', '4233976654', 'ID 115440899']) {
+    session.state.search = search;
+    assert.deepEqual(Array.from(session.questions.filter(item => filters.matches(item)), item => item.id), [2002]);
+  }
+  session.state.search = 'id 999999999';
+  assert(!session.questions.some(item => filters.matches(item)));
+  session.state.category = 'Recht';
+  session.state.status = 'bookmarked';
+  get('search').value = 'ID 2007';
+  filters.scheduleSearch();
+  await new Promise(resolve => setTimeout(resolve, 200));
+  assert.equal(session.state.category, 'all');
+  assert.equal(session.state.status, 'all');
+  assert.deepEqual(Array.from(session.state.items, item => item.id), [2007]);
 });

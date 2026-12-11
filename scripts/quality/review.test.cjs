@@ -24,10 +24,12 @@ class Node {
     this.textContent = '';
     this.classList = {
       contains: name => this.className.split(' ').includes(name),
-      toggle: (name, value) => {
+      add: name => this.classList.toggle(name, true),
+      toggle: (name, value = !this.classList.contains(name)) => {
         const classes = new Set(this.className.split(' ').filter(Boolean));
         if (value) classes.add(name); else classes.delete(name);
         this.className = [...classes].join(' ');
+        return value;
       }
     };
   }
@@ -43,7 +45,15 @@ class Node {
     }
   }
   /** @param {string} name Attribut. @param {string} value Wert. */
-  setAttribute(name, value) { this.attributes[name] = value; }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
+  getAttribute(name) { return this.attributes[name] ?? null; }
+  toggleAttribute(name, force = this.getAttribute(name) === null) {
+    if (force) this.setAttribute(name, ''); else this.removeAttribute(name);
+    return force;
+  }
+  click() { this.events.click?.(); }
+  getBoundingClientRect() { return { top: 0 }; }
+  scrollIntoView() {}
   /** @param {string} name Attribut. */
   removeAttribute(name) { delete this.attributes[name]; }
   /** @param {string} name Ereignis. @param {Function} action Behandlung. */
@@ -336,13 +346,74 @@ test('Auswahl ändern verwirft Entwürfe; eine leere Sammlung bietet keine wirku
 });
 
 
-test('Nur Zuordnungsfragen mit Bild erhalten die fixierbare Bildansicht', () => {
+test('Alle Bildfragen erhalten eine Vergrößerung; nur Zuordnungen die besondere Kartenklasse', () => {
   const env = setup();
   for (const uid of ['r97-13', 'r97-88', 'r97-92', 'koeln-a2', 'koeln-a3', 'r97-8', 'legacy-6', 'legacy-2']) {
     const question = env.scope.LHUNDG_QUESTIONS.find(item => item.uid === uid);
     const card = env.view.cards.render(question);
     assert.equal(card.classList.contains('question-card--mapping-visual'),
       question.type === 'mapping' && question.requiresVisual, uid);
+    assert.equal(Boolean(card.querySelector('.image-zoom')), question.requiresVisual, uid);
+  }
+});
+
+
+/** Prüft beide Darstellungen und die vollständige Merkmalliste unabhängig vom Viewport. */
+test('Einreihige Schaubilder haben in beiden Layouts deckungsgleiche Merkmale', () => {
+  const env = setup();
+  for (const id of [2005, 1013, 2002]) {
+    const featureCount = id === 2002 ? 6 : 5;
+    const question = env.scope.LHUNDG_QUESTIONS.find(item => item.id === id);
+    const card = env.view.cards.render(question);
+    const source = question.images[0];
+    const wide = env.scope.LHUNDG_IMAGE_WIDE[source];
+    assert.ok(wide);
+    assert.ok(require('node:fs').existsSync(require('node:path').resolve(__dirname, '../..', wide)));
+    const picture = card.querySelector('picture');
+    assert.equal(picture.querySelector('source').srcset, `${wide}?v=27`);
+    const features = env.scope.LHUNDG_IMAGE_FEATURES;
+    assert.equal(features[source].length, featureCount);
+    assert.equal(features[wide].length, featureCount);
+    assert.deepEqual(features[source].map(item => item[4]), features[wide].map(item => item[4]));
+    const overlays = card.querySelector('.feature-plate').querySelectorAll('svg');
+    assert.equal(overlays.length, 2);
+    assert.equal(card.querySelector('.feature-list').querySelectorAll('li').length, featureCount);
+    for (const overlay of overlays) {
+      assert.equal(overlay.querySelectorAll('g').length, id === 2002 ? 24 : featureCount);
+      if (id === 2002) {
+        assert.equal(overlay.querySelectorAll('text').filter(node => node.textContent).length, 6);
+        assert.equal(features[source].filter(item => item[5]?.length === 3).length, 6);
+        assert.equal(features[wide].filter(item => item[5]?.length === 3).length, 6);
+      }
+    }
+    assert.ok(env.scope.LHUNDG_EXPLANATIONS[question.uid]?.text);
+  }
+});
+
+test('Der Bilddialog übernimmt den Merkmalszustand, gibt aber im laufenden Test keine Lösung frei', () => {
+  for (const mode of ['', '?mode=exam34']) {
+    const env = setup(mode);
+    env.scope.matchMedia = () => ({ matches: true });
+    const question = env.scope.LHUNDG_QUESTIONS.find(item => item.id === 2005);
+    let modal;
+    env.scope.LHUNDG_UI.modal = options => { modal = options; return Promise.resolve('close'); };
+    const images = env.view.cards.createImages(question);
+    const toggle = images.querySelector('.feature-toggle');
+    const zoom = images.querySelector('.image-zoom');
+    if (!mode) toggle.click();
+    zoom.click();
+    assert.equal(modal.returnFocus, zoom);
+    assert.equal(modal.closeButton, true);
+    const dialogToggle = modal.content.querySelector('.feature-toggle');
+    assert.equal(dialogToggle.hidden, Boolean(mode));
+    assert.equal(dialogToggle.getAttribute('aria-expanded'), mode ? 'false' : 'true');
+    const detail = modal.content.querySelector('.image-detail-zoom');
+    detail.click();
+    assert.equal(detail.getAttribute('aria-pressed'), 'true');
+    assert.equal(modal.content.querySelector('.image-zoom-scroll').classList.contains('is-enlarged'), true);
+    detail.click();
+    assert.equal(detail.getAttribute('aria-pressed'), 'false');
+    assert.equal(env.session.state.answers.size, 0);
   }
 });
 
@@ -395,4 +466,18 @@ test('Weiter auf der letzten Testfrage ruft die bestehende Gesamtauswertung auf'
   env.session.state.index = env.session.questions.length - 1;
   env.get('next').events.click();
   assert.deepEqual(calls, [['step', 1], ['evaluate', false]]);
+});
+
+/** Prüft die sichtbaren Buchstaben unabhängig vom Lern- oder Testlauf. */
+test('Antwortbuchstaben bleiben in Lern- und Testläufen alphabetisch', () => {
+  for (const mode of ['?mode=all&run=alphabet', '?mode=exam34']) {
+    const env = setup(mode);
+    const source = env.scope.LHUNDG_QUESTIONS.find(question => question.id === 56);
+    const question = { ...source, options: ['D', 'B', 'A', 'C'] };
+    const grid = env.view.cards.createAnswerGrid(question);
+    const options = grid.querySelectorAll('.answer-option');
+    assert.deepEqual(options.map(option => option.querySelector('input').value), ['A', 'B', 'C', 'D']);
+    assert.deepEqual(options.map(option => option.querySelector('.answer-letter').textContent), ['A', 'B', 'C', 'D']);
+    assert.deepEqual(question.options, ['D', 'B', 'A', 'C']);
+  }
 });

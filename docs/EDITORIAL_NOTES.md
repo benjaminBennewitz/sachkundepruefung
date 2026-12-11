@@ -393,3 +393,116 @@ https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/firstaid
   „droht sicher / fühlt sich stark“ ist als ungefähre Erinnerung dokumentiert. Originalabbildung, Wortlaut
   und amtlicher Schlüssel sind offen. Die Körpersprache-Erklärung verwendet sichtbare Merkmale und ordnet
   die Lehrbuchbezeichnung „sicheres Drohen“ ein.
+
+
+## Schaubildprüfung vom 11. Dezember 2026
+
+- ID 2648817247: Die gemeinsame Merkmalliste zur Kopfmimik beschreibt die Ohrenstellung präziser.
+- ID 16 und ID 3016: Defensives Drohen mit deutlichen Angstsignalen; die Bezeichnung der Quelle
+  (Drohen aus Unsicherheit) und der Lösungsschlüssel B bleiben erhalten.
+- ID 1088: Merkmalliste zu allen drei Zeichnungen vervollständigt. Lernhinweis erklärt die Absichten
+  und das Zusammenspiel der Signale; Zuordnung 1 → C, 2 → A, 3 → B unverändert.
+- ID 46 und ID 3046: Spielverbeugung und Beschwichtigung von offensivem Drohen abgegrenzt.
+  Angelegte Ohren schließen defensives Drohen nicht aus; Lösung D unverändert.
+- ID 2807774208: Neutrale Fragestellung ohne vorweggenommene Signale; Erklärung für A und B ergänzt.
+  Die Einschränkung in Antwort C (bloße Drohung ohne weitere emotionale Signale) ist für die Wertung
+  entscheidend. Andere A7-Quellenfassungen mit uneingeschränkter Antwort „droht“ bleiben gesondert
+  zu prüfen; ihre Schlüssel wurden nicht verändert.
+- ID 56 und ID 3056: Die erhobene Rute ist kein isoliertes Unsicherheitssignal. ID 6 und ID 16
+  werden im Vergleich über stabile IDs bezeichnet. Die Unterscheidung ID 6 / ID 56 ist anhand der
+  statischen Zeichnungen nicht eindeutig belegbar; Lösung C bleibt die dokumentierte Quellenwertung.
+
+Fachlicher Abgleich: TASSO – Körpersprache bei Hunden
+(https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund),
+San Francisco SPCA – Body Language (Dogs) (https://www.sfspca.org/resource/body-language/).
+Im Lernbereich wird die deutschsprachige Quelle verlinkt. Keine Schlüssel-, Pool- oder ID-Änderung.
+
+
+## Gesichtsausdruck und Direktverweise
+
+- ID 2007: zentrale Lernfassung für 2807774208 und 3425863156, Originalschlüssel A/B unverändert. C in Lernfassung präzisiert, da angstbedingtes Drohen ebenfalls Drohen ist.
+- ID 46 und 1088: verständliche Begriffe und zusätzliche Körperhaltungsmarkierung bei ID 46.
+- Fragen-ID-Suche und Direktlinks `lernen.html?mode=all&frage=2007#trainer`; frühere IDs werden aufgelöst.
+
+
+## Weitere Schaubildvarianten
+
+- ID 1021 → ID 2007: identische Zeichnung, abweichender Originalschlüssel bleibt dokumentiert.
+- ID 1268405881 → ID 2002: fünf gemeinsame Figuren, die sechste Figur (Rückenlage) bleibt erhalten.
+- ID 2002: sechs Einzelmerkmale in beiden Bildformaten; ab 1000 px einreihig, darunter zwei Reihen. Nummern und Zuordnungsschlüssel der Sechserfassung unverändert.
+
+## Schaubild A2 und Fixierung
+
+- ID 2002 einschließlich Aachen A2 (4233976654) und Rhein-Sieg A2 (115440899): sechs Beschreibungen mit je vier Teilmarkierungen für Ohren, Maul, Körper und Rute. Beide SVG-Anordnungen verwenden dieselben Texte.
+- Der Bildbereich bleibt auch bei geöffneten Merkmalen innerhalb der Fragenkarte fixiert; bei Platzmangel ist die Merkmalliste scrollbar. Bei sehr niedrigen Viewports bleibt die Fragenkarte frei scrollbar.
+
+
+## Schaubildprüfung: ID 1092 und Kopfmimik
+
+- ID 1092: drei Merkmalsgruppen mit jeweils vier Teilmarkierungen; Erklärung zur Bedeutung, zum Kontext und zum Umgang mit Angstsignalen. Schlüssel unverändert.
+- ID 2008: zentrale Lernfassung für ID 380925582, ID 790371873 und ID 2648817247. ID 2543630663: eigenständige Fünf-Antworten-Variante, neutrale Frage ohne vorweggenommene Signale; gegenseitige ID-Verweise. Keine gemeinsame Ziehung in Tests.
+- Katalognamen aus den sichtbaren Erklärungstexten und Bildunterschriften entfernt, Quellenzuordnung in den Daten bleibt erhalten. Antwortbuchstaben nur in der einleitenden Lösungsangabe fett.
+- Fachlicher Abgleich: TASSO – Körpersprache bei Hunden; Dogs Trust – How to Understand Your Dog’s Body Language.
+
+
+## Schaubildprüfung: Rutenhaltung
+
+- ID 1013 und ID 3935932129 (mit bisheriger Alias-ID 1964381782) → ID 2005. SVG-Pfadvergleich bestätigt identische Zeichnungen; Kurzfassung ohne körpernah getragene Rute. Vollständige Fünferaufgabe mit vorhandenem responsivem Layout und fünf Rutenmarkierungen bleibt aktiv.
+- Erklärung ID 2005: Bedeutung und angemessene Reaktion statt Wiederholung der Merkmalsliste. Waagerechte Rute allein beweist kein Drohen. Fachlicher Abgleich: VIER PFOTEN – Die Sprache des Hundes; TASSO – Körpersprache bei Hunden.
+
+## Rückenlage: ID 75 und ID 2055
+
+- ID 75 (einschließlich ID 3075): Lösung A bleibt unverändert. Erklärung unterscheidet beschwichtigende Rückenlage von einer möglichen Einladung zur Berührung am Bauch; Direktverweise auf ID 2055, ID 1092 und ID 2002.
+- ID 1249469114 → ID 2055: gleiche allgemeine Wissensfrage, gleichwertige Antwortoptionen, Schlüssel A/B. Originalreferenzen und Schaubilder bleiben erhalten. Erklärung der Textfrage mit Rückverweis auf ID 75.
+
+
+## Recht – redaktionelle Vorprüfung 11. Dezember 2026
+
+- 124 aktive Rechtsfragen einschließlich der Antwortoptionen, Erklärungstexte und Rechtsverweise verglichen; 37 redundante Lernfassungen in 23 Gruppen zusammengeführt (siehe QUESTION_GROUP_AUDIT.md).
+- Fehlende Erklärungen ergänzt. ID 104 bleibt bewusst ohne pauschale Quelle zur örtlichen Kotbeseitigungspflicht; die Vorschriften unterscheiden sich nach Kommune. ID-Verweise in Erklärungen verwenden die vorhandene Direktlinkfunktion.
+- ID 2592664377: historische Lernfassung enthält jetzt beide Rassepaare aus Anlage 1 der LHV NRW von 2000. Der fehlerhafte historische Schlüssel von ID 766967669 (nur Bullterrier, obwohl auch Dogo Argentino in Anlage 1 genannt wird) bleibt im Originalobjekt dokumentiert. Die heutige Regelung nach § 9 LHundG NRW wird klar davon getrennt.
+- ID 1285984317: inhaltlich neu formulierte Lernfassung statt unbelegter pauschaler biologischer Aussagen zur gesetzlichen Gefährlichkeitsvermutung. Originalfrage und Originalschlüssel bleiben als Quellenobjekt unverändert. Die korrekten Antwortbuchstaben der Lernfassung bleiben A/B/C.
+- Wesentlich geänderte Lerntexte bei gleicher zentraler ID (insbesondere ID 1285984317 und ID 2592664377) sollten erneut bearbeitet werden; bisherige Bewertungen derselben ID werden durch die vorhandene Speicherlogik nicht automatisch verworfen.
+- Amtlicher Abgleich: LHundG NRW §§ 2–11, TierSchG §§ 1–3 und 6, TierSchHuV §§ 2, 6 und 8, StVO § 28, TollwV §§ 1 und 8, BGB §§ 833/834, historische LHV NRW § 4 Abs. 5 und Anlage 1. Keine vollständige rechtliche Neubegutachtung aller Fragen, keine amtliche Prüfungsfreigabe.
+
+
+## Recht – Vorrang der dokumentierten Prüfungsantwort
+
+- Für quellenbezogene Aufgaben bleibt die dokumentierte erwartete Antwort maßgeblich. Redaktionelle Umformulierungen dürfen Frageinhalt, Aussagegehalt der Antworten und Bewertung nicht verändern. Auch belegbare fachliche oder rechtliche Fehler der Quelle werden nicht durch eine neue Frage oder einen neuen Schlüssel ersetzt, sondern als Zusatzwissen nach der Prüfung eingeordnet. Eigene ausdrücklich gekennzeichnete Übungsfragen sind davon zu unterscheiden.
+- Die vorangegangene Änderung an IDs 104, 120, 1010, 2106, 2164614368, 1285984317, 2592664377 wurde zurückgenommen. ID 1285984317 behält A/B/C und die gespeicherten Antworttexte. ID 766967669 ist wieder eigenständig mit C als dokumentierter Lösung; die historische Anlage 1 belegt zusätzlich B. Die Varianten ID 2592664377 und ID 822134745 behalten ihre jeweiligen Auswahlmöglichkeiten und Schlüssel.
+- Weitere Aufgabenvarianten mit eigenständigen Antwortmöglichkeiten und eigene Essen-Übungen werden nicht als Ersatz für die Quellenfragen verwendet. Gruppen dürfen innerhalb einer Simulation nicht doppelt auftreten.
+- Bestehende Antworten zu den wiederhergestellten IDs bitte erneut prüfen. Die bestehende Speicherung vergleicht Antwortbuchstaben, nicht sämtliche früher sichtbaren Texte; eine automatische Migration kann nicht zuverlässig zwischen den beiden ausgelieferten Fassungen unterscheiden.
+- Die Prüfung bezieht sich auf den im ZIP gespeicherten Datenbestand. Ein erneuter vollständiger Abgleich mit den nicht beigefügten Original-PDFs ist nicht belegt.
+
+- Zusätzlich wurden ältere inhaltliche Korrekturen anhand öffentlich abrufbarer Vorlagen und des historischen WORDING_AUDIT überprüft: ID 35 (Rhein-Erft 203, S. 9), ID 1037 (dokumentierte Formulierung zur beantragten Erlaubnis, vgl. Köln Mai 2019 S. 16, B47), ID 1043 (Rottweiler ohne vorgegebene Größe, vgl. Köln Mai 2019 S. 11, B11) und ID 2060 (Köln Mai 2019 S. 10, B3). Ihre ursprüngliche Bedeutung ist wieder trainierbar; die Rechtspräzisierung steht in der Erklärung. ID 2060 bleibt eine Variante zu ID 1042. Alle vier Schlüssel bleiben unverändert.
+- Weitere ältere Umformulierungen mit dokumentierter Mehrdeutigkeit (insbesondere ID 1006 und ID 2106) wurden in den Erklärungen transparent gemacht. Ohne vollständige Originalfassung wird ihr früherer Wortlaut nicht rekonstruiert.
+- Originalbelege: https://portal.rhein-erft-kreis.de/detail/-/vr-bis-detail/dokument/40985/download und https://www.stadt-koeln.de/mediaasset/content/pdf57/sachkundenachweis_pruefungsfragenkatalog_gefaehrliche_hunde052019_.pdf; Rechtsvergleich anhand der verlinkten amtlichen Normen.
+
+
+### 11.12.2026 – Quellenbindung Recht
+
+Eigene Rechtsfragen ohne direkte Originalfrage (4001–4016, 5003, 5004) werden nicht
+als Lern- oder Prüfungsaufgaben angeboten. Stattdessen gilt: weiterführendes Wissen
+unter Antwort verstehen, unveränderte dokumentierte Quellenlösungen. Siehe
+QUESTION_GROUP_AUDIT.md und ESSEN_EXAMPLE.md.
+
+### 11.12.2026 – Tollwut: einfache Sprache und Originalabgleich
+
+- ID 3963574175: Original StädteRegion Aachen, C4 (S. 20), Lösung A/D (S. 26). Die konkrete Spaziergangssituation und die Abgrenzung zum LHundG NRW sind wieder Teil der Frage. Antwort B enthält keine hinzugefügte hypothetische Situation mehr. Die Erklärung trennt allgemeine Regel und Ausnahme und erläutert den weiterhin geltenden Leinenzwang nach anderen Vorschriften. Quelle: https://www.staedteregion-aachen.de/fileadmin/user_upload/A_39/Dateien/Tierschutz/LHG-Sachkundefragen-2015.pdf
+- ID 1050478809: Original Rhein-Sieg, MFB-05-02-00, Fassung 04, C4 (S. 23), Lösung D (S. 28). Die Frage bezieht sich wieder auf die Gültigkeitsdauer in Deutschland; die Antworttexte bleiben kurz. Alltagssprachlich Impfpass (EU-Heimtierausweis); der Unterschied zwischen den Dokumenten steht in der Erklärung.
+- Beide Lösungsschlüssel, IDs, Quellenzuordnungen und Testreferenzen bleiben unverändert. Rechtsgrundlagen und Zusatzwissen gehören in die Erklärungen; Fragen und Antwortmöglichkeiten sollen einfach, realitätsnah und sinngleich zur Vorlage bleiben. Keine allgemeine Vereinheitlichung der Begriffe Impfpass und EU-Heimtierausweis in Reisefragen.
+
+### 11.12.2026 – ID 35: verständliche Begriffswahl
+
+- In der zentralen Lernfassung „Transponder“ durch „Chip“ ersetzt und die Frage sowie Antwort D vereinfacht. Die Aussagen, Antwortbuchstaben A/B/C, Quellenreferenzen und die rechtliche Einordnung unter Antwort verstehen bleiben unverändert. Gespeicherte Quellenobjekte bleiben unverändert. Gängige Begriffe aus Vorlagen müssen nicht zwanghaft durch Synonyme ersetzt werden.
+
+### 11.12.2026 – ID 35: widerspruchsfreie Lernfassung
+
+- Die Antwort A benennt die aktuelle Registrierung als Voraussetzung der Halterzuordnung. Die Größen- und Gewichtsschwellen entsprechen § 11 LHundG NRW (ausgewachsen mindestens 40 cm oder 20 kg). B und C sind ebenfalls in verständlicher, präziser Sprache formuliert. D und der dokumentierte Schlüssel A/B/C bleiben erhalten.
+- Die Erklärung ergänzt die Antworten, ohne deren Richtigkeit nachträglich einzuschränken. Der bisherige Warnhinweis zur pauschalen Aussage A entfällt. Der historische Audit und die Quellenzuordnungen bleiben erhalten. Originalvergleich: Tierärztekammer Nordrhein, Sachkundefragen ab 01.01.2025, S. 41; amtliche Rechtsgrundlage § 11 LHundG NRW.
+- Redaktioneller Maßstab: Antwortmöglichkeiten, Bewertung und Erklärung stets gemeinsam prüfen. Fachlich begründete Präzisierungen innerhalb derselben Aussage sind zulässig; dokumentierte abweichende Quellenschlüssel und echte inhaltliche Widersprüche werden weiterhin transparent eingeordnet, nicht eigenmächtig umbewertet.
+
+### 11.12.2026 – ID 60: prüfungsrelevante Rechtsbegriffe
+
+- Original Rhein-Erft 203, Frage 60 (S. 13–14), Lösung A/B/C (S. 46–47) visuell geprüft. Die zentrale Lernfassung nennt wieder Strafrecht, Zivilrecht, Ordnungswidrigkeitenrecht, Tierschutzrecht, Landeshundegesetze, kommunale Vorschriften und die Tierschutz-Hundeverordnung. Die Erklärung erläutert die Begriffe anhand einfacher Beispiele. Quellenobjekte und Bewertung bleiben unverändert. ID 2106 bleibt eine separate Aufgabenvariante.
+- Redaktioneller Maßstab: etablierte und prüfungsrelevante Fachbegriffe erhalten; vereinfachen durch verständlichen Satzbau und Erklärungen statt durch Verlust der Fachterminologie.

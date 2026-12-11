@@ -182,7 +182,7 @@ function checkPoolQuestion(question, known, key) {
 }
 
 /**
- * Prüft die eigene 17/17/16-Verteilung und den Umfang eigener Rechtsbeispiele.
+ * Prüft die eigene 17/17/16-Verteilung und den ausschließliche Katalogherkunft.
  *
  * @param {object[]} questions Vollständiger Essen-Beispielpool.
  * @param {object[]} sections Laufzeitdefinitionen der drei Prüfungsteile.
@@ -197,7 +197,7 @@ export function checkSections(questions, sections) {
   const counts = sections.map(section => questions.filter(question => question.examSection === section.id).length);  // Tatsächliche Fragenanzahl je Beispielteil in der Reihenfolge der Abschnittsdefinitionen.
 
   assert.deepEqual(Array.from(counts), [17, 17, 16], 'Essen-Beispiel weicht von der eigenen Teilverteilung ab.');
-  assert.equal(questions.filter(question => question.example).length, 16);
+  assert.equal(questions.filter(question => question.example || question.ownQuestion).length, 0);
 }
 
 /**

@@ -54,7 +54,8 @@ function fixture(pathname) {
     matches: selector => selector === `${name}.site-${name}`,
     querySelector: () => actions,
     append() {},
-    querySelectorAll: () => [link('./'), link('lernen.html#trainer')],
+    querySelectorAll: () => ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html',
+      'hundewissen.html', 'quellen.html'].map(link),
     childNodes: [name]
   }));
   const requests = new Map();
@@ -112,4 +113,27 @@ test('Ein fehlendes Fragment lässt seine Ersatzlinks stehen und blockiert die B
   assert.equal(slots[1].content, undefined);
   assert.equal(slots[1].dataset.layoutFailed, '');
   assert.match(errors[0], /site-footer\.html/);
+});
+
+
+test('Die Hauptnavigation markiert auf allen Routen ausschließlich den passenden Link', async () => {
+  const cases = [
+    ['/nrw/', './'],
+    ['/nrw/index.html', './'],
+    ['/nrw/lernen.html?mode=mg#trainer', 'lernen.html#trainer'],
+    ['/nrw/grundlagen.html', 'grundlagen.html'],
+    ['/nrw/gut-zu-wissen.html', 'gut-zu-wissen.html'],
+    ['/nrw/hundewissen.html', 'hundewissen.html'],
+    ['/nrw/quellen.html', 'quellen.html'],
+    ['/nrw/impressum.html', null],
+    ['/nrw/datenschutz.html', null]
+  ];
+  for (const [path, expectedHref] of cases) {
+    const { requests, window, attributes, errors } = fixture(path);
+    requests.get('templates/site-header.html')({ ok: true, text: async () => 0 });
+    requests.get('templates/site-footer.html')({ ok: true, text: async () => 1 });
+    await window.LHUNDG_LAYOUT_READY;
+    assert.deepEqual(attributes, expectedHref ? { [expectedHref]: ['aria-current', 'page'] } : {}, path);
+    assert.deepEqual(errors, [], path);
+  }
 });

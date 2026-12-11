@@ -205,7 +205,7 @@ historischer Beleg für Katalogvergleich, Wortlautvarianten und Schlüsselkorrek
 Die 193 Einträge unter `matches` sind nicht mit dem späteren Endvergleich von 195 identischen
 Fragen gleichzusetzen; der Originalnachweis bleibt unverändert.
 
-Der Datenlauf erfasst 612 Quellfragen sowie 16 eigene Rechtsbeispiele und sieben Pools.
+Der Datenlauf erfasst 612 Quellfragen und sieben Basispools. Der Essen-Beispielpool nutzt ausschließlich kopierte Katalogfragen; keine eigenen Rechtsbeispiele.
 Der MG-Test prüft das reale Profil 90/119, nicht eine im Test selbst erfundene Bestehensformel.
 Die eigenen Essen-Grenzen werden mit der tatsächlichen Teilbewertung geprüft.
 Markupparsing berücksichtigt Kommentare, Rohtext, echte Attributnamen und verschiedene
@@ -463,12 +463,12 @@ Originalstand nicht. Erst nach der ausdrücklichen Auswertung werden Lösungen
 und Erklärungen gezeigt. „Runde beenden“ verwirft weiterhin ungeprüfte Entwürfe;
 eine Katalogauswertung wird innerhalb der Runde nicht ausgelöst.
 
-Prüfgrenze des gelieferten Ausgangsstands: Die separaten zwei Tests in
-`quality/layout.test.mjs` erwarten noch SSI-Markup. Sie schlagen bereits in der
-unveränderten ZIP fehl, die JavaScript-Includes verwendet. Die regulären
-Include-Tests und die HTML-Erhaltungsprüfungen bestehen; diese veralteten Tests
-wurden im Patch nicht umgeschrieben. Ein echter Chromium-Start ist in dieser
-Umgebung wegen gesperrter Socket-Erzeugung nicht möglich.
+Die Layout-Regressionsprüfungen verwenden die Browser-Includes (`data-layout-src`)
+statt der früheren SSI-Anweisungen. Sie prüfen die tatsächlichen Vorlagenreferenzen,
+Landmarks, Trainercontrols und zentrale Vorlagenänderungen. Die Include-Tests
+führen zusätzlich die Navigationslogik für alle Routen aus. Beide Testsuiten
+gehören zur Deployment-Vorprüfung. Es handelt sich um Struktur- und
+Funktionsprüfungen, nicht um visuelle Browsertests.
 
 ## Redaktion der Frageerklärungen (20.11.2026)
 

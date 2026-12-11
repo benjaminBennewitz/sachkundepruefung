@@ -82,6 +82,27 @@
   margin: 0 0 12px;
 }
 
+.explanation-content .explanation-source {
+  margin: 4px 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.explanation-question-link,
+.explanation-source a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.explanation-source a {
+  color: var(--muted);
+}
+
+.explanation-source a:hover,
+.explanation-source a:focus-visible {
+  color: var(--accent);
+}
+
 .explanation-comparison {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));

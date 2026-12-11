@@ -84,3 +84,6 @@ Historischer Stand vom 7. Dezember 2026.
 - Chromium bei 320 px (dunkel) und 1440 px (hell): alle Karten, alle acht
   Direktstarts, die im Test sichtbare Kategorie, eindeutige Fragen,
   Prüfungs-Noindex und Tastaturöffnung der vorhandenen Testauswahl geprüft.
+
+
+**Aktualisierung 11.12.2026:** Die 16 eigenen Essen-Rechtsfragen und 5003/5004 sind entfernt. Die früheren Angaben zur eigenen Fragenauswahl sind historisch. Die acht D.O.Q.-Übungsquoten lauten jetzt 5/5/8/7/7/5/5/4; die bestätigten Gesamtumfänge und Grenzen bleiben unverändert.

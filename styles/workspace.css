@@ -57,15 +57,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Die sechs Teilbilder von Köln A2 bleiben im Originalverhältnis 505:318.
-   Gegenüber der bisherigen Höhe von 260 px wächst die Übersicht um 30 %;
-   schmale Ansichten begrenzen sie weiterhin auf die verfügbare Breite. */
-#q-2002 .question-images img {
-  width: calc(338px * 505 / 318);
-  max-width: 100%;
-  max-height: none;
-}
-
 @media screen and (min-width: 1000px) and (min-height: 720px) {
   .learning-page {
     display: grid;
@@ -429,11 +420,6 @@
 
   .learning-page .question-images img {
     max-height: 160px;
-  }
-
-  /* Die kompakte Desktopansicht wächst entsprechend von 160 auf 208 px. */
-  #q-2002 .question-images img {
-    width: calc(208px * 505 / 318);
   }
 
   .workspace-footer {
@@ -840,6 +826,7 @@ screen and (max-height: 719px) {
   .learning-page .question-check:hover:not(:disabled) {
     border-color: var(--accent-hover);
     background: var(--accent-hover);
+    color: var(--on-accent);
   }
 
   .learning-page .question-check:disabled {
@@ -1086,28 +1073,24 @@ screen and (max-height: 719px) {
    ========================================================================== */
 
 @media screen {
-  .question-card--mapping-visual {
+  .question-card {
     --mapping-image-cap: min(28dvh, 160px);
+    --image-sticky-top: 0px;
+    --feature-list-cap: min(18dvh, 180px);
   }
 
-  #q-1013.question-card--mapping-visual,
-  #q-2002.question-card--mapping-visual {
-    --mapping-image-cap: min(28dvh, 208px);
-  }
-
-  .learning-page .question-card--mapping-visual .question-images img {
+  .learning-page .question-images img {
     max-height: var(--mapping-image-cap);
     max-width: 100%;
   }
 
-  .question-card--mapping-visual :is(.mapping-grid, .mapping-row, .mapping-choices, fieldset) {
-    min-inline-size: 0;
+  .learning-page .question-images .feature-figure--wide img {
+    max-width: 100%;
+    width: auto;
   }
 
-  /* Rhein-Erft 13 wächst wie Köln A2 von 160 auf 208 px Höhe (30 Prozent).
-     Die Antwortfelder behalten ihre bisherigen Maße. */
-  #q-1013 .question-images img {
-    width: calc(208px * 480 / 330);
+  .question-card--mapping-visual :is(.mapping-grid, .mapping-row, .mapping-choices, fieldset) {
+    min-inline-size: 0;
   }
 
   .explanation-extra {
@@ -1133,23 +1116,44 @@ screen and (max-height: 719px) {
   }
 }
 
-/* Sehr flache Ansichten behalten den normalen Dokumentfluss, damit das Bild
-   nicht den gesamten verfügbaren Antwortbereich überdeckt. */
-@media screen and (min-width: 1000px) and (min-height: 720px) {
-  .learning-page .question-card--mapping-visual .question-images {
-    padding-block: 8px;
+/* Der Bildbereich bleibt innerhalb seiner eigenen Fragenkarte haften. Auf Mobilgeräten
+   liegt die Scrollfläche im Dokument; die beobachtete Headerhöhe liefert den Abstand. */
+@media screen and (min-height: 480px) {
+  .learning-page .question-images {
+    padding-block: 6px;
     border-bottom: 1px solid var(--line);
     background: var(--question-bg);
   }
 
-  .learning-page .question-card--mapping-visual .question-images:not(:has(details[open], .feature-toggle[aria-expanded=true]:not([hidden]))) {
+  .learning-page .question-images {
     position: sticky;
-    top: 0;
+    top: var(--image-sticky-top);
     z-index: 1;
   }
 
-  .learning-page .question-card--mapping-visual :is(.mapping-row, input) {
-    scroll-margin-block-start: calc(var(--mapping-image-cap) + 24px);
+  .learning-page .question-card:has(.question-images) :is(.mapping-row, .answer-option, .question-actions, input) {
+    scroll-margin-block-start: calc(var(--mapping-image-cap) + 60px);
+  }
+
+  .learning-page .question-card:has(.feature-toggle[aria-expanded=true]:not([hidden])) :is(.mapping-row, .answer-option, .question-actions, input) {
+    scroll-margin-block-start: calc(var(--mapping-image-cap) + var(--feature-list-cap) + 60px);
+  }
+}
+
+@media screen and (max-width: 999px), screen and (max-height: 719px) {
+  .question-card {
+    --image-sticky-top: var(--header-height, 73px);
+  }
+
+  .learning-page .question-card:has(.question-images) {
+    --mapping-image-cap: min(30dvh, 200px);
+  }
+}
+
+/* Bei sehr niedrigen Displays hat die Erreichbarkeit der Antworten Vorrang. */
+@media screen and (max-height: 479px) {
+  .learning-page .question-images img {
+    max-height: min(30dvh, 120px);
   }
 }
 
@@ -1167,11 +1171,20 @@ screen and (max-height: 719px) {
 }
 
 @media (min-width: 1000px) {
-  .feature-figure:has(.feature-toggle:not([hidden])) {
+  .feature-figure:not(.feature-figure--wide):has(.feature-toggle[aria-expanded=true]:not([hidden])) {
     grid-template-columns: fit-content(62%) minmax(0, 1fr);
     align-items: start;
     column-gap: clamp(16px, 2vw, 32px);
     inline-size: 100%;
+  }
+
+  /* Die geschlossene Seitenliste darf nicht während der Ausblendanimation in die nächste Zeile wechseln. */
+  .learning-page .question-images .feature-figure:not(.feature-figure--wide) .feature-panel:not([inert]) .feature-list {
+    max-block-size: var(--mapping-image-cap);
+  }
+
+  .feature-figure:not(.feature-figure--wide) .feature-panel[inert] {
+    display: none;
   }
 }
 
@@ -1180,13 +1193,13 @@ screen and (max-height: 719px) {
   max-inline-size: 100%;
 }
 
-.feature-frame:has(.feature-toggle:not([hidden])) {
+.feature-frame:has(.image-actions > :not([hidden])) {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
 }
 
-.feature-frame:has(.feature-toggle:not([hidden])) .feature-plate img {
+.feature-frame:has(.image-actions > :not([hidden])) .feature-plate img {
   border: 0;
   border-radius: 7px 7px 0 0;
 }
@@ -1197,8 +1210,26 @@ screen and (max-height: 719px) {
   max-inline-size: 100%;
 }
 
-.feature-plate img {
+.feature-plate :is(picture, img) {
   display: block;
+}
+
+.feature-figure--wide .feature-panel {
+  max-inline-size: 80ch;
+}
+
+.feature-plate .feature-overlay--wide {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .feature-figure--wide .feature-plate .feature-overlay:not(.feature-overlay--wide) {
+    display: none;
+  }
+
+  .feature-figure--wide .feature-plate .feature-overlay--wide {
+    display: block;
+  }
 }
 
 .feature-plate svg {
@@ -1239,7 +1270,7 @@ screen and (max-height: 719px) {
   stroke-width: .8;
   paint-order: stroke;
   text-anchor: middle;
-  font: bold 7px system-ui, sans-serif;
+  font: bold 9px system-ui, sans-serif;
 }
 
 .feature-toggle {
@@ -1252,7 +1283,7 @@ screen and (max-height: 719px) {
   padding: 8px 12px;
   border: 0;
   border-block-start: 1px solid var(--line);
-  border-radius: 0 0 7px 7px;
+  border-radius: 0 0 0 7px;
   background: var(--nav-panel);
   color: var(--accent);
   font-size: .8rem;
@@ -1277,8 +1308,8 @@ screen and (max-height: 719px) {
 }
 
 @media (min-width: 1000px) {
-  .feature-toggle::after,
-  .feature-toggle[aria-expanded=true]::after {
+  .feature-figure:not(.feature-figure--wide) .feature-toggle::after,
+  .feature-figure:not(.feature-figure--wide) .feature-toggle[aria-expanded=true]::after {
     transform: translateX(-25%) rotate(-45deg);
   }
 }
@@ -1330,6 +1361,24 @@ screen and (max-height: 719px) {
   overflow-wrap: anywhere;
 }
 
+/* Die Merkmalliste scrollt bei Platzmangel innerhalb des fixierten Bildbereichs. */
+.learning-page .question-images .feature-panel:not([inert]) .feature-list {
+  max-block-size: var(--feature-list-cap);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media screen and (min-width: 1000px) and (min-height: 720px) {
+  .learning-page .question-stage {
+    container-type: size;
+  }
+
+  .learning-page .question-card {
+    --mapping-image-cap: min(28cqh, 160px);
+    --feature-list-cap: min(20cqh, 180px);
+  }
+}
+
 .feature-list li:first-child {
   margin-block-start: 8px;
 }
@@ -1338,9 +1387,98 @@ screen and (max-height: 719px) {
   margin-block-end: 8px;
 }
 
-@media (max-width: 999px) {
-  .learning-page .question-card--mapping-visual .question-images img {
-    max-height: none;
+/* Merkmale und Vergrößerung bilden eine gemeinsame, tastaturbedienbare Werkzeugleiste. */
+.image-frame {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  max-inline-size: 100%;
+}
+
+.image-actions {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.image-actions:has(> :not([hidden])) {
+  border-block-start: 1px solid var(--line);
+}
+
+.image-actions .feature-toggle {
+  flex: 1;
+  min-inline-size: 0;
+  border-block-start: 0;
+}
+
+.image-zoom {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--utility-radius);
+  background: var(--nav-panel);
+  color: var(--accent);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.image-actions .image-zoom {
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0 0 7px 0;
+}
+
+.image-zoom:is(:hover, :focus-visible) {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.ui-modal:has(.image-zoom-content) {
+  width: min(1120px, calc(100% - 24px));
+}
+
+.image-zoom-content {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.image-zoom-scroll {
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: auto;
+}
+
+.image-zoom-scroll :is(.feature-figure, .image-frame, .feature-frame, .feature-plate) {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.image-zoom-scroll img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  background: #fff;
+  border-radius: 7px;
+}
+
+.image-zoom-scroll.is-enlarged :is(.feature-figure, .image-frame, .feature-frame, .feature-plate) {
+  max-inline-size: none;
+}
+
+.image-zoom-scroll.is-enlarged img {
+  inline-size: max(720px, 85vw);
+  max-inline-size: none;
+}
+
+@media print {
+  :is(.image-zoom, .image-actions) {
+    display: none;
   }
 }
 
@@ -1389,7 +1527,8 @@ screen and (max-height: 719px) {
 }
 
 .question-action-copy:has(.feedback:not([hidden])) {
-  padding-inline: 12px;
+  min-block-size: 44px;
+  padding: 8px 12px;
   border-inline-start: 3px solid currentColor;
   border-radius: var(--utility-radius);
   background: var(--answer-status-bg);
@@ -1411,7 +1550,14 @@ screen and (max-height: 719px) {
   border: 0;
   background: none;
   font-weight: 700;
-  line-height: 44px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.feedback-hint {
+  margin-inline-start: .5rem;
+  font-weight: 400;
 }
 
 .answer-solution {

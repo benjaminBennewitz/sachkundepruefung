@@ -6,8 +6,9 @@
  * @author Benjamin Bennewitz [B²]
  */
 window.LHUNDG_REGIONAL_PACKS = {
-  "learningQuestionIds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,3048,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,4007,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,3159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,2106,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,2691468189,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,4005,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1062,1064,1065,1066,1067,1068,472534200,1070,1071,1072,1073,1074,2109,1076,1078,1079,1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090,1092,1093,1094,1095,1096,1097,2001,2002,2003,2004,2005,2006,2007,2008,2009,3098,2011,2012,2013,2015,2016,2019,2021,2022,2025,2027,2029,2032,2033,2034,2035,2037,2039,2041,2044,2047,2051,2053,2055,2056,2057,2063,2066,2067,2069,2071,2073,2078,2079,2081,2082,2083,2084,2085,2086,2087,2088,2090,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2105,2164614368,2108,2110,2112,1990014422,2114,2115,4256051028,1268405881,3935932129,2648610255,790371873,2007157452,618103215,2493536928,2949160077,351816361,868659622,2355711610,2680600804,1025556325,3901957530,1044304107,3500607564,2895429607,1220200066,2823359746,1001636313,3745638157,1363344615,3290407303,3161904364,469521512,3881817726,2172220123,1775389585,1992638444,3969350953,2045095529,2369081525,1867366124,3483165021,1345758310,4020644879,2211228640,825883142,476872736,1210689515,367196164,99435379,96213885,3550504919,2095135566,1887644751,4020066866,3109968873,1361915203,2212263967,3389489200,4009,3822197351,2078909495,1154185041,1590325920,4225498140,1237331329,4233976654,667063932,2807774208,380925582,2930927869,633980284,670948192,2912597015,642371892,849153207,2270757397,839005348,2192795504,926030867,822134745,3963574175,1150762371,953766949,1460948534,2116519565,3166212989,1022185128,273187234,1509181342,3690570233,766967669,2693442015,879029187,115440899,2767003894,2543630663,4000418423,663577742,82077395,1084174505,4233125141,2425851476,3172833736,651184622,2686453316,3744672171,1256699738,3615742325,4292880549,1002181323,3437337842,25237897,2600138405,3669957600,624941608,3814947357,473515111,2054237691,3716341471,2787326016,1100315474,3720091843,299445012,2598976981,1169320512,2154172520,4190493083,1987289779,4141527409,860592977,771501579,490703261,2357683408,4113842073,1502176417,750599224,710774819,1543286376,1351333889,2304361075,509414405,2072053135,1821801111,1575471310,1437447046,642268490,1677417752,3826191366,2700564322,2622145254,4033906805,346045446,4004,1027769061,883532332,2202451409,982535605,1165726644,1632779339,1050478809,2257700140,3050092813,1220058311,600238711,1285984317,3749454492,2007725449,773441038,3406503491,2173422547,4138954050,4227284592,1386845999,3800276647,2592664377,573074400,3460473751,673541658,3784977298,3425863156,2648817247,4148094579,4160183803,3958191982,2757294386,304626570,3550048492,438822837,2267529405,2395821592,3793474752,1833201319,2206807635,4217115849,1249469114,1812485363,1362107437,4175560674,101283537,3748570045,13446582,98714518,3143858315,1162694822,4161306271,57682905,5001,5002,5003,5004,2089,1500506066,4001,4002,4003,4006,4008,4010,4011,4012,4013,4014,4015,4016],
-  "learningOverrides": {"2089":{"prompt":"Wovon ernährt sich ein erwachsener Hundefloh auf seinem Wirt?","answers":{"A":"Von losen Hautschuppen.","B":"Vom Blut des Wirts.","C":"Von Gewebe, in das er sich dauerhaft eingräbt."},"topics":["Gesundheit"],"reworded":true,"referenceOnly":false,"explanation":"Erwachsene Flöhe nehmen Blutmahlzeiten auf. Ein Flohbefall kann unter anderem Juckreiz und Hautreizungen verursachen."},"1500506066":{"prompt":"Wie ordnest du aggressives Verhalten bei Hunden ein und wann ist fachliche Hilfe sinnvoll?","answers":{"A":"Abwehr- und Drohverhalten kann zum normalen Verhaltensrepertoire gehören.","B":"Jede aggressive Reaktion ist eine Verhaltensstörung.","C":"Bei übersteigertem oder unangemessenem Aggressionsverhalten ist fachkundige Unterstützung durch eine tierärztliche und gegebenenfalls eine entsprechend qualifizierte Trainingsfachperson sinnvoll."},"topics":["Verhalten","Erziehung"],"reworded":true,"explanation":"Aggressives Verhalten ist nicht automatisch krankhaft. Bei wiederholten oder unangemessen heftigen Reaktionen helfen fachliche Abklärung, Risikomanagement und geeignetes Training."}},
+  "learningQuestionIds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,3048,49,50,51,52,53,54,55,56,57,58,59,61,62,63,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,3159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,200,201,202,203,1001,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,2106,1015,1016,1017,1018,1019,1020,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,2691468189,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1062,1064,1065,1066,1067,1068,472534200,1070,1071,1072,1073,1074,1078,1079,1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090,1092,1093,1094,1095,1096,2001,2002,2003,2004,2005,2006,2007,2008,2009,3098,2011,2012,2013,2015,2016,2019,2021,2022,2025,2027,2029,2032,2033,2034,2035,2037,2039,2041,2044,2047,2051,2053,2055,2056,2057,2063,2066,2067,2069,2071,2073,2078,2079,2081,2082,2083,2084,2085,2086,2087,2088,2090,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2105,2164614368,2108,1990014422,4256051028,2648610255,2007157452,618103215,2493536928,2949160077,351816361,868659622,2355711610,2680600804,1025556325,3901957530,1044304107,3500607564,2895429607,1220200066,2823359746,1001636313,3745638157,1363344615,3290407303,3161904364,469521512,3881817726,2172220123,1775389585,1992638444,3969350953,2045095529,2369081525,1867366124,3483165021,1345758310,4020644879,2211228640,825883142,1210689515,367196164,99435379,96213885,3550504919,2095135566,1887644751,4020066866,1361915203,3389489200,2078909495,667063932,2930927869,633980284,670948192,2912597015,642371892,849153207,2270757397,2192795504,926030867,3963574175,953766949,2116519565,3166212989,1022185128,273187234,1509181342,3690570233,879029187,2767003894,2543630663,4000418423,663577742,82077395,1084174505,4233125141,2425851476,3172833736,651184622,2686453316,3744672171,1256699738,3615742325,4292880549,1002181323,3437337842,25237897,2600138405,3669957600,624941608,473515111,2054237691,3716341471,2787326016,1100315474,3720091843,299445012,2598976981,1169320512,2154172520,4190493083,1987289779,4141527409,860592977,771501579,490703261,2357683408,4113842073,1502176417,750599224,710774819,1543286376,2304361075,509414405,2072053135,1821801111,1575471310,1437447046,642268490,1677417752,3826191366,2700564322,2622145254,4033906805,346045446,883532332,2202451409,982535605,1165726644,1050478809,2257700140,3050092813,1220058311,600238711,1285984317,3749454492,2007725449,773441038,3406503491,2173422547,4138954050,4227284592,3800276647,2592664377,573074400,3460473751,4148094579,4160183803,3958191982,2757294386,304626570,3550048492,438822837,2267529405,2395821592,3793474752,1833201319,2206807635,4217115849,1812485363,1362107437,4175560674,101283537,1162694822,4161306271,5001,5002,2089,1500506066,822134745,766967669,2114,1027769061,60,1351333889,64,1043,2078797853,167687431,2060],
+  "examVariantGroups": {"2543630663":2008,"1162694822":2108,"822134745":2592664377,"766967669":2592664377,"2114":1039,"1027769061":1037,"60":2106,"1351333889":2164614368,"2060":1042},
+  "learningOverrides": {"2089":{"prompt":"Wovon ernährt sich ein erwachsener Hundefloh auf seinem Wirt?","answers":{"A":"Von losen Hautschuppen.","B":"Vom Blut des Wirts.","C":"Von Gewebe, in das er sich dauerhaft eingräbt."},"topics":["Gesundheit"],"reworded":true,"referenceOnly":false,"explanation":"Erwachsene Flöhe nehmen Blutmahlzeiten auf. Ein Flohbefall kann unter anderem Juckreiz und Hautreizungen verursachen."},"1500506066":{"prompt":"Wie ordnest du aggressives Verhalten bei Hunden ein und wann ist fachliche Hilfe sinnvoll?","answers":{"A":"Abwehr- und Drohverhalten kann zum normalen Verhaltensrepertoire gehören.","B":"Jede aggressive Reaktion ist eine Verhaltensstörung.","C":"Bei übersteigertem oder unangemessenem Aggressionsverhalten ist fachkundige Unterstützung durch eine tierärztliche und gegebenenfalls eine entsprechend qualifizierte Trainingsfachperson sinnvoll."},"topics":["Verhalten","Erziehung"],"reworded":true,"explanation":"Aggressives Verhalten ist nicht automatisch krankhaft. Bei wiederholten oder unangemessen heftigen Reaktionen helfen fachliche Abklärung, Risikomanagement und geeignetes Training."},"2007":{"prompt":"Wie beurteilst du den dargestellten Gesichtsausdruck des Hundes?","answers":{"A":"Der Hund zeigt aggressives Abwehrverhalten.","B":"Sein Gesichtsausdruck weist auf Angst hin.","C":"Der Hund droht, ohne erkennbare Anzeichen von Angst zu zeigen.","D":"Es ist kein Warnsignal erkennbar; man kann einfach abwarten."},"reworded":true},"2543630663":{"prompt":"Wie beurteilst du den dargestellten Gesichtsausdruck des Hundes?","answers":{"A":"Der Hund zeigt aggressives Ausdrucksverhalten.","B":"Sein Gesichtsausdruck weist vor allem auf Angst hin.","C":"Er warnt sein Gegenüber durch Drohen.","D":"Der Hund zeigt eine unterwürfige Haltung.","E":"Es ist kein Warnsignal erkennbar; man kann abwarten."},"reworded":true},"35":{"prompt":"Warum ist es sinnvoll, einen Hund mit einem Chip zu kennzeichnen?","answers":{"A":"Bei aktueller Registrierung kann der Hund über die Chipnummer seinem Halter zugeordnet werden. In NRW ist ein Chip für Hunde Pflicht, die ausgewachsen mindestens 40 cm Schulterhöhe oder 20 kg Gewicht erreichen.","B":"Ein Chip nach ISO-Standard kann auch im Ausland mit einem passenden Lesegerät ausgelesen werden.","C":"Im Vergleich zur Tätowierung ist das Einsetzen eines Chips in der Regel weniger schmerzhaft und ohne Narkose möglich.","D":"Ein Chip schadet grundsätzlich der Gesundheit des Hundes und ist deshalb nicht sinnvoll."},"reworded":true},"1037":{"answers":{"A":"Eine berechtigte Person übernimmt den Hund, nachdem sie die entsprechende Haltungserlaubnis beantragt hat.","B":"Ein geeignetes Tierheim nimmt ihn nach Absprache auf.","C":"Er wird an einem Baum angebunden und zurückgelassen.","D":"Er wird allein wegen des Verlusts des bisherigen Platzes eingeschläfert."},"reworded":true},"1043":{"prompt":"Welche Mindestfläche braucht der Zwinger eines Rottweilers, wenn die Hundehütte nicht mitgerechnet wird?","reworded":true},"2060":{"prompt":"Ab welchem Alter dürfen Welpen nach den tierschutzrechtlichen Bestimmungen frühestens abgegeben werden?","answers":{"A":"In der fünften Lebenswoche.","B":"In der achten Lebenswoche.","C":"In der zwölften Lebenswoche."},"reworded":true},"60":{"prompt":"Welche Rechtsgebiete und Vorschriften sind für Hundehalter wichtig?","answers":{"A":"Strafrecht, Zivilrecht, Ordnungswidrigkeitenrecht und Tierschutzrecht.","B":"Landeshundegesetze und kommunale Vorschriften.","C":"Tierschutz-Hundeverordnung.","D":"Keine. Wer die Gesetze nicht kennt, muss sie auch nicht beachten."},"reworded":true}},
   "questions": [
     {
       "id": 4256051028,
@@ -2644,7 +2645,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Verhalten"],
       "reworded": true,
-      "prompt": "Was lässt die Zeichnung mit zurückgenommenen Ohren und geöffnetem Fang erkennen?",
+      "prompt": "Wie beurteilst du den dargestellten Ausdruck des Hundes?",
       "category": "Verhalten und Erziehung",
       "options": [
         "A",
@@ -3830,7 +3831,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
       "reworded": true,
-      "prompt": "Welche Aussagen beschreiben Grundregel und Ausnahme für Hunde nach § 8 Tollwut-Verordnung in einem amtlich ausgewiesenen gefährdeten Bezirk?",
+      "prompt": "Du gehst mit deinem Hund in einem Tollwut-Sperrgebiet spazieren. Was gilt dort zusätzlich zu den Regeln des Landeshundegesetzes NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -3839,10 +3840,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Grundsätzlich ist es untersagt, Hunde in diesem Bezirk frei laufen zu lassen.",
-        "B": "Schon eine irgendwann erfolgte Impfung genügt für eine Ausnahme, unabhängig vom Gehorsam des Hundes.",
-        "C": "Die Ausweisung des Bezirks hat keine Folgen für den Freilauf von Hunden.",
-        "D": "Die Verordnung erlaubt eine Ausnahme, wenn der Impfschutz nachweislich wirksam ist und der Hund seiner Begleitperson zuverlässig gehorcht."
+        "A": "Hunde müssen grundsätzlich an der Leine bleiben.",
+        "B": "Alle gegen Tollwut geimpften Hunde dürfen frei laufen.",
+        "C": "Es gibt keine besonderen Einschränkungen.",
+        "D": "Hunde mit wirksamem Tollwutimpfschutz, die zuverlässig gehorchen, dürfen frei laufen."
       },
       "correct": [
         "A",
@@ -7125,7 +7126,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       "type": "multi",
       "topics": ["Gesundheit", "Recht"],
       "reworded": true,
-      "prompt": "Was bestimmt, bis wann die Tollwutimpfung im Heimtierausweis als gültig nachgewiesen ist?",
+      "prompt": "Wie lange ist die im Impfpass (EU-Heimtierausweis) eingetragene Tollwutimpfung in Deutschland gültig?",
       "category": "Recht",
       "options": [
         "A",
@@ -7134,10 +7135,10 @@ window.LHUNDG_REGIONAL_PACKS = {
         "D"
       ],
       "answers": {
-        "A": "Für alle Impfstoffe eine Frist von sechs Monaten.",
-        "B": "Für alle Impfstoffe ein Gültigkeitsjahr.",
-        "C": "Für alle Impfstoffe drei Jahre ab der Impfung.",
-        "D": "Die im Ausweis dokumentierte Frist richtet sich nach den Angaben für den verwendeten Impfstoff."
+        "A": "Ein halbes Jahr.",
+        "B": "Ein Jahr.",
+        "C": "Drei Jahre.",
+        "D": "Das hängt von den Angaben des Impfstoffherstellers ab."
       },
       "correct": [
         "D"
@@ -7273,9 +7274,12 @@ window.LHUNDG_REGIONAL_PACKS = {
       "sourceId": "C9",
       "sourcePage": 24,
       "type": "multi",
-      "topics": ["Recht", "Erziehung"],
+      "topics": [
+        "Recht",
+        "Erziehung"
+      ],
       "reworded": true,
-      "prompt": "Welche gesetzlichen Pflichten und welcher Erziehungsgrundsatz gelten beim Umgang mit einem erwachsenen Hund nach § 3 Abs. 2 LHundG NRW?",
+      "prompt": "Welche Verhaltenspflichten gelten für die Haltung gefährlicher Hunde nach § 3 LHundG NRW?",
       "category": "Recht",
       "options": [
         "A",
@@ -7283,9 +7287,9 @@ window.LHUNDG_REGIONAL_PACKS = {
         "C"
       ],
       "answers": {
-        "A": "Klare Regeln und tierschutzgerechtes Training helfen bei der sicheren Führung im Alltag.",
-        "B": "Eine Person darf nicht gleichzeitig mehrere gefährliche Hunde führen.",
-        "C": "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht. Eine bestandene Verhaltensprüfung ersetzt den behördlichen Befreiungsbescheid nicht."
+        "A": "Klare und konsequente Erziehung nach aktuellem Stand der Wissenschaft durch die Person, die den Hund hält oder betreut.",
+        "B": "Mehrere gefährliche Hunde dürfen nicht gleichzeitig geführt werden.",
+        "C": "Der Hund darf nur mit Leine und Maulkorb geführt werden, solange er nicht ab einem Alter von 24 Monaten einen amtlichen Verhaltenstest erfolgreich absolviert hat."
       },
       "correct": [
         "A",
@@ -16107,75 +16111,6 @@ window.LHUNDG_REGIONAL_PACKS = {
       "images": [],
       "explanation": "Floheier, Larven und Puppen befinden sich überwiegend in der Umgebung. Bei einem Befall gehören geeignete Mittel für die Tiere und eine an die Situation angepasste Reinigung bzw. Umgebungsbehandlung zusammen.",
       "sourceUrl": "https://www.esccap.de/parasiten/floehe/"
-    },
-    {
-      "id": 5003,
-      "uid": "own-learning-003",
-      "source": "Eigene Lernfrage",
-      "sourceKey": "ownLearning",
-      "sourceId": "EL003",
-      "type": "multi",
-      "topics": [
-        "Recht"
-      ],
-      "ownQuestion": true,
-      "prompt": "Ein vier Monate alter Hund hat gestern seine vollständige erste Tollwut-Grundimmunisierung erhalten. Ist damit heute bereits ein wirksamer Impfschutz im Sinne der deutschen Tollwut-Verordnung nachgewiesen?",
-      "category": "Recht",
-      "options": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "answers": {
-        "A": "Ja, der Eintrag am Impftag genügt.",
-        "B": "Ja, wenn der Hund einen Mikrochip trägt.",
-        "C": "Nein, bei dieser Erstimpfung müssen mindestens 21 Tage nach Abschluss der Grundimmunisierung verstrichen sein.",
-        "D": "Nein, die Wartefrist beträgt bei jeder Tollwutimpfung zwingend sechs Monate."
-      },
-      "correct": [
-        "C"
-      ],
-      "requiresVisual": false,
-      "images": [],
-      "explanation": "Nach § 1 Nr. 3 TollwV setzt wirksamer Schutz bei der Erstimpfung unter anderem ein Mindestalter von zwölf Wochen und mindestens 21 Tage nach Abschluss der Grundimmunisierung voraus. Die Gültigkeitsdauer richtet sich zusätzlich nach dem Impfstoff; fristgerechte Wiederholungsimpfungen werden gesondert geregelt.",
-      "sourceUrl": "https://www.gesetze-im-internet.de/tollwv_1991/__1.html",
-      "legalReference": "§ 1 Nr. 3 Tollwut-Verordnung"
-    },
-    {
-      "id": 5004,
-      "uid": "own-learning-004",
-      "source": "Eigene Lernfrage",
-      "sourceKey": "ownLearning",
-      "sourceId": "EL004",
-      "type": "multi",
-      "topics": [
-        "Recht"
-      ],
-      "ownQuestion": true,
-      "prompt": "Ein 16 Monate alter Hund einer in § 3 Abs. 2 LHundG NRW genannten Rasse besucht regelmäßig eine zugelassene Hundeschule. Welche Aussage zu Leine und Maulkorb ist richtig?",
-      "category": "Recht",
-      "options": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "answers": {
-        "A": "Die reguläre Verhaltensprüfung kann nach der NRW-Durchführungsverordnung schon mit 16 Monaten abgelegt werden.",
-        "B": "Das reguläre Mindestalter für die Verhaltensprüfung beträgt 24 Monate.",
-        "C": "Bei nachgewiesener, mindestens alle zwei Wochen stattfindender geeigneter Junghundeausbildung kann vor Erreichen des Mindestalters eine befristete behördliche Befreiung in Betracht kommen.",
-        "D": "Mit der Anmeldung zur Hundeschule entfällt die Leinen- und Maulkorbpflicht automatisch."
-      },
-      "correct": [
-        "B",
-        "C"
-      ],
-      "requiresVisual": false,
-      "images": [],
-      "explanation": "§ 3 Abs. 5 DVO LHundG NRW nennt 24 Monate als Mindestalter. Absatz 6 sieht unter bestimmten Voraussetzungen eine befristete Befreiung vor: Die regelmäßige Junghundeausbildung muss der Behörde durch eine entsprechend erlaubte Trainingsperson oder Hundeschule nachgewiesen werden. Die Anmeldung allein hebt keine Pflicht auf.",
-      "sourceUrl": "https://recht.nrw.de/lrgv/rechtsverordnung/09122025-ordnungsbehoerdliche-verordnung-zur-durchfuehrung-des/",
-      "legalReference": "§ 3 Abs. 5 und 6 DVO LHundG NRW"
     }
   ]
 };
