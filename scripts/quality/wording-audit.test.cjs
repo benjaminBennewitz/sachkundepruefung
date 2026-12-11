@@ -69,7 +69,7 @@ test('Die Redaktion weist den Status jeder aktiven Frage genau einmal aus', () =
   assert.equal(pending.size + audit.poolRevision.questionUids.length, pool.length);
   for (const question of pool) {
     assert(question.topics?.length, question.uid);
-    assert(question.images.every(path => path.endsWith('.svg')), question.uid);
+    assert(question.images.every(path => path.split('#')[0].endsWith('.svg')), question.uid);
     if (question.reworded) continue;
     const entry = pending.get(question.id);
     assert(entry?.reason.length > 10, question.uid);

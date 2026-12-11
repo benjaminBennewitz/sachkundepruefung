@@ -8,7 +8,7 @@
 
 window.LHUNDG_EXPLANATIONS = {
   "r97-74": {
-    "text": "Kreuze B und C an. Das Ordnungsamt kann örtliche Regeln zur Leinenpflicht und zur Gefahrenabwehr durchsetzen. Erhebliche Lärmbelästigungen können ebenfalls ein ordnungsrechtliches Thema sein. Tierschutzrechtliche Fragen, etwa zur Mindestfläche eines Zwingers, fallen regelmäßig in den Aufgabenbereich der zuständigen Tierschutzbehörde; die konkrete Organisation kann örtlich unterschiedlich sein.",
+    "text": "Kreuze B und C an. Das Ordnungsamt kümmert sich beispielsweise um örtliche Leinenpflichten und starke Lärmbelästigung. Die tierschutzrechtlichen Anforderungen an einen Zwinger prüft normalerweise die zuständige Tierschutzbehörde. Welche Stelle vor Ort zuständig ist, kann sich je nach Stadt oder Kreis unterscheiden.",
     "references": [
       {
         "label": "§§ 13 und 15 LHundG NRW",
@@ -17,7 +17,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-182": {
-    "text": "Kreuze A und B an. Prüfe vor der Reise nicht nur die Regeln des Ziellands, sondern auch die Vorgaben der Durchreiseländer und für die Rückkehr. Dazu gehören die erforderlichen Nachweise, Kennzeichnung und gültige Impfungen sowie geeigneter Schutz vor regionalen Erkrankungen. Eine Hundesteueranmeldung genügt an der Grenze nicht. Vergleiche ID 1061.",
+    "text": "Kreuze A und B an. Informiere dich vor der Reise auch über die Durchreiseländer und die Regeln für die Rückkehr. Kläre, welche Papiere, Impfungen und Kennzeichnung nötig sind und vor welchen Krankheiten du deinen Hund schützen solltest. Die Anmeldung zur Hundesteuer reicht dafür nicht aus. Vergleiche ID 1061.",
     "references": [
       {
         "label": "EU · Reisen mit Haustieren",
@@ -149,7 +149,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, B und D an. Kinder und Hunde können beide ein Spiel anders erleben als das Gegenüber. Wer aufmerksam beaufsichtigt, kann Pausen ermöglichen, bevor der Hund durch Abwehr Abstand schaffen muss."
   },
   "legacy-30": {
-    "text": "Kreuze A, C und D an. Die allgemeine Waldregel knüpft an den Weg an. Auf dem Weg können Schutzgebietsregeln, örtliche Vorgaben oder besondere Regeln für den konkreten Hund weiterhin Anleinen verlangen.",
+    "text": "Kreuze A, C und D an. Nach dem Landesforstgesetz NRW müssen Hunde im Wald abseits der Wege grundsätzlich angeleint sein. Auch auf Wegen kann eine Leinenpflicht gelten, etwa in einem Naturschutzgebiet oder für bestimmte Hunde. Wenn dein Hund frei laufen darf, halte ihn unter Kontrolle und nimm Rücksicht auf Wildtiere und andere Menschen.",
     "references": [
       {
         "label": "§ 2 Landesforstgesetz NRW · Wald betreten",
@@ -179,11 +179,11 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, C und D an. Ein Hund kann den Schreck an einen Reiz koppeln, der zeitgleich aufgetreten ist. Darum kann sich sein Verhalten auch gegenüber anderen Geräuschen oder in anderen Begegnungen verändern."
   },
   "legacy-40": {
-    "text": "Kreuze B und D an. Bei behördlichen Maßnahmen nach einem Kontakt kann nachgewiesener wirksamer Impfschutz einen Unterschied machen. Für eine grenzüberschreitende Reise prüfst du gesondert die Regeln für Ziel, Durchreise und Rückkehr.",
+    "text": "Kreuze B und D an. Tollwut ist eine lebensgefährliche Krankheit, die auch Menschen treffen kann. In Deutschland gibt es keine allgemeine Tollwutimpfpflicht für Hunde. Die klassische Tollwut bei landlebenden Tieren gilt hier als getilgt, ein Ansteckungsrisiko ist aber nicht völlig ausgeschlossen, etwa durch eingeführte Tiere. Bei Kontakt mit einem tollwutkranken Tier können Hunde mit nachweislich wirksamem Impfschutz unter behördlicher Beobachtung bleiben, statt getötet werden zu müssen (§ 9 Tollwut-Verordnung). Für Auslandsreisen und die Rückkehr gelten die jeweiligen Einreisebestimmungen. Wie lange der Impfschutz gilt, erfährst du in ID 1050478809.",
     "references": [
       {
-        "label": "§ 8 Tollwut-Verordnung · Schutzmaßnahmen im gefährdeten Bezirk",
-        "url": "https://www.gesetze-im-internet.de/tollwv_1991/__8.html"
+        "label": "§ 9 Tollwut-Verordnung · Maßnahmen bei Ansteckungsverdacht",
+        "url": "https://www.gesetze-im-internet.de/tollwv_1991/__9.html"
       }
     ]
   },
@@ -228,7 +228,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Auffällige Angst oder Abwehr und eine nicht gezeigte Mutterhündin sind die gesuchten Warnzeichen. Eine Ahnentafel in B ist ein Abstammungsnachweis. Sie gibt es tatsächlich, aber ihr Fehlen allein bedeutet nicht, dass ein Welpe aus schlechter Haltung stammt."
   },
   "legacy-55": {
-    "text": "Kreuze C und D an. Bei einer Bremsung muss die Sicherung verhindern, dass Hund oder Box nach vorne geschleudert werden. Der Einbauort allein sagt noch nichts über die wirksame Befestigung aus.",
+    "text": "Kreuze C und D an. Bei einer Vollbremsung kann ein ungesicherter Hund durch das Auto geschleudert werden und sich oder andere verletzen. Entscheidend ist, dass der Hund oder seine Transportbox sicher befestigt ist, nicht allein der Platz im Auto.",
     "references": [
       {
         "label": "§ 22 StVO · Sicherung bei der Fahrt",
@@ -278,7 +278,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Frühe Erfahrungen können über die Welpenzeit hinauswirken. Der Welpe lernt durch Kontakte und Reize in seinem Tempo und kann auch später weitere Erfahrungen erwerben."
   },
   "legacy-69": {
-    "text": "Kreuze C und D an. Der Gesetzesgrundsatz untersagt das Amputieren von Körperteilen. Bei jagdlich zu führenden Hunden gibt es eine enge Ausnahme für einen unerlässlichen Eingriff, wenn keine tierärztlichen Bedenken entgegenstehen. Eine tierärztliche Indikation ist ein gesonderter Ausnahmegrund.",
+    "text": "Kreuze C und D an. Das Kürzen von Ohren und Rute (Kupieren) ist nach dem Tierschutzgesetz grundsätzlich verboten. Bei einem Jagdhund kann es für die Rute eine Ausnahme geben, wenn der Eingriff für den jagdlichen Einsatz zum Schutz des Hundes oder anderer Tiere unerlässlich ist und keine tierärztlichen Bedenken bestehen. Ein medizinisch notwendiger Eingriff ist ein weiterer Ausnahmefall.",
     "references": [
       {
         "label": "§ 6 TierSchG · Eingriffe an Tieren",
@@ -294,7 +294,7 @@ window.LHUNDG_EXPLANATIONS = {
     "caution": "Vergleich: Die andere Frage zum „zur Dominanz neigenden Hund“ setzt ein Rangordnungsmodell voraus. Diese Frage sucht dagegen Ursachen des Ziehens. Hier gilt B, C und D."
   },
   "legacy-74": {
-    "text": "Kreuze A und C an. § 6 TierSchG unterscheidet die tierärztliche Indikation von der Verhinderung unkontrollierter Fortpflanzung und anderen eng begrenzten Ausnahmegründen. Für den jeweiligen Hund muss geklärt sein, ob ein Grund tatsächlich vorliegt.",
+    "text": "Kreuze A und C an. Eine Kastration ist nach § 6 Tierschutzgesetz unter bestimmten Voraussetzungen erlaubt, etwa wenn sie medizinisch notwendig ist oder unkontrollierten Nachwuchs verhindern soll. Auch für die weitere Haltung gibt es eine eng begrenzte gesetzliche Ausnahme. Lass dich zu Nutzen und Risiken für deinen Hund tierärztlich beraten.",
     "references": [
       {
         "label": "§ 6 TierSchG · Eingriffe an Tieren",
@@ -309,7 +309,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A und C an. Ein gelerntes Wort kann dem Hund eine Handlung anzeigen. Das erklärt den Unterschied zwischen einem trainierten Signal und dem Verstehen einer ausführlichen menschlichen Begründung."
   },
   "legacy-79": {
-    "text": "Kreuze A, C und D an. Bei Unfall und Vollbremsung kann ein ungesicherter Hund schwer verletzt werden und die Menschen im Fahrzeug gefährden. Ob ein Verstoß eine Mithaftung begründet, hängt vom konkreten Fall ab.",
+    "text": "Kreuze A, C und D an. Bei einem Unfall oder einer Vollbremsung kann ein ungesicherter Hund sich selbst und andere Menschen schwer verletzen. Auch der Fahrer kann eine Mitschuld tragen, wenn die fehlende Sicherung zum Schaden beigetragen hat.",
     "references": [
       {
         "label": "§ 22 StVO · Sicherung bei der Fahrt",
@@ -388,7 +388,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B, C und D an. Die drei gewerteten Möglichkeiten beginnen mit Kontrolle über den eigenen Hund. Eine Annäherung kommt erst nach Absprache und bei voraussichtlich ruhiger Begegnung infrage."
   },
   "legacy-120": {
-    "text": "Kreuze A und B an. Auch ein gut erzogener Hund kann einen Schaden verursachen, für den seine Halterin oder sein Halter haftet. In NRW ist eine Hundehaftpflicht für gefährliche Hunde, Hunde bestimmter Rassen und große Hunde vorgeschrieben. Bei großen Hunden genügt im ausgewachsenen Zustand bereits eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg.",
+    "text": "Kreuze A und B an. Auch ein gut erzogener Hund kann einen Schaden verursachen, für den du als Halter haftest. In NRW ist eine Hundehaftpflicht für gefährliche Hunde, Hunde bestimmter Rassen und große Hunde vorgeschrieben. Als groß gilt ein Hund, der ausgewachsen mindestens 40 cm Schulterhöhe oder mindestens 20 kg Gewicht erreicht. Für andere Hunde ist eine Versicherung ebenfalls sinnvoll.",
     "references": [
       {
         "label": "§§ 5, 10 und 11 LHundG NRW",
@@ -571,8 +571,8 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-174": {
-    "text": "Kreuze B und C an. § 2 Abs. 5 der Tierschutz-Hundeverordnung erfasst Stachelhalsbänder und andere für den Hund schmerzhafte Mittel beim Ausbilden, Erziehen oder Trainieren.",
-    "caution": "Achte darauf, was gefragt ist. B und C passen zu den in der Aufgabe gesuchten Hilfsmitteln.",
+    "text": "Kreuze B und C an. Das Tierschutzgesetz schützt Hunde vor Schmerzen, Leiden und Schäden ohne vernünftigen Grund. § 2 Abs. 5 der Tierschutz-Hundeverordnung verbietet Stachelhalsbänder und andere für den Hund schmerzhafte Mittel beim Training. Fehlendes Wissen oder der Erfolg einer Trainingsmethode rechtfertigen ihren Einsatz nicht.",
+    "caution": "Auch andere Erziehungsmethoden können je nach Anwendung Schmerzen verursachen und gegen das Tierschutzgesetz verstoßen.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
@@ -581,7 +581,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-175": {
-    "text": "Kreuze A, B und D an. Die Hündin muss sich vom Wurf zurückziehen können. Für in Räumen aufgezogene Welpen verlangt die Verordnung ab fünf Wochen mindestens einmal täglich angemessen langen Auslauf im Freien.",
+    "text": "Kreuze A, B und D an. Welpen brauchen nicht nur Futter und einen Schlafplatz, sondern auch positive Erfahrungen mit Menschen und ihrer Umgebung. Die Mutter muss sich zurückziehen können. Wenn die Welpen drinnen aufwachsen, müssen sie ab fünf Wochen mindestens einmal am Tag für angemessene Zeit nach draußen.",
     "references": [
       {
         "label": "§ 3 TierSchHuV · Anforderungen an das Züchten",
@@ -711,7 +711,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B und C an. Rassetypische Veranlagungen können auch an Mischlinge weitergegeben werden. A verspricht Gesundheit „nur mit einem Mischling“, D gesunde Welpen „in jedem Fall“. Beide schließen Erkrankungen unzulässig sicher aus. Gesund wirkende Eltern sind kein solcher Nachweis."
   },
   "legacy-198": {
-    "text": "Kreuze B, C, E und F an. Die Frage nennt Beispiele aus § 3 Abs. 3. Maßgeblich sind der jeweilige Tatbestand und die behördliche Feststellung nach amtstierärztlicher Begutachtung.",
+    "text": "Kreuze B, C, E und F an. Ein Hund kann auch unabhängig von seiner Rasse als gefährlich eingestuft werden. § 3 Abs. 3 LHundG NRW nennt dafür konkrete Fälle und Ausnahmen. Die Entscheidung trifft die zuständige Behörde nach Begutachtung durch den amtlichen Tierarzt. Die Aufgabe nennt Beispiele, nicht sämtliche Voraussetzungen.",
     "caution": "Die Testantworten kürzen das Gesetz ab. Für eine tatsächliche Einstufung gelten die Voraussetzungen und Ausnahmen in § 3 Absatz 3 LHundG NRW.",
     "references": [
       {
@@ -730,7 +730,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-201": {
-    "text": "Kreuze B und C an. Beim Führen außerhalb des gesicherten Grundstücks ist die Erlaubnis oder eine Kopie mitzuführen. Gefährliche Hunde sind grundsätzlich anzuleinen, auch in gemeinschaftlich genutzten Fluren, Aufzügen, Treppenhäusern und Zuwegen eines Mehrfamilienhauses. Eine Erlaubnis gilt nicht automatisch in anderen Bundesländern. Vergleiche ID 1039.",
+    "text": "Kreuze B und C an. Wenn du einen gefährlichen Hund außerhalb des gesicherten Grundstücks ausführst, musst du die Haltungserlaubnis oder eine Kopie dabeihaben. Grundsätzlich gilt auch eine Leinenpflicht, etwa auf Gehwegen und in gemeinsam genutzten Fluren oder Treppenhäusern. Eine Erlaubnis gilt nicht automatisch in anderen Bundesländern. Vergleiche ID 1039.",
     "references": [
       {
         "label": "§ 4 Abs. 6 und § 5 Abs. 2 LHundG NRW",
@@ -739,7 +739,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-202": {
-    "text": "Kreuze A und B an. Gesucht sind die beiden falschen Aussagen. § 8 regelt Anzeigen und Informationsweitergabe. § 9 verlangt unter anderem, die Verpaarung eines gefährlichen Hundes mit anderen Hunden zu verhindern.",
+    "text": "Kreuze A und B an. Hier sind die falschen Aussagen gesucht. Eine bestandene Verhaltensprüfung erlaubt die Zucht nicht. Bei Abgabe oder Tod des Hundes muss die zuständige Behörde informiert werden; die Hundesteuerstelle allein reicht nicht aus. Bei einem Umzug tauschen die Behörden die nötigen Informationen aus (§§ 8 und 9 LHundG NRW).",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1000,7 +1000,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B an. Anleinen ist eine Maßnahme für die jeweilige Begegnung. Sie kann Rücksicht erleichtern, selbst wenn an dem Ort keine allgemeine Leinenpflicht gilt."
   },
   "r97-40": {
-    "text": "Kreuze A, C, D und E an. Für große Hunde nach § 11 zählt im ausgewachsenen Zustand bereits eine der beiden Grenzen, mindestens 40 cm Widerristhöhe oder mindestens 20 kg. Bei den erfassten Rassen nach § 3 und § 10 ergibt sich die Pflicht auch unabhängig von diesen Grenzen.",
+    "text": "Kreuze A, C, D und E an. Für große Hunde nach § 11 reicht bereits eine der beiden Grenzen: ausgewachsen mindestens 40 cm Schulterhöhe oder mindestens 20 kg Gewicht. Bei gefährlichen Hunden und Hunden bestimmter Rassen nach § 10 ist der Chip auch unabhängig von Größe und Gewicht Pflicht.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1012,7 +1012,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze D an. Ein Hund kann Signale über verschiedene Wahrnehmungswege lernen. A, B und C schränken das jeweils durch „nur“ auf einen einzigen Weg ein. „Alles zusammen“ bedeutet hier: Diese Wege können genutzt werden, nicht dass jedes Kommando zwingend gleichzeitig über alle eingeübt werden muss."
   },
   "r97-42": {
-    "text": "Kreuze B an. Die Verordnung erlaubt die reguläre Trennung, wenn der Welpe älter als acht Wochen ist. Eine frühere Trennung kommt nur infrage, wenn eine tierärztliche Beurteilung die dort genannte Schutzvoraussetzung erfüllt.",
+    "text": "Kreuze B an. Ein Welpe darf normalerweise erst von seiner Mutter getrennt werden, wenn er älter als acht Wochen ist. Eine frühere Trennung ist nur möglich, wenn sie nach tierärztlicher Einschätzung zum Schutz der Mutter oder des Welpen vor Schmerzen, Leiden oder Schäden nötig ist.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
@@ -1273,7 +1273,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b3": {
-    "text": "Kreuze B an. Die erwartete Antwort bezeichnet die achte Lebenswoche. Zusatzwissen: § 2 Abs. 4 TierSchHuV erlaubt die reguläre Trennung vom Muttertier erst im Alter von über acht Wochen. Die laufende achte Lebenswoche ist nicht gleichbedeutend mit acht vollendeten Wochen. Eine frühere Trennung setzt die in der Verordnung genannte tierärztliche Schutzindikation voraus. Vergleiche ID 1042.",
+    "text": "Kreuze B an. Die erwartete Prüfungsantwort ist die achte Lebenswoche. Zusatzwissen: Nach § 2 Abs. 4 der Tierschutz-Hundeverordnung darf ein Welpe normalerweise erst von seiner Mutter getrennt werden, wenn er älter als acht Wochen ist. Die laufende achte Lebenswoche ist nicht dasselbe wie acht vollendete Wochen. Eine frühere Trennung ist nur aus den dort genannten tierärztlichen Schutzgründen möglich. Vergleiche ID 1042.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
@@ -1322,7 +1322,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b26": {
-    "text": "Kreuze A und C an. Die Einfriedung muss zur Größe, Kraft und Sprung- oder Grabfähigkeit des Hundes passen. Wichtig sind eine ausreichende Höhe und ein sicherer Abschluss am Boden. Bei gefährlichen Hunden verlangt § 5 Abs. 1 LHundG NRW, dass sie das gesicherte Grundstück nicht gegen den Willen ihrer Bezugsperson verlassen können; eine Pflicht zu Stacheldraht gibt es nicht.",
+    "text": "Kreuze A und C an. Der Zaun muss zur Größe, Kraft sowie Sprung- und Grabfähigkeit deines Hundes passen. Bei gefährlichen Hunden verlangt § 5 Abs. 1 LHundG NRW, dass sie das gesicherte Grundstück nicht gegen den Willen des Halters verlassen können. Stacheldraht ist dafür nicht vorgeschrieben.",
     "references": [
       {
         "label": "§ 5 Abs. 1 LHundG NRW",
@@ -1331,7 +1331,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b27": {
-    "text": "Kreuze A an. Der gewöhnliche Aufenthaltsbereich muss sauber und frei von Ungeziefer gehalten werden. Kot ist täglich zu entfernen. Die Betreuungsperson muss außerdem die Unterbringung mindestens zweimal täglich prüfen; das ist eine eigenständige Pflicht.",
+    "text": "Kreuze A an. Egal ob Zwinger, Hundeauslauf oder ein anderer Aufenthaltsbereich: Dein Hund braucht eine saubere Umgebung. Kot muss täglich entfernt werden. Verschmutzungen solltest du bei Bedarf auch sofort beseitigen. Außerdem schreibt die Tierschutz-Hundeverordnung vor, dass die Unterbringung mindestens zweimal täglich kontrolliert werden muss.",
     "references": [
       {
         "label": "§ 8 Abs. 2 TierSchHuV",
@@ -1404,7 +1404,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b48": {
-    "text": "Kreuze B an. § 9 LHundG NRW verpflichtet zur Verhinderung einer Verpaarung gefährlicher Hunde. Nach einer unbeabsichtigten Paarung ist zeitnahe tierärztliche Beratung zur individuellen Situation sinnvoll.",
+    "text": "Kreuze B an. Nach § 9 LHundG NRW musst du verhindern, dass sich ein gefährlicher Hund mit anderen Hunden paart. Ist es trotzdem passiert, lass dich möglichst bald vom Tierarzt beraten, welche Maßnahmen für deine Hündin sinnvoll sind.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1413,7 +1413,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c1": {
-    "text": "Kreuze A, B, C, D und E an. Hundehaltung berührt unterschiedliche Rechtsbereiche: Tierschutz, Haftung bei Schäden, Gefahrenabwehr, Straf- und Bußgeldvorschriften sowie örtliche Regeln etwa zu Lärm und Leinenpflicht. Landesrecht und kommunale Vorschriften ergänzen das Bundesrecht, ersetzen es aber nicht. Zusatzwissen: Die ursprüngliche Formulierung der letzten Antwort war mehrdeutig. Örtlich geltende kommunale Vorschriften sind durchaus relevant; nur die Beschränkung auf kommunale Regeln allein ist falsch.",
+    "text": "Kreuze A, B, C, D und E an. Bei der Hundehaltung gelten verschiedene Rechtsgebiete: etwa Strafrecht, Ordnungsrecht, Zivilrecht, Tierschutzrecht und Vorschriften zum Lärmschutz. Regeln der Gemeinde gelten zusätzlich zu Bundes- und Landesrecht. Zusatzwissen: Die frühere Formulierung der letzten Antwort war mehrdeutig. Örtliche Vorschriften sind natürlich wichtig; falsch ist nur, dass ausschließlich diese gelten. Vergleiche ID 60.",
     "references": [
       {
         "label": "LHundG NRW · insbesondere § 15",
@@ -1470,7 +1470,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c9": {
-    "text": "Kreuze C an. Die Befreiung nach § 5 Abs. 3 bleibt für im Einzelfall nach § 3 Abs. 3 gefährliche Hunde ausgeschlossen. Bei den erfassten Rassen gelten dagegen die Voraussetzungen des jeweiligen Verfahrens. Vergleiche ID 1039.",
+    "text": "Kreuze C an. Für Hunde, die im Einzelfall nach § 3 Abs. 3 als gefährlich eingestuft wurden, gibt es keine Befreiung nach § 5 Abs. 3 LHundG NRW. Bei gefährlichen Hunden aufgrund ihrer Rasse kann eine Befreiung dagegen unter den gesetzlichen Voraussetzungen möglich sein. Vergleiche ID 1039.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1545,7 +1545,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A, B und D an. Kinder und Hunde können beide ein Spiel anders erleben als das Gegenüber. Wer aufmerksam beaufsichtigt, kann Pausen ermöglichen, bevor der Hund durch Abwehr Abstand schaffen muss."
   },
   "legacy-50": {
-    "text": "Kreuze B an. Im öffentlichen Straßenverkehr ist es verboten, einen Hund vom Kraftfahrzeug aus zu führen. Zeitdruck, ein Feldweg oder eine Gehbehinderung begründen für sich genommen keine allgemeine Ausnahme. Das Führen vom Fahrrad ist gesondert geregelt; dabei muss die Sicherheit gewährleistet sein.",
+    "text": "Kreuze B an. Im öffentlichen Straßenverkehr darfst du einen Hund nicht vom Auto aus führen. Auch ein öffentlicher Feldweg oder Zeitdruck ändert daran nichts. Für das Führen vom Fahrrad gelten andere Regeln; dabei darf niemand gefährdet werden.",
     "references": [
       {
         "label": "§ 28 Abs. 1 StVO",
@@ -1563,7 +1563,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-64": {
-    "text": "Kreuze D an. Die Ausnahme betrifft eine vorübergehende Anbindung während einer begleiteten Tätigkeit, für die der Hund ausgebildet ist oder wird. Die Verordnung nennt dafür Bedingungen zur gegen Aufdrehen gesicherten Anbindung von mindestens drei Metern und zur schonenden Ausrüstung.",
+    "text": "Kreuze D an. Es ist grundsätzlich verboten, einen Hund angebunden zu halten. Eine Ausnahme gilt bei begleiteten Tätigkeiten, für die der Hund ausgebildet ist oder wird. Dafür verlangt die Tierschutz-Hundeverordnung unter anderem eine mindestens drei Meter lange Anbindung, die sich nicht aufdrehen kann, sowie ein geeignetes Geschirr oder Halsband.",
     "references": [
       {
         "label": "§ 7 TierSchHuV · Anbindehaltung",
@@ -1581,7 +1581,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-83": {
-    "text": "Kreuze B und D an. Die Mindestfläche richtet sich unter anderem nach der Widerristhöhe und nach der Zahl und Zusammensetzung der im Zwinger gehaltenen Hunde. Die Verordnung regelt zusätzlich die Beschaffenheit der Einfriedung und des Bodens.",
+    "text": "Kreuze B und D an. Die Tierschutz-Hundeverordnung legt Mindestanforderungen fest. Die nötige Größe eines Zwingers hängt unter anderem von der Schulterhöhe des Hundes und der Anzahl der dort gehaltenen Hunde ab. Auch der Zaun und der Boden müssen geeignet sein. Auslauf und soziale Kontakte bleiben wichtig.",
     "references": [
       {
         "label": "§ 6 TierSchHuV · Zwingerhaltung",
@@ -1590,7 +1590,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-6e59e79ce3c0387676fcb770": {
-    "text": "Kreuze B an. Die Mindestfläche richtet sich unter anderem nach der Widerristhöhe und nach der Zahl und Zusammensetzung der im Zwinger gehaltenen Hunde. Die Verordnung regelt zusätzlich die Beschaffenheit der Einfriedung und des Bodens.",
+    "text": "Kreuze B an. Die Tierschutz-Hundeverordnung regelt unter anderem die Größe, den Boden und die Umzäunung eines Zwingers. Wie groß der Zwinger sein muss, hängt von der Schulterhöhe und der Anzahl der Hunde ab.",
     "references": [
       {
         "label": "§ 6 TierSchHuV · Zwingerhaltung",
@@ -1599,7 +1599,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-106": {
-    "text": "Kreuze B an. Leine deinen Hund rechtzeitig an und gehe mit Abstand an den spielenden Kindern vorbei. In öffentlich zugänglichen, umfriedeten Grünanlagen einschließlich Kinderspielplätzen gilt in NRW eine allgemeine Leinenpflicht. Örtlich kann das Mitbringen von Hunden auf Spielplätze untersagt sein.",
+    "text": "Kreuze B an. Leine deinen Hund rechtzeitig an und gehe mit Abstand an den spielenden Kindern vorbei. Nach dem Landeshundegesetz NRW gilt in öffentlich zugänglichen, umzäunten Park-, Garten- und Grünanlagen einschließlich Kinderspielplätzen eine Leinenpflicht. Vor Ort kann es auch verboten sein, einen Hund auf den Spielplatz mitzunehmen.",
     "references": [
       {
         "label": "§ 2 Abs. 2 LHundG NRW",
@@ -1638,7 +1638,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-200": {
-    "text": "Kreuze A, C und D an. Unterbringung, Versicherung und Chipnachweis sind eigene Voraussetzungen des Erlaubnisverfahrens. Die Auswahl der Aufgabe ist kein vollständiger Antrag. § 4 nennt auch Anforderungen an die antragstellende Person.",
+    "text": "Kreuze A, C und D an. Für die Haltung eines gefährlichen Hundes musst du unter anderem nachweisen, dass er artgerecht und ausbruchsicher untergebracht ist, eine Haftpflichtversicherung hat und fälschungssicher gekennzeichnet ist. § 4 LHundG NRW nennt auch weitere Anforderungen an dich als Halter, etwa Sachkunde und Zuverlässigkeit.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1647,7 +1647,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-d6810d52765d28c2d00730ff": {
-    "text": "Kreuze A, B und C an. Unterbringung, Versicherung und Chipnachweis sind eigene Voraussetzungen des Erlaubnisverfahrens. Die Auswahl der Aufgabe ist kein vollständiger Antrag. § 4 nennt auch Anforderungen an die antragstellende Person.",
+    "text": "Kreuze A, B und C an. Für die Haltungserlaubnis musst du mindestens 18 Jahre alt und zuverlässig sein. Der Hund muss artgerecht und ausbruchsicher untergebracht sein. Weitere Voraussetzungen nach § 4 LHundG NRW sind zum Beispiel Sachkunde, sicheres Führen, eine Haftpflichtversicherung und der Chipnachweis. Die Anmeldung zur Hundesteuer reicht nicht.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1669,7 +1669,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-10": {
-    "text": "Kreuze A an. Stromreize können Schmerzen und Angst auslösen. Der Hund kann sie außerdem mit zufälligen Personen, Tieren oder Situationen verbinden. § 2 Abs. 5 TierSchHuV verbietet schmerzhafte Trainingsmittel. § 3 Nr. 11 TierSchG verbietet zudem bestimmte Geräte, die durch direkte Stromeinwirkung Bewegungen erheblich einschränken oder erzwingen und dadurch nicht unerhebliche Schmerzen, Leiden oder Schäden verursachen, soweit keine gesetzliche Ausnahme greift. Ein schwer erziehbarer Hund ist keine solche Ausnahme.",
+    "text": "Kreuze A an. Stromschläge können Schmerzen und Angst auslösen. Der Hund kann sie außerdem mit zufälligen Personen, Tieren oder Situationen verbinden. § 2 Abs. 5 der Tierschutz-Hundeverordnung verbietet schmerzhafte Trainingsmittel. § 3 Nr. 11 des Tierschutzgesetzes verbietet bestimmte Stromreizgeräte, sofern keine gesetzliche Ausnahme greift. Ein schwer erziehbarer Hund ist keine solche Ausnahme.",
     "references": [
       {
         "label": "§ 2 Abs. 5 TierSchHuV",
@@ -1957,7 +1957,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-acc0c81ffd3201aed1a2ac06": {
-    "text": "Kreuze B an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "text": "Kreuze B an. Der Bullmastiff gehört zu den Hunden bestimmter Rassen nach § 10. Seine Haltung ist grundsätzlich erlaubnispflichtig. Bei großen Hunden nach § 11 gilt dagegen eine Anzeigepflicht. Auch unabhängig von der Rasse kann ein Hund im Einzelfall als gefährlich eingestuft werden.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1966,7 +1966,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-b0e7ceb44a4b5646d798ab40": {
-    "text": "Kreuze B und C an. Die Frage bezieht sich auf das Erfordernis aufgrund der Rasse. Davon zu unterscheiden sind die Anzeigepflicht für große Hunde und die Feststellung der Gefährlichkeit eines einzelnen Hundes.",
+    "text": "Kreuze B und C an. Rottweiler und American Bulldog stehen in § 10 LHundG NRW. Für beide ist grundsätzlich eine Haltungserlaubnis nötig. Das ist etwas anderes als die Anzeigepflicht für große Hunde nach § 11 oder die Einstufung eines einzelnen Hundes als gefährlich.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -1993,7 +1993,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-f29ce5d9b67bb8a18f3b5887": {
-    "text": "Kreuze B und C an. § 4 Abs. 2 verlangt für den hier erfassten Fall ein besonderes privates oder ein öffentliches Interesse. Allein eine Pflicht zur Haltungserlaubnis, etwa für einen Rottweiler nach § 10, beantwortet diese zusätzliche Frage noch nicht.",
+    "text": "Kreuze B und C an. Für die Haltung eines Bullterriers oder American Staffordshire Terriers musst du nach § 4 Abs. 2 ein besonderes privates oder öffentliches Interesse nachweisen. Für Hunde bestimmter Rassen nach § 10, etwa den Rottweiler, ist eine Haltungserlaubnis nötig, aber kein solches besonderes Interesse.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2071,7 +2071,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze B, C und D an. Ein gleichbleibendes Signal hilft dem Hund, dieselbe Übung wiederzuerkennen. Lautstärke ersetzt weder Verständlichkeit noch kleinschrittige Übung."
   },
   "regional-q-a140b5f528686bd5a6a3b267": {
-    "text": "Kreuze C an. § 3 unterscheidet die gesetzlich erfassten Rassen und Kreuzungen von der behördlichen Feststellung im Einzelfall. Bei Letzterer kommt es auf konkrete Voraussetzungen und die amtstierärztliche Begutachtung an.",
+    "text": "Kreuze C an. Jeder Hund kann unabhängig von Größe, Gewicht oder Rasse im Einzelfall als gefährlich eingestuft werden. § 3 Abs. 3 LHundG NRW nennt die Voraussetzungen. Die zuständige Behörde entscheidet nach Begutachtung durch den amtlichen Tierarzt.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2080,7 +2080,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-0a82aedc95ec33237c605a2f": {
-    "text": "Kreuze A und C an. § 3 unterscheidet die gesetzlich erfassten Rassen und Kreuzungen von der behördlichen Feststellung im Einzelfall. Bei Letzterer kommt es auf konkrete Voraussetzungen und die amtstierärztliche Begutachtung an.",
+    "text": "Kreuze A und C an. § 3 LHundG NRW unterscheidet zwei Gruppen: Hunde, die aufgrund ihrer Rasse oder einer gesetzlich erfassten Kreuzung als gefährlich gelten, und Hunde, deren Gefährlichkeit im Einzelfall festgestellt wurde. Bei der zweiten Gruppe entscheidet die Behörde nach Begutachtung durch den amtlichen Tierarzt.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2122,7 +2122,7 @@ window.LHUNDG_EXPLANATIONS = {
     "text": "Kreuze A an. Die Bezeichnung Alleinfuttermittel ist hier entscheidend. Eine passend bemessene Tagesration soll die Versorgung decken. Zusatzfutter ist für diesen Zweck nicht grundsätzlich erforderlich."
   },
   "regional-q-2d75b2ff8af06e6f7397bc95": {
-    "text": "Kreuze A an. § 5 Abs. 4 verlangt das vollendete 18. Lebensjahr und weitere Eignungsvoraussetzungen. § 10 verwendet diese Vorgaben auch für das Führen der dort genannten Hunde.",
+    "text": "Kreuze A an. Wer einen solchen Hund ausführt, muss nach § 5 Abs. 4 LHundG NRW mindestens 18 Jahre alt sein und weitere Voraussetzungen erfüllen. Allein kräftig genug zu sein reicht nicht aus. § 10 übernimmt diese Regeln auch für Hunde bestimmter Rassen.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2131,7 +2131,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-d3a3ac2ef25117e0c2ce369f": {
-    "text": "Kreuze A an. § 7 Abs. 3 verlangt ein Führungszeugnis zur Vorlage bei der Behörde. Ein Identitätsnachweis oder eine private Bestätigung ersetzt es nicht.",
+    "text": "Kreuze A an. Die Behörde prüft unter anderem anhand des Führungszeugnisses, ob du die gesetzlich geforderte Zuverlässigkeit besitzt (§ 7 Abs. 3 LHundG NRW). Dabei geht es zum Beispiel um bestimmte strafrechtliche Verurteilungen. Ein Personalausweis belegt nur deine Identität; eine private Empfehlung ersetzt das Führungszeugnis nicht.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2140,7 +2140,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-06795ef7a1c74fe255df0b31": {
-    "text": "Kreuze B und C an. Ein Verstoß kann nach § 18 als Ordnungswidrigkeit verfolgt werden. Wann die zuständige Stelle das Halten untersagen kann oder muss, regelt § 12.",
+    "text": "Kreuze B und C an. Wer die Leinen- oder Maulkorbpflicht missachtet, kann ein Bußgeld bekommen (§ 20 LHundG NRW). Unter bestimmten gesetzlichen Voraussetzungen kann die Behörde die Haltung des Hundes auch verbieten (§ 12).",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2179,7 +2179,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-812bd9bc548c2ff1946d0fae": {
-    "text": "Kreuze B an. Vor einer privaten Übernahme muss die konkrete Erlaubnisfrage geklärt sein. Ein geeignetes Tierheim kann nach Absprache eine geregelte Aufnahme ermöglichen. Vergleiche ID 1037.",
+    "text": "Kreuze B an. Sprich mit einem geeigneten Tierheim, wenn du den Hund nicht mehr halten kannst. Bei einer privaten Übernahme muss vorher geklärt sein, ob die neue Person die erforderliche Haltungserlaubnis besitzt. Vergleiche ID 1037.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2401,7 +2401,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-203": {
-    "text": "Kreuze A, B und E an. Die Aufgabe fragt nach der allgemeinen Leinenpflicht des § 2 Abs. 2. Örtlich können weitere Pflichten gelten. Für einzelne Hundekategorien gelten zusätzliche Vorschriften.",
+    "text": "Kreuze A, B und E an. § 2 Abs. 2 LHundG NRW regelt die allgemeine Leinenpflicht, die für alle Hunde gilt. Städte und Gemeinden können weitere Leinenpflichten festlegen. Für gefährliche Hunde und andere gesetzlich erfasste Hundekategorien gelten zusätzliche Regeln.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2419,7 +2419,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-36": {
-    "text": "Kreuze C an. Die Verantwortung des Halters folgt anderen Voraussetzungen als die Haftung einer vertraglichen Tieraufsicht nach § 834 BGB. Entscheidend sind Aufsicht und Haftungstatbestand im Einzelfall.",
+    "text": "Kreuze C an. Wenn dein Hund einen Schaden verursacht, kannst du als Halter dafür haften (§ 833 BGB). Auch jemand, der die Aufsicht über den Hund vertraglich übernommen hat, kann haftbar sein (§ 834 BGB). Das bedeutet nicht, dass automatisch beide zahlen müssen. Bei der vertraglich übernommenen Aufsicht kann die Haftung entfallen, wenn die Person die erforderliche Sorgfalt beachtet hat oder der Schaden auch dann entstanden wäre. Entscheidend sind die Umstände des Einzelfalls.",
     "references": [
       {
         "label": "§ 833 BGB · Tierhalterhaftung",
@@ -2432,7 +2432,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-39": {
-    "text": "Kreuze A und B an. Für Hunde nach § 3 Abs. 2 und § 10 kann die Behörde auf Antrag eine Befreiung von der Leinen- oder Maulkorbpflicht erteilen, wenn die Voraussetzungen erfüllt sind. Für Hunde, deren Gefährlichkeit im Einzelfall nach § 3 Abs. 3 festgestellt wurde, ist eine solche Befreiung nach § 5 Abs. 3 nicht vorgesehen. Auch bei einer Befreiung bleiben bestimmte Leinenpflichten bestehen.",
+    "text": "Kreuze A und B an. Für die in § 3 Abs. 2 und § 10 genannten Hunde kann die Behörde auf Antrag eine Befreiung von der Leinen- oder Maulkorbpflicht erteilen. Dazu müssen die gesetzlichen Voraussetzungen erfüllt sein. Für Hunde, die im Einzelfall nach § 3 Abs. 3 als gefährlich eingestuft wurden, gibt es diese Befreiung nach § 5 Abs. 3 nicht. Manche Leinenpflichten gelten auch nach einer Befreiung weiter.",
     "references": [
       {
         "label": "§ 5 Abs. 3 und § 10 Abs. 2 LHundG NRW",
@@ -2522,7 +2522,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-61de3d27d8c66f16a845ccc9": {
-    "text": "Kreuze A und C an. § 10 führt die dort erfassten Rassen auf. Er übernimmt nur bestimmte Vorschriften für gefährliche Hunde und erlaubt für die Verhaltensprüfung auch anerkannte sachverständige Personen oder Stellen.",
+    "text": "Kreuze A und C an. § 10 LHundG NRW nennt die Hunderassen, für die besondere Regeln gelten. Für die Verhaltensprüfung können bei diesen Hunden auch anerkannte sachverständige Personen oder Stellen zuständig sein. Nur die Einstufung nach § 10 allein führt nicht zu einem allgemeinen Zuchtverbot.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2531,7 +2531,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-4a36ed100f9418106e1d7baa": {
-    "text": "Kreuze C an. § 10 führt die dort erfassten Rassen auf. Er übernimmt nur bestimmte Vorschriften für gefährliche Hunde und erlaubt für die Verhaltensprüfung auch anerkannte sachverständige Personen oder Stellen.",
+    "text": "Kreuze C an. Alano und American Bulldog gehören zu den Hunden bestimmter Rassen nach § 10 LHundG NRW. Für sie gelten besondere Regeln, etwa zur Haltungserlaubnis, zur Leine und zum Maulkorb. Die Verhaltensprüfung kann auch bei einer anerkannten sachverständigen Person oder Stelle stattfinden.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2600,7 +2600,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-61": {
-    "text": "Kreuze A und B an. Für die private Reise innerhalb der EU muss der Hund grundsätzlich gekennzeichnet sein und über einen gültigen Tollwutimpfschutz und den passenden Heimtierausweis verfügen. Für einzelne Ziele oder Tiere gibt es zusätzliche Vorschriften oder Ausnahmen.",
+    "text": "Kreuze A und B an. Für eine private Reise innerhalb der EU braucht dein Hund grundsätzlich einen Chip, einen gültigen Tollwutimpfschutz und den EU-Heimtierausweis (blauer Impfpass). Je nach Reiseziel gibt es weitere Regeln oder Ausnahmen. Prüfe deshalb auch die Einreisebestimmungen und die Regeln für die Rückkehr.",
     "references": [
       {
         "label": "Europäische Union · Reisen mit Heimtieren",
@@ -2675,7 +2675,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-68eea1259d9ee3615f317968": {
-    "text": "Kreuze B an. Entscheidend ist der Gültigkeitszeitraum des tatsächlich verwendeten Impfstoffs. Bei der Erstimpfung muss zusätzlich die Wartezeit bis zum wirksamen Schutz berücksichtigt werden.",
+    "text": "Kreuze B an. Im EU-Heimtierausweis (blauer Impfpass) steht, bis wann die Tollwutimpfung gültig ist. Das hängt vom verwendeten Impfstoff ab. Bei einer Erstimpfung musst du auch die Wartezeit bis zum wirksamen Impfschutz beachten. Vergleiche ID 1050478809.",
     "references": [
       {
         "label": "§ 1 Tollwut-Verordnung · Wirksamer Impfschutz",
@@ -2693,7 +2693,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-d91bf55a81e4499658ee3288": {
-    "text": "Kreuze C an. § 25 Abs. 4 Nr. 2 verlangt weitere Voraussetzungen. Dazu zählen fehlende Einwirkung der führenden Person und fehlende Erfolgsaussicht milderer zumutbarer Maßnahmen. Die Norm nimmt bestimmte kenntlich gemachte Einsatzhunde aus.",
+    "text": "Kreuze C an. Ein Hund darf nicht schon deshalb erschossen werden, weil er ohne Leine im Wald läuft. § 25 Abs. 4 Nr. 2 Landesjagdgesetz NRW verlangt weitere Voraussetzungen: Unter anderem muss der Hund außerhalb der Einwirkung der Begleitperson sein und es dürfen keine milderen zumutbaren Maßnahmen Erfolg versprechen. Für bestimmte kenntlich gemachte Einsatzhunde gelten Ausnahmen.",
     "references": [
       {
         "label": "§ 25 Landesjagdgesetz NRW · Jagdschutz",
@@ -2711,7 +2711,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-1672ef284c04d37a1155e41c": {
-    "text": "Kreuze A und D an. § 2 Abs. 5 TierSchHuV verbietet Stachelhalsbänder und andere für den Hund schmerzhafte Mittel beim Trainieren. Für Geräte mit direkter Stromeinwirkung ist auch § 3 Nr. 11 TierSchG einschlägig.",
+    "text": "Kreuze A und D an. Stachelhalsbänder und andere schmerzhafte Trainingsmittel sind nach § 2 Abs. 5 der Tierschutz-Hundeverordnung verboten. Für Geräte, die mit direkter Stromeinwirkung arbeiten, gilt zusätzlich § 3 Nr. 11 Tierschutzgesetz. Ein richtig verwendetes, nicht schmerzhaftes Hilfsmittel ist davon zu unterscheiden.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
@@ -2720,7 +2720,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-24758670e82653322836f6b5": {
-    "text": "Kreuze B und C an. Maßgeblich sind § 5 Abs. 2 und 3 sowie § 10. Das Gesetz unterscheidet befriedetes Besitztum, besonders ausgewiesene Auslaufbereiche, gemeinsam genutzte Zugänge und mögliche Befreiungen.",
+    "text": "Kreuze B und C an. Gefährliche Hunde und Hunde bestimmter Rassen müssen außerhalb gesicherter Grundstücke grundsätzlich an die Leine. Es gibt besondere Regeln für ausgewiesene Hundeauslaufbereiche und für gemeinsam genutzte Zugangswege und Treppenhäuser. Auch nach einer Befreiung können bestimmte Leinenpflichten weiter gelten (§§ 5 und 10 LHundG NRW).",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2756,7 +2756,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-20": {
-    "text": "Kreuze A, B und C an. § 2 Abs. 5 TierSchHuV verbietet Stachelhalsbänder und andere für Hunde schmerzhafte Mittel bei Ausbildung, Erziehung und Training. Für bestimmte Stromreizgeräte gilt außerdem § 3 Nr. 11 TierSchG. Die Optionen prüfen das Belastungsrisiko der beschriebenen Anwendung.",
+    "text": "Kreuze A, B und C an. Stacheln, enger Zug am Hals, Stromschläge und andere unangenehme Reize können dem Hund Schmerzen bereiten oder Angst machen. Ein Signal, das eine Belohnung ankündigt, arbeitet dagegen ohne solche Belastungen. § 2 Abs. 5 der Tierschutz-Hundeverordnung verbietet schmerzhafte Trainingsmittel. Für bestimmte Stromreizgeräte gilt zusätzlich § 3 Nr. 11 des Tierschutzgesetzes.",
     "references": [
       {
         "label": "§ 2 TierSchHuV · Allgemeine Anforderungen",
@@ -2891,7 +2891,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-18": {
-    "text": "Kreuze B an. § 3 Abs. 2 und § 10 Abs. 1 enthalten verschiedene Rasselisten. Die Grundlage für die Haltungserlaubnis ergibt sich aus § 4, bei den Rassen nach § 10 mit den dort genannten Ausnahmen.",
+    "text": "Kreuze B an. Der Bullterrier gehört zu den gefährlichen Hunden nach § 3 Abs. 2 LHundG NRW. Für seine Haltung ist grundsätzlich eine Erlaubnis nötig. Auch für die in § 10 genannten Rassen gilt eine Erlaubnispflicht, allerdings mit anderen Voraussetzungen.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -2900,7 +2900,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "r97-96": {
-    "text": "Kreuze A, B und D an. § 3 Abs. 2 und § 10 Abs. 1 enthalten verschiedene Rasselisten. Die Grundlage für die Haltungserlaubnis ergibt sich aus § 4, bei den Rassen nach § 10 mit den dort genannten Ausnahmen.",
+    "text": "Kreuze A, B und D an. Der Bullterrier gehört zu den gefährlichen Hunden nach § 3 Abs. 2. Rottweiler und Mastino Napoletano gehören zu den Hunden bestimmter Rassen nach § 10. Für beide Gruppen ist grundsätzlich eine Haltungserlaubnis nötig, allerdings mit teilweise unterschiedlichen Voraussetzungen.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -3092,11 +3092,15 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-b21": {
-    "text": "Kreuze B an. Die Impfung wird von der impfenden Tierärztin oder dem impfenden Tierarzt dokumentiert. Für das Ausstellen eines EU-Heimtierausweises ist eine entsprechende Ermächtigung erforderlich. Vergleiche ID 1575471310.",
+    "text": "Kreuze B an. Der Tierarzt, der deinen Hund impft, dokumentiert die Impfung im Impfdokument. Das kann der herkömmliche, meist gelbe Impfpass oder der blaue EU-Heimtierausweis sein. Der blaue Ausweis dient gleichzeitig als Impfpass und als offizielles Reisedokument. Einen zusätzlichen gelben Impfpass brauchst du dann nicht. Für die Ausstellung eines EU-Heimtierausweises ist eine besondere tierärztliche Ermächtigung erforderlich. Vergleiche ID 1575471310.",
     "references": [
       {
         "label": "EU · Heimtierausweis und Tollwutimpfung",
         "url": "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_de.htm"
+      },
+      {
+        "label": "Bundesportal · Heimtierausweis und Impfpass",
+        "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99110021012000/herausgeber/HH-S1000020010000012008/region/020000000000"
       }
     ]
   },
@@ -3242,7 +3246,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "koeln-c3": {
-    "text": "Kreuze C an. § 9 Satz 2 erfasst gefährliche Hunde nach § 3. Das ausdrückliche Zucht-, Kreuzungs- und Handelsverbot nach Satz 1 betrifft Hunde nach § 3 Abs. 3.",
+    "text": "Kreuze C an. Der Bullterrier gehört zu den gefährlichen Hunden nach § 3 Abs. 2. § 9 Satz 2 verlangt, dass sich gefährliche Hunde nicht mit anderen Hunden paaren. Satz 1 enthält ein ausdrückliches Zucht-, Kreuzungs- und Handelsverbot für Hunde, die im Einzelfall nach § 3 Abs. 3 als gefährlich eingestuft wurden.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -3260,7 +3264,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-57d30f9a8e7f560e9c61f432": {
-    "text": "Kreuze B an. § 9 Satz 2 erfasst gefährliche Hunde nach § 3. Das ausdrückliche Zucht-, Kreuzungs- und Handelsverbot nach Satz 1 betrifft Hunde nach § 3 Abs. 3.",
+    "text": "Kreuze B an. Für Hunde bestimmter Rassen nach § 10, zum Beispiel Rottweiler, und große Hunde nach § 11 gilt allein aufgrund ihrer Rasse oder Größe kein Zuchtverbot. Bei gefährlichen Hunden nach § 3 muss der Halter nach § 9 Satz 2 durch vorbeugende Maßnahmen dafür sorgen, dass es gar nicht erst zur Paarung kommt. Das gilt auch für Hunde, die im Einzelfall nach § 3 Abs. 3 als gefährlich eingestuft wurden. Für diese nennt § 9 Satz 1 zusätzlich ein ausdrückliches Zucht-, Kreuzungs- und Handelsverbot. Hängen zwei Hunde während des Deckakts bereits aneinander, dürfen sie wegen der Verletzungsgefahr nicht gewaltsam getrennt werden. Bei einer unbeabsichtigten Paarung solltest du dich möglichst früh an einen Tierarzt wenden.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -3269,7 +3273,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-8b0d720434b9d04c3738dfa6": {
-    "text": "Kreuze B und C an. § 9 Satz 2 erfasst gefährliche Hunde nach § 3. Das ausdrückliche Zucht-, Kreuzungs- und Handelsverbot nach Satz 1 betrifft Hunde nach § 3 Abs. 3.",
+    "text": "Kreuze B und C an. American Staffordshire Terrier und Bullterrier gehören zu den gefährlichen Hunden nach § 3 Abs. 2. § 9 Satz 2 verlangt, dass sich gefährliche Hunde nicht mit anderen Hunden paaren. Satz 1 nennt zusätzlich ein Zucht-, Kreuzungs- und Handelsverbot für Hunde nach § 3 Abs. 3.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -3290,7 +3294,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-be058696535efa0c05179cc4": {
-    "text": "Kreuze B an. Der American Bulldog steht in § 10 Abs. 1. Die NRW-Verwaltungsvorschriften erläutern ausdrücklich die Einordnung des Cane Corso.",
+    "text": "Kreuze B an. Der American Bulldog ist in § 10 Abs. 1 LHundG NRW aufgeführt. Der Cane Corso zählt nach den NRW-Verwaltungsvorschriften nicht allein wegen seiner Rasse zu diesen Hunden. Eine Einstufung wegen einer erfassten Kreuzung oder im Einzelfall ist davon zu unterscheiden.",
     "references": [
       {
         "label": "NRW · Verwaltungsvorschriften zum Landeshundegesetz",
@@ -3299,7 +3303,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-1cfc1055fdf56a0c17c0adbd": {
-    "text": "Kreuze B und C an. § 5 Abs. 4 regelt die gleichzeitige Führung gefährlicher Hunde. Für Hunde bestimmter Rassen gelten die Vorschriften nach Maßgabe von § 10 entsprechend.",
+    "text": "Kreuze B und C an. Zwei Hunde können sich gegenseitig aufregen und schwieriger zu kontrollieren sein. § 5 Abs. 4 LHundG NRW verbietet es, mehrere gefährliche Hunde gleichzeitig auszuführen. Diese Vorschrift gilt auch für Hunde bestimmter Rassen nach § 10.",
     "references": [
       {
         "label": "NRW · Verwaltungsvorschriften zum Landeshundegesetz",
@@ -3317,7 +3321,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-1c09d4e69264c92b68a09843": {
-    "text": "Kreuze B an. Die Ermächtigung zur Ausstellung des EU-Heimtierausweises ist von der bloßen Dokumentation einer Hundeimpfung zu unterscheiden.",
+    "text": "Kreuze B an. Den EU-Heimtierausweis (blauer Impfpass) darf nur ein Tierarzt ausstellen, der dafür ermächtigt ist. Eine Impfung zu dokumentieren und einen offiziellen EU-Heimtierausweis auszustellen sind zwei unterschiedliche Dinge. Vergleiche ID 2078.",
     "references": [
       {
         "label": "Bundesportal · Ausstellung des EU-Heimtierausweises",
@@ -3872,7 +3876,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-9066de6f3316ed9274a0b3ac": {
-    "text": "Kreuze A und B an. Die Verhaltensprüfung liefert den Nachweis für den Antrag. Die Ordnungsbehörde entscheidet über die Befreiung. Wo § 2 Abs. 2 oder § 11 Abs. 6 LHundG NRW die Leine vorschreibt, gilt die Pflicht auch nach einer Befreiung.",
+    "text": "Kreuze A und B an. Für die Haltung brauchst du die Erlaubnis der Behörde. Mit der Verhaltensprüfung kannst du nachweisen, dass ohne Leine oder Maulkorb keine Gefahr für die öffentliche Sicherheit zu befürchten ist. Die Behörde entscheidet über die Befreiung. Wo § 2 Abs. 2 oder § 11 Abs. 6 LHundG NRW die Leine vorschreibt, gilt die Pflicht auch nach einer Befreiung.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -3915,7 +3919,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-d5ed97eb751d2e4b8e61ce49": {
-    "text": "Kreuze B an. § 1 Tollwut-Verordnung knüpft die Dauer an die Angaben des Impfstoffherstellers. Je nach Präparat und Schema können im Nachweis unterschiedliche Zeiträume stehen. Bei der Erstimpfung sind auch die Altersvoraussetzung und der Beginn des wirksamen Schutzes zu beachten.",
+    "text": "Kreuze B an. Wie lange eine Tollwutimpfung gültig ist, hängt nach § 1 Tollwut-Verordnung vom Impfstoff und dem Impfschema ab. Wenn eine Auffrischung nach zwölf Monaten vorgesehen ist, gilt hier ein Jahr. Bei einer Erstimpfung gelten zusätzlich Altersvorgaben und eine Wartezeit bis zum wirksamen Schutz.",
     "references": [
       {
         "label": "§ 1 Tollwut-Verordnung · Wirksamer Impfschutz",
@@ -3941,7 +3945,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-d606cd204db1086c5c79bba1": {
-    "text": "Kreuze A, B und D an. Vorsorge und Einreisebedingungen haben unterschiedliche Zwecke. Für eine typische private Reise mit Hund innerhalb der EU sind unter anderem Kennzeichnung, Heimtierausweis und ein nachgewiesener gültiger Tollwutimpfschutz erforderlich. Das StIKo-Vet-Schema richtet sich nach dem Erkrankungsrisiko.",
+    "text": "Kreuze A, B und D an. Impfungen schützen deinen Hund vor schweren Infektionskrankheiten. Staupe, Parvovirose und Leptospirose gehören zu den grundsätzlich empfohlenen Impfungen. Auch die Impfung gegen Hepatitis (ansteckende Leberentzündung) kann sinnvoll sein; deine Tierarztpraxis berät dich dazu. Für Reisen innerhalb der EU ist in der Regel ein gültiger Tollwutimpfschutz erforderlich, der im EU-Heimtierausweis (blauer Impfpass) nachgewiesen wird. Tetanus, Leukose und Salmonellose gehören nicht zu den üblichen Hundeimpfungen. Nicht alle genannten Impfungen sind gesetzlich vorgeschrieben.",
     "references": [
       {
         "label": "StIKo Vet · Leitlinie zur Impfung von Kleintieren, 6. Auflage",
@@ -3963,7 +3967,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-20259589a117c654a0caf1f7": {
-    "text": "Kreuze A, B, C und D an. §§ 4, 5 und 9 LHundG NRW regeln Haltungserlaubnis, Sicherung und Verpaarung. Für die Einfuhr oder Verbringung gelten daneben § 2 HundVerbrEinfG und die Ausnahmen nach der Einfuhrverordnung.",
+    "text": "Kreuze A, B, C und D an. Diese Regeln sollen verhindern, dass Menschen oder Tiere gefährdet werden. Das Einfuhr- und Verbringungsverbot bedeutet, dass diese Hunde grundsätzlich nicht aus dem Ausland nach Deutschland gebracht werden dürfen. Es gibt gesetzliche Ausnahmen, etwa bei der Rückkehr von einer vorübergehenden Auslandsreise. Eine bestandene Verhaltensprüfung hebt die Leinen- und Maulkorbpflicht nicht automatisch auf: Die zuständige Behörde muss die Befreiung erteilen. Auch in Gemeinschaftsbereichen von Mehrfamilienhäusern gelten besondere Pflichten. Für die Haltungserlaubnis gelten weitere Voraussetzungen, etwa Zuverlässigkeit, eine Haftpflichtversicherung und eine ausbruchsichere, verhaltensgerechte Unterbringung. Der Sachkundenachweis wird grundsätzlich durch eine Bescheinigung des amtlichen Tierarztes erbracht. Die Rechtsgrundlagen sind §§ 4, 5, 6 und 9 LHundG NRW sowie § 2 HundVerbrEinfG und die Ausnahmen der HundVerbrEinfVO.",
     "references": [
       {
         "label": "Landeshundegesetz NRW",
@@ -5224,7 +5228,7 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "regional-q-54ed6ab579af40116343deef": {
-    "text": "Kreuze A an. Schmerzhafte Trainingsmittel sind verboten.",
+    "text": "Kreuze A an. Schmerzhafte Trainingsmittel sind nach § 2 Abs. 5 der Tierschutz-Hundeverordnung verboten. Das gilt auch dann, wenn ein Hund nur langsam lernt. Training darf nicht auf Schmerzen beruhen.",
     "references": [
       {
         "label": "§ 2 Abs. 5 TierSchHuV",

@@ -63,6 +63,15 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     list.tabIndex = 0;
     list.setAttribute('aria-label', 'Merkmalsbeschreibungen');
     const wide = window.LHUNDG_IMAGE_WIDE?.[source];
+    if (source.includes('#')) {
+      figure.classList.add('feature-figure--views');
+      for (const [path, suffix] of [[source, 'compact'], [wide, 'wide']]) {
+        if (!path) continue;
+        const [width, height] = window.LHUNDG_IMAGE_SIZES[path];
+        figure.style.setProperty(`--view-${suffix}-width`, `${width}px`);
+        figure.style.setProperty(`--view-${suffix}-ratio`, String(width / height));
+      }
+    }
     const overlayId = QuestionFeedback.nextOverlayId++;
     const markers = [];
     const overlays = [[source, 'feature-overlay']];
@@ -70,7 +79,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       const picture = this.dom.node('picture');
       const alternative = this.dom.node('source');
       alternative.media = '(min-width: 1000px)';
-      alternative.srcset = `${wide}?v=27`;
+      alternative.srcset = `${wide}?v=28`;
       [alternative.width, alternative.height] = window.LHUNDG_IMAGE_SIZES[wide];
       picture.append(alternative, image);
       plate.append(picture);
@@ -270,7 +279,8 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
       const figure = this.dom.node('figure');
       const image = this.dom.node('img');
       const source = question.images[0];
-      image.src = source;
+      const [path, view] = source.split('#');
+      image.src = `${path}?v=28${view ? `#${view}` : ''}`;
       image.alt = item.caption;
       image.loading = 'lazy';
       image.decoding = 'async';
@@ -284,15 +294,11 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
 
   /** Synchronisiert Status, Prüfaktion und Lösungsfeedback einer bestehenden Fragenkarte. */
   update(question, card) {
-    /* Aktuelle Auswahl oder eine leere Menge für unbeantwortete Fragen. */
     const selected = this.state.answers.get(question.id) || new Set();
     /* Die Antwort wurde ausdrücklich geprüft; erst dann ist Lösungsfeedback zulässig. */
     const checked = this.state.checked.has(question.id) && (!this.session.isExam || this.state.finished);
-    /* Exakte Gleichheit mit dem vollständigen Lösungsschlüssel. */
     const right = window.LHUNDG_CORE.exact(selected, question.correct);
-    /* Vorhandener Prüfbutton, dessen Verfügbarkeit zur Vollständigkeit passen muss. */
     const check = card.querySelector('.question-check');
-    /* Bestehender Rückmeldebereich für die geprüfte Auswahl. */
     const feedback = card.querySelector('.feedback');
     const solution = card.querySelector('.answer-solution');
     const hideNotes = this.session.isExam && !this.state.finished;
@@ -301,9 +307,7 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     card.classList.toggle('correct', checked && right);
     card.classList.toggle('wrong', checked && !right);
     card.querySelector('.status-pill').textContent = this.statusText(question, selected, checked, right);
-    /* Die Einzelprüfung verlangt mindestens eine Auswahl oder eine vollständige Zuordnung. */
     check.disabled = !window.LHUNDG_CORE.complete(question, selected);
-    /* Eine bereits ausgewertete Auswahl kann über denselben Button erneut geprüft werden. */
     check.textContent = checked ? 'Erneut prüfen' : 'Antwort prüfen';
     const details = card.querySelector('.question-explanation');
     if (details) {

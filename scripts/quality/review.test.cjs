@@ -17,6 +17,7 @@ class Node {
     this.children = [];
     this.className = '';
     this.attributes = {};
+    this.style = { setProperty() {} };
     this.hidden = false;
     this.value = '';
     this.checked = false;
@@ -368,9 +369,10 @@ test('Einreihige Schaubilder haben in beiden Layouts deckungsgleiche Merkmale', 
     const source = question.images[0];
     const wide = env.scope.LHUNDG_IMAGE_WIDE[source];
     assert.ok(wide);
+    assert.equal(source.split('#')[0], wide, 'Beide Layouts teilen dieselbe SVG-Datei');
     assert.ok(require('node:fs').existsSync(require('node:path').resolve(__dirname, '../..', wide)));
     const picture = card.querySelector('picture');
-    assert.equal(picture.querySelector('source').srcset, `${wide}?v=27`);
+    assert.equal(picture.querySelector('source').srcset, `${wide}?v=28`);
     const features = env.scope.LHUNDG_IMAGE_FEATURES;
     assert.equal(features[source].length, featureCount);
     assert.equal(features[wide].length, featureCount);

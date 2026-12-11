@@ -1476,6 +1476,41 @@ screen and (max-height: 719px) {
   max-inline-size: none;
 }
 
+/* SVG-Ansichten teilen eine Datei, besitzen aber unterschiedliche Seitenverhältnisse.
+   Die bekannten Ansichtsmaße bestimmen Bildfläche und Markierungen unabhängig von der intrinsischen SVG-Größe. */
+.feature-figure--views {
+  --view-width: var(--view-compact-width);
+  --view-ratio: var(--view-compact-ratio);
+  inline-size: min(100%, var(--view-width));
+}
+
+@media (min-width: 1000px) {
+  .feature-figure--views.feature-figure--wide {
+    --view-width: var(--view-wide-width);
+    --view-ratio: var(--view-wide-ratio);
+  }
+}
+
+.learning-page .question-images .feature-figure--views {
+  inline-size: min(100%, var(--view-width), calc(var(--mapping-image-cap) * var(--view-ratio)));
+}
+
+.feature-figure--views :is(.feature-frame, .feature-plate, picture) {
+  inline-size: 100%;
+}
+
+.learning-page .question-images .feature-figure--views img,
+.image-zoom-scroll .feature-figure--views img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--view-ratio);
+  object-fit: fill;
+}
+
+.image-zoom-scroll.is-enlarged .feature-figure--views {
+  inline-size: max(720px, 85vw);
+}
+
 @media print {
   :is(.image-zoom, .image-actions) {
     display: none;

@@ -268,6 +268,19 @@ test('Abbildungsverweise müssen auf echte Dateien statt Verzeichnisse zeigen', 
   assert.throws(() => checkQuestions([question], {}, projectRoot), /Fehlende Abbildung/);
 });
 
+test('Gemeinsame SVG-Dateien akzeptieren nur tatsächlich vorhandene Ansichten', () => {
+  const { scope } = fixtures.environment(['data']);
+  const question = fixtures.plain(scope.LHUNDG_QUESTIONS.find(item => item.id === 2002));
+  const source = question.images[0];
+  assert.doesNotThrow(() => checkQuestions([question], {}, projectRoot));
+  question.images = [source.replace('#compact', '#missing')];
+  assert.throws(() => checkQuestions([question], {}, projectRoot), /Fehlende SVG-Ansicht/);
+  question.images = ['assets/sources/koeln/missing.svg#compact'];
+  assert.throws(() => checkQuestions([question], {}, projectRoot), /Fehlende Abbildung/);
+  question.images = [source + '#short'];
+  assert.throws(() => checkQuestions([question], {}, projectRoot), /Ungültige Bildansicht/);
+});
+
 test('Release-Prüfung lehnt eine fremde Domain trotz PayPal im Namen ab', context => {
   const root = fixture(context);  // Temporäre Projektwurzel; alle Änderungen dieses Tests bleiben in dieser Kopie.
 

@@ -131,7 +131,8 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     const part = question.images.length > 1 ? `, Teil ${index + 1}` : '';  // Zusätzliche Teilnummer im Alternativtext nur bei mehreren Bildern.
     const size = window.LHUNDG_IMAGE_SIZES?.[source];                      // Bekannte Originalmaße zur Vermeidung von Layoutsprüngen.
 
-    image.src = `${source}?v=27`;
+    const [path, view] = source.split('#');
+    image.src = `${path}?v=28${view ? `#${view}` : ''}`;
     image.alt = `Abbildung zur Frage${part}`;
     image.loading = 'lazy';
     image.decoding = 'async';

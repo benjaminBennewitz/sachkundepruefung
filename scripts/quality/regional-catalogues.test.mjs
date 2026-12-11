@@ -151,17 +151,20 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   assert.deepEqual(allQuestionIds.slice(0, baseIds.length), baseIds);
   assert.equal(allQuestionIds.length, 747);
   assert.equal(new Set(allQuestionIds).size, allQuestionIds.length);
-  const known = new Set(baseIds.map(id => signature(byId.get(id))));
+  const groups = fixtures.environment(['data']).scope.LHUNDG_QUESTION_GROUPS;
+  const canonicalId = id => groups[id] ?? id;
+  const known = new Map(baseIds.map(id => [signature(byId.get(id)), id]));
   for (const id of added) {
     assert(used.has(id));
     const key = signature(byId.get(id));
-    assert(!known.has(key), `Doppelte Signatur im Gesamtpool: ${id}`);
-    known.add(key);
+    if (known.has(key)) {
+      assert.equal(canonicalId(id), canonicalId(known.get(key)), `Unverbundene Dublette im Quellenbestand: ${id}`);
+    } else known.set(key, id);
   }
   for (const question of ownQuestions) {
     const key = signature(question);
     assert(!known.has(key), `Doppelte Signatur im Gesamtpool: ${question.id}`);
-    known.add(key);
+    known.set(key, question.id);
   }
   const learningIds = Object.entries(catalogues)
     .filter(([slug]) => !editions[slug].examOnly)

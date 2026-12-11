@@ -44,8 +44,11 @@ Merkliste und Fehlerwiederholung verwenden die bestehende Session. Direktlinks v
 Interne Fragenlinks in Erklärungen öffnen einen neuen Tab. Quellenlinks sind dezent; Erfolgsmeldung
 und fachlicher Hinweis stehen im selben Feedbackcontainer. Lösungen sind während laufender Tests verborgen.
 
-Schaubilder verwenden lokale SVGs und zentrale Merkmalsdefinitionen. Mehrfigurige Aufgaben können
-responsive Varianten verwenden (eine Reihe auf breiten, mehrere Reihen auf schmalen Displays).
+Schaubilder verwenden lokale SVGs und zentrale Merkmalsdefinitionen. Mehrfigurige Aufgaben teilen
+pro Motivgruppe eine SVG-Datei: Die Zeichnungen stehen einmal in `defs`, die Ansichten verwenden
+`use`. Die Standardansicht ist einreihig, `#compact` zeigt mehrere Reihen auf schmalen Displays,
+`#short` erhält die Nummerierung verkürzter Quellenfassungen. Bildmaße und Merkmale werden je
+Ansicht gepflegt. Der Validator prüft sowohl die physische Datei als auch die benannte SVG-Ansicht.
 Markierungen müssen in jeder Variante dieselben Körpermerkmale treffen. Die Schaubildgruppe bleibt
 auch bei geöffneten Merkmalen unterhalb des Headers fixiert; bei Platzmangel scrollt die Merkmalliste.
 Unter 480 px Viewporthöhe hat die Erreichbarkeit der Antworten Vorrang. Vergrößerung und Detailzoom

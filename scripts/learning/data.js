@@ -6776,7 +6776,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "13",
   "images": [
-    "assets/sources/rhein97/13-v2.svg"
+    "assets/sources/koeln/a5-wide.svg#compact"
   ],
   "options": [],
   "type": "mapping",
@@ -7015,7 +7015,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "21",
   "images": [
-    "assets/sources/rhein97/21-v2.svg"
+    "assets/sources/koeln/a7-v2.svg"
   ],
   "options": [
     "A",
@@ -9220,7 +9220,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A2",
   "images": [
-    "assets/sources/koeln/a2-v2.svg"
+    "assets/sources/koeln/a2-wide.svg#compact"
   ],
   "options": [],
   "type": "mapping",
@@ -9349,7 +9349,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A5",
   "images": [
-    "assets/sources/koeln/a5-v2.svg"
+    "assets/sources/koeln/a5-wide.svg#compact"
   ],
   "options": [],
   "type": "mapping",
@@ -20388,11 +20388,10 @@ window.LHUNDG_DATA = Object.fromEntries(
 /** @type {Record<string, number[]>} Bildbreite und -höhe zur Vermeidung von Layoutsprüngen. */
 // Bekannte Bildmaße reservieren den benötigten Platz vor dem Laden der Aufgabenabbildungen.
 window.LHUNDG_IMAGE_SIZES = {
-  "assets/sources/rhein97/13-wide.svg": [800, 165],
   "assets/sources/koeln/a5-wide.svg": [878, 135],
   "assets/sources/koeln/a2-wide.svg": [1010, 159],
-  "assets/questions/regional/aufgabe-030f940fed1344203feb.svg": [782, 336],
-  "assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg": [510, 286],
+  "assets/sources/koeln/a2-wide.svg#short": [782, 336],
+  "assets/sources/koeln/a5-wide.svg#short": [510, 286],
   "assets/questions/q006.svg": [
     509,
     310
@@ -20425,11 +20424,11 @@ window.LHUNDG_IMAGE_SIZES = {
     162,
     128
   ],
-  "assets/sources/koeln/a5-v2.svg": [
+  "assets/sources/koeln/a5-wide.svg#compact": [
     527,
     270
   ],
-  "assets/sources/koeln/a2-v2.svg": [
+  "assets/sources/koeln/a2-wide.svg#compact": [
     505,
     318
   ],
@@ -20449,21 +20448,12 @@ window.LHUNDG_IMAGE_SIZES = {
     655,
     188
   ],
-  "assets/sources/rhein97/13-v2.svg": [
-    480,
-    330
-  ],
-  "assets/sources/rhein97/21-v2.svg": [
-    168,
-    160
-  ]
 };
 
 /** Alternative einreihige Darstellungen derselben nummerierten Zeichnungen. */
 window.LHUNDG_IMAGE_WIDE = {
-  "assets/sources/koeln/a2-v2.svg": "assets/sources/koeln/a2-wide.svg",
-  "assets/sources/koeln/a5-v2.svg": "assets/sources/koeln/a5-wide.svg",
-  "assets/sources/rhein97/13-v2.svg": "assets/sources/rhein97/13-wide.svg"
+  "assets/sources/koeln/a2-wide.svg#compact": "assets/sources/koeln/a2-wide.svg",
+  "assets/sources/koeln/a5-wide.svg#compact": "assets/sources/koeln/a5-wide.svg"
 };
 
 /** Gemeinsame Beschreibungen der sechs Körperhaltungen in beiden Bildformaten. */
@@ -20523,7 +20513,7 @@ window.LHUNDG_IMAGE_FEATURES = {
     [84, 28, 8, 12, 'Fang: geschlossen, Kopf nach oben und hinten gedreht.'],
     [8, 82, 7, 12, 'Rute: flach am Boden. Beurteile sie zusammen mit der Rückenlage und den angewinkelten Läufen.']
   ],
-  'assets/sources/koeln/a2-v2.svg': [
+  'assets/sources/koeln/a2-wide.svg#compact': [
     [16.83, 25.94, 7.23, 11.16, postureFeatureDescriptions[0], [[8.71, 6.76, 1.98, 3.77], [6.14, 11.32, 1.88, 2.2], [26.63, 30.5, 2.18, 6.6]]],
     [49.7, 20.75, 8.12, 10.69, postureFeatureDescriptions[1], [[41.09, 13.52, 2.57, 2.36], [37.52, 16.98, 1.98, 2.36], [60.0, 15.09, 4.36, 2.04]]],
     [85.84, 21.23, 6.63, 11.79, postureFeatureDescriptions[2], [[77.13, 19.65, 2.08, 3.77], [75.05, 25.47, 2.18, 3.3], [96.24, 23.11, 1.49, 5.82]]],
@@ -20544,7 +20534,7 @@ window.LHUNDG_IMAGE_FEATURES = {
     [45, 51, 9, 21, 'Bild 2: Der Fang ist weit geöffnet und die Ohren weisen nach hinten.'],
     [88, 30, 9, 14, 'Bild 3: Die Ohren liegen eng am Kopf an. Der Fang bleibt geschlossen.']
   ],
-  'assets/sources/koeln/a5-v2.svg': [
+  'assets/sources/koeln/a5-wide.svg#compact': [
     [25.05, 12.59, 3.98, 8.89, tailFeatureDescriptions[0]],
     [55.79, 7.78, 6.64, 4.44, tailFeatureDescriptions[1]],
     [88.24, 19.26, 5.12, 16.67, tailFeatureDescriptions[2]],
@@ -20566,24 +20556,6 @@ window.LHUNDG_IMAGE_FEATURES = {
     [47, 23, 14, 18, 'Ohren: Sie stehen deutlich nach oben und sind nach vorne gerichtet.'],
     [30, 58, 18, 16, 'Lefzen: angehoben, die Zähne werden sichtbar.']
   ],
-  'assets/sources/rhein97/13-v2.svg': [
-    [28.54, 13.03, 4.17, 8.79, tailFeatureDescriptions[0]],
-    [55.42, 9.09, 9.17, 4.24, tailFeatureDescriptions[1]],
-    [91.46, 20.0, 6.04, 16.06, tailFeatureDescriptions[2]],
-    [23.54, 69.09, 3.96, 14.85, tailFeatureDescriptions[3]],
-    [55.42, 73.03, 5.0, 7.27, tailFeatureDescriptions[4]]
-  ],
-  'assets/sources/rhein97/13-wide.svg': [
-    [17.12, 26.06, 2.5, 17.58, tailFeatureDescriptions[0]],
-    [33.25, 18.18, 5.5, 8.48, tailFeatureDescriptions[1]],
-    [54.87, 40.0, 3.62, 32.12, tailFeatureDescriptions[2]],
-    [74.12, 38.18, 2.38, 29.7, tailFeatureDescriptions[3]],
-    [93.25, 46.06, 3.0, 14.55, tailFeatureDescriptions[4]]
-  ],
-  'assets/sources/rhein97/21-v2.svg': [
-    [66, 27, 19, 12, 'Ohren: deutlich nach hinten ausgerichtet.'],
-    [28, 59, 19, 23, 'Fang: weit geöffnet, mit sichtbaren Zähnen.']
-  ],
   'assets/sources/rhein97/88-v2.svg': [
     [12, 29, 8, 22, 'Bild A: Die Ohren sind aufgerichtet und nach vorne gerichtet. Der Hund steht aufrecht auf allen vier Beinen, die Rute hängt nach unten.'],
     [56, 25, 11, 17, 'Bild B: Die Ohren sind zurückgelegt, der Fang ist geöffnet und die Zähne sind sichtbar. Der Körper ist abgesenkt, die Beine sind gebeugt und die Rute wird waagerecht getragen. Zusammen sprechen diese Signale für defensives Drohen aus Unsicherheit oder Angst.'],
@@ -20594,11 +20566,11 @@ window.LHUNDG_IMAGE_FEATURES = {
     [51.8, 51, 5, 25, 'Bild B: Der Hund sitzt aufrecht, der Kopf ist erhoben. Die Ohren stehen nach oben, das Maul ist geschlossen und die Rute liegt locker am Boden.', [[53.7, 12, 1.8, 7], [56.6, 21, 2.2, 5], [44.8, 73, 3.4, 5]]],
     [86, 38, 9.5, 28, 'Bild C: Der Hund macht sich klein. Der Rücken ist rund, die Beine sind gebeugt und der Kopf ist gesenkt. Die Ohren sind nach hinten gelegt, am Maul werden Zähne sichtbar. Die Rute wird eng unter dem Körper getragen.', [[72.6, 35, 3.2, 10], [72.1, 53, 3.3, 7], [91, 61, 4.2, 12]]]
   ],
-  'assets/questions/regional/aufgabe-030f940fed1344203feb.svg': [
+  'assets/sources/koeln/a2-wide.svg#short': [
     [49, 24, 48, 21, 'Vergleiche oben Ohren, Fang und Rutenrichtung.'],
     [33, 74, 31, 22, 'Vergleiche unten die Höhe des Kopfes und die Rundung des Rückens.']
   ],
-  'assets/questions/regional/aufgabe-3fef1c19dc1ed3e7c16a.svg': [
+  'assets/sources/koeln/a5-wide.svg#short': [
     [38, 16, 7, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
     [85, 11, 10, 7, 'Bild 2: Die Rute verläuft etwa auf Rückenhöhe.'],
     [50, 70, 37, 21, 'Vergleiche unten die frei abgesenkte und die eingezogene Rute.']

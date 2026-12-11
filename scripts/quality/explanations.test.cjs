@@ -17,6 +17,7 @@ const { environment, session } = require('./learning-fixtures.cjs');
 function setup(query = '') {
   const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'regional-packs', 'explanations', 'question-feedback', 'foundations']);
   const current = session(env, query || '?mode=mg');
+  env.trainer.dom = { node: (tag, textContent, className) => ({ tag, textContent, className }) };
   const feedbackNode = {
     children: [],
     set textContent(text) { this.children = [text]; },

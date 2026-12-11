@@ -6,8 +6,9 @@
  * @author Benjamin Bennewitz [B²]
  */
 import assert from 'node:assert/strict';
-import { existsSync, statSync, realpathSync } from 'node:fs';
+import { existsSync, statSync, realpathSync, readFileSync } from 'node:fs';
 import { resolve, relative, sep, isAbsolute } from 'node:path';
+import { elements } from './markup.mjs';
 
 /**
  * Prüft angebotene Multiple-Choice-Optionen, Antworttexte und Lösungstokens.
@@ -224,13 +225,20 @@ function checkMappingPair(question, token) {
  * @returns {void} Kein Rückgabewert.
  */
 function checkImageFile(root, image) {
-  const target = resolve(root, image);  // Absoluter Bildpfad vor der Auflösung möglicher Symlinks.
+  const [file, view, ...extra] = image.split('#');
+  const target = resolve(root, file);  // Dateipfad ohne optionale SVG-Ansicht.
+
+  assert(!extra.length && (view === undefined || (file.endsWith('.svg') && /^[a-z][a-z0-9-]*$/u.test(view))),
+    `Ungültige Bildansicht ${image}`);
 
   assert(existsSync(target) && statSync(target).isFile(), `Fehlende Abbildung ${image}`);
 
   const path = relative(realpathSync(root), realpathSync(target));  // Tatsächlicher Abstand des Dateiziels zur Projektwurzel.
 
   assert(path !== '..' && !path.startsWith(`..${sep}`) && !isAbsolute(path), `Abbildung verlässt das Paket: ${image}`);
+
+  if (view) assert(elements(readFileSync(target, 'utf8')).some(element =>
+    element.name === 'view' && element.attributes.id === view), `Fehlende SVG-Ansicht ${image}`);
 }
 
 /**

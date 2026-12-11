@@ -114,7 +114,7 @@ test('Regionale Prüfungen registrieren zwölf Varianten und referenzieren den g
         assert.deepEqual(question[key], original[key], `${mode} ${question.id} ${key}`);
       }
       assert(question.reworded || question.example || question.ownQuestion);
-      assert(question.images.every(path => path.endsWith('.svg')));
+      assert(question.images.every(path => path.split('#')[0].endsWith('.svg')));
       if (sectionCount) {
         assert.equal(question.singleChoice, true);
         assert.equal(question.correct.length, 1);
@@ -458,7 +458,7 @@ test('Rechtsfragen nutzen zentrale IDs, vollständige Erklärungen und gültige 
 });
 
 
-test('Quellengebundene Rechtsfragen behalten Fragestellung, Antworttexte und Bewertung der gespeicherten Fassung', () => {
+test('Quellengebundene Rechtsfragen behalten Antwortoptionen, Bewertung und geprüfte Lernfassungen', () => {
   const env = setup();
   const { scope } = env;
   const originals = new Map([...scope.LHUNDG_QUESTIONS, ...scope.LHUNDG_REGIONAL_PACKS.questions,
@@ -466,10 +466,24 @@ test('Quellengebundene Rechtsfragen behalten Fragestellung, Antworttexte und Bew
   for (const question of scope.LHUNDG_DATA.allPool.filter(item => item.topics.includes('Recht') && !item.example)) {
     const original = originals.get(question.id);
     assert(original, question.uid);
-    const restoredFields = { 35: ['prompt', 'answers'], 60: ['prompt', 'answers'], 1037: ['answers'], 1043: ['prompt'], 2060: ['prompt', 'answers'] };
-    for (const field of ['prompt', 'options', 'answers', 'correct']) {
-      if (restoredFields[question.id]?.includes(field)) continue;
+    const override = scope.LHUNDG_REGIONAL_PACKS.learningOverrides[question.id] || {};
+    for (const field of ['options', 'correct']) {
       assert.deepEqual(question[field], original[field], `${question.id}: ${field}`);
+    }
+    for (const field of ['prompt', 'answers']) {
+      assert.deepEqual(question[field], override[field] ?? original[field], `${question.id}: ${field}`);
+    }
+  }
+  const audit = JSON.parse(readFileSync(resolve(__dirname, '../../docs/WORDING_AUDIT.json'), 'utf8'));
+  const reviewed = audit.legalLanguageReview.questions;
+  const active = scope.LHUNDG_DATA.allPool.filter(question => question.topics.includes('Recht'));
+  assert.deepEqual(reviewed.map(question => question.id), Array.from(active, question => question.id));
+  for (const [index, question] of active.entries()) {
+    assert.equal(reviewed[index].uid, question.uid);
+    assert.deepEqual(reviewed[index].correct, Array.from(question.correct));
+    assert.deepEqual(Object.keys(question.answers), Array.from(question.options));
+    for (const text of [question.prompt, ...Object.values(question.answers)]) {
+      assert.doesNotMatch(text, /\b(?:Verpaarung(?:en)?|Halterperson|Grundfrequenz|befriedetes Besitztum)\b/u, question.uid);
     }
   }
   const byId = new Map(scope.LHUNDG_DATA.allPool.map(question => [question.id, question]));
@@ -489,7 +503,42 @@ test('Quellengebundene Rechtsfragen behalten Fragestellung, Antworttexte und Bew
   assert.deepEqual({ ...byId.get(60).answers }, {"A": "Strafrecht, Zivilrecht, Ordnungswidrigkeitenrecht und Tierschutzrecht.", "B": "Landeshundegesetze und kommunale Vorschriften.", "C": "Tierschutz-Hundeverordnung.", "D": "Keine. Wer die Gesetze nicht kennt, muss sie auch nicht beachten."});
   assert.deepEqual(Array.from(byId.get(60).correct), ['A', 'B', 'C']);
   assert.match(scope.LHUNDG_EXPLANATIONS['legacy-60'].text, /Strafrecht.*Zivilrecht.*Ordnungswidrigkeitenrecht.*Tierschutzrecht.*Tierschutz-Hundeverordnung/);
+  assert.equal(byId.get(1036).prompt, 'Dein Hund entläuft vom umzäunten Grundstück und verursacht einen Schaden. Wer kann dafür haften?');
+  assert.deepEqual({ ...byId.get(1036).answers }, {"A":"Automatisch der Eigentümer des Grundstücks, von dem der Hund entlaufen ist.","B":"Nur die Person, die eine Tür offen gelassen hat.","C":"Der Hundehalter oder die Person, die vertraglich die Aufsicht über den Hund übernommen hat.","D":"Nur der Hund selbst."});
+  assert.deepEqual(Array.from(byId.get(1036).correct), ['C']);
+  assert.match(scope.LHUNDG_EXPLANATIONS['r97-36'].text, /§ 833 BGB.*§ 834 BGB/);
+  assert.equal(byId.get(2078).prompt, 'Wer trägt die Impfung deines Hundes in den Impfpass ein?');
+  assert.deepEqual({ ...byId.get(2078).answers }, {"A":"Der Züchter des Hundes.","B":"Der Tierarzt, der den Hund geimpft hat.","C":"Das Veterinäramt, wenn du die Impfung meldest."});
+  assert.deepEqual(Array.from(byId.get(2078).correct), ['B']);
+  assert.match(scope.LHUNDG_EXPLANATIONS['koeln-b21'].text, /gelbe Impfpass.*blaue EU-Heimtierausweis.*Reisedokument/);
+  assert.equal(byId.get(40).prompt, "Warum ist es wichtig, den Tollwutimpfschutz deines Hundes aktuell zu halten?");
+  assert.deepEqual({ ...byId.get(40).answers }, {"A": "In Deutschland müssen alle Hunde gegen Tollwut geimpft sein.", "B": "Auch Menschen können sich bei tollwutkranken Tieren anstecken.", "C": "In Deutschland gibt es keine Tollwut mehr, deshalb ist die Impfung unnötig.", "D": "Hunde mit wirksamem Tollwutimpfschutz haben bei Ansteckungsverdacht rechtliche Vorteile. Für viele Auslandsreisen und die Rückkehr nach Deutschland ist ein gültiger Impfschutz nötig."});
+  assert.deepEqual(Array.from(byId.get(40).correct), ["B", "D"]);
+  assert.equal(byId.get(1220058311).prompt, "Welche Regeln gelten für gefährliche Hunde der in § 3 Abs. 2 LHundG NRW genannten Rassen?");
+  assert.deepEqual({ ...byId.get(1220058311).answers }, {"A": "Es gilt grundsätzlich ein Einfuhr- und Verbringungsverbot.", "B": "Mit diesen Hunden darf nicht gezüchtet werden.", "C": "Außerhalb eines gesicherten Grundstücks gilt grundsätzlich Leinen- und Maulkorbpflicht. Nach bestandener amtlicher Verhaltensprüfung ist eine Befreiung möglich.", "D": "Für die Haltung ist eine Erlaubnis nötig. Dazu gehören unter anderem Volljährigkeit, ein Sachkundenachweis des amtlichen Tierarztes und eine ausbruchsichere Unterbringung."});
+  assert.deepEqual(Array.from(byId.get(1220058311).correct), ['A', 'B', 'C', 'D']);
+  assert.match(scope.LHUNDG_EXPLANATIONS['regional-q-20259589a117c654a0caf1f7'].text, /^Kreuze A, B, C und D an\./);
+  assert.equal(byId.get(1821801111).prompt, "Gegen welche Krankheiten sollte dein Hund geimpft sein, auch im Hinblick auf Reisen innerhalb der EU?");
+  assert.deepEqual({ ...byId.get(1821801111).answers }, {"A": "Staupe und Hepatitis.", "B": "Leptospirose und Parvovirose.", "C": "Tetanus.", "D": "Tollwut.", "E": "Leukose.", "F": "Salmonellose."});
+  assert.deepEqual(Array.from(byId.get(1821801111).correct), ['A', 'B', 'D']);
+  assert.match(scope.LHUNDG_EXPLANATIONS['regional-q-d606cd204db1086c5c79bba1'].text, /^Kreuze A, B und D an\./);
+  assert.equal(byId.get(1509181342).prompt, "Wie weist du deine Zuverlässigkeit nach, wenn du einen gefährlichen Hund halten möchtest?");
+  assert.deepEqual({ ...byId.get(1509181342).answers }, {"A": "Mit einem Führungszeugnis zur Vorlage bei der Behörde.", "B": "Nur mit deinem Personalausweis.", "C": "Mit einer schriftlichen Bestätigung einer Privatperson, die dir vertraut."});
+  assert.deepEqual(Array.from(byId.get(1509181342).correct), ["A"]);
+  assert.match(scope.LHUNDG_EXPLANATIONS['legacy-40'].text, /^Kreuze B und D an\./);
+  assert.match(scope.LHUNDG_EXPLANATIONS['legacy-40'].text, /§ 9 Tollwut-Verordnung/);
+  assert.match(scope.LHUNDG_EXPLANATIONS['regional-q-d3a3ac2ef25117e0c2ce369f'].text, /^Kreuze A an\./);
   assert.match(byId.get(1037).answers.A, /beantragt/);
+  assert.match(byId.get(3800276647).prompt, /mit anderen Hunden paaren/);
+  assert.deepEqual(Array.from(byId.get(3800276647).correct), ['B']);
+  assert.match(scope.LHUNDG_EXPLANATIONS[byId.get(3800276647).uid].text, /§ 3 Abs\. 3/);
+  assert.match(scope.LHUNDG_EXPLANATIONS[byId.get(3800276647).uid].text, /gar nicht erst zur Paarung kommt/);
+  assert.match(scope.LHUNDG_EXPLANATIONS[byId.get(3800276647).uid].text, /wegen der Verletzungsgefahr nicht gewaltsam getrennt werden/);
+  assert.match(scope.LHUNDG_EXPLANATIONS[byId.get(3690570233).uid].text, /§ 20 LHundG NRW/);
+  assert.equal(byId.get(2084).prompt, "Wie oft solltest du den Zwinger oder andere Bereiche, in denen sich dein Hund regelmäßig aufhält, reinigen?");
+  assert.equal(byId.get(2084).answers.A, "Mindestens einmal am Tag.");
+  assert.deepEqual(Array.from(byId.get(2084).correct), ['A']);
+  assert.match(scope.LHUNDG_EXPLANATIONS[byId.get(2084).uid].text, /Zwinger, Hundeauslauf.*Kot muss täglich entfernt werden/);
   assert.match(byId.get(1043).prompt, /Rottweilers/);
   assert.doesNotMatch(byId.get(1043).prompt, /65 cm/);
   assert.match(byId.get(2060).answers.B, /achten Lebenswoche/);
