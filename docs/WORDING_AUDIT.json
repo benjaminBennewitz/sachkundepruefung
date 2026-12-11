@@ -1830,7 +1830,7 @@
       "r97-97"
     ],
     "activeDataSha256": "2d7ee6159796355c9fbac0bdd491277d8b43b79fa6081ae0369deb84b62e7e79",
-    "regionalDataSha256": "999fccd9137dd424ebc9e1ea1807d3d789c15678b86c148c5a57076ddea9f122",
+    "regionalDataSha256": "8ee3e9da7dab55d7d31613a238ff558b426ea0215f94fb30f784b7591b8e9a48",
     "openCases": [
       {
         "id": 48,
@@ -5640,7 +5640,7 @@
       },
       "reason": "Vorhandene Erklärung berücksichtigt; kein zusätzlicher Wortlauthinweis erforderlich.",
       "caution": "Vergleich: Der 97er-Bogen zählt in Originalfrage 58 Leinenruck und Schnauzengriff mit. Das ist ein Katalogwiderspruch; es ändert die hier richtige Auswahl B und C nicht.",
-      "publishedCaution": "Achte darauf, was gefragt ist. B und C passen zu den in der Aufgabe gesuchten Hilfsmitteln."
+      "publishedCaution": "Auch andere Erziehungsmethoden können je nach Anwendung Schmerzen verursachen und gegen das Tierschutzgesetz verstoßen."
     },
     {
       "number": 175,
@@ -8354,6 +8354,7 @@
     "reviewedEntries": 752,
     "policy": "Sichtbare Quellen nur auf Deutsch. Keine Linkpflicht für reine Wortlauterklärungen oder eigene Beobachtungen der Originalzeichnung. Fachliche Zusatzinformationen und konkrete Rechtsbezüge erhalten gezielte Belege.",
     "approvedUrls": [
+      "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99110021012000/herausgeber/HH-S1000020010000012008/region/020000000000",
       "https://bib.vetmed.fu-berlin.de/pubdb/pub/31880-leitlinie-zur-impfung-von-kleintieren-auflage/",
       "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_de.htm",
       "https://legaldocs.naturschutzinformationen.nrw.de/legaldocs/lpa_grenzwald_schwalm_textl_festsetzungen.pdf",
@@ -8429,6 +8430,7 @@
       "https://www.gesetze-im-internet.de/tierschhuv/__8.html",
       "https://www.gesetze-im-internet.de/tollwv_1991/__1.html",
       "https://www.gesetze-im-internet.de/tollwv_1991/__8.html",
+      "https://www.gesetze-im-internet.de/tollwv_1991/__9.html",
       "https://www.ivh-online.de/presse-medien/pressemitteilungen/pressedienst-heimtiere/mitteilung-des-aktuellen-ivh-pressedienstes/news/detail/News/unsichere-hunde-richtig-unterstuetzen.html",
       "https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/herdenschutzhunde-grundwissen-2025-12.pdf",
       "https://www.laves.niedersachsen.de/startseite/tiere/tiergesundheit/tierseuchen_tierkrankheiten/magendrehung-eine-gefahr-fur-hunde-73186.html",
@@ -9405,5 +9407,970 @@
     ],
     "explanationCount": 149,
     "gradingChanged": false
+  },
+  "legalLanguageReview": {
+    "date": "2026-12-11",
+    "scope": "Sprachlicher Abgleich aller 80 aktiven Rechtsfragen mit den im Projekt gespeicherten Quellenobjekten und dem bisherigen Lerntext. Keine vollständige Neuprüfung sämtlicher Original-PDFs.",
+    "questions": [
+      {
+        "id": 20,
+        "uid": "legacy-20",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 30,
+        "uid": "legacy-30",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": 35,
+        "uid": "legacy-35",
+        "changedFields": [],
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 40,
+        "uid": "legacy-40",
+        "changedFields": [],
+        "correct": [
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 50,
+        "uid": "legacy-50",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 55,
+        "uid": "legacy-55",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": 69,
+        "uid": "legacy-69",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": 74,
+        "uid": "legacy-74",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "id": 79,
+        "uid": "legacy-79",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": 83,
+        "uid": "legacy-83",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 104,
+        "uid": "legacy-104",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 106,
+        "uid": "legacy-106",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 120,
+        "uid": "legacy-120",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 174,
+        "uid": "legacy-174",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 175,
+        "uid": "legacy-175",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 182,
+        "uid": "legacy-182",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 194,
+        "uid": "legacy-194",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 198,
+        "uid": "legacy-198",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C",
+          "E",
+          "F"
+        ]
+      },
+      {
+        "id": 200,
+        "uid": "legacy-200",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": 201,
+        "uid": "legacy-201",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 202,
+        "uid": "legacy-202",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 203,
+        "uid": "legacy-203",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "E"
+        ]
+      },
+      {
+        "id": 1006,
+        "uid": "r97-6",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 1010,
+        "uid": "r97-10",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 2106,
+        "uid": "koeln-c1",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      {
+        "id": 1018,
+        "uid": "r97-18",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 1028,
+        "uid": "r97-28",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 1036,
+        "uid": "r97-36",
+        "changedFields": [],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 1037,
+        "uid": "r97-37",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 1039,
+        "uid": "r97-39",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 1040,
+        "uid": "r97-40",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      {
+        "id": 1042,
+        "uid": "r97-42",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 1061,
+        "uid": "r97-61",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 1074,
+        "uid": "r97-74",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 1096,
+        "uid": "r97-96",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 2078,
+        "uid": "koeln-b21",
+        "changedFields": [],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 2083,
+        "uid": "koeln-b26",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "id": 2084,
+        "uid": "koeln-b27",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 2105,
+        "uid": "koeln-b48",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 2164614368,
+        "uid": "regional-q-ee7c87383a408b8b0697db72",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 2108,
+        "uid": "koeln-c3",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 1990014422,
+        "uid": "regional-q-f29ce5d9b67bb8a18f3b5887",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 3969350953,
+        "uid": "regional-q-1672ef284c04d37a1155e41c",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "D"
+        ]
+      },
+      {
+        "id": 3389489200,
+        "uid": "regional-q-be058696535efa0c05179cc4",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 2912597015,
+        "uid": "regional-q-1cfc1055fdf56a0c17c0adbd",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 3963574175,
+        "uid": "regional-q-008ffc6c1b107a48ff0f14c0",
+        "changedFields": [],
+        "correct": [
+          "A",
+          "D"
+        ]
+      },
+      {
+        "id": 953766949,
+        "uid": "regional-q-acc0c81ffd3201aed1a2ac06",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 2116519565,
+        "uid": "regional-q-2d75b2ff8af06e6f7397bc95",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 3166212989,
+        "uid": "regional-q-d6810d52765d28c2d00730ff",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 1022185128,
+        "uid": "regional-q-24758670e82653322836f6b5",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 273187234,
+        "uid": "regional-q-9066de6f3316ed9274a0b3ac",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": 1509181342,
+        "uid": "regional-q-d3a3ac2ef25117e0c2ce369f",
+        "changedFields": [],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 3690570233,
+        "uid": "regional-q-06795ef7a1c74fe255df0b31",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 1821801111,
+        "uid": "regional-q-d606cd204db1086c5c79bba1",
+        "changedFields": [],
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": 1575471310,
+        "uid": "regional-q-1c09d4e69264c92b68a09843",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 1050478809,
+        "uid": "regional-q-e6c104e3a2b31197e64a48cf",
+        "changedFields": [],
+        "correct": [
+          "D"
+        ]
+      },
+      {
+        "id": 2257700140,
+        "uid": "regional-q-d91bf55a81e4499658ee3288",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 3050092813,
+        "uid": "regional-q-b0e7ceb44a4b5646d798ab40",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 1220058311,
+        "uid": "regional-q-20259589a117c654a0caf1f7",
+        "changedFields": [],
+        "correct": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": 600238711,
+        "uid": "regional-q-5a263336656c313ff3070b75",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 1285984317,
+        "uid": "regional-q-e1b035160d954dd4412f63a6",
+        "changedFields": [],
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 3749454492,
+        "uid": "regional-q-61de3d27d8c66f16a845ccc9",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "id": 2007725449,
+        "uid": "regional-q-0a82aedc95ec33237c605a2f",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "id": 3800276647,
+        "uid": "regional-q-57d30f9a8e7f560e9c61f432",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 2592664377,
+        "uid": "regional-q-21d15ab8482e666e5248ea27",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 573074400,
+        "uid": "regional-q-68eea1259d9ee3615f317968",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 3460473751,
+        "uid": "regional-q-4a36ed100f9418106e1d7baa",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 1162694822,
+        "uid": "regional-q-8b0d720434b9d04c3738dfa6",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 4161306271,
+        "uid": "regional-q-d5ed97eb751d2e4b8e61ce49",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 822134745,
+        "uid": "regional-q-7992546a8fa453b4826a7aa2",
+        "changedFields": [
+          "prompt",
+          "answers"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 766967669,
+        "uid": "regional-q-9f21b850b44e6d482345bffe",
+        "changedFields": [],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 2114,
+        "uid": "koeln-c9",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 1027769061,
+        "uid": "regional-q-812bd9bc548c2ff1946d0fae",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 60,
+        "uid": "legacy-60",
+        "changedFields": [],
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": 1351333889,
+        "uid": "regional-q-6e59e79ce3c0387676fcb770",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      },
+      {
+        "id": 64,
+        "uid": "legacy-64",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "D"
+        ]
+      },
+      {
+        "id": 1043,
+        "uid": "r97-43",
+        "changedFields": [],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 2078797853,
+        "uid": "regional-q-a140b5f528686bd5a6a3b267",
+        "changedFields": [
+          "prompt",
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "C"
+        ]
+      },
+      {
+        "id": 167687431,
+        "uid": "regional-q-54ed6ab579af40116343deef",
+        "changedFields": [
+          "answers",
+          "explanation"
+        ],
+        "correct": [
+          "A"
+        ]
+      },
+      {
+        "id": 2060,
+        "uid": "koeln-b3",
+        "changedFields": [
+          "prompt",
+          "explanation"
+        ],
+        "correct": [
+          "B"
+        ]
+      }
+    ]
   }
 }

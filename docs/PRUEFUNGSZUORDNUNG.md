@@ -1,28 +1,29 @@
-# Geltungsbereich der Sachkundeübungen
+# Prüfungszuordnung und regionale Bedingungen
 
-Stand 9. Dezember 2026. Die Zuordnung bezieht sich auf die in einer Übung
-verwendeten Eckdaten. Der Geltungsbereich des Lernkatalogs wird separat gepflegt.
+Stand: 11.12.2026 (Dokumentationspflege). Der Trainer bildet unverbindliche Übungen ab,
+keine amtliche Prüfung oder Zusage einer Bestehensentscheidung. Auskünfte beziehen sich auf
+den angefragten Sachkundenachweis; meist wurde die Sachkunde nach § 6 für gefährliche Hunde
+nach § 3 angefragt. Lerninhalte werden nicht nach Sachkundenachweis getrennt.
+Schriftliche Auskünfte, öffentliche Kataloge und eigene Simulationsregeln getrennt halten.
+Korrespondenz verbleibt beim Betreiber; keine vollständigen privaten Nachrichten veröffentlichen.
+Die tatsächlich ausgeführte Auswahl und Wertung stehen in `scripts/learning/profiles.js`,
+`regional-catalogues.js`, `regional-exams.js` und `essen.js`; öffentliche Angaben in
+[Gut zu wissen](../gut-zu-wissen.html#testreihen) und [Hundewissen](../hundewissen.html).
 
-Öffentlich startbar sind der gemeinsame Themenpool und die Prüfungssimulationen.
-Einträge zu einzelnen Quellkatalogen dokumentieren die Herkunft und historische
-Lernstände. Die veröffentlichten Kataloge sind über ihre Herausgeber verlinkt.
+## Geltungsbereiche und bestätigte Eckdaten
 
-| Prüfungsprofil | Bisherige Kennzeichnung | Neue Kennzeichnung | Begründung |
-| --- | --- | --- | --- |
-| Rhein-Erft-Kreis | § 3 / § 10 | Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) | Das [amtliche PDF](https://portal.rhein-erft-kreis.de/detail/-/vr-bis-detail/dokument/40985/download?_19_WAR_vrportlet_priv_r_p_action=vr-bis-detail-dienstleistung-show#page=1) nennt beide Kategorien und gemeinsam 34 Fragen sowie 24 vollständig richtige Antworten. Die Zufallsauswahl im Trainer ist eine Annahme. |
-| Mönchengladbach | § 3 | Für gefährliche Hunde (§ 3) | Die 119er-Übung beruht auf einer privaten Auskunft für diesen Anwendungsfall. Die [Stadtseite](https://www.moenchengladbach.de/rathaus/buergerinfo-a-z/recht-soziales-jugend-gesundheit-verbraucherschutz-dezernat-v/fachbereich-verbraucherschutz-und-tiergesundheit-39/tiergesundheit/sachkundepruefungen-lhundg-nrw) nennt für den Behördenablauf aktuell 99 Fragen. Das ist kein Beleg für die Übertragung der 119er-Eckdaten. |
-| StädteRegion Aachen | § 3 / § 10 aus dem Lernkatalog | Für gefährliche Hunde (§ 3) | Die Auskunft vom 7. Dezember 2026 zu 50 Fragen und 35 richtigen Antworten wird für den angefragten §-3-Fall verwendet. Die [öffentliche Seite](https://www.staedteregion-aachen.de/de/navigation/aemter/amt-fuer-verbraucherschutz-tierschutz-und-veterinaerwesen-a-39/tierschutz/landeshundegesetz-nrw) beschreibt den Nachweis allgemein und verlinkt den Katalog. Sie belegt keine identischen Eckdaten für die anderen Kategorien. |
-| Rheinisch-Bergischer Kreis | § 3 und § 10 | Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) | Die [amtliche Dienstleistungsseite](https://www.rbk-direkt.de/dienstleistung/322/hund---sachkunde-zur-hundehaltung-nachweisen) nennt für beide Kategorien denselben Test mit 38 Fragen und 27 vollständig richtigen Antworten. Sie behandelt große Hunde separat. |
-| Kreis Minden-Lübbecke | Allgemeiner LHundG-Hinweis | Für gefährliche Hunde (§ 3) | 50 Fragen und 35 richtige Antworten stammen aus der Auskunft vom 7. Dezember 2026 im §-3-Kontext. Der [veröffentlichte Katalog](https://www.minden-luebbecke.de/unsere-aemter/veterinaer-und-lebensmittelueberwachungsamt/landeshundegesetz/) ist Lernmaterial. Ob die konkreten Bedingungen für § 10 identisch sind, bleibt offen. |
-| Kreis Recklinghausen | § 3, § 10 und § 11 | Für gefährliche Hunde (§ 3) | Für die Übung werden die mitgeteilten 60 Fragen, 60 Minuten und 36 richtigen Antworten dem angefragten §-3-Fall zugeordnet. Die Korrespondenz erwähnt weitere Kategorien. Für sie ist ein identischer Ablauf nicht belegt. |
-| Kammer-Übung | § 11 | Für große Hunde (20/40-Regelung, § 11) | Die [Tierärztekammer Nordrhein](https://www.tieraerztekammer-nordrhein.de/tierhalter/sachkundebescheinigung-lhundg/) ordnet den tierärztlichen Nachweis § 11 zu. Die Übung mit 30 zufälligen Fragen zeigt eine Lernquote. Das Informationsgespräch bleibt Teil des tierärztlichen Ablaufs. |
-| Essen · geschätztes Beispiel | § 3, geschätztes Beispiel | Für gefährliche Hunde (§ 3), geschätztes Beispiel | Auskünfte vom 11. November 2026 beziehen sich auf § 3. Die genaue Aufteilung und Bewertung ohne Teilpunkte sind weiterhin Annahmen des Trainers. |
+| Prüfungsprofil | Aktueller Geltungsbereich | Begründung |
+| --- | --- | --- |
+| Rhein-Erft-Kreis | Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) | Das [amtliche PDF](https://portal.rhein-erft-kreis.de/detail/-/vr-bis-detail/dokument/40985/download?_19_WAR_vrportlet_priv_r_p_action=vr-bis-detail-dienstleistung-show#page=1) nennt beide Kategorien und gemeinsam 34 Fragen sowie 24 vollständig richtige Antworten. Die Zufallsauswahl im Trainer ist eine Annahme. |
+| Mönchengladbach | Für gefährliche Hunde (§ 3) | Die 119er-Übung beruht auf einer privaten Auskunft für diesen Anwendungsfall. Die [Stadtseite](https://www.moenchengladbach.de/rathaus/buergerinfo-a-z/recht-soziales-jugend-gesundheit-verbraucherschutz-dezernat-v/fachbereich-verbraucherschutz-und-tiergesundheit-39/tiergesundheit/sachkundepruefungen-lhundg-nrw) nennt für den Behördenablauf aktuell 99 Fragen. Das ist kein Beleg für die Übertragung der 119er-Eckdaten. |
+| StädteRegion Aachen | Für gefährliche Hunde (§ 3) | Die Auskunft vom 7. Dezember 2026 zu 50 Fragen und 35 richtigen Antworten wird für den angefragten §-3-Fall verwendet. Die [öffentliche Seite](https://www.staedteregion-aachen.de/de/navigation/aemter/amt-fuer-verbraucherschutz-tierschutz-und-veterinaerwesen-a-39/tierschutz/landeshundegesetz-nrw) beschreibt den Nachweis allgemein und verlinkt den Katalog. Sie belegt keine identischen Eckdaten für die anderen Kategorien. |
+| Rheinisch-Bergischer Kreis | Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) | Die [amtliche Dienstleistungsseite](https://www.rbk-direkt.de/dienstleistung/322/hund---sachkunde-zur-hundehaltung-nachweisen) nennt für beide Kategorien denselben Test mit 38 Fragen und 27 vollständig richtigen Antworten. Sie behandelt große Hunde separat. |
+| Kreis Minden-Lübbecke | Für gefährliche Hunde (§ 3) | 50 Fragen und 35 richtige Antworten stammen aus der Auskunft vom 7. Dezember 2026 im §-3-Kontext. Der [veröffentlichte Katalog](https://www.minden-luebbecke.de/unsere-aemter/veterinaer-und-lebensmittelueberwachungsamt/landeshundegesetz/) ist Lernmaterial. Ob die konkreten Bedingungen für § 10 identisch sind, bleibt offen. |
+| Kreis Recklinghausen | Für gefährliche Hunde (§ 3) | Für die Übung werden die mitgeteilten 60 Fragen, 60 Minuten und 36 richtigen Antworten dem angefragten §-3-Fall zugeordnet. Die Korrespondenz erwähnt weitere Kategorien. Für sie ist ein identischer Ablauf nicht belegt. |
+| Kammer-Übung | Für große Hunde (20/40-Regelung, § 11) | Die [Tierärztekammer Nordrhein](https://www.tieraerztekammer-nordrhein.de/tierhalter/sachkundebescheinigung-lhundg/) ordnet den tierärztlichen Nachweis § 11 zu. Die Übung mit 30 zufälligen Fragen zeigt eine Lernquote. Das Informationsgespräch bleibt Teil des tierärztlichen Ablaufs. |
+| Essen · geschätztes Beispiel | Für gefährliche Hunde (§ 3), geschätztes Beispiel | Auskünfte vom 11. November 2026 beziehen sich auf § 3. Die genaue Aufteilung und Bewertung ohne Teilpunkte sind weiterhin Annahmen des Trainers. |
 
-## Weitere startbare Orientierungssimulationen
-
-Die acht bisherigen Profile bleiben verfügbar. Neu sind die folgenden acht
-§-3-Übungen. Amtliche Angaben, übermittelte Prüfungsordnung und Übungsmodell
-sind in [Gut zu wissen](../gut-zu-wissen.html#testreihen) je Ort ausgewiesen.
+## Weitere regionale Übungen
 
 | Ort | Belegte Grundlage | Regeln und Grenzen des Übungsmodells |
 | --- | --- | --- |
@@ -34,56 +35,161 @@ sind in [Gut zu wissen](../gut-zu-wissen.html#testreihen) je Ort ausgewiesen.
 | Paderborn | Behördenauskunft für § 3, 46 Single-Choice-Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Bestehende Fragen und eigene Ziehungsquoten. Externer Online-Anbieter; keine öffentlichen Referenzkataloge, keine feste amtliche Anzahl je Gebiet. |
 | Düren | Behördenauskunft im §-3-Kontext, 25 bis 30 Fragen und maximal zehn Fehler. Schlüsselvergleich mit der übersandten Fassung. | Fix 30, mindestens 20 vollständig richtig. Referenziert überarbeitete, abgeglichene Fragen der älteren Kölner Fassung, ohne die Dürener Vorlage zu übernehmen. Amtliche Dauer offen. |
 | Köln | Persönliche schriftliche Auskunft der Stadt vom Dezember 2026. Etwa 34 Fragen, höchstens zehn falsche Antworten und ausdrückliche Empfehlung des offiziellen Kölner Katalogs. Nach damaligem Auskunftsstand war eine Anmeldung frühestens ab Ende Januar 2027 möglich. Die öffentliche Stadtseite stellt den Katalog für § 3 und § 10 bereit. | Fest 34 überarbeitete Fragen aus dem empfohlenen Katalog, mindestens 24 vollständig richtig. Dieselben Prüfungsbedingungen für § 10 sind offen. Die amtliche Dauer ist unbestätigt. |
-
 | Solingen | Schriftliche Auskunft und drei nicht veröffentlichte Prüfungsbögen: 33/36/33 Fragen, kein Zeitlimit, gewichtete Punkte, Gebühr 80 € bzw. 40 € bei nachgewiesener Tierheimübernahme. Grenzen: 56/84, widersprüchlich 67 oder 71/101, 59/88. | Eine Übung, 36 vorhandene Lernfragen, eigenes Ziel 27 richtig, ohne Teilpunkte. Mindestens eine Zuordnung, Bildfrage und Mehrfachantwort. Keine Reproduktion oder Übertragung der Originalwertung. |
-| Oberhausen | Schriftliche Korrektur und [amtliche Website](https://www.oberhausen.de/de/index/rathaus/verwaltung/burgerservice-offentliche-ordnung-personal-und-it/oeffentliche-ordnung/veterinaeramt/landeshundegesetz.php): D.O.Q.-Test, 46 Single-Choice-Fragen, 45 Minuten, 75 % insgesamt und 60 % je Sachgebiet; Fachgespräch immer. | Eigene Verteilung 7/6/11/10/12 auf fünf Sachgebiete, 35 insgesamt und 5/4/7/6/8 je Gebiet. 47 geeignete Fragen, daher begrenzte Variation. Nur computergestützter Übungsteil. |
+| Oberhausen | Schriftliche Korrektur und [amtliche Website](https://www.oberhausen.de/de/index/rathaus/verwaltung/burgerservice-offentliche-ordnung-personal-und-it/oeffentliche-ordnung/veterinaeramt/landeshundegesetz.php): D.O.Q.-Test, 46 Single-Choice-Fragen, 45 Minuten, 75 % insgesamt und 60 % je Sachgebiet; Fachgespräch immer. | Eigene Verteilung 7/6/11/10/12 auf fünf Sachgebiete, 35 insgesamt und 5/4/7/6/8 je Gebiet. Begrenzte Variation aufgrund des kleinen geeigneten Pools. Nur computergestützter Übungsteil. |
 | Rhein-Kreis Neuss | Schriftliche Auskunft für § 3 und § 10: 34 Fragen schriftlich, 24 richtig, kein Zeitlimit, 80 € pro Person, offizieller Katalog empfohlen. | 34 aus vorhandenen umformulierten Fragen des Neusser Katalogpools, vollständige Lösungen, keine Zuordnung zu § 11. Kein verpflichtendes Fachgespräch bestätigt. |
+| Rhein-Sieg-Kreis | Schriftliche Behördenauskunft vom 10.12.2026: 38 Fragen, mindestens 28 richtig, 60 Minuten, einmalige Wiederholung. | Zufallsauswahl, vollständige Lösungen ohne Teilpunkte, unbegrenzte Übungsversuche. Keine bestätigte Themenquote oder Teilpunkteformel. Nicht mit Rheinisch-Bergischem Kreis (38/27) verwechseln. |
 
-Die fünf regionalen Übungen mit Sachgebietsquoten nutzen ausschließlich bereits vorhandene
-Fragen mit vier Antworten und genau einem richtigen Schlüssel. Aufgaben mit
-Bezug zu einschlägigen Rechtsnormen greifen auch auf vorhandene eigene
-Rechtsbeispiele aus dem Essen-Pool zurück. Die 16 eigenen Essen-Fragen und
-dessen Ziehung und Wertung bleiben erhalten.
+## Sachgebiete und Wertung
 
-Die Verteilung pro Sachgebiet ist ein Übungsmodell. Für Wesel, Münster und
-Paderborn werden 5 / 5 / 7 / 6 / 7 / 5 / 5 / 6 Fragen gezogen, für Mettmann
-4 / 5 / 6 / 5 / 6 / 5 / 5. Die Reihenfolge folgt der in der
-[Paderborn-Dokumentation](PADERBORN_PRUEFUNG.md) aufgeführten Liste. Im
-Mettmanner Standard entfällt der zusätzliche Abschnitt zum LHundG NRW. Oberhausen verwendet die ersten fünf Sachgebiete mit eigener Verteilung und abweichender Teilgrenze von 60 %.
-In Münster sind auch die vier Optionen pro Frage eine Übungsfestlegung.
-Insgesamt und je Sachgebiet wird auf die nächste ganze richtige Antwort
-aufgerundet. Münster, Aachen, Rheinisch-Bergischer Kreis, Minden-Lübbecke,
-Düren, Köln, Rhein-Erft-Kreis, Mönchengladbach und Essen laufen ohne
-Countdown, da für diese Eckdaten kein amtliches Limit bestätigt ist.
-Die örtliche Zuordnung richtet sich nach dem jeweils belegten Anwendungsfall.
-Begriffe und Hundekategorien folgen dem [Landeshundegesetz NRW](https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/).
+Die festen Ziehungsanteile sind Übungsannahmen, keine amtliche Themengewichtung. Wesel,
+Münster und Paderborn verwenden 5/5/8/7/7/5/5/4 Fragen, Mettmann 4/5/6/5/6/5/5.
+Oberhausen verwendet die ersten fünf Sachgebiete mit 7/6/11/10/12 Fragen und 60 % je Gebiet.
+Die Single-Choice-Pools verwenden vier Optionen und genau einen richtigen Schlüssel aus
+kataloggebundenen Fragen. Gesamt- und Teilgrenzen werden auf ganze richtige Antworten aufgerundet.
 
-Siegen-Wittgenstein, Gelsenkirchen, Mülheim an der Ruhr und
-Borken sind in der [örtlichen Übersicht](../hundewissen.html#sachkunde)
-mit den bekannten Teilangaben aufgeführt.
+### Paderborn: Sachgebiete in der behördlichen Bezeichnung
 
-## Frühere Pause und redaktionelle Wiedereinbindung
+1. Welpenkauf und Aufzucht
+2. Lernverhalten
+3. Hund und Öffentlichkeit
+4. Ausdrucksverhalten
+5. Haltung, Pflege und Gesundheit
+6. Hund und Recht
+7. Hund und Mensch
+8. Rechtsfragen zum Landeshundegesetz NRW
 
-Seit 9. Dezember 2026 sind die neu formulierte 197er-Übungsfassung und die §-11-Übung wieder verfügbar. Die Recklinghausen-Simulation nutzt diese Übungsfassung für die Kammerpositionen und läuft mit 60 Fragen, 60 Minuten und 36 vollständig richtigen Antworten als Bestehensgrenze. Der Themenpool mit 747 Fragen enthält weiterhin die bisherigen Kataloge.
+Für Paderborn: schriftliche Auskunft vom 4.12.2026 sowie Ergänzung vom 9./10.12.2026.
+Externer Online-Anbieter, nicht namentlich bekannt; keine öffentlichen Referenzkataloge und
+keine feste amtliche Zahl je Sachgebiet. 35 von 46 insgesamt und 50 % pro Gebiet.
+[Amtliche Seite](https://www.kreis-paderborn.de/kreis_paderborn/buergerservice/lebenslagen/dienstleistungen/39-tierschutz.php).
+Münster nutzt diese Gebiete als Orientierung, ohne Nachweis gleicher Software, Kategorien oder Fragen.
 
-Historischer Stand vom 7. Dezember 2026.
+## Essen: bestätigte Angaben und Übungsmodell
 
-- 197 Kammerfragen aus den öffentlichen Daten entfernt; Basis-Gesamtpool 398 statt 400. Der Gesamtpool umfasst nach weiterer Dublettenbereinigung 747 Fragen.
-- Lernprofil kammer197, Test exam11 sowie mangels vollständigem Pool recklinghausenexam nicht verfügbar. Originalverweise bleiben bestehen.
-- Die 197er-Originaldaten bleiben im ursprünglichen lokalen Projektarchiv `dogtest--071226--1234.zip`. Nicht in den öffentlichen Webroot oder ein öffentliches Repository kopieren.
-- Andere Kataloge und deren Schlüssel bleiben unverändert. Historische Testergebnisse bleiben lesbar. Der pausierte Kataloglernstand wird nicht zurückgesetzt, ist aber während der Pause nicht im Export enthalten. Die zwei nicht mehr aktiven Gesamtpoolfragen werden beim Speichern nicht mehr berücksichtigt. Alte Sicherungsdateien vor einer erneuten Sicherung aufbewahren.
-- Bei Wiederfreigabe Daten, Poolreferenzen, Profile, Erklärungen, Oberflächen, Tests und Cache-Versionen kontrolliert wiederherstellen. Bestehende Git-Historie und Browser-/Proxy-Caches gesondert beurteilen.
+Herkunft: vom Betreiber bereitgestellte private E-Mail-Antworten der Stadt Essen vom
+11.11.2026. Die Nachrichten werden nicht vollständig veröffentlicht und sind weder
+Nutzungserlaubnis für fremde Kataloge noch amtliche Anerkennung dieses Trainers.
+Die öffentliche Prüfungsseite empfiehlt Hundewissen und Originalrechtstexte; verbreitete
+Internetfragebögen allein reichen nach dieser Einordnung nicht aus.
 
-## Prüfungen bei der ursprünglichen Zuordnung
+| Merkmal | Dokumentierte Behördenauskunft | Umsetzung als eigenes Beispiel |
+| --- | --- | --- |
+| Zuständigkeit | Nach den bereitgestellten Antworten ausschließlich §-3-Prüfungen | Keine allgemeine Prüfungssimulation für andere Zuständigkeiten abgeleitet |
+| Umfang | Schriftlich, ca. 50 Fragen | Genau 50 feste Fragen in zufälliger Reihenfolge |
+| Zeit | Grundsätzlich kein Zeitlimit | Kein Zeitlimit |
+| Teile | Biologie/Gesundheit; Verhalten/Erziehung; Recht | Dieselben drei Themenbereiche |
+| Verteilung | Ungefähr gleichmäßig; keine feste Fragenzahl je Teil bestätigt | Eigene Verteilung 17/17/16 |
+| Bestehen | 75 % der Punkte insgesamt und in jedem Teil | Eigene Grenzen 13/17, 13/17 und 12/16, mindestens 38/50 insgesamt |
+| Teilpunkte | Bei unvollständiger richtiger Auswahl möglich; keine vollständige Formel veröffentlicht | Bewusst keine Teilpunkte: 1 nur bei exakt vollständiger richtiger Auswahl ohne falschen Zusatz, sonst 0 |
+| Nachgespräch | Insbesondere bei knapp verfehlter Grenze | Nicht simuliert |
+| Legasthenie | Rein mündliche Prüfung unter Umständen als besonderer Einzelfall möglich | Keine Zusage oder Simulation dieses Einzelfalls |
 
-- Acht vorhandene Profile im Vorher-Nachher-Vergleich gestartet und ausgewertet.
-  Fragenbestände, Umfang, Grenzen, Timer-Einstellungen, Schlüssel und
-  Bewertungsdateien stimmen überein.
-- 183 automatisierte Projekttests sowie Pfad-, SEO- und Server-Archivprüfung
-  erfolgreich.
-- Chromium bei 320 px (dunkel) und 1440 px (hell): alle Karten, alle acht
-  Direktstarts, die im Test sichtbare Kategorie, eindeutige Fragen,
-  Prüfungs-Noindex und Tastaturöffnung der vorhandenen Testauswahl geprüft.
+Die Behörde erklärte nach dem übermittelten Stand, weitere Bewertungsdetails seien nicht
+zur Veröffentlichung vorgesehen. Deshalb keine Rekonstruktion und keine Behauptung eines
+amtlichen Nullpunktwerts bei jeder Falschauswahl oder gleicher Antwortgewichte.
+Eine Punktequote ist keine Quote vollständig richtig beantworteter Fragen.
 
+### Daten und Wertung pflegen
 
-**Aktualisierung 11.12.2026:** Die 16 eigenen Essen-Rechtsfragen und 5003/5004 sind entfernt. Die früheren Angaben zur eigenen Fragenauswahl sind historisch. Die acht D.O.Q.-Übungsquoten lauten jetzt 5/5/8/7/7/5/5/4; die bestätigten Gesamtumfänge und Grenzen bleiben unverändert.
+Verbindliche Frageobjekte, Lösungstokens, Quellenlinks und Erläuterungen stehen in
+`scripts/learning/essen.js`; Profil und Übungsgrenzen in `profiles.js`, Teilwertung in `core.js`.
+Die öffentlichen Erklärungen stehen direkt in den Root-Seiten. Diese Datei enthält keine
+zweite vollständige Fassung der Fragen und Antworten.
+
+Der Beispielpool enthält ausschließlich 50 kataloggebundene Fragen aus Rhein-Erft 203:
+17 zu Biologie/Gesundheit, 17 zu Verhalten/Erziehung und 16 zu Recht. Die Auswahl
+und Teilzuordnung sind eigene Übungsregeln. Die gespeicherten Lösungsschlüssel bleiben
+unverändert. Die früheren selbst erstellten Rechtsfragen (IDs 4001–4016) sind nicht mehr aktiv.
+Die Wertung erlaubt keinen Ausgleich zwischen nicht bestandenen Teilen. Prüfungsstände
+bleiben von Kataloglernständen getrennt im Sitzungsspeicher. Auswahl und Themen bilden
+weder das vollständige Recht noch den unbekannten Essener Originaltest ab.
+
+Öffentliche Quellen: [Prüfung und Hundehaltung](https://www.essen.de/leben/umwelt/veterinaerwesen/hundehaltung.de.html)
+und [Serviceportal](https://service.essen.de/detail/-/vr-bis-detail/dienstleistung/41286/show).
+
+## Ergänzende regionale Nachweise
+
+### Rheinisch-Bergischer Kreis
+
+Quellen sind die schriftliche Auskunft vom 4. Dezember 2026 des Veterinäramtes,
+gezeichnet „Im Auftrag Schönfeld“, und die übermittelte 26-seitige Ausgabe
+MFB-05-02-00, Fassung 04. Die [amtliche Serviceseite des Kreises](https://www.rbk-direkt.de/dienstleistung/322/hund---sachkunde-zur-hundehaltung-nachweisen)
+bestätigt Umfang, Bestehensgrenze, Terminabsprache, Personalausweis, Regelgebühr
+und Barzahlung. Die einmalige Wiederholung und mögliche Ermäßigung auf 40,00 €
+bei Tierheimübernahme sind nach Angaben der schriftlichen Auskunft erfasst.
+Katalogabgleich und sechs ursprüngliche Fassungsabweichungen: [LEGACY.md](LEGACY.md).
+Die Übung zieht ohne feste Themenquote; Dauer nicht bestätigt. Quellenangaben beziehen sich auf
+38 Fragen und 27 vollständig richtige Antworten.
+
+### Kreis Minden-Lübbecke
+
+- Schriftliche Behördenauskunft von Heinrich Linnemeier, Kreis Minden-Lübbecke, vom 7. Dezember 2026. Sie bestätigt 50 Fragen, 35 richtige Antworten zum Bestehen (70 %), eine übliche Dauer von 30–60 Minuten, die Terminvereinbarung beim Veterinäramt sowie Ernährung, Pflege, Verhalten, Tierschutzrecht und Gefahrenabwehr als Themen.
+- [Kreiswebsite](https://www.minden-luebbecke.de/unsere-aemter/veterinaer-und-lebensmittelueberwachungsamt/landeshundegesetz/#accordion-1-3). Sie nennt das Multiple-Choice-Format, einen gültigen Personalausweis und 80 € Gebühr, zu zahlen vor Ort.
+- [Amtliche Fragensammlung](https://www.minden-luebbecke.de/medien/dokumente/amt-39/landeshundegesetz/fragenkatalog-landeshundesgesetz.pdf?cid=2m4). Aktuelles Linkziel der Kreiswebsite am 7. Dezember 2026. 15 Seiten, 116 fortlaufend nummerierte Aufgaben mit eigener Lösungsspalte. Der PDF-Metadatensatz nennt 2018, der Bogen weist kein ausdrückliches Fassungsdatum aus. SHA-256: `0b82a48a9162fb168a16144e1edf3cb6e4d5fcd9f6ce7d273c3aa9b4f2921d98`.
+
+Der Bogen erlaubt ausdrücklich mehrere richtige Antworten pro Frage. Offen bleiben die Auswahl im tatsächlichen Test, die Verteilung der Fragetypen, mögliche Teilpunkte, eine feste Themengewichtung und ein verbindliches Zeitlimit. Die Simulation zieht 50 verschiedene Aufgaben aus der ursprünglich abgeglichenen 52er-Auswahl; die aktuelle Poolgröße ergibt sich aus der Aliasauflösung. Sie wertet nur exakt richtige Antworten und Zuordnungen, vergibt keine Teilpunkte und verwendet keinen Timer.
+Der dokumentierte Abgleich der 116 Positionen und der Auswahlbasis steht in [LEGACY.md](LEGACY.md).
+
+### Kreis Recklinghausen
+
+Die Angaben stützen sich auf die E-Mail des Veterinäramtes vom 7. Dezember 2026,
+die ergänzende Antwort zur Bestehensgrenze und das übermittelte Merkblatt.
+Bestätigt sind 60 Fragen, 36 richtige Antworten, 60 Minuten, Mehrfachantworten
+und eine Wiederholungsmöglichkeit. Das Merkblatt nennt vier Themenbereiche.
+Ein eigener vollständiger Recklinghäuser Katalog, eine Themenquote und eine
+behördliche Teilpunktewertung liegen für den Trainer nicht vor.
+Die vier Themen sind Biologie, Körpersprache, Sozialverhalten und Rechtsvorschriften.
+Die Auswahl reserviert je Thema eine Aufgabe, in Körpersprache eine mit Abbildung;
+die übrigen Fragen werden zufällig gezogen. Vollständig richtige Antworten/Zuordnungen,
+keine Teilpunkte und keine Mindestquote je Thema. Ursprünglicher 73er-Quellenabgleich:
+[LEGACY.md](LEGACY.md). Die aktuelle Poolgröße kann durch zentrale Aliasauflösung abweichen.
+
+### StädteRegion Aachen und Kreis Düren
+
+Die schriftliche Behördenauskunft vom 7. Dezember 2026 bestätigt 50 Fragen
+auf einem ausgehändigten Bogen und mindestens 35 vollständig richtige Antworten
+(70 %). Das Amt empfiehlt die veröffentlichte Fragensammlung zur Vorbereitung.
+Der Katalog enthält 124 Positionen. Die Simulation referenziert die überarbeiteten
+Lernfassungen mit erhaltenen Quellenzuordnungen.
+
+Die zufällige Ziehung ohne feste Themenquote und die exakte Wertung ohne
+Teilpunkte sind Regeln der unverbindlichen Simulation. Eine amtliche Auswahl
+ausschließlich aus dem veröffentlichten Bogen und ein Zeitlimit sind nicht
+bestätigt.
+Düren: übermittelte 23-seitige Fassung vom 7.12.2026, 115 Lösungen entsprechen der älteren
+Kölner Fassung. Die Übung zieht 30 Fragen, mindestens 20 vollständig richtig. Bestätigt sind
+25–30 Aufgaben und höchstens zehn Fehler. Rund 15 Minuten sind ein Erfahrungswert, kein Countdown.
+Die Vorlage wird weder eingebunden noch zum Download angeboten. Detailabgleich: [LEGACY.md](LEGACY.md).
+
+### Mönchengladbach und weitere Orte
+
+Die 119er-Übung mit Ziel 90 ist von der öffentlich genannten 99er-Prüfung getrennt zu betrachten.
+
+#### Persönlicher Erfahrungsbericht vom 8. Dezember 2026
+
+- Die Bedingungen beim besuchten §-3-Termin entsprachen der vorherigen Auskunft zum 119er-Bogen. Die öffentlich
+  erreichbare Stadtseite nannte beim erneuten Abruf 99 Fragen. Der Erfahrungsbericht bezieht sich auf einen
+  einzelnen Termin.
+- Der Rhein-Sieg-Katalog und die Kölner Fragen waren für die Vorbereitung hilfreich. Einige Aufgaben wirkten
+  deutlich umformuliert oder boten andere Antwortmöglichkeiten. Aus der Beobachtung folgt keine Zuordnung
+  ganzer Kataloge zum amtlichen Fragenbestand.
+- Zusätzlich erinnert wurden die historische Verwendung von Dobermann und Rottweiler und Merkmale einer
+  Schutzhütte. Redaktionelle Selbsttestfragen zu diesen Themen stehen auf der Wissensseite. Der Fragenpool
+  und das MG-Testprofil werden dafür nicht erweitert.
+- Eine weitere Aufgabe zeigte nur den Kopf eines drohenden Hundes im Profil. Die erinnerte Formulierung
+  „droht sicher / fühlt sich stark“ ist als ungefähre Erinnerung dokumentiert. Originalabbildung, Wortlaut
+  und amtlicher Schlüssel sind offen. Die Körpersprache-Erklärung verwendet sichtbare Merkmale und ordnet
+  die Lehrbuchbezeichnung „sicheres Drohen“ ein.
+
+Siegen-Wittgenstein, Gelsenkirchen, Mülheim an der Ruhr und Borken sind mit den bekannten
+Teilinformationen in der [örtlichen Übersicht](../hundewissen.html#sachkunde) aufgeführt.
+Die Kreisjägerschaft Essen und Hunde-Uni-Ruhr sind Fundstellen einer älteren Kölner Vorlage,
+keine eigenständigen amtlichen Kataloge. Heinsberg ist als Vereinsquelle gekennzeichnet.
+
+## Aktualisierung
+
+Neue Behördenauskünfte mit Datum, Herkunft, Geltungsbereich und offenen Angaben einarbeiten.
+Simulationsannahmen nicht nachträglich als bestätigt darstellen. Öffentliche Quellenseiten direkt
+verlinken; keine eigenen PDF-Downloads oder fremden Prüfungsbögen bereitstellen.
+Die historische Quellenevidenz bleibt in [LEGACY.md](LEGACY.md).
