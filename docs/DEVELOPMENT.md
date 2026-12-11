@@ -44,7 +44,7 @@ Merkliste und Fehlerwiederholung verwenden die bestehende Session. Direktlinks v
 Interne Fragenlinks in Erklärungen öffnen einen neuen Tab. Quellenlinks sind dezent; Erfolgsmeldung
 und fachlicher Hinweis stehen im selben Feedbackcontainer. Lösungen sind während laufender Tests verborgen.
 
-Schaubilder verwenden lokale SVGs und zentrale Merkmalsdefinitionen. Mehrfigurige Aufgaben teilen
+Schaubilder liegen zentral unter `assets/svgs/`, unabhängig vom Herkunftskatalog, und verwenden zentrale Merkmalsdefinitionen. Mehrfigurige Aufgaben teilen
 pro Motivgruppe eine SVG-Datei: Die Zeichnungen stehen einmal in `defs`, die Ansichten verwenden
 `use`. Die Standardansicht ist einreihig, `#compact` zeigt mehrere Reihen auf schmalen Displays,
 `#short` erhält die Nummerierung verkürzter Quellenfassungen. Bildmaße und Merkmale werden je
@@ -248,7 +248,7 @@ Felder `ref` (bestehende Fragen-UID, nur bei fachlich identischem Inhalt) oder
 `correct` (Lösungstokens), `requiresVisual` und `images`. Für `type: "mapping"`
 zusätzlich `mappingKeys`, `mappingChoices` und `mappingLabels` angeben; Lösungen
 haben dann das Format `A:1`. Neue freigegebene Bilder liegen unter
-`assets/questions/regional/`. Vorhandene identische Aufgabenbilder können mit
+`assets/svgs/`. Vorhandene identische Aufgabenbilder können mit
 ihrem bestehenden Pfad wiederverwendet werden.
 
 Der Import teilt nur gleiche Fragen. Inhaltlich andere Formulierungen,

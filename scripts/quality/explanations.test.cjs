@@ -113,7 +113,7 @@ test('Der Bildvergleich zeigt beide Lernfragen mit verlinkten IDs ohne Katalogna
     const comparison = details.children[1].children.find(node => node.className === 'explanation-comparison');
     assert.equal(comparison.children.length, 2);
     for (const figure of comparison.children) {
-      assert.ok(figure.children[0].src.startsWith('assets/sources/koeln/'));
+      assert.ok(figure.children[0].src.startsWith('assets/svgs/'));
       assert.equal(figure.children[1].tag, 'figcaption');
       assert.doesNotMatch(paragraphText(figure.children[1]), /Köln|Vorlage/u);
       const link = figure.children[1].children.find(node => node.tag === 'a');
@@ -124,7 +124,7 @@ test('Der Bildvergleich zeigt beide Lernfragen mit verlinkten IDs ohne Katalogna
 
 test('Schaubild 1092 markiert alle vier Körperbereiche pro Figur; Erklärungen nennen keine Katalognamen', () => {
   const { scope } = setup();
-  const features = scope.LHUNDG_IMAGE_FEATURES['assets/sources/rhein97/92-v2.svg'];
+  const features = scope.LHUNDG_IMAGE_FEATURES['assets/svgs/92-v2.svg'];
   assert.equal(features.length, 3);
   assert(features.every(feature => feature[5].length === 3));
   const catalogueName = /Köln(?:er)?|Rhein-Erft|Rhein-Sieg|StädteRegion Aachen|Mönchengladbach|Tierärztekammern|Rheinisch-Bergischer Kreis/u;

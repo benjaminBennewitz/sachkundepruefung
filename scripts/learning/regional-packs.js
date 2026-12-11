@@ -65,7 +65,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a2-wide.svg#short"
+        "assets/svgs/a2-wide.svg#short"
       ],
       "mappingKeys": [
         "A",
@@ -111,7 +111,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a5-wide.svg#short"
+        "assets/svgs/a5-wide.svg#short"
       ],
       "mappingKeys": [
         "A",
@@ -193,7 +193,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7-v2.svg"
+        "assets/svgs/a7-v2.svg"
       ]
     },
     {
@@ -226,7 +226,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8-v2.svg"
+        "assets/svgs/a8-v2.svg"
       ]
     },
     {
@@ -2578,7 +2578,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a2-wide.svg#compact"
+        "assets/svgs/a2-wide.svg#compact"
       ],
       "mappingKeys": [
         "A",
@@ -2665,7 +2665,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7-v2.svg"
+        "assets/svgs/a7-v2.svg"
       ]
     },
     {
@@ -2698,7 +2698,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8-v2.svg"
+        "assets/svgs/a8-v2.svg"
       ]
     },
     {
@@ -4445,7 +4445,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a2-wide.svg#compact"
+        "assets/svgs/a2-wide.svg#compact"
       ],
       "mappingKeys": [
         "A",
@@ -4494,7 +4494,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a5-wide.svg#short"
+        "assets/svgs/a5-wide.svg#short"
       ],
       "mappingKeys": [
         "A",
@@ -4579,7 +4579,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8-v2.svg"
+        "assets/svgs/a8-v2.svg"
       ]
     },
     {
@@ -7446,7 +7446,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7-v2.svg"
+        "assets/svgs/a7-v2.svg"
       ]
     },
     {
@@ -8485,7 +8485,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a7-v2.svg"
+        "assets/svgs/a7-v2.svg"
       ]
     },
     {
@@ -8518,7 +8518,7 @@ window.LHUNDG_REGIONAL_PACKS = {
       ],
       "requiresVisual": true,
       "images": [
-        "assets/sources/koeln/a8-v2.svg"
+        "assets/svgs/a8-v2.svg"
       ]
     },
     {

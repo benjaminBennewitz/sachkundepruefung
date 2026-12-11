@@ -275,7 +275,7 @@ test('Gemeinsame SVG-Dateien akzeptieren nur tatsächlich vorhandene Ansichten',
   assert.doesNotThrow(() => checkQuestions([question], {}, projectRoot));
   question.images = [source.replace('#compact', '#missing')];
   assert.throws(() => checkQuestions([question], {}, projectRoot), /Fehlende SVG-Ansicht/);
-  question.images = ['assets/sources/koeln/missing.svg#compact'];
+  question.images = ['assets/svgs/missing.svg#compact'];
   assert.throws(() => checkQuestions([question], {}, projectRoot), /Fehlende Abbildung/);
   question.images = [source + '#short'];
   assert.throws(() => checkQuestions([question], {}, projectRoot), /Ungültige Bildansicht/);

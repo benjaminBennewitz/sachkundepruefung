@@ -15,7 +15,7 @@ Website: https://hunde-sachkundetrainer.de/nrw/.
 | `scripts/quality/` | Automatisierte Prüfungen |
 | `scripts/site-config.js` | Zentrale Laufzeit- und Release-Konfiguration |
 | `assets/public/` | Versionierte öffentliche Ressourcen |
-| `assets/questions/`, `assets/sources/` | Lokal benötigte, von Git ausgenommene Frage-/Quellenbilder |
+| `assets/svgs/` | Lokal benötigte, von Git ausgenommene Frage-/Quellenbilder |
 | `deployment/` | Windows-CMD, Linux-Serverskript und Anleitung |
 | `docs/` | Pflege, Herkunft und Auditnachweise |
 

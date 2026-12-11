@@ -628,7 +628,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 6,
   "images": [
-    "assets/questions/q006.svg"
+    "assets/svgs/q006.svg"
   ],
   "options": [
     "A",
@@ -921,7 +921,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 16,
   "images": [
-    "assets/questions/q016-1.svg"
+    "assets/svgs/q016-1.svg"
   ],
   "options": [
     "A",
@@ -1217,7 +1217,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 26,
   "images": [
-    "assets/questions/q026.svg"
+    "assets/svgs/q026.svg"
   ],
   "options": [
     "A",
@@ -1811,7 +1811,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 46,
   "images": [
-    "assets/questions/q046.svg"
+    "assets/svgs/q046.svg"
   ],
   "options": [
     "A",
@@ -2101,7 +2101,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 56,
   "images": [
-    "assets/questions/q056.svg"
+    "assets/svgs/q056.svg"
   ],
   "options": [
     "A",
@@ -2362,7 +2362,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 65,
   "images": [
-    "assets/questions/q065.svg"
+    "assets/svgs/q065.svg"
   ],
   "options": [
     "A",
@@ -2654,7 +2654,7 @@ window.LHUNDG_QUESTIONS = [{
 }, {
   "id": 75,
   "images": [
-    "assets/questions/q075.svg"
+    "assets/svgs/q075.svg"
   ],
   "options": [
     "A",
@@ -6776,7 +6776,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "13",
   "images": [
-    "assets/sources/koeln/a5-wide.svg#compact"
+    "assets/svgs/a5-wide.svg#compact"
   ],
   "options": [],
   "type": "mapping",
@@ -7015,7 +7015,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "21",
   "images": [
-    "assets/sources/koeln/a7-v2.svg"
+    "assets/svgs/a7-v2.svg"
   ],
   "options": [
     "A",
@@ -8885,7 +8885,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "88",
   "images": [
-    "assets/sources/rhein97/88-v2.svg"
+    "assets/svgs/88-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -9006,7 +9006,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Rhein-Erft 97",
   "sourceId": "92",
   "images": [
-    "assets/sources/rhein97/92-v2.svg"
+    "assets/svgs/92-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -9220,7 +9220,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A2",
   "images": [
-    "assets/sources/koeln/a2-wide.svg#compact"
+    "assets/svgs/a2-wide.svg#compact"
   ],
   "options": [],
   "type": "mapping",
@@ -9270,7 +9270,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A3",
   "images": [
-    "assets/sources/koeln/a3-v2.svg"
+    "assets/svgs/a3-v2.svg"
   ],
   "options": [],
   "type": "mapping",
@@ -9349,7 +9349,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A5",
   "images": [
-    "assets/sources/koeln/a5-wide.svg#compact"
+    "assets/svgs/a5-wide.svg#compact"
   ],
   "options": [],
   "type": "mapping",
@@ -9424,7 +9424,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A7",
   "images": [
-    "assets/sources/koeln/a7-v2.svg"
+    "assets/svgs/a7-v2.svg"
   ],
   "options": [
     "A",
@@ -9455,7 +9455,7 @@ window.LHUNDG_QUESTIONS = [{
   "source": "Köln",
   "sourceId": "A8",
   "images": [
-    "assets/sources/koeln/a8-v2.svg"
+    "assets/svgs/a8-v2.svg"
   ],
   "options": [
     "A",
@@ -12700,7 +12700,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q006.svg"
+    "assets/svgs/q006.svg"
   ],
   "topics": [
     "Verhalten"
@@ -13026,7 +13026,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q016-1.svg"
+    "assets/svgs/q016-1.svg"
   ],
   "topics": [
     "Verhalten"
@@ -13356,7 +13356,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q026.svg"
+    "assets/svgs/q026.svg"
   ],
   "topics": [
     "Verhalten"
@@ -14015,7 +14015,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q046.svg"
+    "assets/svgs/q046.svg"
   ],
   "topics": [
     "Verhalten"
@@ -14337,7 +14337,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q056.svg"
+    "assets/svgs/q056.svg"
   ],
   "topics": [
     "Verhalten"
@@ -14628,7 +14628,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q065.svg"
+    "assets/svgs/q065.svg"
   ],
   "topics": [
     "Verhalten"
@@ -14958,7 +14958,7 @@ window.LHUNDG_QUESTIONS = [{
   ],
   "requiresVisual": true,
   "images": [
-    "assets/questions/q075.svg"
+    "assets/svgs/q075.svg"
   ],
   "topics": [
     "Verhalten"
@@ -20388,63 +20388,63 @@ window.LHUNDG_DATA = Object.fromEntries(
 /** @type {Record<string, number[]>} Bildbreite und -höhe zur Vermeidung von Layoutsprüngen. */
 // Bekannte Bildmaße reservieren den benötigten Platz vor dem Laden der Aufgabenabbildungen.
 window.LHUNDG_IMAGE_SIZES = {
-  "assets/sources/koeln/a5-wide.svg": [878, 135],
-  "assets/sources/koeln/a2-wide.svg": [1010, 159],
-  "assets/sources/koeln/a2-wide.svg#short": [782, 336],
-  "assets/sources/koeln/a5-wide.svg#short": [510, 286],
-  "assets/questions/q006.svg": [
+  "assets/svgs/a5-wide.svg": [878, 135],
+  "assets/svgs/a2-wide.svg": [1010, 159],
+  "assets/svgs/a2-wide.svg#short": [782, 336],
+  "assets/svgs/a5-wide.svg#short": [510, 286],
+  "assets/svgs/q006.svg": [
     509,
     310
   ],
-  "assets/questions/q026.svg": [
+  "assets/svgs/q026.svg": [
     420,
     281
   ],
-  "assets/questions/q056.svg": [
+  "assets/svgs/q056.svg": [
     368,
     347
   ],
-  "assets/questions/q016-1.svg": [
+  "assets/svgs/q016-1.svg": [
     510,
     262
   ],
-  "assets/questions/q075.svg": [
+  "assets/svgs/q075.svg": [
     515,
     185
   ],
-  "assets/questions/q046.svg": [
+  "assets/svgs/q046.svg": [
     493,
     250
   ],
-  "assets/questions/q065.svg": [
+  "assets/svgs/q065.svg": [
     407,
     340
   ],
-  "assets/sources/koeln/a7-v2.svg": [
+  "assets/svgs/a7-v2.svg": [
     162,
     128
   ],
-  "assets/sources/koeln/a5-wide.svg#compact": [
+  "assets/svgs/a5-wide.svg#compact": [
     527,
     270
   ],
-  "assets/sources/koeln/a2-wide.svg#compact": [
+  "assets/svgs/a2-wide.svg#compact": [
     505,
     318
   ],
-  "assets/sources/koeln/a8-v2.svg": [
+  "assets/svgs/a8-v2.svg": [
     200,
     181
   ],
-  "assets/sources/koeln/a3-v2.svg": [
+  "assets/svgs/a3-v2.svg": [
     556,
     156
   ],
-  "assets/sources/rhein97/88-v2.svg": [
+  "assets/svgs/88-v2.svg": [
     695,
     175
   ],
-  "assets/sources/rhein97/92-v2.svg": [
+  "assets/svgs/92-v2.svg": [
     655,
     188
   ],
@@ -20452,8 +20452,8 @@ window.LHUNDG_IMAGE_SIZES = {
 
 /** Alternative einreihige Darstellungen derselben nummerierten Zeichnungen. */
 window.LHUNDG_IMAGE_WIDE = {
-  "assets/sources/koeln/a2-wide.svg#compact": "assets/sources/koeln/a2-wide.svg",
-  "assets/sources/koeln/a5-wide.svg#compact": "assets/sources/koeln/a5-wide.svg"
+  "assets/svgs/a2-wide.svg#compact": "assets/svgs/a2-wide.svg",
+  "assets/svgs/a5-wide.svg#compact": "assets/svgs/a5-wide.svg"
 };
 
 /** Gemeinsame Beschreibungen der sechs Körperhaltungen in beiden Bildformaten. */
@@ -20477,43 +20477,43 @@ const tailFeatureDescriptions = [
 
 /** Bildmerkmale in Prozent der Abbildungsfläche: Mitte, Radien und sichtbare Beobachtung. */
 window.LHUNDG_IMAGE_FEATURES = {
-  'assets/questions/q006.svg': [
+  'assets/svgs/q006.svg': [
     [83, 13, 8, 11, 'Ohren: hoch und nach vorn gerichtet.'],
     [92, 29, 7, 9, 'Lefzen: angehoben, die Zähne werden sichtbar.'],
     [13, 29, 12, 12, 'Rute: nahezu waagerecht nach hinten gestreckt.']
   ],
-  'assets/questions/q016-1.svg': [
+  'assets/svgs/q016-1.svg': [
     [81, 19, 9, 8, 'Ohren: weit nach hinten gelegt.'],
     [93, 34, 6, 12, 'Lefzen: Maul geöffnet, Zähne sichtbar.'],
     [14, 14, 13, 7, 'Rute: gerade und etwa auf Rückenhöhe.']
   ],
-  'assets/questions/q026.svg': [
+  'assets/svgs/q026.svg': [
     [79, 45, 10, 10, 'Ohren: rückwärts eng an den Kopf gelegt.'],
     [91, 67, 8, 12, 'Kopf und Fang: tief unterhalb der Schulter.'],
     [13, 62, 12, 16, 'Rute: eng nach unten geführt und an die Hinterhand gezogen.']
   ],
-  'assets/questions/q046.svg': [
+  'assets/svgs/q046.svg': [
     [74, 31, 10, 9, 'Ohren: nach hinten angelegt.'],
     [91, 27, 8, 10, 'Maul: geschlossen; der Kopf ist nach vorne und leicht nach oben gestreckt.'],
     [7, 51, 6, 22, 'Rute: hängt locker neben dem Hinterteil nach unten.'],
     [51, 55, 22, 24, 'Körperhaltung: Die Vorderbeine sind tief gebeugt und der Brustkorb ist nah am Boden. Das Hinterteil bleibt höher.']
   ],
-  'assets/questions/q056.svg': [
+  'assets/svgs/q056.svg': [
     [77, 29, 8, 14, 'Ohren: deutlich aufgerichtet.'],
     [91, 43, 7, 9, 'Lefzen: am Fang hochgezogen.'],
     [14, 21, 12, 18, 'Rute: steil aufgerichtet und gebogen. Eine hohe Rute kann auf Erregung oder Anspannung hindeuten, beweist aber weder Unsicherheit noch Selbstsicherheit.']
   ],
-  'assets/questions/q065.svg': [
+  'assets/svgs/q065.svg': [
     [80, 14, 8, 11, 'Ohren: aufgerichtet, ohne enges Anlegen.'],
     [91, 26, 7, 7, 'Fang: geschlossen, ohne sichtbares Zähnefletschen.'],
     [10, 63, 8, 15, 'Rute: locker nach unten getragen.']
   ],
-  'assets/questions/q075.svg': [
+  'assets/svgs/q075.svg': [
     [90, 50, 8, 18, 'Ohren: seitlich nach hinten gelegt.'],
     [84, 28, 8, 12, 'Fang: geschlossen, Kopf nach oben und hinten gedreht.'],
     [8, 82, 7, 12, 'Rute: flach am Boden. Beurteile sie zusammen mit der Rückenlage und den angewinkelten Läufen.']
   ],
-  'assets/sources/koeln/a2-wide.svg#compact': [
+  'assets/svgs/a2-wide.svg#compact': [
     [16.83, 25.94, 7.23, 11.16, postureFeatureDescriptions[0], [[8.71, 6.76, 1.98, 3.77], [6.14, 11.32, 1.88, 2.2], [26.63, 30.5, 2.18, 6.6]]],
     [49.7, 20.75, 8.12, 10.69, postureFeatureDescriptions[1], [[41.09, 13.52, 2.57, 2.36], [37.52, 16.98, 1.98, 2.36], [60.0, 15.09, 4.36, 2.04]]],
     [85.84, 21.23, 6.63, 11.79, postureFeatureDescriptions[2], [[77.13, 19.65, 2.08, 3.77], [75.05, 25.47, 2.18, 3.3], [96.24, 23.11, 1.49, 5.82]]],
@@ -20521,7 +20521,7 @@ window.LHUNDG_IMAGE_FEATURES = {
     [52.57, 71.38, 8.81, 8.18, postureFeatureDescriptions[4], [[38.32, 79.25, 2.48, 2.36], [38.71, 73.74, 1.78, 3.14], [62.67, 79.09, 1.78, 1.89]]],
     [84.85, 69.97, 8.12, 14.31, postureFeatureDescriptions[5], [[76.24, 68.4, 2.77, 2.67], [70.89, 76.57, 2.18, 2.67], [92.77, 77.04, 2.97, 5.82]]]
   ],
-  'assets/sources/koeln/a2-wide.svg': [
+  'assets/svgs/a2-wide.svg': [
     [8.42, 51.89, 3.61, 22.33, postureFeatureDescriptions[0], [[4.36, 13.52, 0.99, 7.55], [3.07, 22.64, 0.94, 4.4], [13.32, 61.01, 1.09, 13.21]]],
     [24.85, 41.51, 4.06, 21.38, postureFeatureDescriptions[1], [[20.54, 27.04, 1.29, 4.72], [18.76, 33.96, 0.99, 4.72], [30.0, 30.19, 2.18, 4.09]]],
     [42.92, 42.45, 3.32, 23.58, postureFeatureDescriptions[2], [[38.56, 39.31, 1.04, 7.55], [37.52, 50.94, 1.09, 6.6], [48.12, 46.23, 0.74, 11.64]]],
@@ -20529,48 +20529,48 @@ window.LHUNDG_IMAGE_FEATURES = {
     [76.29, 42.77, 4.41, 16.35, postureFeatureDescriptions[4], [[69.16, 58.49, 1.24, 4.72], [69.36, 47.48, 0.89, 6.29], [81.34, 58.18, 0.89, 3.77]]],
     [92.43, 39.94, 4.06, 28.62, postureFeatureDescriptions[5], [[88.12, 36.79, 1.39, 5.35], [85.45, 53.14, 1.09, 5.35], [96.39, 54.09, 1.49, 11.64]]]
   ],
-  'assets/sources/koeln/a3-v2.svg': [
+  'assets/svgs/a3-v2.svg': [
     [16, 23, 7, 18, 'Bild 1: Die Ohren ragen deutlich nach oben.'],
     [45, 51, 9, 21, 'Bild 2: Der Fang ist weit geöffnet und die Ohren weisen nach hinten.'],
     [88, 30, 9, 14, 'Bild 3: Die Ohren liegen eng am Kopf an. Der Fang bleibt geschlossen.']
   ],
-  'assets/sources/koeln/a5-wide.svg#compact': [
+  'assets/svgs/a5-wide.svg#compact': [
     [25.05, 12.59, 3.98, 8.89, tailFeatureDescriptions[0]],
     [55.79, 7.78, 6.64, 4.44, tailFeatureDescriptions[1]],
     [88.24, 19.26, 5.12, 16.67, tailFeatureDescriptions[2]],
     [21.06, 68.89, 3.23, 14.81, tailFeatureDescriptions[3]],
     [53.89, 73.33, 3.8, 7.04, tailFeatureDescriptions[4]]
   ],
-  'assets/sources/koeln/a5-wide.svg': [
+  'assets/svgs/a5-wide.svg': [
     [15.03, 25.19, 2.39, 17.78, tailFeatureDescriptions[0]],
     [33.49, 15.56, 3.99, 8.89, tailFeatureDescriptions[1]],
     [52.96, 38.52, 3.08, 33.33, tailFeatureDescriptions[2]],
     [72.67, 37.78, 1.94, 29.63, tailFeatureDescriptions[3]],
     [92.37, 46.67, 2.28, 14.07, tailFeatureDescriptions[4]]
   ],
-  'assets/sources/koeln/a7-v2.svg': [
+  'assets/svgs/a7-v2.svg': [
     [66, 27, 19, 12, 'Ohren: deutlich nach hinten ausgerichtet.'],
     [28, 59, 19, 23, 'Fang: weit geöffnet, mit sichtbaren Zähnen.']
   ],
-  'assets/sources/koeln/a8-v2.svg': [
+  'assets/svgs/a8-v2.svg': [
     [47, 23, 14, 18, 'Ohren: Sie stehen deutlich nach oben und sind nach vorne gerichtet.'],
     [30, 58, 18, 16, 'Lefzen: angehoben, die Zähne werden sichtbar.']
   ],
-  'assets/sources/rhein97/88-v2.svg': [
+  'assets/svgs/88-v2.svg': [
     [12, 29, 8, 22, 'Bild A: Die Ohren sind aufgerichtet und nach vorne gerichtet. Der Hund steht aufrecht auf allen vier Beinen, die Rute hängt nach unten.'],
     [56, 25, 11, 17, 'Bild B: Die Ohren sind zurückgelegt, der Fang ist geöffnet und die Zähne sind sichtbar. Der Körper ist abgesenkt, die Beine sind gebeugt und die Rute wird waagerecht getragen. Zusammen sprechen diese Signale für defensives Drohen aus Unsicherheit oder Angst.'],
     [80, 55, 11, 20, 'Bild C: Die Ohren stehen aufrecht, der Fang ist geöffnet. Der Hund senkt den vorderen Teil seines Körpers ab, das Hinterteil bleibt oben. Diese Körperhaltung ist typisch für eine Spielaufforderung.']
   ],
-  'assets/sources/rhein97/92-v2.svg': [
+  'assets/svgs/92-v2.svg': [
     [16.5, 47, 8.5, 19, 'Bild A: Der Hund liegt auf dem Rücken und zeigt den Bauch. Die Beine sind angewinkelt, die Ohren liegen seitlich bzw. am Boden, das Maul ist leicht geöffnet und die Rute liegt neben dem Körper.', [[4.5, 58, 2.8, 7], [5.2, 48, 2.6, 8], [28.8, 60, 3.4, 5]]],
     [51.8, 51, 5, 25, 'Bild B: Der Hund sitzt aufrecht, der Kopf ist erhoben. Die Ohren stehen nach oben, das Maul ist geschlossen und die Rute liegt locker am Boden.', [[53.7, 12, 1.8, 7], [56.6, 21, 2.2, 5], [44.8, 73, 3.4, 5]]],
     [86, 38, 9.5, 28, 'Bild C: Der Hund macht sich klein. Der Rücken ist rund, die Beine sind gebeugt und der Kopf ist gesenkt. Die Ohren sind nach hinten gelegt, am Maul werden Zähne sichtbar. Die Rute wird eng unter dem Körper getragen.', [[72.6, 35, 3.2, 10], [72.1, 53, 3.3, 7], [91, 61, 4.2, 12]]]
   ],
-  'assets/sources/koeln/a2-wide.svg#short': [
+  'assets/svgs/a2-wide.svg#short': [
     [49, 24, 48, 21, 'Vergleiche oben Ohren, Fang und Rutenrichtung.'],
     [33, 74, 31, 22, 'Vergleiche unten die Höhe des Kopfes und die Rundung des Rückens.']
   ],
-  'assets/sources/koeln/a5-wide.svg#short': [
+  'assets/svgs/a5-wide.svg#short': [
     [38, 16, 7, 12, 'Bild 1: Die Rute reicht deutlich über den Rücken.'],
     [85, 11, 10, 7, 'Bild 2: Die Rute verläuft etwa auf Rückenhöhe.'],
     [50, 70, 37, 21, 'Vergleiche unten die frei abgesenkte und die eingezogene Rute.']
