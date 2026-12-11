@@ -47,20 +47,32 @@ function ids(questions) {
   return Array.from(questions, question => question.id);
 }
 
-test('Regionale Prüfungen registrieren zwölf Varianten und erweitern den Gesamtpool nur um eigene Fragen', () => {
+test('Regionale Prüfungen registrieren zwölf Varianten und referenzieren den gemeinsamen Lernpool', () => {
   const env = setup();
   const data = env.scope.LHUNDG_DATA;
   const pool = data.allPool;
   const before = fixtures.environment(['data', 'regional-packs']);
-  assert.deepEqual(ids(pool), [...before.scope.LHUNDG_REGIONAL_PACKS.allQuestionIds, ...ids(before.scope.LHUNDG_REGIONAL_PACKS.ownQuestions)]);
-  assert.equal(pool.length, 751);
-  assert.equal(pool.filter(question => question.requiresVisual).length, 28);
+  assert.deepEqual(ids(pool), Array.from(before.scope.LHUNDG_REGIONAL_PACKS.learningQuestionIds));
+  assert.equal(pool.length, 587);
+  assert.equal(pool.filter(question => question.requiresVisual).length, 26);
   assert.equal(new Set(env.examOptions).size, env.examOptions.length);
   assert.equal(Object.values(env.trainer.profiles).filter(config => config.examCount).length, 20);
 
   const sources = [...env.scope.LHUNDG_QUESTIONS, ...env.scope.LHUNDG_REGIONAL_PACKS.questions,
     ...data.essenExamples.filter(question => question.example), ...env.scope.LHUNDG_REGIONAL_PACKS.ownQuestions];
   const byId = new Map(sources.map(question => [question.id, question]));
+  assert.equal(byId.size, 986);
+  assert.equal(new Set(pool.flatMap(question => question.sourceReferences.map(ref => ref.id))).size, byId.size);
+  for (const original of byId.values()) {
+    const matches = pool.filter(question => question.sourceReferences.some(ref => ref.id === original.id &&
+      ref.sourceKey === original.sourceKey && ref.sourceId === original.sourceId));
+    assert.equal(matches.length, 1, original.uid);
+  }
+  assert(pool.every(question => question.topics.length));
+  assert(pool.some(question => question.id === 2089));
+  assert(pool.some(question => question.id === 1500506066));
+  assert.equal(pool.filter(question => question.example).length, 16);
+  assert.notEqual(env.scope.LHUNDG_CORE.questionGroupId(1003), env.scope.LHUNDG_CORE.questionGroupId(1020));
   for (const [mode, [count, required, minutes, sectionCount]] of Object.entries(newProfiles)) {
     assert(env.examOptions.includes(mode), mode);
     const current = fixtures.session(env, '?mode=' + mode);
@@ -72,7 +84,7 @@ test('Regionale Prüfungen registrieren zwölf Varianten und erweitern den Gesam
     assert.equal(new Set(ids(current.questions)).size, count, mode);
     assert.equal(current.config.sections?.length, sectionCount, mode);
     for (const question of data[current.config.pool]) {
-      const original = byId.get(question.id);
+      const original = env.scope.LHUNDG_CANONICAL_QUESTIONS.get(question.id);
       for (const key of ['uid', 'sourceKey', 'sourceId', 'prompt', 'options', 'correct', 'answers', 'images']) {
         assert.deepEqual(question[key], original[key], `${mode} ${question.id} ${key}`);
       }
@@ -87,9 +99,48 @@ test('Regionale Prüfungen registrieren zwölf Varianten und erweitern den Gesam
   }
   assert.equal(data.essenExamples.filter(question => question.example).length, 16);
   assert(!pool.some(question => question.singleChoice || question.examSection));
-  assert(data['exam-dueren'].every(question => question.sourceKey === 'koeln' &&
-    !/^(?:A(?:38|41|49|52)|C\d+)$/u.test(question.sourceId)));
+  assert(data['exam-dueren'].every(question => question.sourceReferences.some(ref => ref.sourceKey === 'koeln' &&
+    !/^(?:A(?:38|41|49|52)|C\d+)$/u.test(ref.sourceId))));
   assert.deepEqual(ids(data['exam-koeln']), ids(data['exam-duesseldorf']));
+});
+
+test('Alle Prüfungsprofile ziehen nur eindeutige bestätigte Fragengruppen und behalten ihren Umfang', () => {
+  const env = setup();
+  const { questionGroupId, uniqueQuestionGroups } = env.scope.LHUNDG_CORE;
+  const data = env.scope.LHUNDG_DATA;
+  const aliases = env.scope.LHUNDG_QUESTION_GROUPS;
+  const knownIds = new Set(data.allPool.map(question => question.id));
+  for (const [variant, group] of Object.entries(aliases)) {
+    assert(!knownIds.has(Number(variant)) && knownIds.has(group));
+    assert(data.allPool.find(question => question.id === group).sourceReferences.some(ref => ref.id === Number(variant)));
+    assert.equal(questionGroupId(group), group, 'Keine verketteten Gruppenreferenzen');
+  }
+  for (const [mode, config] of Object.entries(env.trainer.profiles)) {
+    if (!config.examCount) continue;
+    const pool = data[config.pool];
+    const unique = uniqueQuestionGroups(pool);
+    assert(unique.length >= config.examCount, mode);
+    // Profile mit Pflichtgruppen oder festen Teilquoten benötigen eine konfliktfreie Gruppenbelegung.
+    if (config.requiredQuestionGroups?.length || config.sections?.some(section => section.drawCount)) {
+      assert.equal(unique.length, pool.length, `${mode}: Gruppenkonflikt in Pflicht- oder Teilfragen`);
+    }
+    for (let run = 0; run < 20; run++) {
+      const current = fixtures.session(env, '?mode=' + mode);
+      assert.equal(current.questions.length, config.examCount, mode);
+      assert.equal(new Set(ids(current.questions).map(questionGroupId)).size, config.examCount, mode);
+    }
+  }
+  for (const mode of ['mgexam', 'unnaexam']) {
+    const config = env.trainer.profiles[mode];
+    const pool = data[config.pool];
+    const pair = [1003, 2023];
+    const rest = uniqueQuestionGroups(pool).filter(question => questionGroupId(question.id) !== 1003);
+    const invalid = [...pair, ...ids(rest.slice(0, config.examCount - 2))];
+    const current = fixtures.session(env, `?mode=${mode}&ids=${invalid.join(',')}`);
+    assert.equal(current.questions.length, config.examCount);
+    assert.equal(new Set(ids(current.questions).map(questionGroupId)).size, config.examCount);
+    assert.notDeepEqual(ids(current.questions), invalid);
+  }
 });
 
 test('Single-Choice-Ziehung bleibt nach Reload stabil und stellt jede Sachgebietsquote sicher', () => {
@@ -246,16 +297,37 @@ test('Rhein-Sieg: vollständige Quellenzuordnung, gezielte Ausschlüsse und eige
   assert.equal(pool.length, 111);
   assert.equal(new Set(ids(pool)).size, pool.length);
   const excluded = new Set(['A9', 'A34', 'A38', 'A45', 'A52', 'B12', 'C10']);
-  for (const entry of entries) assert.equal(pool.some(question => question.id === entry.id), !excluded.has(entry.sourceId), entry.sourceId);
+  const groupId = env.scope.LHUNDG_CORE.questionGroupId;
+  const expectedIds = new Set([...entries.filter(entry => !excluded.has(entry.sourceId)).map(entry => groupId(entry.id)),
+    ...pack.ownQuestions.map(question => groupId(question.id))]);
+  assert.deepEqual(new Set(ids(pool)), expectedIds);
   assert.deepEqual(ids(pool.filter(question => question.ownQuestion)), [5001, 5002, 5003, 5004]);
   assert.equal(session.config.examCount, 38);
   assert.equal(session.config.passCount, 28);
   assert.equal(session.config.durationMinutes, 60);
   for (const question of pack.ownQuestions) {
-    assert(env.scope.LHUNDG_DATA.allPool.includes(question));
+    assert(env.scope.LHUNDG_DATA.allPool.some(item => item.id === question.id));
     assert.equal(question.sourceKey, 'ownLearning');
     assert(question.explanation && new URL(question.sourceUrl).protocol === 'https:');
     if (question.topics.includes('Recht')) assert(question.legalReference);
   }
   assert.deepEqual(Array.from(pack.ownQuestions, question => Array.from(question.correct)), [['B'], ['A', 'C'], ['C'], ['B', 'C']]);
+});
+
+/** Identische Antwortoptionen können mitsamt Bewertung und Merker sicher übernommen werden. */
+test('Quellenvarianten übernehmen nur nachweislich passende Lernstände', () => {
+  const env = setup();
+  const core = env.scope.LHUNDG_CORE;
+  const pool = env.scope.LHUNDG_DATA.allPool;
+  const question = pool.find(item => item.answerAliases[3001]);
+  assert.equal(question.id, 1);
+  const old = ['A', 'B', 'C', 'D'];
+  const result = core.migrateLearningState({ 3001: old }, {
+    bookmarks: [3001], checked: { 3001: core.answerSignature(old) }, position: 'kammer197-1'
+  }, pool);
+  assert.deepEqual(Array.from(result.answers[1]), old);
+  assert.equal(result.meta.checked[1], core.answerSignature(old));
+  assert.deepEqual(Array.from(result.meta.bookmarks), [1]);
+  const invalid = core.migrateLearningState({ 3001: ['INVALID'] }, {}, pool);
+  assert.equal(invalid.answers[1], undefined);
 });

@@ -19,7 +19,7 @@
       ['Weniger scrollen, gezielter nachlesen.', 'Registerkarten bündeln die Inhalte unter Grundlagen, Gut zu wissen, Haltung & Recht und Quellen. Vergleiche bleiben auf dem Handy lesbar; die bisherigen Direktlinks funktionieren weiterhin.'],
       ['Dein Lernplatz auf einen Blick.', 'Die Startseite bietet einen klareren Einstieg in die Themenkataloge, Prüfungssimulationen und deinen persönlichen Lernfortschritt.'],
       ['Neue regionale Prüfungssimulationen.', 'Solingen, Oberhausen, Rhein-Kreis Neuss und Rhein-Sieg-Kreis sind hinzugekommen. Die Angaben für Paderborn wurden präzisiert. Die Übungen orientieren sich an regionalen Auskünften, sind aber keine amtlichen Prüfungen.'],
-      ['751 Lernfragen und 20 Prüfungssimulationen.', 'Der Fragenpool wurde mit dem vollständigen Rhein-Sieg-Katalog fachlich abgeglichen und um vier eigenständig formulierte Fragen ergänzt. Bei der Vorbereitung helfen aktualisierte Hinweise zu Sachkunde, Wesenstest, Haltungserlaubnis und Rechtsgrundlagen.']
+      ['587 Lernfragen und 20 Prüfungssimulationen.', 'Alle bisherigen Quellen einschließlich der Kammerfragen und der eigenen Rechtsbeispiele sind im gemeinsamen Lernpool berücksichtigt. Bestätigte Dubletten teilen eine zentrale Fragen-ID. Bei der Vorbereitung helfen aktualisierte Hinweise zu Sachkunde, Wesenstest, Haltungserlaubnis und Rechtsgrundlagen.']
     ]
   }, {
     version: '2026.12.07.2',

@@ -119,6 +119,22 @@ test('Filteranwendung begrenzt Fragenverweise auf dieselbe Trefferfolge wie die 
   assert.match(get('matchCount').textContent, /Treffer für „Maulkorb“ in Fragen und Antworten/);
 });
 
+test('Themenfilter benötigt keinen zusätzlichen Trefferblock oder Listenbutton', () => {
+  const { session, filters, controls, get } = environment();
+  filters.bind();
+  session.state.category = 'Erziehung';
+  filters.apply();
+  assert(session.state.items.length > 0);
+  assert.equal(get('modeTitle').textContent, 'Erziehung');
+  assert.equal(get('matchCount').hidden, true);
+  assert.equal(controls.has('showMatchList'), false);
+  assert.equal(controls.has('filterResults'), false);
+  session.state.search = 'hund';
+  get('search').value = 'Hund';
+  filters.apply();
+  assert.equal(get('matchCount').hidden, false);
+});
+
 test('Direkte Merkliste verwirft andere Filter, zeigt acht pro Seite und erhält Antworten', () => {
   const { session, filters, get, calls } = environment();
   const question = session.questions[0];  // Bereits beantwortete und gemerkte echte Frage.

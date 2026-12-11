@@ -70,6 +70,26 @@
     return copy.slice(0, count);
   }
 
+  /** @param {number} id Stabile Frage-ID. @returns {number} Redaktionell bestätigte Gruppen-ID oder eigene ID. */
+  function questionGroupId(id) {
+    return root.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
+  }
+
+  /**
+   * Behält je bestätigter Fragengruppe höchstens eine zum Ausgangspool gehörende Frage.
+   * @param {SachkundeQuestion[]} pool Zulässige Fragen des Profils.
+   * @returns {SachkundeQuestion[]} Eindeutige Vertreter in ursprünglicher Poolreihenfolge.
+   */
+  function uniqueQuestionGroups(pool) {
+    const seen = new Set();
+    return pool.filter(question => {
+      const group = questionGroupId(question.id);
+      if (seen.has(group)) return false;
+      seen.add(group);
+      return true;
+    });
+  }
+
   /**
    * Bereinigt gespeicherte Antworten anhand des aktiven Katalogs.
    * @param {unknown} raw Ungeprüfte Daten aus Import oder Browserspeicher.
@@ -200,6 +220,26 @@
     return [...(answers || [])].sort().join('|');
   }
 
+  /** Überträgt nur eindeutig identische Antwortoptionen; abweichende Varianten bleiben ungeprüft. */
+  function migrateLearningState(raw, meta, pool) {
+    const answers = { ...(raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) };
+    const checked = { ...meta?.checked };
+    let position = meta?.position;
+    for (const question of pool) {
+      if (question.sourceReferences?.some(ref => ref.uid === position)) position = question.uid;
+      if (Object.hasOwn(answers, question.id)) continue;
+      for (const [id, tokens] of Object.entries(question.answerAliases || {})) {
+        const values = answers[id];
+        if (!Array.isArray(values) || !values.length || !values.every(value => Object.hasOwn(tokens, value))) continue;
+        answers[question.id] = values.map(value => tokens[value]);
+        if (checked[id] === answerSignature(values)) checked[question.id] = answerSignature(answers[question.id]);
+        break;
+      }
+    }
+    return { answers, meta: { ...meta, checked, position, bookmarks: Array.isArray(meta?.bookmarks)
+      ? [...new Set(meta.bookmarks.map(questionGroupId))] : [] } };
+  }
+
   /** Mischt Elemente reproduzierbar anhand der Kennung des Lern- oder Testlaufs. */
   function shuffledForRun(items, key) {
     let seed = 2166136261;
@@ -235,9 +275,12 @@
   const api = {
     exact,
     randomQuestions,
+    questionGroupId,
+    uniqueQuestionGroups,
     shuffledForRun,
     learningTopics,
     validAnswers,
+    migrateLearningState,
     answerSignature,
     complete,
     evaluateSections

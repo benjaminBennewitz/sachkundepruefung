@@ -142,9 +142,9 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
    * @returns {HTMLDetailsElement|null} Native, per Tastatur bedienbare Erklärung oder null.
    */
   createExplanation(question) {
-    const entry = window.LHUNDG_EXPLANATIONS[question.uid] || (question.ownQuestion ? {
+    const entry = window.LHUNDG_EXPLANATIONS[question.uid] || (question.explanation ? {
       text: question.explanation,
-      note: question.legalReference || 'Eigene, unverbindliche Lernfrage.',
+      note: question.legalReference || (question.ownQuestion ? 'Eigene, unverbindliche Lernfrage.' : undefined),
       sourceUrl: question.sourceUrl
     } : null);
     if (!entry) return null;

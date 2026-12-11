@@ -158,7 +158,7 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
   assert.equal(entries[0].open, true);
   assert(entries.slice(1).every(entry => entry.open === false));
   const currentText = nodes(entries[0]).map(node => node.text).join(' ');
-  for (const text of ['2026.12.10', 'Registerkarten', '751 Lernfragen', '20 Prüfungssimulationen', 'Solingen', 'Oberhausen',
+  for (const text of ['2026.12.10', 'Registerkarten', '587 Lernfragen', '20 Prüfungssimulationen', 'Solingen', 'Oberhausen',
     'Rhein-Kreis Neuss', 'Rhein-Sieg-Kreis', 'Paderborn']) assert(currentText.includes(text));
   const previousReleaseText = nodes(entries[1]).map(node => node.text).join(' ');
   for (const text of ['Zwölf neu gezeichnete Aufgabenbilder', 'Merkmale anzeigen', 'Testversuche vergleichen',

@@ -116,21 +116,22 @@
 
   /** Lädt dieselben Katalogdaten und Regeln wie der Trainer erst bei vorhandenen Lernständen. */
   function loadQuestionScripts() {
-    questionScripts ??= Promise.all([root.dataset.questionScript, root.dataset.coreScript].map(url =>
-      new Promise((resolve, reject) => {
+    const loadScript = url => new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = url;
         script.addEventListener('load', resolve, { once: true });
         script.addEventListener('error', reject, { once: true });
         document.head.append(script);
-      })
-    ));
+      });
+    questionScripts ??= Promise.all([loadScript(root.dataset.questionScript), loadScript(root.dataset.coreScript)])
+      .then(() => loadScript(root.dataset.exampleScript));
     return questionScripts;
   }
 
   /** Ordnet vorhandene Frage-IDs den Katalogen zu, ohne den Trainer zu initialisieren. */
   function questionsFor(mode, byId) {
     const packs = window.LHUNDG_REGIONAL_PACKS;
+    if (mode === 'all' && packs?.learningQuestionIds) return [...window.LHUNDG_BUILD_UNIFIED_QUESTIONS(byId).values()];
     const ids = mode === 'all' ? packs?.allQuestionIds :
       packs?.catalogues[mode.replace(/^regional-/u, '')]?.map(entry => entry.id);
     return ids?.length ? ids.map(id => byId.get(id)).filter(Boolean) :
@@ -175,8 +176,9 @@
     try {
       await loadQuestionScripts();
       if (revision !== progressRevision) return;
-      const { questions = [] } = window.LHUNDG_REGIONAL_PACKS || {};
-      const byId = new Map([...window.LHUNDG_QUESTIONS, ...questions].map(question => [question.id, question]));
+      const { questions = [], ownQuestions = [] } = window.LHUNDG_REGIONAL_PACKS || {};
+      const examples = window.LHUNDG_DATA.essenExamples.filter(question => question.example);
+      const byId = new Map([...window.LHUNDG_QUESTIONS, ...questions, ...ownQuestions, ...examples].map(question => [question.id, question]));
       saved.sort((left, right) => Number(right.mode === last?.mode) - Number(left.mode === last?.mode));
       for (const { card, mode, answers, meta } of saved) {
         const pool = questionsFor(mode, byId);

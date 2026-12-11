@@ -59,7 +59,7 @@
       let returnToQuestion = false;
       const continueAction = event => {
         returnToQuestion = Boolean(event.target.closest('.nav-q, #intermediate, #evaluate'));
-        if (event.target.closest('.nav-q, #startExam, #intermediate, #evaluate, #showMatchList')) {
+        if (event.target.closest('.nav-q, #startExam, #intermediate, #evaluate')) {
           window.LHUNDG_UI_PARTS.activeSelect?.close();
           modal.close('continue');
         }

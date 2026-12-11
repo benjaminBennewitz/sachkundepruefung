@@ -69,6 +69,7 @@
   /** Berechnet vorhandene, profilgebundene Lernstände ohne eine Trainersitzung zu öffnen. */
   function calculateStored(mode, questions, answers, meta) {
     const core = window.LHUNDG_CORE;
+    ({ answers, meta } = core.migrateLearningState(answers, meta, questions));
     const state = {
       answers: core.validAnswers(answers, questions),
       checked: new Map(questions.map(({ id }) => [id, meta?.checked?.[id]])),

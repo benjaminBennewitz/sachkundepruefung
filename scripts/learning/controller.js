@@ -211,7 +211,8 @@ window.LHUNDG_TRAINER.Controller = class Controller {
   async startExam() {
     const mode = this.dom.get('testSelect').value;                                                             // Gewünschter Testmodus aus der Testauswahl.
     const profile = this.session.profiles[mode];                                                               // Vorgaben für Fragenquelle und Umfang dieses Tests.
-    const selected = window.LHUNDG_CORE.randomQuestions(window.LHUNDG_DATA[profile.pool], profile.examCount);  // Neue zufällige Testfolge aus dem vorgesehenen Pool.
+    const pool = window.LHUNDG_CORE.uniqueQuestionGroups(window.LHUNDG_DATA[profile.pool]);  // Bestätigte Dubletten nur einmal ziehen.
+    const selected = window.LHUNDG_CORE.randomQuestions(pool, profile.examCount);
     const url = new URL(location.href);                                                                        // Adresse, in der Modus und konkrete Fragenfolge festgehalten werden.
 
     url.search = '';

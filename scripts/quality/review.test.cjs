@@ -117,7 +117,9 @@ test('Bildfilter nummeriert Karten und Fragenübersicht innerhalb der sichtbaren
   for (const [index, question] of visible.entries()) {
     assert.equal(view.navButtons.get(question.id).textContent, String(index + 1));
   }
-  assert.equal(view.cards.render(visible[0]).querySelector('.question-number').textContent, `FRAGE 1 / ${visible.length}`);
+  const firstCard = view.cards.render(visible[0]);
+  assert.equal(firstCard.querySelector('.question-number').textContent, `FRAGE 1 / ${visible.length}`);
+  assert.equal(firstCard.querySelector('.question-id').textContent, `ID ${visible[0].id}`);
   assert.equal(view.cards.render(visible.at(-1)).querySelector('.question-number').textContent,
     `FRAGE ${visible.length} / ${visible.length}`);
 });

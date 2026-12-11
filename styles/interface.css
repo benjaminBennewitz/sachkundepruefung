@@ -4074,32 +4074,6 @@ html,
   border-color: var(--accent);
 }
 
-/* Suchumfang und Ergebnisaktion stehen gemeinsam unmittelbar unter den Filtern. */
-.filter-results {
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid var(--control-line);
-  border-radius: 10px;
-  background: var(--subtle);
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-.filter-results p {
-  margin: 0;
-}
-
-.filter-results #matchCount {
-  font-size: .85rem;
-  font-weight: 700;
-}
-
-.filter-results button {
-  justify-self: start;
-  white-space: normal;
-}
-
 /* Während nativer Details-Animationen wird ausschließlich der überstehende Inhalt abgeschnitten. */
 .details-animating {
   overflow: hidden;

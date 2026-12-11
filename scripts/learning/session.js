@@ -111,7 +111,7 @@ window.LHUNDG_TRAINER.Session = class Session {
     const ids = (this.params.get('ids') || '').split(',').filter(Boolean).map(Number);  // Aus der URL gelesene numerische Frage-IDs in ihrer angegebenen Reihenfolge.
     const byId = new Map(pool.map(question => [question.id, question]));                // Nachschlagetabelle der in diesem Prüfungspool erlaubten Fragen.
     const correctCount = ids.length === this.config.examCount;                          // Die übergebene Folge besitzt genau den vorgesehenen Testumfang.
-    const uniqueIds = new Set(ids).size === ids.length;                                 // Keine Frage darf innerhalb derselben Testfolge doppelt vorkommen.
+    const uniqueIds = new Set(ids.map(window.LHUNDG_CORE.questionGroupId)).size === ids.length;  // Auch bestätigte Quellenvarianten dürfen nicht gemeinsam vorkommen.
     const knownIds = ids.every(id => byId.has(id));                                     // Jede ID gehört tatsächlich zum ausgewählten Fragenpool.
 
     // Nur eine vollständige, eindeutige und zum Pool gehörende ID-Folge wird unverändert wiederhergestellt.
@@ -139,7 +139,7 @@ window.LHUNDG_TRAINER.Session = class Session {
    * @returns {SachkundeQuestion[]} Zufällige Folge im konfigurierten Testumfang.
    */
   drawExamQuestions(pool, byId, groups) {
-    const { randomQuestions } = window.LHUNDG_CORE;
+    const { randomQuestions, uniqueQuestionGroups } = window.LHUNDG_CORE;
     const count = this.config.examCount;
     const sections = this.config.sections?.filter(section => section.drawCount) || [];
     if (sections.length) {
@@ -148,7 +148,7 @@ window.LHUNDG_TRAINER.Session = class Session {
       ));
       return randomQuestions(selected, count);
     }
-    if (!groups.length) return randomQuestions(pool, count);
+    if (!groups.length) return randomQuestions(uniqueQuestionGroups(pool), count);
 
     const required = new Set(groups.map(group => randomQuestions(group, 1)[0]));
     const other = pool.filter(question => !required.has(question.id));
@@ -222,8 +222,10 @@ window.LHUNDG_TRAINER.Session = class Session {
 
   /** @returns {object} Laufender Zustand mit validierten Antworten und frischen Filtern. */
   restoreState() {
-    const meta = this.readMeta();                                                         // Validierte Metadaten des aktuellen Katalogs oder Tests.
-    const answers = window.LHUNDG_CORE.validAnswers(this.readAnswers(), this.questions);  // Gegen den aktiven Pool bereinigte Antwortmengen.
+    const saved = this.isExam ? { answers: this.readAnswers(), meta: this.readMeta() } :
+      window.LHUNDG_CORE.migrateLearningState(this.readAnswers(), this.readMeta(), this.questions);
+    const meta = this.restoredMeta = saved.meta;
+    const answers = window.LHUNDG_CORE.validAnswers(saved.answers, this.questions);
     const requestedTopic = !this.isExam && this.params.get('thema');
     const topicQuestions = requestedTopic && this.questions.filter(question =>
       window.LHUNDG_CORE.learningTopics(question).includes(requestedTopic));
@@ -232,8 +234,7 @@ window.LHUNDG_TRAINER.Session = class Session {
     const canResume = !this.learningRun || sameRun || (this.resumeLearning && !meta.learningRun);
     const visible = category === 'all' ? this.questions : topicQuestions;
     const index = canResume ? Math.max(0, visible.findIndex(question => question.uid === meta.position)) : 0;
-    const bookmarks = new Set(this.validBookmarks(meta.bookmarks));                       // Nur bekannte Frage-IDs werden als Merkliste wiederhergestellt.
-
+    const bookmarks = new Set(this.validBookmarks(meta.bookmarks));
     return {
       answers,
       bookmarks,
@@ -276,8 +277,8 @@ window.LHUNDG_TRAINER.Session = class Session {
 
   /** Übernimmt Bewertungen nur für die unveränderte Antwort und abgeschlossene Tests. */
   restoreChecked() {
-    const meta = this.readMeta();  // Gespeicherte Bewertungssignaturen des aktuellen Lernbereichs.
-
+    const meta = this.restoredMeta ?? this.readMeta();
+    delete this.restoredMeta;
     for (const question of this.questions) {
       const signature = this.signature(question);  // Sortierte aktuelle Antwort, die exakt zur gespeicherten Bewertung passen muss.
 

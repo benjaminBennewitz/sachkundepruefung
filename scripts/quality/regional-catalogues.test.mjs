@@ -249,7 +249,7 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   const restored = fixtures.session(env, query);
   assert.equal(restored.state.answers.size, 27);
   assert.equal(env.scope.localStorage.getItem(exam.answerKey), null);
-  assert.equal(fixtures.session(env, '?mode=all').questions.length, 751);
+  assert.equal(fixtures.session(env, '?mode=all').questions.length, 587);
 });
 
 test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () => {
@@ -349,10 +349,10 @@ test('Kammer und Recklinghausen verwenden ihre redaktionellen Fragen, Quellen un
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
   const kammer = fixtures.session(env, '?mode=kammer197');
   assert.equal(kammer.questions.length, 197);
-  assert(kammer.questions.every(question => question.sourceKey === 'kammer197' && question.reworded));
-  assert.deepEqual(Array.from(kammer.questions, question => Number(question.sourceId)),
+  assert(kammer.questions.every(question => question.sourceReferences.some(ref => ref.sourceKey === 'kammer197') && (question.reworded || question.example || question.ownQuestion)));
+  assert.deepEqual(Array.from(kammer.questions, question => Number(question.sourceReferences.find(ref => ref.sourceKey === 'kammer197').sourceId)),
     Array.from({ length: 197 }, (_, index) => index + 1));
-  assert(!kammer.questions.some(question => env.scope.LHUNDG_DATA.allPool.includes(question)));
+  assert(kammer.questions.every(question => env.scope.LHUNDG_DATA.allPool.includes(question)));
 
   const para11 = fixtures.session(env, '?mode=exam11');
   assert.equal(para11.questions.length, 30);

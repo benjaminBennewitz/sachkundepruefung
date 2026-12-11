@@ -122,7 +122,16 @@
     } else if (grid) {
       window.LHUNDG_REGIONAL_EXAMS?.appendShortcuts(document.querySelector('.test-shortcuts'));
     }
-    if (allQuestionIds.length) updateAllPool([...allQuestionIds, ...ownQuestions.map(question => question.id)], byId, select, grid);
+    const unifiedIds = window.LHUNDG_REGIONAL_PACKS?.learningQuestionIds;
+    if (select && unifiedIds) {
+      for (const question of window.LHUNDG_DATA.essenExamples || []) {
+        if (question.example) byId.set(question.id, question);
+      }
+      unifyPools(buildUnifiedQuestions(byId));
+    }
+    if (unifiedIds || allQuestionIds.length) updateAllPool(
+      unifiedIds || [...allQuestionIds, ...ownQuestions.map(question => question.id)], byId, select, grid, Boolean(unifiedIds)
+    );
   }
 
   /**
@@ -198,6 +207,83 @@
   }
 
   /**
+   * Erstellt die gemeinsame Lernfassung mit allen Quellenpositionen und Themenzuordnungen.
+   * @param {Map<number, object>} byId Unveränderte Quelldatensätze einschließlich eigener Beispiele.
+   * @returns {Map<number, object>} Eine Lernfrage je bestätigter Fragengruppe.
+   */
+  function buildUnifiedQuestions(byId) {
+    const { learningQuestionIds, learningOverrides = {}, catalogues = {} } = window.LHUNDG_REGIONAL_PACKS;
+    const groupId = id => window.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
+    const canonical = new Map(learningQuestionIds.map(id => {
+      const original = byId.get(id);
+      if (!original) throw new Error(`Fehlende zentrale Lernfrage: ${id}`);
+      const { examSection, singleChoice, referenceOnly, ...question } = original;
+      return [id, { ...question, ...learningOverrides[id], topics: [], sourceReferences: [], answerAliases: {} }];
+    }));
+    const addReference = (question, sourceKey, sourceId, sourcePage) => {
+      const target = canonical.get(groupId(question.id));
+      if (!target) throw new Error(`Unzugeordnete Quellenfrage: ${question.id}`);
+      if (!target.sourceReferences.some(ref => ref.sourceKey === sourceKey && ref.sourceId === sourceId)) {
+        target.sourceReferences.push({ id: question.id, uid: question.uid, sourceKey, sourceId, ...(sourcePage ? { sourcePage } : {}) });
+      }
+      target.topics = [...new Set([...target.topics, ...(question.topics || (question.example ? ['Recht'] : [])),
+        ...(learningOverrides[question.id]?.topics || [])])];
+    };
+    for (const question of byId.values()) {
+      addReference(question, question.sourceKey, question.sourceId, question.sourcePage);
+      const target = canonical.get(groupId(question.id));
+      if (target.id === question.id || question.type === 'mapping' || target.type === 'mapping') continue;
+      const tokens = Object.fromEntries(question.options.map(token => [token, target.options.find(candidate =>
+        question.answers[token] === target.answers[candidate] && question.correct.includes(token) === target.correct.includes(candidate))]));
+      if (question.options.length === target.options.length && Object.values(tokens).every(Boolean) &&
+        new Set(Object.values(tokens)).size === target.options.length) target.answerAliases[question.id] = tokens;
+    }
+    for (const [slug, entries] of Object.entries(catalogues)) {
+      for (const entry of entries) addReference(byId.get(entry.id), `regional-${slug}`, entry.sourceId, entry.sourcePage);
+    }
+    return canonical;
+  }
+
+  /**
+   * Ersetzt Quellenvarianten in den Laufzeitpools durch zentrale Lernfragen.
+   * Prüfungsspezifische Abschnitts- und Auswahlregeln bleiben an der Referenz erhalten.
+   * @param {Map<number, object>} canonical Gemeinsame Lernfragen.
+   */
+  function unifyPools(canonical) {
+    const groupId = id => window.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
+    window.LHUNDG_CANONICAL_QUESTIONS = canonical;
+    for (const [key, pool] of Object.entries(window.LHUNDG_DATA)) {
+      if (key === 'allPool') continue;
+      const seen = new Set();
+      window.LHUNDG_DATA[key] = pool.flatMap(question => {
+        const id = groupId(question.id);
+        if (seen.has(id)) return [];
+        seen.add(id);
+        const target = canonical.get(id);
+        if (!target) throw new Error(`Fehlende Lernreferenz: ${id}`);
+        if (question.singleChoice && (target.correct.length !== 1 || target.options.length !== 4)) {
+          throw new Error(`Ungeeignete Single-Choice-Lernreferenz: ${id}`);
+        }
+        return [question.examSection ? { ...target, examSection: question.examSection,
+          ...(question.singleChoice ? { singleChoice: true } : {}) } : target];
+      });
+    }
+    window.LHUNDG_DATA.allPool = [...canonical.values()];
+    const entryMaps = new Map();
+    for (const config of Object.values(window.LHUNDG_TRAINER.profiles)) {
+      if (config.requiredQuestionGroups) config.requiredQuestionGroups = config.requiredQuestionGroups.map(group => [...new Set(group.map(groupId))]);
+      if (config.catalogueEntries) {
+        const original = config.catalogueEntries;
+        if (!entryMaps.has(original)) entryMaps.set(original, Object.fromEntries(Object.entries(original)
+          .map(([id, entry]) => [groupId(Number(id)), { ...entry, id: groupId(Number(id)) }])));
+        config.catalogueEntries = entryMaps.get(original);
+      }
+    }
+  }
+
+  window.LHUNDG_BUILD_UNIFIED_QUESTIONS = buildUnifiedQuestions;
+
+  /**
    * Nutzt dieselbe Liste für den Lernpool und die Anzahl auf der Startseite.
    * @param {number[]} ids Vorbereitete Gesamtpool-IDs einschließlich bisheriger Reihenfolge.
    * @param {Map<number, object>} byId Verfügbare Fragen im Lernbereich.
@@ -205,8 +291,8 @@
    * @param {HTMLElement|null} grid Optionale Lernkatalogkarten auf der Startseite.
    * @returns {void} Aktualisiert vorhandene Ansichten.
    */
-  function updateAllPool(ids, byId, select, grid) {
-    if (select && ids.every(id => byId.has(id))) {
+  function updateAllPool(ids, byId, select, grid, unified = false) {
+    if (select && !unified && ids.every(id => byId.has(id))) {
       window.LHUNDG_DATA.allPool = ids.map(id => byId.get(id));
     }
 

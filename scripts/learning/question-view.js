@@ -28,7 +28,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     card.setAttribute('aria-labelledby', `prompt-${question.id}`);
 
     card.append(this.createHeader(question), this.createPrompt(question));
-    if (question.ownQuestion) card.append(this.dom.node('p', 'Eigene Lernfrage · nicht amtlich', 'question-section microcopy'));
+    if (question.ownQuestion || question.example) card.append(this.dom.node('p', 'Eigene Lernfrage · nicht amtlich', 'question-section microcopy'));
     const section = this.session.config.sections?.find(item => item.id === question.examSection);
     if (section) card.append(this.dom.node('p', section.label, 'question-section microcopy'));
 
@@ -46,7 +46,7 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     return card;
   }
 
-  /** @param {SachkundeQuestion} question Frage. @returns {HTMLElement} Nummer, Status und Merken. */
+  /** @param {SachkundeQuestion} question Frage. @returns {HTMLElement} Position, stabile ID, Status und Merken. */
   createHeader(question) {
     const header = this.dom.node('div', undefined, 'question-card-head');                             // Kopfzeile für Fragenummer, Status und Merkschalter.
     const visible = this.session.isExam ? this.session.questions : this.state.items ?? this.session.questions;
@@ -56,8 +56,13 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     bookmark.setAttribute('aria-label', `Frage ${number} merken`);
     this.updateBookmark(question, bookmark);                                                          // Gleicht Sternsymbol und aria-pressed mit dem aktuellen Merkzustand ab.
 
-    header.append(
+    const identity = this.dom.node('div', undefined, 'question-identity');
+    identity.append(
       this.dom.node('p', `FRAGE ${number} / ${visible.length}`, 'question-number'),
+      this.dom.node('span', `ID ${question.id}`, 'question-id')
+    );
+    header.append(
+      identity,
       this.dom.node('span', '', 'status-pill'),
       bookmark
     );

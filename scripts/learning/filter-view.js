@@ -23,7 +23,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
   }
 
   /**
-   * Verbindet Suche, Filter und die neuen direkten Zugänge zu Merkliste und Trefferliste.
+   * Verbindet Suche, Filter und den direkten Zugang zur Merkliste.
    *
    * @returns {void} Kein Rückgabewert.
    */
@@ -33,7 +33,6 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     this.dom.get('categoryFilter').addEventListener('change', event => this.setFilter('category', event.target.value));
     this.dom.get('clearFilters').addEventListener('click', () => this.view.goTo(this.session.questions[0].id));
     this.dom.get('showBookmarks').addEventListener('click', () => this.showBookmarks());
-    this.dom.get('showMatchList').addEventListener('click', () => this.view.changeView('list'));
   }
 
   /**
@@ -142,7 +141,7 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
       this.session.questions.filter(question => this.matches(question));
 
     this.clampPosition(reset);  // Entfernte Merker dürfen keine nicht mehr vorhandene Listenseite zurücklassen.
-    this.updateSummary();       // Erklärt Treffermenge, Suchumfang und verfügbare Listenansicht.
+    this.updateSummary();       // Erklärt Treffermenge und Suchumfang.
     this.updateNavigation();    // Auch direkte Fragenverweise zeigen nur die gefilterte Menge.
     this.view.render(focus);    // Antwort- und Bewertungslogik bleibt bei der bisherigen Lernansicht.
   }
@@ -206,14 +205,11 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     this.dom.get('filterToggleSummary').textContent = topic ? `${topic} · ${this.state.items.length}` :
       active ? `${this.state.items.length} Treffer · aktiv` : this.session.config.title;
     this.dom.get('clearFilters').hidden = !active;
-    this.dom.get('filterResults').hidden = !active;
-    this.dom.get('matchCount').hidden = !active;
+    this.dom.get('matchCount').hidden = !this.state.search && this.state.status === 'all';
     this.dom.get('matchCount').textContent = this.summaryText();
-    this.dom.get('showMatchList').hidden = !this.state.items.length || this.state.view === 'list';
     this.updateCollectionHeading();  // Benennt die Merkliste als eigenen sichtbaren Bereich mit eindeutigem Rückweg.
     this.view.review?.update();
     if (this.view.review && this.state.status === 'wrong' && !this.session.isExam) {
-      this.dom.get('filterResults').hidden = true;
       this.dom.get('matchCount').hidden = true;
     }
     this.updateBookmarks();  // Zustandsanzeige folgt auch einer Auswahl über den bestehenden Statusfilter.

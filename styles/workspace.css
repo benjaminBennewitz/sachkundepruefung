@@ -32,6 +32,31 @@
    01   Lernseite und verfügbare Bildschirmhöhe
    ========================================================================== */
 
+/* Die stabile Fragen-ID ergänzt die Positionsanzeige, ohne eine weitere Rasterspalte zu belegen. */
+.question-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.question-identity .question-number {
+  margin: 0;
+}
+
+.question-id {
+  color: var(--muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#matchCount {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Die sechs Teilbilder von Köln A2 bleiben im Originalverhältnis 505:318.
    Gegenüber der bisherigen Höhe von 260 px wächst die Übersicht um 30 %;
    schmale Ansichten begrenzen sie weiterhin auf die verfügbare Breite. */
@@ -351,25 +376,9 @@
     min-height: 32px;
   }
 
-  .workspace-toolbar :is(.source-note, .filter-results, #exampleNotice) {
+  .workspace-toolbar :is(.source-note, #matchCount, #exampleNotice) {
     grid-column: 1 / -1;
     margin: 0;
-  }
-
-  .workspace-toolbar .filter-results {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .workspace-toolbar .filter-results .microcopy {
-    display: none;
-  }
-
-  .workspace-toolbar .filter-results button {
-    min-height: 32px;
-    padding: 5px 10px;
   }
 
   .learning-page .question-card,

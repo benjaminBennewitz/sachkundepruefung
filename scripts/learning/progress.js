@@ -164,6 +164,19 @@ window.LHUNDG_TRAINER.Progress = class Progress {
     }
 
     const pool = window.LHUNDG_DATA[entry.pool];                                                          // Originalkatalog als Referenz für erlaubte Fragen und Antworttokens.
+    const canonicalIds = new Set(pool.map(question => question.id));
+    const migrated = this.core.migrateLearningState(item.answers, { bookmarks: item.bookmarks }, pool);
+    const sourceAnswers = { ...item.answers };
+    for (const [id, values] of Object.entries(item.answers)) {
+      const target = this.core.questionGroupId(Number(id));
+      if (target === Number(id) || !canonicalIds.has(target)) continue;
+      const tokens = pool.find(question => question.id === target)?.answerAliases?.[id];
+      if (!tokens || !Array.isArray(values) || !values.length || new Set(values).size !== values.length ||
+        !values.every(value => Object.hasOwn(tokens, value))) continue;
+      delete sourceAnswers[id];
+      sourceAnswers[target] = migrated.answers[target];
+    }
+    item = { answers: sourceAnswers, bookmarks: migrated.meta.bookmarks };
     const answers = this.core.validAnswers(item.answers, pool);                                           // Durch den Bewertungskern bereinigte Antwortauswahl.
     const ids = new Set(pool.map(question => question.id));                                               // Alle im betreffenden Katalog tatsächlich vorhandenen Frage-IDs.
     const invalidCount = answers.size !== Object.keys(item.answers).length;                               // Bereinigung hat unbekannte oder ungültige Frageantworten verworfen.
@@ -205,7 +218,7 @@ window.LHUNDG_TRAINER.Progress = class Progress {
   merge(update) {
     const pool = window.LHUNDG_DATA[update.entry.pool];                     // Referenzkatalog des zu importierenden Lernstands.
     const saved = this.session.read('localStorage', update.entry.key, {});  // Bisher gespeicherte Antworten dieses Katalogs.
-    const existing = this.core.validAnswers(saved, pool);                   // Gültiger Altstand, den importierte Antworten bei derselben Frage ersetzen.
+    const existing = this.core.validAnswers(this.core.migrateLearningState(saved, {}, pool).answers, pool);                   // Gültiger Altstand, den importierte Antworten bei derselben Frage ersetzen.
 
     // Importierte Antworten ersetzen dieselben Frage-IDs; übrige Altantworten bleiben erhalten.
     for (const [id, values] of update.answers) existing.set(id, values);
