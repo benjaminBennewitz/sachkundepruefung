@@ -596,6 +596,8 @@ test('Rechtsfragen nutzen zentrale IDs, vollständige Erklärungen und gültige 
   assert.match(rabiesVaccination.prompt, /Impfpass \(EU-Heimtierausweis\)/);
   const historic = pool.find(question => question.id === 2592664377);
   assert.deepEqual(Array.from(historic.correct), ['B', 'C']);
+  assert.equal(historic.prompt, 'Für welche dieser Hunderassen galt nach der Landeshundeverordnung NRW von 2000 ein Zuchtverbot?');
+  assert.match(scope.LHUNDG_EXPLANATIONS[historic.uid].text, /Anlage 1/);
   assert.match(historic.answers.C, /Staffordshire Bullterrier/);
   const disputed = pool.find(question => question.id === 766967669);
   assert.deepEqual(Array.from(disputed.correct), ['C']);

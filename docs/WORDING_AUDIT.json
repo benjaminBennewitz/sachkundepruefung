@@ -1830,7 +1830,7 @@
       "r97-97"
     ],
     "activeDataSha256": "ac2c0aa7ffa82d007a1d81c6d58df0d1ec2a8f50fa062ff1852b929a972e3b1c",
-    "regionalDataSha256": "ee20ccea28f22c108640f80c0796a2407caf7880a7bb346a1c9e235d66afae25",
+    "regionalDataSha256": "ae1a4f928abc5d5cab20dd1921f5619148ecd7707b4e66a54ec6319ae04f00dd",
     "openCases": [
       {
         "id": 48,
@@ -8354,7 +8354,6 @@
     "reviewedEntries": 752,
     "policy": "Sichtbare Quellen nur auf Deutsch. Keine Linkpflicht für reine Wortlauterklärungen oder eigene Beobachtungen der Originalzeichnung. Fachliche Zusatzinformationen und konkrete Rechtsbezüge erhalten gezielte Belege.",
     "approvedUrls": [
-      "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99110021012000/herausgeber/HH-S1000020010000012008/region/020000000000",
       "https://bib.vetmed.fu-berlin.de/pubdb/pub/31880-leitlinie-zur-impfung-von-kleintieren-auflage/",
       "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_de.htm",
       "https://legaldocs.naturschutzinformationen.nrw.de/legaldocs/lpa_grenzwald_schwalm_textl_festsetzungen.pdf",
@@ -8380,6 +8379,7 @@
       "https://tierschutz.vdh.de/hundegesundheit-a-z/ohrenentzuendung",
       "https://tierschutz.vdh.de/hundegesundheit-a-z/sozialisierung",
       "https://tierschutz.vdh.de/hundegesundheit-a-z/zahnpflege-und-parodontitis",
+      "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99110021012000/herausgeber/HH-S1000020010000012008/region/020000000000",
       "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99110021012000/herausgeber/RP-209009522/region/070000000000",
       "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/beagle",
       "https://welpen.vdh.de/welpen/welpenratgeber/welpenerziehung/pubertaet",
@@ -8401,6 +8401,7 @@
       "https://www.esccap.de/parasiten/basisvorsorge/",
       "https://www.esccap.de/parasiten/floehe/floehe-bei-hunden/",
       "https://www.esccap.de/parasiten/wuermer/wie-oft-hunde-entwurmen/",
+      "https://www.esccap.de/parasiten/wuermer/wuermer-bei-hunden/",
       "https://www.esccap.de/parasiten/zecken/zecken-beim-hund/",
       "https://www.esccap.de/welche-erkrankungen-koennen-zecken-uebertragen/",
       "https://www.esccap.de/wie-stelle-ich-fest-ob-mein-tier-floehe-hat/",
@@ -8441,6 +8442,7 @@
       "https://www.pro-hun.de/wp-content/uploads/2024/11/Stellungnahme_Kastration_Huendinnen_und_Rueden__September_2024_.pdf",
       "https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/T/Tollwut/Tollwut.html",
       "https://www.santevet.de/artikel/deckakt-hund",
+      "https://www.stadt-koeln.de/leben-in-koeln/klima-umwelt-tiere/tiere/teure-hinterlassenschaften",
       "https://www.tasso.net/Tierschutz/verantwortungsvolle-tierhaltung/leben-mit-hund/koerpersprache-beim-hund",
       "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Berichte/Positionspapier_DTSchB_Position_Umgang_mit_dem_Hund.pdf",
       "https://www.tierspital.uzh.ch/kleintiere/kleintierchirurgie/weichteil-tumorchirurgie-bei-hunden-und-katzen/magendrehung-beim-hund/",

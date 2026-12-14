@@ -2242,7 +2242,17 @@ window.LHUNDG_EXPLANATIONS = {
     ]
   },
   "legacy-104": {
-    "text": "Kreuze B an. Wer einen Hund hält oder ausführt, sollte seine Hinterlassenschaften aufnehmen. So bleiben Wege und Grünflächen sauber und andere Menschen werden nicht belästigt. Die konkreten Pflichten und möglichen Bußgelder richten sich nach den örtlichen Vorschriften. Hundesteuer ersetzt die Reinigung nicht."
+    "text": "Kreuze B an. Als Hundehalter bist du dafür verantwortlich, dass der Kot deines Hundes beseitigt wird. Je nach örtlichen Vorschriften gilt diese Pflicht auch für die Person, die den Hund gerade ausführt. Die Hundesteuer ersetzt diese Pflicht nicht. Wer Hundekot liegen lässt, riskiert ein Bußgeld. Die Höhe hängt von den örtlichen Vorschriften ab. Ein kommunales Beispiel sind 35 bis 500 Euro.\n\nHundekot kann Krankheitserreger und Wurmeier enthalten. Über verunreinigte Böden können sich andere Hunde und Menschen beispielsweise mit Spulwürmern anstecken. Sammle den Kot deshalb direkt auf und entsorge den verschlossenen Beutel im Restmüll.",
+    "references": [
+      {
+        "label": "Stadt Köln · Bußgeldbeispiel 35–500 €",
+        "url": "https://www.stadt-koeln.de/leben-in-koeln/klima-umwelt-tiere/tiere/teure-hinterlassenschaften"
+      },
+      {
+        "label": "ESCCAP · Würmer bei Hunden",
+        "url": "https://www.esccap.de/parasiten/wuermer/wuermer-bei-hunden/"
+      }
+    ]
   },
   "r97-91": {
     "text": "Kreuze B an. Bei der Frage zur eigenen Hundehaltung ist die Halterperson gefragt. Örtliche Vorschriften können auch die Person verpflichten, die den Hund gerade ausführt."
