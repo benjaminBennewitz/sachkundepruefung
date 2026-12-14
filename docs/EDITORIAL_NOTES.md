@@ -39,7 +39,7 @@ Verhalten, Erziehung, Haltung und Pflege, Gesundheit und Recht sind Mehrfachzuor
 Schaubilder sind ein zusätzlicher Filter. Die regionalen Kataloge dienen der Herkunft und Testauswahl.
 
 Stand nach der Rechtsbereinigung: 531 Lernfragen, darunter 80 Rechtsfragen, 15 Schaubildfragen;
-20 Testprofile. Diese Zahlen sind eine datierte Bestandsaufnahme; die Laufzeitdaten sind maßgeblich.
+22 Testprofile (Stand 14.12.2026). Diese Zahlen sind eine datierte Bestandsaufnahme; die Laufzeitdaten sind maßgeblich.
 Die zwei eigenen Nicht-Rechtsfragen 5001/5002 sind noch nicht Gegenstand der Quellenbereinigung.
 Der vollständige fachliche und semantische Einzelabgleich der übrigen Themen ist offen.
 

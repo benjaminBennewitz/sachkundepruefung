@@ -13,6 +13,7 @@ window.LHUNDG_TRAINER = {
   certificateLabels: Object.freeze({
     para3: 'Für gefährliche Hunde (§ 3)',
     para3and10: 'Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10)',
+    para3and10and11: 'Sachkunde nach § 6 (für Hunde nach §§ 3, 10 und 11)',
     para11: 'Für große Hunde (20/40-Regelung, § 11)'
   }),
   profiles: {

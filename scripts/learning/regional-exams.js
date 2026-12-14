@@ -20,6 +20,15 @@
     { id: 'nrw', label: 'Rechtsfragen zum Landeshundegesetz NRW', ids: [3389489200, 1942766358, 822134745, 1027769061] }
   ];
 
+  /* Eindeutige Bestandsfragen für das Acht-Gebiete-Modell und dessen Sieben-Gebiete-Fassung.
+     Oberhausen behält seine eigenständige Fünf-Gebiete-Auswahl (u. a. die Variante ID 2006). */
+  const orientationExtraIds = {
+    puppies: [2],                       /* Rassetypische Veranlagungen bei der Auswahl eines Hundes. */
+    public: [667063932],                /* Sichere Begegnung zwischen kleinem und großem Hund. */
+    care: [77, 1210689515],             /* Gesundheitliche Ursachen von Aggression; Tollwutübertragung. */
+    human: [8, 3098, 2016]             /* Einfluss des Menschen, Eigenschutz und sichere Führung. */
+  };
+
   /* Für Oberhausen wird nur der dortige Pool um fachlich passende Bestandsfragen erweitert. */
   const oberhausenExtraIds = [[2, 1083], [1015], [104, 2006, 50], [56], [64, 1210689515, 77]];
   const nrwDraw = [5, 5, 8, 7, 7, 5, 5, 4];
@@ -36,6 +45,16 @@
     wesel: {
       title: 'Kreis Wesel', durationMinutes: 45, draw: nrwDraw,
       description: 'Mitgeteilt für den D.O.Q.-Test NRW: 46 Single-Choice-Fragen in 45 Minuten, mindestens 75 % insgesamt und 50 % je Sachgebiet. Die Unterlagen nennen auch Plus- und Minuspunkte. Da deren Anwendung offen ist, zählt hier jede vollständig richtige Antwort als ein Punkt. Fragen und Verteilung sind eine Übungsauswahl.'
+    },
+    borken: {
+      title: 'Kreis Borken', durationMinutes: 45, draw: nrwDraw,
+      description: 'Schriftliche Behördenauskunft vom 14. Dezember 2026 für gefährliche Hunde (§ 3): 46 Fragen, 45 Minuten, acht Sachgebiete, mindestens 75 % insgesamt und 50 % je Sachgebiet. Eigene Übungsannahmen: acht fachlich passende Gebiete nach dem vorhandenen Modell, Verteilung 5 / 5 / 8 / 7 / 7 / 5 / 5 / 4, Single Choice mit vier Optionen und ein Punkt je richtiger Antwort. Amtliche Gebietsbezeichnungen, Verteilung, Antwortformat und Prüfungssystem sind unbekannt.'
+    },
+    'siegen-wittgenstein': {
+      title: 'Kreis Siegen-Wittgenstein', examCount: 35, passCount: 27, timeWithoutLimit: true,
+      certificateScope: 'para3and10and11', source: 'allPool', resultKind: 'goal',
+      resultNote: 'Eigene Übungswertung: 27 von 35 vollständig richtig, ohne Teilpunkte. Die Behörde bestätigt mindestens 75 %; eine Teilpunktewertung wurde nicht mitgeteilt. Das Ergebnis ist keine amtliche Bestehensentscheidung.',
+      description: 'Schriftliche Behördenauskunft vom 14. Dezember 2026: etwa 35 Multiple-Choice-Fragen mit möglichen Mehrfachantworten, mindestens 75 %, Präsenzprüfung ohne Zeitlimit, 80 €. Einheitliche Sachkundeprüfung nach § 6; der Nachweis umfasst dort auch Hunde nach § 10 und § 11. Die Übung legt 35 Fragen fest, nutzt vorhandene Lernfragen und Schaubilder und zählt nur vollständig richtige Lösungen (27 von 35). Die amtliche Teilpunktewertung ist nicht bekannt.'
     },
     mettmann: {
       title: 'Kreis Mettmann', durationMinutes: 45, draw: standardDraw,
@@ -105,7 +124,7 @@
         ...rules, examCount, passCount, sections, sectionRate: sections && (rules.sectionRate ?? sectionRate),
         mode: `${slug}exam`, certificateScope: rules.certificateScope || 'para3',
         learningMode: source === 'mgPool' ? 'mg' : source === 'allPool' ? 'all' : source || 'all',
-        examInfo: ['dueren', 'muenster', 'paderborn', 'solingen', 'oberhausen', 'neuss', 'rhein-sieg'].includes(slug)
+        examInfo: ['dueren', 'muenster', 'paderborn', 'solingen', 'oberhausen', 'neuss', 'rhein-sieg', 'borken', 'siegen-wittgenstein'].includes(slug)
           ? `hundewissen.html#ort-${slug}` : `gut-zu-wissen.html#test-${slug}`,
         description
       }
@@ -133,11 +152,12 @@
   /**
    * Verwendet den bestehenden Gesamtpool ohne identische Fragetexte in derselben Übung.
    * @param {Map<number, object>} questions Vorhandene Aufgaben.
+   * @param {number[]} ids Auswahl vorhandener Frage-IDs.
    * @returns {object[]} Redaktionell überarbeitete Lernfragen.
    */
-  function solingenQuestions(questions) {
+  function learningQuestions(questions, ids) {
     const seen = new Set();
-    return window.LHUNDG_REGIONAL_PACKS.allQuestionIds.map(id => questions.get(id)).filter(question => {
+    return ids.map(id => questions.get(id)).filter(question => {
       if (!question?.reworded || seen.has(question.prompt)) return false;
       seen.add(question.prompt);
       return true;
@@ -161,8 +181,9 @@
       const sections = profile.exam.sections;
       const selected = sections
         ? sections.flatMap((section, index) => {
-          const ids = slug === 'oberhausen'
-            ? [...subjects[index].ids, ...oberhausenExtraIds[index]] : subjects[index].ids;
+          const extraIds = slug === 'oberhausen'
+            ? oberhausenExtraIds[index] : (orientationExtraIds[section.id] || []);
+          const ids = [...subjects[index].ids, ...extraIds];
           return ids.map(id => {
             const question = questions.get(id);
             if (!question?.reworded && !question?.example) return null;
@@ -171,8 +192,11 @@
           });
         })
         : slug === 'solingen'
-          ? solingenQuestions(questions)
-          : catalogueQuestions(slug, profile.source);
+          ? learningQuestions(questions, window.LHUNDG_REGIONAL_PACKS.allQuestionIds)
+          : slug === 'siegen-wittgenstein'
+            ? learningQuestions(questions, window.LHUNDG_REGIONAL_PACKS.learningQuestionIds)
+              .filter(question => question.type === 'multi')
+            : catalogueQuestions(slug, profile.source);
       if (selected.some(question => !question) || new Set(selected.map(question => question.id)).size !== selected.length ||
           sections?.some(section => selected.filter(question => question.examSection === section.id).length < section.drawCount)) continue;
 
@@ -186,6 +210,15 @@
           question => question.topics.includes('Gesundheit'),
           question => question.topics.includes('Erziehung'),
           question => question.topics.includes('Haltung und Pflege')
+        ].map(matches => selected.filter(matches).map(question => question.id));
+        if (groups.some(group => !group.length)) continue;
+        profile.exam.requiredQuestionGroups = groups;
+      }
+      if (slug === 'siegen-wittgenstein') {
+        /* Die Übung enthält Schaubilder und Aufgaben mit mehreren richtigen Antworten. */
+        const groups = [
+          question => question.requiresVisual,
+          question => !question.requiresVisual && question.correct.length > 1
         ].map(matches => selected.filter(matches).map(question => question.id));
         if (groups.some(group => !group.length)) continue;
         profile.exam.requiredQuestionGroups = groups;

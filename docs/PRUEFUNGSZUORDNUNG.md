@@ -33,6 +33,8 @@ Die tatsächlich ausgeführte Auswahl und Wertung stehen in `scripts/learning/pr
 | Unna | Persönliche schriftliche Behördenauskunft vom Dezember 2026. Bestätigt sind 45 Fragen, 60 Minuten, höchstens zehn falsche Antworten und ein Punkt je richtiger Lösung ohne gesonderte Punktewertung. Laut Auskunft kostet die Prüfung 40,00 €. Der Kreis empfiehlt den offiziellen Kölner Katalog vom Mai 2019. Einzelne Aufgaben können Buchstaben- oder Zahlenzuordnungen enthalten. Eine frühere Auskunft nennt eine einmalige Wiederholung. | 45 Fragen aus dem bestehenden Basispool, mindestens 35 vollständig richtig. Offene oder unvollständige Lösungen zählen in der Übung als falsch. Die konkrete Ausgestaltung der Zuordnungen ist offen. Wiederholungen im Trainer bleiben frei. |
 | Münster | Behördenauskunft, 46 Single-Choice-Fragen, acht Kategorien, 75 % insgesamt und 50 % je Kategorie. | Übungsverteilung orientiert sich an den acht dokumentierten Paderborner Sachgebieten. Kein Beleg für übereinstimmende Kategorien, Prüfungssoftware, Fragenpool oder amtliche Dauer. Kein Countdown. |
 | Paderborn | Behördenauskunft für § 3, 46 Single-Choice-Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Bestehende Fragen und eigene Ziehungsquoten. Externer Online-Anbieter; keine öffentlichen Referenzkataloge, keine feste amtliche Anzahl je Gebiet. |
+| Borken | Schriftliche Behördenauskunft vom 14.12.2026 (Monika Droppelmann, Kreis Borken) für § 3 / § 6: 46 Fragen, 45 Minuten, acht Sachgebiete, 75 % insgesamt und 50 % je Gebiet. | Eigenes Modell mit acht fachlich passenden Gebieten nach Paderborner Vorbild, 5/5/8/7/7/5/5/4 Fragen, Single Choice, ein Punkt je richtiger Antwort. Weder Gebietsbezeichnungen, Verteilung, Antwortformat noch Prüfungssystem sind amtlich bestätigt. |
+| Siegen-Wittgenstein | Ergänzende schriftliche Auskunft vom 14.12.2026 (Mario Faller, Kreis Siegen-Wittgenstein): einheitliche Sachkundeprüfung nach § 6 für §§ 3, 10 und 11, etwa 35 Multiple-Choice-Fragen mit möglichen Mehrfachantworten, 75 %, Präsenz, kein Zeitlimit, 80 €. | Fest 35 Fragen aus dem gemeinsamen Lernpool, einschließlich Schaubildern und Mehrfachantworten, kein Countdown. Eigenes Übungsziel 27 vollständig richtige Lösungen, keine Teilpunkte; amtliche Teilpunktewertung unbekannt. |
 | Düren | Behördenauskunft im §-3-Kontext, 25 bis 30 Fragen und maximal zehn Fehler. Schlüsselvergleich mit der übersandten Fassung. | Fix 30, mindestens 20 vollständig richtig. Referenziert überarbeitete, abgeglichene Fragen der älteren Kölner Fassung, ohne die Dürener Vorlage zu übernehmen. Amtliche Dauer offen. |
 | Köln | Persönliche schriftliche Auskunft der Stadt vom Dezember 2026. Etwa 34 Fragen, höchstens zehn falsche Antworten und ausdrückliche Empfehlung des offiziellen Kölner Katalogs. Nach damaligem Auskunftsstand war eine Anmeldung frühestens ab Ende Januar 2027 möglich. Die öffentliche Stadtseite stellt den Katalog für § 3 und § 10 bereit. | Fest 34 überarbeitete Fragen aus dem empfohlenen Katalog, mindestens 24 vollständig richtig. Dieselben Prüfungsbedingungen für § 10 sind offen. Die amtliche Dauer ist unbestätigt. |
 | Solingen | Schriftliche Auskunft und drei nicht veröffentlichte Prüfungsbögen: 33/36/33 Fragen, kein Zeitlimit, gewichtete Punkte, Gebühr 80 € bzw. 40 € bei nachgewiesener Tierheimübernahme. Grenzen: 56/84, widersprüchlich 67 oder 71/101, 59/88. | Eine Übung, 36 vorhandene Lernfragen, eigenes Ziel 27 richtig, ohne Teilpunkte. Mindestens eine Zuordnung, Bildfrage und Mehrfachantwort. Keine Reproduktion oder Übertragung der Originalwertung. |
@@ -43,10 +45,45 @@ Die tatsächlich ausgeführte Auswahl und Wertung stehen in `scripts/learning/pr
 ## Sachgebiete und Wertung
 
 Die festen Ziehungsanteile sind Übungsannahmen, keine amtliche Themengewichtung. Wesel,
-Münster und Paderborn verwenden 5/5/8/7/7/5/5/4 Fragen, Mettmann 4/5/6/5/6/5/5.
+Münster, Paderborn und Borken verwenden 5/5/8/7/7/5/5/4 Fragen, Mettmann 4/5/6/5/6/5/5.
 Oberhausen verwendet die ersten fünf Sachgebiete mit 7/6/11/10/12 Fragen und 60 % je Gebiet.
 Die Single-Choice-Pools verwenden vier Optionen und genau einen richtigen Schlüssel aus
 kataloggebundenen Fragen. Gesamt- und Teilgrenzen werden auf ganze richtige Antworten aufgerundet.
+
+### Auswahl der Single-Choice-Fragen
+
+Die 531 aktiven Lernfragen wurden auf das bestehende Format (vier Antwortmöglichkeiten,
+genau eine richtige Antwort) geprüft. 79 erfüllen dieses Format; die übrigen 452 werden
+nicht durch Kürzung oder Änderung ihrer Antworten passend gemacht. Von den 25 noch nicht
+im Acht-Gebiete-Pool enthaltenen Kandidaten wurden sieben kataloggebundene Lernfragen
+zusätzlich ausgewählt. Die Auswahl steigt bei Borken, Wesel, Münster und Paderborn von
+54 auf 61 Fragen, bei Mettmann von 50 auf 57. Ziehungsanteile, Grenzwerte und bestehende
+Zuordnungen bleiben unverändert. Oberhausen behält seine eigenständige Fünf-Gebiete-Auswahl.
+
+| Sachgebiet | Zusätzliche IDs und Lerninhalt | Pool / Ziehung (acht Gebiete) |
+| --- | --- | ---: |
+| Welpenkauf und Aufzucht | 2: Rasseveranlagungen bei der Auswahl eines Hundes | 6 / 5 |
+| Lernverhalten | Keine zusätzliche eigenständige Frage | 5 / 5 |
+| Hund und Öffentlichkeit | 667063932: Begegnung mit kleinem und großem Hund; sicher ausweichen | 9 / 8 |
+| Ausdrucksverhalten | Keine zusätzliche eindeutige Frage | 10 / 7 |
+| Haltung, Pflege und Gesundheit | 77: plötzliche Aggression tierärztlich abklären; 1210689515: Tollwutübertragung | 11 / 7 |
+| Hund und Recht | Keine zusätzliche eigenständige Frage | 7 / 5 |
+| Hund und Mensch | 8: Wirkung von Anschreien im Hundekampf; 3098: Eigenschutz und Sicherung nach einem Kampf; 2016: Hund bei Drohen gegen einen Gegenstand sicher wegführen | 9 / 5 |
+| Rechtsfragen zum Landeshundegesetz NRW | Keine zusätzliche eigenständige Frage | 4 / 4 |
+
+Nicht zusätzlich ausgewählt: ähnliche Fassungen zu bereits vertretenen Lerninhalten
+(1015, 1083, 1094, 2006, 2012, 2949160077, 1044304107, 2895429607, 3290407303,
+4000418423, 4113842073, 3958191982, 1351333889). ID 56 bleibt wegen der beschriebenen
+Unsicherheit der Bildinterpretation außerhalb der Erweiterung. IDs 98 und 82077395
+sind fachlich noch offen, ID 766967669 hat einen historisch widersprüchlichen Schlüssel,
+ID 5001 ist eine eigene Aufgabe. Diese Fragen bleiben im allgemeinen Lernbestand
+unverändert. ID 667063932 und die ältere Begegnungsvariante ID 2006 (Oberhausen) werden
+nicht gemeinsam im selben Single-Choice-Pool verwendet. ID 8 fragt nach dem Einfluss des
+Menschen auf den Kampf, ID 3098 nach sicherem Verhalten – unterschiedliche Lerninhalte.
+
+Die sieben neuen Zuordnungen sind eine redaktionelle Übungsauswahl, kein amtlich
+bestätigter Fragenbestand. Die begrenzte Variation bei Lernverhalten und NRW-Recht ist
+bewusst akzeptiert; die Prüftiefe wird nicht zugunsten größerer Pools aufgegeben.
 
 ### Paderborn: Sachgebiete in der behördlichen Bezeichnung
 
@@ -63,7 +100,29 @@ Für Paderborn: schriftliche Auskunft vom 4.12.2026 sowie Ergänzung vom 9./10.1
 Externer Online-Anbieter, nicht namentlich bekannt; keine öffentlichen Referenzkataloge und
 keine feste amtliche Zahl je Sachgebiet. 35 von 46 insgesamt und 50 % pro Gebiet.
 [Amtliche Seite](https://www.kreis-paderborn.de/kreis_paderborn/buergerservice/lebenslagen/dienstleistungen/39-tierschutz.php).
-Münster nutzt diese Gebiete als Orientierung, ohne Nachweis gleicher Software, Kategorien oder Fragen.
+Münster und Borken nutzen diese Gebiete als Orientierung, ohne Nachweis gleicher Software,
+Kategorien oder Fragen. Für Borken ergeben sich aus der eigenen Verteilung die Mindestzahlen
+3/3/4/4/4/3/3/2 je Gebiet. 35 richtige Antworten insgesamt genügen nicht, wenn ein Gebiet
+unter seiner Mindestquote bleibt. Das Single-Choice-Format ist in Borken eine eigene Annahme.
+
+### Borken: Anmeldung und Vorbereitung
+
+Nach der Auskunft vom 14.12.2026 findet vor der Prüfungsanmeldung ein telefonisches
+Informationsgespräch statt. Prüfung nur nach vorheriger Anmeldung und schriftlicher
+Terminbestätigung; die konkrete Vorbereitungsempfehlung wird mit der Bestätigung verschickt.
+[Örtliche Prüfungsangaben](../hundewissen.html#ort-borken).
+
+### Siegen-Wittgenstein: gemeinsame Sachkunde
+
+Die einheitliche Prüfung nach § 6 umfasst laut ergänzender Auskunft vom 14.12.2026 auch
+Hunde nach § 10 und § 11. Die Aussage gilt für die dortige Prüfung; sie belegt keinen
+identischen Aufbau anderer, eigenständiger §-11-Prüfungen. Der Kreis empfiehlt den
+[offiziellen Kölner Fragenkatalog vom Mai 2019](https://www.stadt-koeln.de/service/produkt/sachkundenachweis-fuer-hundehalterinnen)
+und ergänzend [sachkundenachweis-hunde.de](https://sachkundenachweis-hunde.de/).
+Die Übung benutzt keine neuen Originalfragen oder -abbildungen. Die beiden neuen regionalen
+Auskunftstexte sind vom Betreiber bereitgestellte Zusammenfassungen privater Korrespondenz;
+die vollständigen Nachrichten werden nicht veröffentlicht.
+[Örtliche Prüfungsangaben](../hundewissen.html#ort-siegen-wittgenstein).
 
 ## Essen: bestätigte Angaben und Übungsmodell
 
@@ -182,7 +241,7 @@ Die 119er-Übung mit Ziel 90 ist von der öffentlich genannten 99er-Prüfung get
   und amtlicher Schlüssel sind offen. Die Körpersprache-Erklärung verwendet sichtbare Merkmale und ordnet
   die Lehrbuchbezeichnung „sicheres Drohen“ ein.
 
-Siegen-Wittgenstein, Gelsenkirchen, Mülheim an der Ruhr und Borken sind mit den bekannten
+Gelsenkirchen und Mülheim an der Ruhr sind mit den bekannten
 Teilinformationen in der [örtlichen Übersicht](../hundewissen.html#sachkunde) aufgeführt.
 Die Kreisjägerschaft Essen und Hunde-Uni-Ruhr sind Fundstellen einer älteren Kölner Vorlage,
 keine eigenständigen amtlichen Kataloge. Heinsberg ist als Vereinsquelle gekennzeichnet.
