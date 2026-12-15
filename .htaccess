@@ -31,7 +31,7 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^scripts/(?!learning(?:/|$)|ui(?:/|$)|site-config\.js$) - [F,L]
+  RewriteRule ^scripts/(?!learning(?:/|$)|atlas(?:/|$)|ui(?:/|$)|site-config\.js$) - [F,L]
   RewriteRule ^(?:deployment|docs|dist|\.openai|\.git|\.vscode)(?:/|$) - [F,L]
   RewriteRule ^(?:README\.md|VALIDATION\.md|QUESTION_AUDIT\.json|validation\.json)$ - [F,L]
 </IfModule>

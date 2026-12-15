@@ -122,7 +122,8 @@ run([
   'scripts/quality/insights.test.cjs',
   'scripts/quality/release.test.cjs',
   'scripts/quality/page-tools.test.cjs',
-  'scripts/quality/checks.test.mjs'
+  'scripts/quality/checks.test.mjs',
+  'scripts/quality/atlas.test.mjs'
 ]);
 
 // Die reine Vorprüfung darf auch den bestehenden CSP-Hash nicht neu schreiben.

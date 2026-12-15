@@ -1,0 +1,300 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Kräftiger Kopf mit breitem Oberkopf und gut entwickeltem Fang.",
+            13.1,
+            17.3
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            40.3,
+            28.1
+          ],
+          [
+            "Brust",
+            "Athletischer, muskulöser Körper mit tiefer Brust und kräftigen Gliedmaßen.",
+            30.5,
+            50.6
+          ],
+          [
+            "Rute",
+            "Lang und kräftig, in Ruhe hängend.",
+            91.2,
+            62.3
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Naturbelassene Hängeohren; dunkle bis haselnussbraune Augen.",
+            49.7,
+            10.1
+          ],
+          [
+            "Augen",
+            "Naturbelassene Hängeohren; dunkle bis haselnussbraune Augen.",
+            49.5,
+            19.6
+          ],
+          [
+            "Brust",
+            "Athletischer, muskulöser Körper mit tiefer Brust und kräftigen Gliedmaßen.",
+            49.5,
+            45.4
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Lang und kräftig, in Ruhe hängend.",
+            49.3,
+            61.9
+          ],
+          [
+            "Hinterläufe",
+            "Kräftige Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            50.6,
+            88.8
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-15",
+  "id": "dogo-argentino",
+  "slug": "dogo-argentino",
+  "name": "Dogo Argentino",
+  "aliases": [
+    "Argentinische Dogge"
+  ],
+  "origin": "Argentinien",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 292,
+    "recognition": "Endgültig anerkannt"
+  },
+  "measurements": {
+    "male": {
+      "minCm": 60,
+      "maxCm": 68,
+      "weightKgRange": [
+        40,
+        45
+      ],
+      "weightKgApprox": null
+    },
+    "female": {
+      "minCm": 60,
+      "maxCm": 65,
+      "weightKgRange": [
+        40,
+        43
+      ],
+      "weightKgApprox": null
+    }
+  },
+  "lifespan": null,
+  "use": "Historisch Jagd auf Großwild; heute je nach Region auch Begleit- und Gebrauchshund.",
+  "intro": "Athletischer, großrahmiger Hund mit weißem Kurzhaar, kräftigem Kopf und muskulösem Körper.",
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Kräftiger Kopf mit breitem Oberkopf und gut entwickeltem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Naturbelassene Hängeohren; dunkle bis haselnussbraune Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Athletischer, muskulöser Körper mit tiefer Brust und kräftigen Gliedmaßen."
+    ],
+    [
+      "Rute",
+      "Lang und kräftig, in Ruhe hängend."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, überwiegend weißes Fell; ein begrenzter dunkler Fleck am Kopf kann nach Standard zulässig sein."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Für die Großwildjagd entwickelt. Jagdliche Motivation und Ausdauer können im Alltag eine Rolle spielen, variieren aber individuell."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Viel angepasste Bewegung, Suchaufgaben und belohnungsorientiertes Training anbieten. Freilauf nur in sicherem und rechtlich zulässigem Rahmen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzes Fell bürsten und Haut regelmäßig kontrollieren. Körperkraft und mögliche jagdliche Motivation erfordern sicheres Management und verlässliche Betreuung."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, glattes Fell von etwa 1,5–2 cm Länge. Dichte und Dicke können je nach Klima variieren. Die Unterwolle lässt sich nicht zuverlässig aus einem Foto ableiten.",
+      "sources": [
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei ungefähr 5 °C und darunter einen Mantel erwägen, wenn das Fell wenig isoliert, der Hund friert oder lange bei Wind und Regen draußen ist. Ein Mantel ist individuell auszuwählen.",
+      "sources": [
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "Neben Überhitzung ist Sonnenbrand bei heller, wenig pigmentierter Haut ein Thema. Schatten aufsuchen, starke Sonne meiden und bei Bedarf geeigneten UV-Schutz mit der Tierarztpraxis abstimmen.",
+      "sources": [
+        "heatCare",
+        "sunCare"
+      ]
+    },
+    "equipment": {
+      "text": "Kraft und mögliche jagdliche Motivation erfordern sicheres Handling. Ein robustes, gut sitzendes Y-Geschirr kann bei Zug den Hals entlasten. Eine feste Leine und belohnungsorientiertes Training sind wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "winterCare"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gehör",
+      "Angeborene Taubheit ist ein relevantes Risiko. Eine objektive Hörprüfung (BAER) kann einseitige oder beidseitige Hörstörungen nachweisen."
+    ],
+    [
+      "Gelenke",
+      "Hüft- und Ellbogengelenke können von Fehlentwicklungen betroffen sein; dokumentierte Befunde helfen bei der verantwortungsvollen Hundeauswahl."
+    ],
+    [
+      "Vorsorge",
+      "Haut, Bewegungsapparat und Gehör individuell tierärztlich beurteilen lassen. Bei starkem Sonnenlicht insbesondere wenig behaarte Hautpartien schützen."
+    ]
+  ],
+  "questions": [
+    [
+      2108,
+      "Abgrenzung: Verpaarung nach § 3"
+    ],
+    [
+      3749454492,
+      "Regeln nach § 10"
+    ],
+    [
+      1990014422,
+      "Besonderes Interesse bei § 3"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/de/nomenclature/ARGENTINISCHE-DOGGE-292.html",
+    "club": "https://www.argentine-dogo.com/standard-and-history.html",
+    "health": "https://www.akc.org/expert-advice/dog-breeds/dogo-argentino-newest-recognized-breed/",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "sunCare": "https://idw-online.de/de/news593680"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der Dogo Argentino fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Als athletischer Jagdhund benötigt er abwechslungsreiche regelmäßige Bewegung.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Suchaufgaben und Training ergänzen die Aktivität.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Das kurze Fell ist regelmäßig einfach zu bürsten.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar verliert Haare; Umfang ist individuell.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Körperkraft und jagdliche Veranlagung erfordern besonders vorausschauendes Management.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Arbeitsgeprägte Herkunft; Motivation für konkrete Aufgaben ist individuell.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      }
+    }
+  }
+}

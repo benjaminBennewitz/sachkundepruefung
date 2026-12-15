@@ -179,7 +179,8 @@ test('Hashwechsel räumt den alten Rahmen auf; unbekannte und fehlerhafte Ziele 
 /** @returns {object} Kapitel mit Fragment, Tastaturereignissen und beobachtbarer Auswahl. */
 function foundationsPage(hash = '', group = 'foundations') {
   const listeners = new Map();
-  const chapters = group === 'travel' ? ['bundeslaender', 'ausland', 'rueckreise'] :
+  const chapters = group === 'atlasProfile' ? ['eigenschaften', 'merkmale', 'groesse', 'haltung', 'gesundheit', 'recht', 'sachkunde'] :
+    group === 'travel' ? ['bundeslaender', 'ausland', 'rueckreise'] :
     group === 'guide' ? ['bewertung', 'lernstand', 'tastatur'] : group === 'sources' ?
     ['katalogquellen', 'regionale-kataloge', 'gesetze', 'pruefstellenauskuenfte', 'abbildungen'] :
     ['einzug', 'lernen-verstehen', 'begegnungen', 'unterwegs', 'gesundheit'];
@@ -212,7 +213,7 @@ function foundationsPage(hash = '', group = 'foundations') {
   };
   const document = {
     getElementById: id => ({ [`${group}Tabs`]: nav, [`${group}Chapters`]: content, ...nestedTargets })[id],
-    querySelectorAll: selector => group === 'guide' && selector.includes('.masthead-quicklinks') ? links : [], body: { append() {} }
+    querySelectorAll: selector => (group === 'guide' && selector.includes('.masthead-quicklinks')) || (group === 'atlasProfile' && selector.includes('[data-chapter-link="atlasProfile"]')) ? links : [], body: { append() {} }
   };
   load('page-tools', { window, document, matchMedia: () => ({ matches: true }) });
   window.LHUNDG_UI_PARTS.bindPageTools({});
@@ -309,4 +310,18 @@ test('Reiseregister öffnet auch direkt verlinkte Reiseziele und reagiert auf di
   p.window.location.hash = '#rueckreise';
   p.emit('popstate');
   assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, false]);
+});
+
+
+test('Atlasregister öffnet direkte Sprungziele und den Rechtslink aus dem Steckbrief', () => {
+  const p = foundationsPage('#groesse', 'atlasProfile');
+  assert.equal(p.nav.attributes.role, 'tablist');
+  assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, false, true, true, true, true]);
+  p.links[5].handlers.click({ preventDefault() {} });
+  assert.equal(p.window.location.hash, '#recht');
+  assert.equal(p.tabs[5].focused, true);
+  assert.equal(p.panels[5].hidden, false);
+  p.tabs[5].handlers.keydown({ key: 'Home', preventDefault() {} });
+  assert.equal(p.panels[0].hidden, false);
+  assert.equal(p.panels[5].hidden, true);
 });

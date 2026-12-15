@@ -1,0 +1,302 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Kurzer, breiter Kopf mit gut erkennbarer Stirnstufe und kräftigen Wangen. Der Fang bleibt deutlich ausgeprägt.",
+            13.5,
+            20.2
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            46.1,
+            31.4
+          ],
+          [
+            "Brust",
+            "Kompakter Rumpf mit breiter Brust, gerader Rückenlinie und kräftigen Beinen.",
+            30.1,
+            50.2
+          ],
+          [
+            "Rute",
+            "Mittellang, tief angesetzt und zur Spitze hin schmaler.",
+            91.8,
+            63.3
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine Rosenohren oder halb aufgerichtete Ohren; runde, vorzugsweise dunkle Augen.",
+            42.0,
+            9.0
+          ],
+          [
+            "Augen",
+            "Kleine Rosenohren oder halb aufgerichtete Ohren; runde, vorzugsweise dunkle Augen.",
+            49.9,
+            16.8
+          ],
+          [
+            "Brust",
+            "Kompakter Rumpf mit breiter Brust, gerader Rückenlinie und kräftigen Beinen.",
+            49.6,
+            46.4
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Mittellang, tief angesetzt und zur Spitze hin schmaler.",
+            50.1,
+            55.6
+          ],
+          [
+            "Hinterläufe",
+            "Kräftige Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.1,
+            82.0
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-15",
+  "id": "staffordshire-bullterrier",
+  "slug": "staffordshire-bullterrier",
+  "name": "Staffordshire Bullterrier",
+  "aliases": [
+    "Staffordshire Bull Terrier",
+    "Staffie",
+    "Staffy"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 3,
+    "section": "3 – Bullartige Terrier",
+    "standard": 76,
+    "recognition": "Endgültig anerkannt"
+  },
+  "measurements": {
+    "male": {
+      "minCm": 35.5,
+      "maxCm": 40.5,
+      "weightKgRange": [
+        12.7,
+        17
+      ]
+    },
+    "female": {
+      "minCm": 35.5,
+      "maxCm": 40.5,
+      "weightKgRange": [
+        11,
+        15.4
+      ]
+    }
+  },
+  "lifespan": null,
+  "use": "Historisch aus britischen Bull-and-Terrier-Linien entwickelt; heute häufig Begleithund.",
+  "intro": "Kleiner, kräftiger Terrier mit kurzem Fell, breitem Kopf und beweglichem Körper.",
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Kurzer, breiter Kopf mit gut erkennbarer Stirnstufe und kräftigen Wangen. Der Fang bleibt deutlich ausgeprägt."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine Rosenohren oder halb aufgerichtete Ohren; runde, vorzugsweise dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kompakter Rumpf mit breiter Brust, gerader Rückenlinie und kräftigen Beinen."
+    ],
+    [
+      "Rute",
+      "Mittellang, tief angesetzt und zur Spitze hin schmaler."
+    ],
+    [
+      "Fell und Farbe",
+      "Glattes Kurzhaar, unter anderem rot, schwarz, blau, weiß oder gestromt; weiße Abzeichen sind möglich."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Vorfahren wurden auch für Hundekämpfe missbraucht. Aktivität und Ausdauer können im Alltag eine Rolle spielen; das Verhalten des einzelnen Hundes hängt nicht allein von seiner Rasse ab."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige Spaziergänge, Spiel, Suchaufgaben und belohnungsorientiertes Training anbieten. Belastung an Gesundheit und Wetter anpassen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzhaar regelmäßig bürsten. Haut, Ohren, Zähne und Krallen kontrollieren. Trotz geringer Größe ist die Rasse kräftig und braucht vorausschauendes Handling."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, glattes und dicht anliegendes Fell. Der Rassestandard gibt keine bestimmte Menge an Unterwolle vor; der tatsächliche Kälteschutz kann unterschiedlich sein.",
+      "sources": [
+        "standard",
+        "coatStandard"
+      ]
+    },
+    "cold": {
+      "text": "Bei ungefähr 5 °C und darunter einen passenden Mantel erwägen, besonders bei Wind, Nässe und Wartezeiten. Das kurze Fell schützt beim Stillstehen oft weniger gut. Verhalten und individuelle Bedürfnisse beachten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "staffordCare"
+      ]
+    },
+    "heat": {
+      "text": "Auch ein kurzhaariger Hund kann überhitzen. Intensive Spiele bei Hitze vermeiden, Erholung im Schatten und Trinkwasser anbieten. Bei sehr kurzem Fang besonders auf die Atmung achten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein stabiles, verstellbares Y-Geschirr kann bei Zug helfen, den Hals zu entlasten. Es muss zur breiten Brust passen und darf nicht in den Achseln scheuern. Eine feste Leine und Leinenführigkeitstraining sind sinnvoll.",
+      "sources": [
+        "walkingEquipment",
+        "winterCare"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Erbliche Stoffwechselerkrankung",
+      "L-2-Hydroxyglutarazidurie (L-2-HGA) kann neurologische Beschwerden verursachen. Ein Gentest kann zur Zuchtvorsorge beitragen."
+    ],
+    [
+      "Augen",
+      "Erbliche Katarakte können das Sehvermögen beeinträchtigen. Augenuntersuchungen und geeignete Gentests sind Teil der Vorsorge."
+    ],
+    [
+      "Vorsorge",
+      "Gesundheitsnachweise der Elterntiere prüfen; individuelle Untersuchungen mit der Tierarztpraxis abstimmen."
+    ]
+  ],
+  "questions": [
+    [
+      2007725449,
+      "Gesetzliche Einordnung nach § 3"
+    ],
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ],
+    [
+      1990014422,
+      "Besonderes Interesse bei § 3"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/de/nomenclature/STAFFORDSHIRE-BULL-TERRIER-76.html",
+    "club": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/medium-dogs/staffordshire-bull-terrier",
+    "health": "https://www.akc.org/dog-breeds/staffordshire-bull-terrier/",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "coatStandard": "https://www.dcbt.de/rassen/staffordshire-bullterrier/",
+    "staffordCare": "https://sbtca.com/the-breed/nature-of-the-beast/"
+  },
+  "law": {
+    "class": "3",
+    "summary": "Haltungserlaubnis erforderlich (§ 3 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Die Rasse gehört zu den gefährlichen Hunden nach § 3 Abs. 2 LHundG NRW. Eine Erlaubnis nach § 4 setzt unter anderem Volljährigkeit, Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip voraus. Zusätzlich muss ein besonderes privates oder öffentliches Interesse an der Haltung nachgewiesen werden."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht im Umfang des § 5. Für Hunde nach § 3 Abs. 2 ist eine behördliche Befreiung unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 3 Abs. 2 erfasst auch Kreuzungen. Entscheidend ist bei Kreuzungen das deutliche Hervortreten des Phänotyps einer gelisteten Rasse. Ein Bild allein ersetzt die behördliche Einzelfallprüfung nicht."
+      ],
+      [
+        "Zucht und Erwerb",
+        "Nach § 9 Satz 2 muss der Halter sicherstellen, dass der Hund nicht verpaart wird. Für die Verbringung oder Einfuhr aus dem Ausland gelten zusätzlich bundesrechtliche Beschränkungen."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Aktiver und beweglicher Terrier.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Regelmäßige Spiel- und Trainingsaufgaben passen zur aktiven Rasse.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Einfaches regelmäßiges Bürsten des Kurzhaars.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar verliert Haare; Umfang variiert.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Kraft und Aktivität erfordern vorausschauendes Handling.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Aktivität und gemeinsame Aufgaben bieten Möglichkeiten für Training.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      }
+    }
+  }
+}

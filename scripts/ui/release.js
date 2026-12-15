@@ -10,6 +10,18 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.15.2',
+    date: '15. Dezember 2026',
+    title: 'Entdecke den Hundeatlas.',
+    message: 'Hunderassen kennenlernen, Unterschiede entdecken und Wissen vertiefen: Der neue Hundeatlas ist da. Er wächst Schritt für Schritt – kostenlos, ohne Werbung und ohne Anmeldung.',
+    features: [
+      ['Fünf Rassen zum Entdecken.', 'Rottweiler, American Staffordshire Terrier, Dogo Argentino, Staffordshire Bullterrier und Bullmastiff bilden den Anfang. Steckbriefe und Registerkarten bündeln Aussehen, Haltung, Gesundheit und typische Eigenschaften.'],
+      ['Hunde aus drei Perspektiven.', 'Eigene KI-generierte Rasseillustrationen zeigen Vorder-, Seiten- und Rückansicht. Vergrößere die Bilder oder blende anatomische Merkmale ein. Die Bilder dienen der Orientierung.'],
+      ['Eigenschaften auf einen Blick.', 'Einheitliche fünfstufige Skalen zeigen beispielsweise Bewegungsbedarf, Fellpflege und Beschäftigung. Sie sind redaktionelle Einschätzungen, keine Vorhersage für einzelne Hunde.'],
+      ['Wie groß ist ein Hund wirklich?', 'Stelle deine Körpergröße und die Widerristhöhe eines Hundes ein. Zwei maßstabsgerechte Silhouetten machen den Unterschied sichtbar.'],
+      ['Wissen direkt anwenden.', 'In den Profilen findest du Hinweise zur Haltung in NRW und passende Links zu Sachkundefragen. Der Atlas selbst ist ein allgemeiner Wissensbereich.']
+    ]
+  }, {
     version: '2026.12.15',
     date: '15. Dezember 2026',
     title: 'Dein Wissen. Dein Test. Dein nächster Schritt.',

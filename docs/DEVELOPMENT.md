@@ -325,3 +325,7 @@ Metadaten, Canonical, OpenGraph und JSON-LD direkt im HTML pflegen; Sitemap, rob
 CSP-Hash an, nicht die HTML-Formatierung. Keine Minifizierung, kein dist-Ordner.
 Die serverseitige Archiv-Positivliste bei neuen öffentlichen Dateien pflegen. Die Dokumentation
 und Qualitätswerkzeuge werden nicht veröffentlicht. Einzelheiten in der [Deployment-Anleitung](../deployment/README.md).
+
+## Hundeatlas – redaktionelle Profildaten
+
+Der Atlas verwendet `docs/atlas/` als redaktionelle Datenquelle und statische, eigenständig indexierbare Root-HTML-Seiten. Änderungen an den Profilen werden bewusst mit `node scripts/generate-atlas.mjs` übernommen. Die reine Kontrolle erfolgt über `node scripts/generate-atlas.mjs --check` und die Atlas-Tests in der bestehenden Deployment-Prüfung. Das Deployment generiert oder formatiert keine HTML-Dateien. Architektur, Quellabgleich und offene Prüfungen sind in `docs/atlas/README.md` dokumentiert.

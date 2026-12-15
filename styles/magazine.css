@@ -1300,7 +1300,7 @@
    ========================================================================== */
 
 @media screen {
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] {
     position: relative;
     z-index: 1;
     display: flex;
@@ -1315,11 +1315,11 @@
     scrollbar-width: none;
   }
 
-  :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] .chapter-navigation-title {
+  :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] .chapter-navigation-title {
     display: none;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a {
     flex: 1 0 140px;
     justify-content: center;
     min-height: 52px;
@@ -1333,13 +1333,13 @@
     line-height: 1.4;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a:is(:hover, :focus-visible) {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a:is(:hover, :focus-visible) {
     border-color: var(--accent);
     background: var(--surface);
     color: var(--accent);
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a[aria-selected="true"] {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a[aria-selected="true"] {
     border-top-color: var(--accent);
     border-bottom-color: var(--surface);
     background: var(--surface);
@@ -1347,16 +1347,16 @@
     font-weight: 700;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a:focus-visible {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: -5px;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a::after {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a::after {
     content: none;
   }
 
-  :is(#guideTabs, .law-register-tabs, #travelTabs):not([role="tablist"]) {
+  :is(#guideTabs, .law-register-tabs, #travelTabs, #atlasProfileTabs):not([role="tablist"]) {
     display: none;
   }
 
@@ -1386,7 +1386,7 @@
     gap: 24px;
   }
 
-  .magazine :is(#guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+  :is(.magazine, .atlas) :is(#guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a {
     flex-basis: 164px;
   }
 
@@ -1473,14 +1473,14 @@
 }
 
 @media screen and (forced-colors: active) {
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a[aria-selected="true"] {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a[aria-selected="true"] {
     border-top-color: Highlight;
     border-bottom-color: Canvas;
   }
 }
 
 @media print {
-  :is(.guide-tabs-ready, .lawProof-tabs-ready, .lawStudy-tabs-ready, .sources-tabs-ready, .travel-tabs-ready) > [hidden] {
+  :is(.guide-tabs-ready, .lawProof-tabs-ready, .lawStudy-tabs-ready, .sources-tabs-ready, .travel-tabs-ready, .atlasProfile-tabs-ready) > [hidden] {
     display: block !important;
   }
 }
@@ -1648,7 +1648,7 @@
     gap: 24px;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a {
     flex: 1 1 0;
     min-width: 0;
     overflow-wrap: normal;
@@ -1656,13 +1656,13 @@
     hyphens: auto;
   }
 
-  .magazine .chapter-navigation[role="tablist"] {
+  :is(.magazine, .atlas) .chapter-navigation[role="tablist"] {
     min-width: 0;
   }
 }
 
 @media screen and (max-width: 760px) {
-  :root .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] {
+  :root :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
@@ -1671,7 +1671,7 @@
     overflow: visible;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a {
     display: block;
     align-content: center;
     min-height: 48px;
@@ -1681,26 +1681,26 @@
     border-top-width: 1px;
   }
 
-  .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] a[aria-selected="true"] {
+  :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a[aria-selected="true"] {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--on-accent);
   }
 
-  .magazine .chapter-navigation[role="tablist"] a:focus-visible {
+  :is(.magazine, .atlas) .chapter-navigation[role="tablist"] a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: -5px;
   }
 }
 
 @media screen and (max-width: 500px) {
-  :root:is([data-text-size=large], [data-text-size=larger]) .magazine :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs)[role="tablist"] {
+  :root:is([data-text-size=large], [data-text-size=larger]) :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media screen and (max-width: 360px) {
-  .magazine .guide-register-panel {
+  :is(.magazine, .atlas) .guide-register-panel {
     padding: 16px;
   }
 }

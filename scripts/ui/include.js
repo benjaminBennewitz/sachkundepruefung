@@ -78,6 +78,7 @@
     for (const link of header.querySelectorAll('.header-nav a[href]')) {
       const target = new URL(link.getAttribute('href'), current);
       if (target.pathname === currentPath) link.setAttribute('aria-current', 'page');
+      else if (target.pathname.endsWith('/hundeatlas.html') && /\/hundeatlas-[a-z0-9-]+\.html$/.test(currentPath)) link.setAttribute('aria-current', 'location');
     }
   }
 

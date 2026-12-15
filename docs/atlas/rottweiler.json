@@ -1,0 +1,127 @@
+{
+  "id": "rottweiler",
+  "slug": "rottweiler",
+  "name": "Rottweiler",
+  "aliases": ["Rottweiler Metzgerhund"],
+  "origin": "Deutschland",
+  "fci": {"group": 2, "section": "2.1 – Doggenartige Hunde", "standard": 147, "recognition": "Endgültig anerkannt"},
+  "measurements": {"male": {"minCm": 61, "maxCm": 68, "weightKgApprox": 50}, "female": {"minCm": 56, "maxCm": 63, "weightKgApprox": 42}},
+  "lifespan": null,
+  "use": "Historisch Viehtrieb und Bewachung; heute unter anderem Begleit- und Gebrauchshund.",
+  "intro": "Kräftiger Körperbau, schwarzes Fell mit rotbraunen Abzeichen und eine lange Geschichte als Gebrauchshund.",
+  "anatomy": [
+    ["Kopf und Fang", "Breiter Oberkopf; der Fang bleibt proportional und darf nicht extrem verkürzt wirken."],
+    ["Ohren und Augen", "Dreieckige Hängeohren, hoch angesetzt; dunkle, mandelförmige Augen."],
+    ["Körper und Beine", "Kompakter, bemuskelter Rumpf mit tiefer Brust, festem Rücken und kräftigen Gliedmaßen."],
+    ["Rute", "Naturbelassen und kräftig. In Ruhe kann sie nach unten hängen."],
+    ["Fell und Farbe", "Dichtes Stockhaar mit Unterwolle. Schwarz mit klar abgegrenzten rotbraunen Abzeichen."]
+  ],
+  "care": [
+    ["Aufgaben und Veranlagungen", "Viehtrieb und Bewachung prägten die historische Verwendung. Aufmerksamkeit und Arbeitsbereitschaft sind Zuchtziele, keine Garantie für das Verhalten eines einzelnen Hundes."],
+    ["Bewegung und Beschäftigung", "Regelmäßige Bewegung, ruhige Erkundung, Nasenarbeit und belohnungsorientiertes Training können den Alltag bereichern. Belastung und Erholung individuell anpassen."],
+    ["Pflege und Haltung", "Kurzes Deckhaar regelmäßig bürsten, Haut, Ohren, Zähne und Krallen kontrollieren. Die Kraft des Hundes verlangt sichere Führung, verlässliche Betreuung und vorausschauendes Management."]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes bis mittellanges, dichtes Stockhaar mit Unterwolle. Die Unterwolle liegt unter dem Deckhaar und ist von außen nicht unbedingt sichtbar.",
+      "sources": [
+        "standard"
+      ]
+    },
+    "cold": {
+      "text": "Die Unterwolle bietet zusätzlichen Kälteschutz. Ein Mantel ist bei einem gesunden, aktiven Hund nicht automatisch nötig. Bei Nässe, Wind, langen Wartezeiten oder erkennbarem Frieren kann er sinnvoll sein.",
+      "sources": [
+        "standard",
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "Dichtes Fell und der kräftige Körperbau machen angepasste Belastung wichtig. Spaziergänge in kühlere Tageszeiten verlegen, Schatten und Wasser anbieten. Bei Hitze auf intensive Arbeit verzichten.",
+      "sources": [
+        "heatCare",
+        "standard"
+      ]
+    },
+    "equipment": {
+      "text": "Ein stabiles, passend eingestelltes Y-Geschirr kann bei Zug die Belastung am Hals verringern. Auf freie Schulterbewegung, belastbare Verschlüsse und eine gut greifbare feste Leine achten. Leinenführigkeit trainieren.",
+      "sources": [
+        "walkingEquipment",
+        "winterCare"
+      ]
+    }
+  },
+  "health": [
+    ["Hüft- und Ellbogengelenke", "HD und ED sind relevante Gelenkfehlentwicklungen. Sie können Schmerzen und Bewegungseinschränkungen verursachen. Bei der Auswahl eines Welpen auf dokumentierte Befunde der Elterntiere achten."],
+    ["JLPP", "Die erbliche juvenile Kehlkopflähmung und Polyneuropathie betrifft die Nervenfunktion junger Hunde. Ein Gentest ermöglicht eine gezieltere Zuchtplanung."],
+    ["Vorsorge", "Gewicht und Wachstum im Blick behalten und Vorsorge mit der Tierarztpraxis abstimmen. Gesundheitsbefunde und Gentests verringern bestimmte Risiken, ersetzen aber keine individuelle Untersuchung."]
+  ],
+  "law": {"class": "10", "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).", "items": [
+    ["Haltungserlaubnis", "Die Rasse fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."],
+    ["Ausführen und Meldungen", "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."],
+    ["Kreuzungen und Abgrenzung", "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht."],
+    ["Unterschied zu § 3", "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."]
+  ]},
+  "images": {"status": "ai-draft", "width": 1100, "height": 820, "views": [
+    {"id":"side","label":"Seite","markers":[["Kopf", "Breiter Oberkopf und proportionaler Fang.",20,24],["Widerrist", "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",42,30],["Brust", "Tiefe, breite Brust und kräftiger Vorderkörper.",39,54],["Rute", "Naturbelassene Rute, in Ruhe hängend.",88,65]]},
+    {"id":"front","label":"Vorne","markers":[["Ohren","Dreieckige Hängeohren.",42,13],["Augen","Dunkle Augen; rotbraune Abzeichen darüber.",50,20],["Brust","Breite Brust mit rotbraunen Abzeichen.",50,49]]},
+    {"id":"rear","label":"Hinten","markers":[["Rute","Naturbelassene, nach unten hängende Rute.",50,68],["Hinterläufe","Kräftige Hinterläufe; die Darstellung ist kein Bewertungsmaßstab.",56,79]]}
+  ]},
+  "questions": [[1096,"Haltungserlaubnis"],[1039,"Leinen- und Maulkorbbefreiung"],[3749454492,"Regeln nach § 10"],[1990014422,"Abgrenzung zu § 3"]],
+  "sources": {"standard": "https://www.fci.be/de/nomenclature/ROTTWEILER-147.html", "health": "https://adrk.de/index.php/de/85-hauptmenue/rasse/gesundheit", "jlpp": "https://www.adrk.de/index.php/de/rasse/gesundheit/jlpp", "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/", "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/", "training": "https://avsab.org/resources/position-statements/", "pdsa": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/large-dogs/rottweiler", "adrkStandard": "https://www.adrk.de/index.php/de/rasse/standard", "akcCare": "https://www.akc.org/expert-advice/dog-breeds/rottweiler-right-for-you/", "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips", "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs", "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs", "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/"},
+  "reviewed": "2026-12-15",
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Als aktiver Gebrauchshund braucht der Rottweiler viel regelmäßige Bewegung. Belastung und Dauer müssen zum einzelnen Hund passen.",
+        "sources": [
+          "pdsa",
+          "akcCare"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Gezielte Lernaufgaben, Suchspiele und gemeinsame Beschäftigung ergänzen die körperliche Bewegung.",
+        "sources": [
+          "pdsa",
+          "adrkStandard"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Das kurze Stockhaar ist vergleichsweise pflegeleicht; regelmäßiges Bürsten bleibt notwendig.",
+        "sources": [
+          "pdsa",
+          "akcCare"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Der Haarverlust ist im Alltag eher mäßig und kann während des Fellwechsels deutlich zunehmen.",
+        "sources": [
+          "akcCare",
+          "pdsa"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Körperkraft, Sozialisation und verlässliches Training stellen erhöhte Anforderungen an die Alltagsführung. Die rechtliche Einstufung fließt nicht in den Wert ein.",
+        "sources": [
+          "pdsa",
+          "adrkStandard"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Arbeitsfreude und Führigkeit sind Zuchtziele. Motivation und Lernverhalten variieren individuell.",
+        "sources": [
+          "adrkStandard",
+          "akcCare"
+        ]
+      }
+    }
+  }
+}

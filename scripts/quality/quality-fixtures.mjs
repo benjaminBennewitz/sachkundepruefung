@@ -31,6 +31,7 @@ export function fixture(context) {
 
   mkdirSync(resolve(root, 'docs'));
   cpSync(resolve(projectRoot, 'docs/validation.json'), resolve(root, 'docs/validation.json'));
+  cpSync(resolve(projectRoot, 'docs/atlas'), resolve(root, 'docs/atlas'), { recursive: true });
 
   return root;
 }

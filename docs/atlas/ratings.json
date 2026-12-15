@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "levels": [
+    "Sehr gering",
+    "Gering",
+    "Mittel",
+    "Hoch",
+    "Sehr hoch"
+  ],
+  "metrics": [
+    {
+      "id": "exercise",
+      "label": "Bewegungsbedarf",
+      "description": "Umfang regelmäßiger körperlicher Aktivität",
+      "anchors": [
+        "kurze, angepasste Alltagsrunden",
+        "moderate Spaziergänge",
+        "abwechslungsreiche tägliche Bewegung",
+        "viel tägliche Bewegung",
+        "sehr hoher, arbeitsgeprägter Bewegungsbedarf"
+      ]
+    },
+    {
+      "id": "enrichment",
+      "label": "Geistige Beschäftigung",
+      "description": "Bedarf an gezielten Lern- und Denkaufgaben",
+      "anchors": [
+        "wenig zusätzliche Aufgaben",
+        "gelegentliche Aufgaben",
+        "regelmäßige Aufgaben",
+        "häufige strukturierte Aufgaben",
+        "sehr intensive, anspruchsvolle Aufgaben"
+      ]
+    },
+    {
+      "id": "grooming",
+      "label": "Fellpflege",
+      "description": "Aufwand für die Pflege des Fells",
+      "anchors": [
+        "gelegentliches Bürsten",
+        "einfaches regelmäßiges Bürsten",
+        "häufigeres Bürsten",
+        "intensive Pflege oder regelmäßiges Trimmen",
+        "sehr aufwendige tägliche oder professionelle Pflege"
+      ]
+    },
+    {
+      "id": "shedding",
+      "label": "Haarverlust",
+      "description": "Typischer Haarverlust im Alltag",
+      "anchors": [
+        "sehr wenig",
+        "wenig",
+        "mäßig, saisonal auch stärker",
+        "viel",
+        "sehr viel"
+      ]
+    },
+    {
+      "id": "handling",
+      "label": "Anforderungen an die Führung",
+      "description": "Aufwand für Training, körperliches Handling und vorausschauendes Alltagsmanagement",
+      "anchors": [
+        "vergleichsweise gering",
+        "eher gering",
+        "mittel",
+        "hoch",
+        "sehr hoch"
+      ]
+    },
+    {
+      "id": "learning",
+      "label": "Arbeits- und Lernmotivation",
+      "description": "Typische Motivation für gemeinsame Aufgaben, nicht Intelligenz oder Gehorsam",
+      "anchors": [
+        "eher geringe Aufgabenorientierung",
+        "situativ motiviert",
+        "mittlere Aufgabenorientierung",
+        "ausgeprägte Aufgabenorientierung",
+        "sehr ausgeprägte Arbeitsmotivation"
+      ]
+    }
+  ]
+}

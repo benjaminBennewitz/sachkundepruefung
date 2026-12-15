@@ -1,0 +1,207 @@
+/*###############################
+###
+###     atlas.css
+###     Hunde-Sachkundetrainer NRW
+###     BASED ON: HTML5, CSS3, JavaScript
+###     AUTHOR: Benjamin Bennewitz
+###
+###
+###       ██████╗  ▀█
+###       ██╔══██╗ █▄
+###       ██████╦╝
+###       ██╔══██╗
+###       ██████╦╝
+###       ╚═════╝
+###
+#################################*/
+
+/* ===========================================================================
+   INHALTSVERZEICHNIS
+   01   Atlas und Profilübersicht
+   02   Rassegalerie und Steckbrief
+   03   Wissensbereiche und Größenvergleich
+   04   Vergleichsprofil und Skalen
+   05   Responsive Darstellung und Bewegung
+   ========================================================================== */
+
+/* ===========================================================================
+   01   Atlas und Profilübersicht
+   ========================================================================== */
+
+.atlas {
+  padding-block: clamp(24px, 5vw, 72px) 72px;
+  color: var(--text);
+  max-width: 1280px;
+}
+
+.atlas h1, .atlas h2, .atlas h3 {
+  font-family: var(--editorial-font);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+
+.atlas h1 { font-size: clamp(3rem, 8vw, 7rem); overflow-wrap: anywhere; }
+.atlas h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+.atlas h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.atlas p { margin-block: 0 12px; }
+.atlas .eyebrow { font-size: .73rem; letter-spacing: .13em; font-weight: 700; }
+.atlas-lead { font-size: clamp(1.05rem, 2vw, 1.35rem); max-width: 64ch; line-height: 1.55; }
+.atlas-overview-hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 5vw, 64px); padding-block: 12px clamp(28px, 4vw, 52px); }
+.atlas-overview-hero h1 { margin-block: 12px 20px; }
+.atlas-overview-hero h1 .atlas-title-dot { display: inline; margin: 0; font: inherit; color: var(--rust); }
+.atlas-overview-copy > p:last-child { max-width: 70ch; color: var(--muted); margin-bottom: 0; }
+.atlas-directory { border-top: 1px solid var(--line); padding-top: 32px; }
+.atlas-directory-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+.atlas-directory-top label { display: block; font-size: .85rem; font-weight: 650; margin-bottom: 6px; }
+.atlas-directory-top [data-atlas-search-tools] { width: min(100%, 300px); }
+.atlas-directory-top input { min-width: 0; width: 100%; min-height: 44px; padding: 10px 14px; border-color: var(--control-line); border-radius: var(--utility-radius); color: var(--text); background: var(--surface); }
+.atlas .atlas-directory-count { margin: 8px 0 0; color: var(--muted); }
+.atlas-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.atlas-card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+.atlas-card-link { display: flex; flex-direction: column; color: var(--text); height: 100%; }
+.atlas-card-link:hover { color: var(--text); }
+.atlas-card-image { background: var(--subtle); padding: 18px; overflow: hidden; }
+.atlas-card-image img { display: block; width: 100%; aspect-ratio: 1100 / 820; object-fit: contain; height: auto; transition: transform .35s ease; }
+.atlas-card-link:hover img { transform: scale(1.045); }
+.atlas-card-link:focus-visible { outline-offset: -4px; }
+.atlas-card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(16px, 3vw, 26px); }
+.atlas-card-content h3 { font-size: 2rem; margin-block: 8px 12px; }
+.atlas-card-content p { margin-top: 14px; color: var(--muted); }
+.atlas-card-cta { display: flex; width: 100%; margin-top: auto; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; color: var(--accent); }
+.atlas-project-note { min-width: 0; padding: clamp(18px, 3vw, 28px); border-left: 3px solid var(--control-line); background: var(--subtle); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.atlas-project-note h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 12px; }
+.atlas-note-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; color: var(--accent); font-weight: 700; border-top: 1px solid var(--line); }
+
+/* ===========================================================================
+   02   Rassegalerie und Steckbrief
+   ========================================================================== */
+
+.atlas-back { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); font-weight: 650; margin-bottom: 16px; }
+.atlas-profile-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.atlas-profile-heading { grid-column: 1 / -1; }
+.atlas-profile-heading h1 { font-size: clamp(3rem, 7vw, 6.1rem); margin-block: 8px 12px; }
+.atlas-legal-tag { display: inline-flex; align-items: center; font-size: .8rem; font-weight: 700; border: 1px solid var(--control-line); border-radius: 999px; background: var(--accent-bg); color: var(--text); padding: 5px 12px; }
+.atlas-gallery { margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.atlas-gallery-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 18px 20px 0; font-size: .76rem; color: var(--muted); }
+.atlas-gallery-viewport { background: var(--subtle); margin: 14px; border-radius: var(--radius-md); overflow: auto; }
+.atlas-image-frame { width: 100%; position: relative; margin: auto; }
+.atlas-image-frame img { display: block; width: 100%; height: auto; }
+.atlas-zoomed .atlas-image-frame { width: 150%; max-width: none; }
+.atlas-marker { display: none; position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; border: 2px solid var(--surface); background: var(--accent); color: var(--on-accent); font-weight: 750; box-shadow: 0 0 0 3px var(--accent); }
+.atlas-markers-visible .atlas-marker { display: grid; place-items: center; }
+.atlas-marker:hover, .atlas-marker:focus-visible { background: var(--accent-hover); color: var(--on-accent); }
+.atlas-gallery-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0 14px 14px; }
+.atlas-segments { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--subtle); }
+.atlas-segments button, .atlas-actions button { min-height: 44px; padding: 8px 12px; border-radius: var(--utility-radius); border: 1px solid transparent; background: transparent; color: var(--text); font-size: .85rem; font-weight: 650; transition: background .18s ease, color .18s ease; }
+.atlas-segments button:hover, .atlas-actions button:hover { background: var(--control-hover); }
+.atlas-segments button[aria-pressed=true], .atlas-actions button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+.atlas-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.atlas-actions button { border-color: var(--control-line); }
+.atlas-feature-note { padding: 12px 16px; margin-inline: 14px; border-radius: var(--radius-sm); background: var(--accent-bg); }
+.atlas-gallery figcaption { padding: 0 16px 16px; color: var(--muted); }
+.atlas-facts { padding: clamp(16px, 3vw, 28px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.atlas-facts dl { margin: 0 0 16px; }
+.atlas-facts dl div { display: grid; grid-template-columns: minmax(90px, .75fr) minmax(0, 1.25fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.atlas-facts dt { color: var(--muted); font-size: .86rem; }
+.atlas-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; font-size: .92rem; }
+.atlas-facts p:last-child { margin: 0; }
+.atlas-facts-law { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.atlas-facts-law h3 { margin-bottom: 8px; }
+.atlas-facts-law p { font-size: .9rem; }
+.atlas-facts-law a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; color: var(--accent); }
+
+/* ===========================================================================
+   03   Wissensbereiche und Größenvergleich
+   ========================================================================== */
+
+.atlas-profile-register { margin-block-start: 32px; }
+.atlas-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding-block: 12px; border-block: 1px solid var(--line); scroll-margin-top: 104px; }
+.atlas-jumps a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 14px; border-radius: var(--utility-radius); color: var(--accent); font-weight: 650; font-size: .9rem; }
+.atlas-jumps a:hover { background: var(--accent-bg); }
+.atlas-section { scroll-margin-top: 104px; }
+#atlasProfileChapters:not(.atlasProfile-tabs-ready) { display: grid; gap: 24px; }
+#atlasProfileTabs[role="tablist"] { flex-wrap: nowrap; }
+#atlasProfileTabs[role="tablist"] a { flex-basis: 0; min-width: 0; overflow-wrap: anywhere; }
+.atlas-section-intro { max-width: 75ch; margin-bottom: 26px; }
+.atlas-section-intro h2 { margin-bottom: 12px; }
+.atlas-section-intro p:last-child { color: var(--muted); }
+.atlas-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 4vw, 52px); row-gap: 24px; margin-bottom: 20px; }
+.atlas-details > div { border-top: 1px solid var(--line); padding-top: 14px; }
+.atlas-details :is(h3, h4) { margin-bottom: 10px; }
+.atlas-details p { max-width: 68ch; }
+.atlas-size-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(14px, 3vw, 30px); }
+.atlas-size-stage { min-width: 0; }
+.atlas-size-stage svg { display: block; width: 100%; height: auto; color: var(--muted); background: var(--subtle); border-radius: var(--radius-md); padding: 12px; }
+.atlas-scale-grid { opacity: .24; }
+:root[data-active-theme=dark] .atlas-size-stage image { filter: brightness(0) invert(.9); }
+.atlas-withers { fill: var(--warm); stroke: var(--text); stroke-width: 1.2; }
+.atlas-measure-lines { color: var(--rust); }
+.atlas-size-controls { display: grid; gap: 8px; min-width: 0; }
+.atlas-size-controls label { font-weight: 650; }
+.atlas-size-controls input[type=range] { appearance: none; width: 100%; background: transparent; min-height: 44px; padding: 0; border: 0; border-radius: 0; margin: 0; cursor: pointer; }
+.atlas-size-controls input[type=range]::-webkit-slider-runnable-track { background: var(--control-line); height: 6px; border-radius: 999px; }
+.atlas-size-controls input[type=range]::-moz-range-track { background: var(--control-line); height: 6px; border-radius: 999px; }
+.atlas-size-controls input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--control-line); }
+.atlas-size-controls input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--control-line); }
+.atlas-size-result { font-weight: 700; color: var(--accent); }
+.atlas-question-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.atlas-question-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); min-height: 64px; color: var(--text); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.atlas-question-links a:is(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); text-decoration: none; }
+.atlas-question-links a .action-arrow { transition: transform .2s ease; }
+.atlas-question-links a:is(:hover, :focus-visible) .action-arrow { transform: translateX(4px); }
+.atlas-question-links a:active { background: var(--control-hover); }
+.atlas-question-links small { display: block; color: var(--muted); }
+.atlas a:focus-visible, .atlas button:focus-visible, .atlas input:focus-visible, .atlas-gallery-viewport:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ===========================================================================
+   04   Vergleichsprofil und Skalen
+   ========================================================================== */
+
+.atlas-ratings-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 32px); }
+.atlas-rating-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: .75rem; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.atlas-rating-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+.atlas-rating { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.atlas-rating-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+.atlas-rating-heading h3 { font-family: var(--body-font); font-size: .95rem; line-height: 1.4; letter-spacing: -.015em; font-weight: 700; text-wrap: initial; }
+.atlas-rating-value { font-size: .82rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.atlas-rating-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.atlas-rating-track span { display: block; height: 9px; border: 1px solid var(--control-line); border-radius: 3px; background: var(--subtle); }
+.atlas-rating-track .is-filled { background: var(--accent); border-color: var(--accent); }
+.atlas .atlas-rating-note { margin: 20px 0 0; color: var(--muted); }
+
+/* ===========================================================================
+   05   Responsive Darstellung und Bewegung
+   ========================================================================== */
+
+@media (max-width: 850px) {
+  .atlas-overview-hero, .atlas-profile-hero, .atlas-size-grid { grid-template-columns: minmax(0, 1fr); }
+  .atlas-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+}
+
+@media (max-width: 760px) {
+  #atlasProfileTabs[role="tablist"] a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .atlas-size-grid { padding: 0; border: 0; border-radius: 0; }
+  .atlas-size-stage svg { padding: 4px; }
+  .atlas-scale-labels { font-size: 15px; }
+  .atlas-measure-labels { font-size: 17px; }
+  .atlas-facts dl, .atlas-details, .atlas-question-links, .atlas-rating-grid { grid-template-columns: minmax(0, 1fr); }
+  .atlas-overview-hero { padding-top: 0; }
+  .atlas-directory-top [data-atlas-search-tools] { width: 100%; }
+  .atlas-gallery-tools, .atlas-actions { width: 100%; }
+  .atlas-gallery-label { padding-inline: 12px; }
+  .atlas-gallery-viewport { margin: 10px; }
+  .atlas-segments { max-width: 100%; }
+  .atlas-segments button, .atlas-actions button { padding-inline: 10px; }
+  .atlas-marker { width: 30px; height: 30px; min-height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-question-links a, .atlas-question-links a .action-arrow { transition: none; }
+  .atlas-question-links a:is(:hover, :focus-visible) .action-arrow { transform: none; }
+  .atlas *, .atlas *::before, .atlas *::after { transition: none !important; animation: none !important; }
+}

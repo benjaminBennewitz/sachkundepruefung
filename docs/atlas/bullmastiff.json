@@ -1,0 +1,298 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter, kantiger Schädel und kurzer, breiter Fang. Gut geöffnete Nasenlöcher sind wichtig.",
+            16.5,
+            17.1
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            46.9,
+            27.7
+          ],
+          [
+            "Brust",
+            "Kräftiger, kompakter Rumpf mit tiefer Brust und muskulösen Gliedmaßen. Der Körperbau soll Beweglichkeit ermöglichen.",
+            28.7,
+            49.9
+          ],
+          [
+            "Rute",
+            "Hoch angesetzt, an der Basis kräftig und bis zum Sprunggelenk reichend.",
+            88.3,
+            66.7
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine, nach vorne gefaltete V-förmige Ohren; dunkle bis haselnussbraune Augen.",
+            41.2,
+            13.5
+          ],
+          [
+            "Augen",
+            "Kleine, nach vorne gefaltete V-förmige Ohren; dunkle bis haselnussbraune Augen.",
+            49.7,
+            14.8
+          ],
+          [
+            "Brust",
+            "Kräftiger, kompakter Rumpf mit tiefer Brust und muskulösen Gliedmaßen. Der Körperbau soll Beweglichkeit ermöglichen.",
+            49.7,
+            43.7
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Hoch angesetzt, an der Basis kräftig und bis zum Sprunggelenk reichend.",
+            49.5,
+            58.7
+          ],
+          [
+            "Hinterläufe",
+            "Kräftige Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            55.9,
+            83.6
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-15",
+  "id": "bullmastiff",
+  "slug": "bullmastiff",
+  "name": "Bullmastiff",
+  "aliases": [
+    "Bull Mastiff"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 157,
+    "recognition": "Endgültig anerkannt"
+  },
+  "measurements": {
+    "male": {
+      "minCm": 64,
+      "maxCm": 69,
+      "weightKgRange": [
+        50,
+        59
+      ]
+    },
+    "female": {
+      "minCm": 61,
+      "maxCm": 66,
+      "weightKgRange": [
+        41,
+        50
+      ]
+    }
+  },
+  "lifespan": null,
+  "use": "Historisch Wachhund, unter anderem zur Unterstützung britischer Wildhüter.",
+  "intro": "Großer, kräftiger Hund mit breitem Kopf, kurzem Fell und charakteristischer dunkler Maske.",
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter, kantiger Schädel und kurzer, breiter Fang. Gut geöffnete Nasenlöcher sind wichtig."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine, nach vorne gefaltete V-förmige Ohren; dunkle bis haselnussbraune Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kräftiger, kompakter Rumpf mit tiefer Brust und muskulösen Gliedmaßen. Der Körperbau soll Beweglichkeit ermöglichen."
+    ],
+    [
+      "Rute",
+      "Hoch angesetzt, an der Basis kräftig und bis zum Sprunggelenk reichend."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes Fell in Rot, Falb oder gestromt mit dunkler Fangmaske."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Rasse wurde als Wachhund entwickelt. Aufmerksamkeit gegenüber der Umgebung kann ausgeprägt sein, ist aber keine Vorhersage des individuellen Verhaltens."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche angepasste Spaziergänge, Suchspiele und kurze Trainingseinheiten. Wegen des hohen Gewichts keine erzwungene intensive Dauerbelastung; Hitze berücksichtigen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Fell bürsten, Haut und Gesichtsfalten kontrollieren. Körperkraft, Platzbedarf und laufende Kosten eines schweren Hundes bei der Planung berücksichtigen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, festes, dicht anliegendes Fell, das laut Standard einen gewissen Wetterschutz bietet. Eine feste Unterwollmenge ist nicht angegeben.",
+      "sources": [
+        "coatStandard"
+      ]
+    },
+    "cold": {
+      "text": "Nicht allein nach der Felllänge entscheiden. Bei wenig isolierendem Fell, Nässe, Wind oder langem Stillstehen kann ein Mantel sinnvoll sein. Um 5 °C die Bedingungen und das Verhalten besonders beachten.",
+      "sources": [
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "Hohes Körpergewicht und ein kürzerer Fang können die Wärmeabgabe erschweren. Bei Hitze nur kurze, ruhige Wege in kühlen Tageszeiten, Trinkwasser und Schatten anbieten. Bei Atemproblemen besonders vorsichtig sein.",
+      "sources": [
+        "heatCare",
+        "coatStandard"
+      ]
+    },
+    "equipment": {
+      "text": "Ein belastbares, individuell angepasstes Y-Geschirr kann den Hals bei Zug entlasten. Die breite Brust braucht ausreichend Einstellmöglichkeiten; Schulter und Achseln müssen frei bleiben. Eine feste Leine und sicheres Training sind entscheidend.",
+      "sources": [
+        "walkingEquipment",
+        "winterCare"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke",
+      "Hüft- und Ellbogengelenkfehlentwicklungen sind wichtige Themen der Zuchtvorsorge. Gesundes Körpergewicht hilft, die Gelenke zu entlasten."
+    ],
+    [
+      "Herz und Augen",
+      "Herz- und Augenuntersuchungen gehören zu den empfohlenen Gesundheitskontrollen in der Zucht."
+    ],
+    [
+      "Atmung und Belastung",
+      "Auf freie Atmung und Belastbarkeit achten. Auffällige Atemgeräusche oder ungewöhnlich geringe Belastbarkeit tierärztlich untersuchen lassen."
+    ]
+  ],
+  "questions": [
+    [
+      953766949,
+      "Haltungserlaubnis für Bullmastiffs"
+    ],
+    [
+      3749454492,
+      "Regeln nach § 10"
+    ],
+    [
+      1990014422,
+      "Abgrenzung zu § 3"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/de/nomenclature/BULLMASTIFF-157.html",
+    "club": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/large-dogs/bullmastiff",
+    "health": "https://www.akc.org/dog-breeds/bullmastiff/",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "coatStandard": "https://www.royalkennelclub.com/breed-standards/working/bullmastiff/"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der Bullmastiff fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Regelmäßige moderate Bewegung statt intensiver Dauerbelastung.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Regelmäßige Such- und Lernaufgaben ergänzen Spaziergänge.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell, einfache regelmäßige Fellpflege.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar mit regelmäßigem Haarverlust; Umfang variiert.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Sehr hoher körperlicher Kraftaufwand und vorausschauendes Management.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Gemeinsame Aufgaben möglich; Motivation ist situationsabhängig.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      }
+    }
+  }
+}

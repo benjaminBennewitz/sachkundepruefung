@@ -15,7 +15,7 @@ import { elements } from './markup.mjs';
 import { readLayoutFragment } from './layout-includes.mjs';
 import { edit, snapshot } from './quality-fixtures.mjs';
 
-const navigationLinks = ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html', 'hundewissen.html', 'quellen.html'];
+const navigationLinks = ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html', 'hundewissen.html', 'hundeatlas.html', 'quellen.html'];
 
 test('Root-Seiten referenzieren gemeinsame Layoutvorlagen und erhalten die Traineraktionen', () => {
   const pages = snapshot(projectRoot);

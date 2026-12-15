@@ -175,7 +175,7 @@
     /** @returns {void} Positioniert die Registerleiste bei einem Sprung von außerhalb. */
     const scrollToRegister = () => navigation.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (externalLinks) {
-      const links = document.querySelectorAll('.editorial-layout > .chapter-navigation a[href^="#"], .masthead-quicklinks a[href^="#"]');
+      const links = document.querySelectorAll('.editorial-layout > .chapter-navigation a[href^="#"], .masthead-quicklinks a[href^="#"], [data-chapter-link="' + group + '"][href^="#"]');
       for (const link of links) {
         const index = tabs.findIndex(tab => tab.hash === link.hash);
         if (index < 0) continue;
@@ -291,6 +291,7 @@
     bindChapterTabs('lawStudy', true);
     bindChapterTabs('sources', true);
     bindChapterTabs('travel', true);
+    bindChapterTabs('atlasProfile', true);
     bindExamComparison();
     bindSourceTarget();
     bindEditorialReveals();

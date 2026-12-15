@@ -1,0 +1,293 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter Schädel mit ausgeprägter Wangenmuskulatur; mittellanger Fang.",
+            12.5,
+            20.1
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            38.2,
+            31.0
+          ],
+          [
+            "Brust",
+            "Kräftiger, relativ kompakter Rumpf mit breiter Brust und muskulösen Gliedmaßen.",
+            29.0,
+            48.3
+          ],
+          [
+            "Rute",
+            "Relativ kurz im Verhältnis zum Körper, tief angesetzt und zum Ende hin schmaler.",
+            88.7,
+            62.7
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Naturbelassene, hoch angesetzte Rosen- oder halb aufgerichtete Ohren; dunkle, runde Augen.",
+            49.7,
+            10.2
+          ],
+          [
+            "Augen",
+            "Naturbelassene, hoch angesetzte Rosen- oder halb aufgerichtete Ohren; dunkle, runde Augen.",
+            50.3,
+            22.9
+          ],
+          [
+            "Brust",
+            "Kräftiger, relativ kompakter Rumpf mit breiter Brust und muskulösen Gliedmaßen.",
+            50.6,
+            46.2
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Relativ kurz im Verhältnis zum Körper, tief angesetzt und zum Ende hin schmaler.",
+            49.9,
+            58.5
+          ],
+          [
+            "Hinterläufe",
+            "Kräftige Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            50.2,
+            87.8
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-15",
+  "id": "american-staffordshire-terrier",
+  "slug": "american-staffordshire-terrier",
+  "name": "American Staffordshire Terrier",
+  "aliases": [
+    "Amstaff",
+    "Am Staff"
+  ],
+  "origin": "USA",
+  "fci": {
+    "group": 3,
+    "section": "3 – Bullartige Terrier",
+    "standard": 286,
+    "recognition": "Endgültig anerkannt"
+  },
+  "measurements": {
+    "male": {
+      "minCm": 46,
+      "maxCm": 48,
+      "weightKgApprox": null
+    },
+    "female": {
+      "minCm": 43,
+      "maxCm": 46,
+      "weightKgApprox": null
+    }
+  },
+  "lifespan": null,
+  "use": "Aus historischen Bull-and-Terrier-Linien entwickelt; heute unter anderem Begleit- und Sporthund.",
+  "intro": "Kompakter, muskulöser Terrier mit kurzem Fell, breitem Kopf und beweglichem Körperbau.",
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter Schädel mit ausgeprägter Wangenmuskulatur; mittellanger Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Naturbelassene, hoch angesetzte Rosen- oder halb aufgerichtete Ohren; dunkle, runde Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kräftiger, relativ kompakter Rumpf mit breiter Brust und muskulösen Gliedmaßen."
+    ],
+    [
+      "Rute",
+      "Relativ kurz im Verhältnis zum Körper, tief angesetzt und zum Ende hin schmaler."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, dichtes, glänzendes Fell in zahlreichen Farben und Zeichnungen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Rasse entstand aus Bull-and-Terrier-Linien, deren Vorfahren auch für Hundekämpfe missbraucht wurden. Die heutige Rassezugehörigkeit sagt das Verhalten eines einzelnen Hundes nicht voraus."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Abwechslungsreiche Bewegung, Nasenarbeit und belohnungsorientiertes Training anbieten. Ruhe und Erholung gehören ebenso zum Alltag."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzes Fell regelmäßig bürsten und Haut, Zähne, Ohren und Krallen kontrollieren. Kraft und Beweglichkeit erfordern umsichtiges Handling und verlässliche Betreuung."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, dichtes, festes und eng anliegendes Deckhaar. Der Standard legt die Menge der Unterwolle nicht fest. Kurzes Fell allein verrät nicht, wie gut der einzelne Hund isoliert ist.",
+      "sources": [
+        "standard"
+      ]
+    },
+    "cold": {
+      "text": "Bei ungefähr 5 °C und darunter einen Mantel erwägen, besonders bei wenig isolierendem Fell, Wind, Regen oder längeren Ruhephasen. Auch bei höheren Temperaturen kann ein frierender Hund Schutz brauchen.",
+      "sources": [
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "Anstrengende Spiele und Training in der Mittagshitze vermeiden. Wasser und Schatten anbieten. Helle oder wenig behaarte Hautpartien vor starker Sonne schützen.",
+      "sources": [
+        "heatCare",
+        "sunCare"
+      ]
+    },
+    "equipment": {
+      "text": "Trotz seiner mittleren Größe ist der Amstaff kräftig. Bei Zug kann ein robustes, gut sitzendes Y-Geschirr mit freier Schulterbewegung sinnvoll sein. Eine feste Leine und ruhiges Leinenführigkeitstraining ergänzen die Ausrüstung.",
+      "sources": [
+        "walkingEquipment",
+        "winterCare"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Herz",
+      "Hüftgelenkfehlentwicklungen und Herzerkrankungen gehören zu den gesundheitlichen Themen, auf die Zuchtuntersuchungen achten."
+    ],
+    [
+      "Haut und Allergien",
+      "Hautreizungen und Allergien können vorkommen; wiederkehrenden Juckreiz tierärztlich abklären lassen."
+    ],
+    [
+      "Vorsorge",
+      "Gesundheitsbefunde der Elterntiere prüfen und Untersuchungen mit der Tierarztpraxis abstimmen."
+    ]
+  ],
+  "questions": [
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ],
+    [
+      1040,
+      "Mikrochip und Kennzeichnung"
+    ],
+    [
+      1990014422,
+      "Abgrenzung zu § 10"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/de/nomenclature/AMERICAN-STAFFORDSHIRE-TERRIER-286.html",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/american-staffordshire-terrier",
+    "health": "https://www.akc.org/dog-breeds/american-staffordshire-terrier/",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "sunCare": "https://vcacanada.com/know-your-pet/solar-dermatitis-in-dogs"
+  },
+  "law": {
+    "class": "3",
+    "summary": "Haltungserlaubnis erforderlich (§ 3 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Die Rasse gehört zu den gefährlichen Hunden nach § 3 Abs. 2 LHundG NRW. Eine Erlaubnis nach § 4 setzt unter anderem Volljährigkeit, Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip voraus. Zusätzlich muss ein besonderes privates oder öffentliches Interesse an der Haltung nachgewiesen werden."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht im Umfang des § 5. Für Hunde nach § 3 Abs. 2 ist eine behördliche Befreiung unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 3 Abs. 2 erfasst auch Kreuzungen. Entscheidend ist bei Kreuzungen das deutliche Hervortreten des Phänotyps einer gelisteten Rasse. Ein Bild allein ersetzt die behördliche Einzelfallprüfung nicht."
+      ],
+      [
+        "Zucht und Erwerb",
+        "Nach § 9 Satz 2 muss der Halter sicherstellen, dass der Hund nicht verpaart wird. Für die Verbringung oder Einfuhr aus dem Ausland gelten zusätzlich bundesrechtliche Beschränkungen."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Athletischer Terrier; regelmäßige vielseitige Bewegung.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Gemeinsame Aufgaben und Training ergänzen die körperliche Aktivität.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell benötigt einfaches regelmäßiges Bürsten.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzes Fell verliert Haare; tatsächlicher Umfang variiert.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Kraft und Aktivität erfordern vorausschauendes Handling, unabhängig vom Rechtsstatus.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Gemeinsame Lernaufgaben und Hundesport können der Aufgabenorientierung entgegenkommen.",
+        "sources": [
+          "club",
+          "health"
+        ]
+      }
+    }
+  }
+}

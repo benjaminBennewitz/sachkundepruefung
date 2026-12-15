@@ -1,0 +1,1311 @@
+[
+  {
+    "name": "American Pit Bull Terrier",
+    "id": "american-pit-bull-terrier",
+    "phaseGroup": "A",
+    "legalClass": "3",
+    "status": "planned",
+    "activeQuestionIds": [
+      2007725449,
+      2592664377,
+      2114
+    ],
+    "sourceMatches": [
+      {
+        "id": 2114,
+        "canonical": 2114
+      },
+      {
+        "id": 11662005,
+        "canonical": 1039
+      },
+      {
+        "id": 2007725449,
+        "canonical": 2007725449
+      },
+      {
+        "id": 2592664377,
+        "canonical": 2592664377
+      },
+      {
+        "id": 795357757,
+        "canonical": 1039
+      },
+      {
+        "id": 2020280520,
+        "canonical": 1039
+      }
+    ],
+    "aliases": [
+      "Pitbull Terrier",
+      "Pittbull Terrier"
+    ]
+  },
+  {
+    "name": "American Staffordshire Terrier",
+    "id": "american-staffordshire-terrier",
+    "phaseGroup": "A",
+    "legalClass": "3",
+    "status": "prototype",
+    "activeQuestionIds": [
+      1037,
+      1039,
+      1040,
+      1990014422,
+      1887644751,
+      2007725449,
+      1162694822,
+      2114,
+      1027769061
+    ],
+    "sourceMatches": [
+      {
+        "id": 1037,
+        "canonical": 1037
+      },
+      {
+        "id": 1039,
+        "canonical": 1039
+      },
+      {
+        "id": 1040,
+        "canonical": 1040
+      },
+      {
+        "id": 2104,
+        "canonical": 1037
+      },
+      {
+        "id": 2113,
+        "canonical": 1990014422
+      },
+      {
+        "id": 2114,
+        "canonical": 2114
+      },
+      {
+        "id": 1887644751,
+        "canonical": 1887644751
+      },
+      {
+        "id": 1990014422,
+        "canonical": 1990014422
+      },
+      {
+        "id": 1419109441,
+        "canonical": 1037
+      },
+      {
+        "id": 11662005,
+        "canonical": 1039
+      },
+      {
+        "id": 3796925313,
+        "canonical": 1037
+      },
+      {
+        "id": 1027769061,
+        "canonical": 1027769061
+      },
+      {
+        "id": 2007725449,
+        "canonical": 2007725449
+      },
+      {
+        "id": 1129670617,
+        "canonical": 1037
+      },
+      {
+        "id": 795357757,
+        "canonical": 1039
+      },
+      {
+        "id": 98714518,
+        "canonical": 1027769061
+      },
+      {
+        "id": 1162694822,
+        "canonical": 1162694822
+      },
+      {
+        "id": 2020280520,
+        "canonical": 1039
+      },
+      {
+        "id": 3417331066,
+        "canonical": 1040
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Staffordshire Bullterrier",
+    "id": "staffordshire-bullterrier",
+    "phaseGroup": "A",
+    "legalClass": "3",
+    "status": "prototype",
+    "activeQuestionIds": [
+      1887644751,
+      2007725449,
+      2592664377
+    ],
+    "sourceMatches": [
+      {
+        "id": 1887644751,
+        "canonical": 1887644751
+      },
+      {
+        "id": 219877756,
+        "canonical": 1040
+      },
+      {
+        "id": 2007725449,
+        "canonical": 2007725449
+      },
+      {
+        "id": 2592664377,
+        "canonical": 2592664377
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Bullterrier",
+    "id": "bullterrier",
+    "phaseGroup": "A",
+    "legalClass": "3",
+    "status": "planned",
+    "activeQuestionIds": [
+      1018,
+      1096,
+      2093,
+      2094,
+      2108,
+      1990014422,
+      2095135566,
+      2007725449,
+      2592664377,
+      1162694822,
+      822134745,
+      766967669,
+      2114
+    ],
+    "sourceMatches": [
+      {
+        "id": 1018,
+        "canonical": 1018
+      },
+      {
+        "id": 1096,
+        "canonical": 1096
+      },
+      {
+        "id": 2093,
+        "canonical": 2093
+      },
+      {
+        "id": 2094,
+        "canonical": 2094
+      },
+      {
+        "id": 2108,
+        "canonical": 2108
+      },
+      {
+        "id": 2113,
+        "canonical": 1990014422
+      },
+      {
+        "id": 2114,
+        "canonical": 2114
+      },
+      {
+        "id": 2095135566,
+        "canonical": 2095135566
+      },
+      {
+        "id": 1990014422,
+        "canonical": 1990014422
+      },
+      {
+        "id": 2638588132,
+        "canonical": 2094
+      },
+      {
+        "id": 822134745,
+        "canonical": 822134745
+      },
+      {
+        "id": 1460948534,
+        "canonical": 1990014422
+      },
+      {
+        "id": 11662005,
+        "canonical": 1039
+      },
+      {
+        "id": 766967669,
+        "canonical": 766967669
+      },
+      {
+        "id": 1942766358,
+        "canonical": 2108
+      },
+      {
+        "id": 2009500877,
+        "canonical": 1990014422
+      },
+      {
+        "id": 2007725449,
+        "canonical": 2007725449
+      },
+      {
+        "id": 2592664377,
+        "canonical": 2592664377
+      },
+      {
+        "id": 3784977298,
+        "canonical": 1990014422
+      },
+      {
+        "id": 795357757,
+        "canonical": 1039
+      },
+      {
+        "id": 3976634873,
+        "canonical": 2094
+      },
+      {
+        "id": 1162694822,
+        "canonical": 1162694822
+      },
+      {
+        "id": 57682905,
+        "canonical": 1018
+      },
+      {
+        "id": 2020280520,
+        "canonical": 1039
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Alano",
+    "id": "alano",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [
+      3460473751
+    ],
+    "sourceMatches": [
+      {
+        "id": 3460473751,
+        "canonical": 3460473751
+      },
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": [
+      "Alano Español"
+    ]
+  },
+  {
+    "name": "American Bulldog",
+    "id": "american-bulldog",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [
+      3389489200,
+      3050092813,
+      3460473751
+    ],
+    "sourceMatches": [
+      {
+        "id": 2112,
+        "canonical": 3389489200
+      },
+      {
+        "id": 3389489200,
+        "canonical": 3389489200
+      },
+      {
+        "id": 3050092813,
+        "canonical": 3050092813
+      },
+      {
+        "id": 3460473751,
+        "canonical": 3460473751
+      },
+      {
+        "id": 673541658,
+        "canonical": 3389489200
+      },
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Bullmastiff",
+    "id": "bullmastiff",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "prototype",
+    "activeQuestionIds": [
+      2108,
+      1990014422,
+      953766949,
+      2592664377,
+      1162694822,
+      766967669
+    ],
+    "sourceMatches": [
+      {
+        "id": 2108,
+        "canonical": 2108
+      },
+      {
+        "id": 1990014422,
+        "canonical": 1990014422
+      },
+      {
+        "id": 953766949,
+        "canonical": 953766949
+      },
+      {
+        "id": 766967669,
+        "canonical": 766967669
+      },
+      {
+        "id": 1942766358,
+        "canonical": 2108
+      },
+      {
+        "id": 2592664377,
+        "canonical": 2592664377
+      },
+      {
+        "id": 1162694822,
+        "canonical": 1162694822
+      },
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Mastiff",
+    "id": "mastiff",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [],
+    "sourceMatches": [
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": [
+      "Englischer Mastiff"
+    ]
+  },
+  {
+    "name": "Mastín Español",
+    "id": "mastin-espanol",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [],
+    "sourceMatches": [
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": [
+      "Mastino Espanol",
+      "Spanischer Mastiff"
+    ]
+  },
+  {
+    "name": "Mastino Napoletano",
+    "id": "mastino-napoletano",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [
+      1096,
+      2093,
+      2094,
+      2095135566
+    ],
+    "sourceMatches": [
+      {
+        "id": 1096,
+        "canonical": 1096
+      },
+      {
+        "id": 2093,
+        "canonical": 2093
+      },
+      {
+        "id": 2094,
+        "canonical": 2094
+      },
+      {
+        "id": 2095135566,
+        "canonical": 2095135566
+      },
+      {
+        "id": 2638588132,
+        "canonical": 2094
+      },
+      {
+        "id": 2009500877,
+        "canonical": 1990014422
+      },
+      {
+        "id": 3976634873,
+        "canonical": 2094
+      },
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Fila Brasileiro",
+    "id": "fila-brasileiro",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [],
+    "sourceMatches": [
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Dogo Argentino",
+    "id": "dogo-argentino",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "prototype",
+    "activeQuestionIds": [
+      2108,
+      2592664377,
+      766967669
+    ],
+    "sourceMatches": [
+      {
+        "id": 2108,
+        "canonical": 2108
+      },
+      {
+        "id": 766967669,
+        "canonical": 766967669
+      },
+      {
+        "id": 1942766358,
+        "canonical": 2108
+      },
+      {
+        "id": 2592664377,
+        "canonical": 2592664377
+      },
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Rottweiler",
+    "id": "rottweiler",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "prototype",
+    "activeQuestionIds": [
+      1039,
+      1096,
+      2108,
+      1990014422,
+      3050092813,
+      3749454492,
+      3800276647,
+      2592664377,
+      1162694822,
+      822134745,
+      766967669,
+      1043
+    ],
+    "sourceMatches": [
+      {
+        "id": 1039,
+        "canonical": 1039
+      },
+      {
+        "id": 1043,
+        "canonical": 1043
+      },
+      {
+        "id": 1096,
+        "canonical": 1096
+      },
+      {
+        "id": 2068,
+        "canonical": 1043
+      },
+      {
+        "id": 2108,
+        "canonical": 2108
+      },
+      {
+        "id": 2113,
+        "canonical": 1990014422
+      },
+      {
+        "id": 1990014422,
+        "canonical": 1990014422
+      },
+      {
+        "id": 822134745,
+        "canonical": 822134745
+      },
+      {
+        "id": 1460948534,
+        "canonical": 1990014422
+      },
+      {
+        "id": 766967669,
+        "canonical": 766967669
+      },
+      {
+        "id": 1942766358,
+        "canonical": 2108
+      },
+      {
+        "id": 3050092813,
+        "canonical": 3050092813
+      },
+      {
+        "id": 2009500877,
+        "canonical": 1990014422
+      },
+      {
+        "id": 3749454492,
+        "canonical": 3749454492
+      },
+      {
+        "id": 808644159,
+        "canonical": 1043
+      },
+      {
+        "id": 3800276647,
+        "canonical": 3800276647
+      },
+      {
+        "id": 2592664377,
+        "canonical": 2592664377
+      },
+      {
+        "id": 3784977298,
+        "canonical": 1990014422
+      },
+      {
+        "id": 2884593987,
+        "canonical": 1043
+      },
+      {
+        "id": 1162694822,
+        "canonical": 1162694822
+      },
+      {
+        "id": 2605594091,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Tosa Inu",
+    "id": "tosa-inu",
+    "phaseGroup": "B",
+    "legalClass": "10",
+    "status": "planned",
+    "activeQuestionIds": [
+      3749454492
+    ],
+    "sourceMatches": [
+      {
+        "id": 3749454492,
+        "canonical": 3749454492
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Deutscher Schäferhund",
+    "id": "deutscher-schaferhund",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1018,
+      1040,
+      1096,
+      3389489200,
+      953766949,
+      3050092813,
+      3460473751,
+      822134745
+    ],
+    "sourceMatches": [
+      {
+        "id": 1018,
+        "canonical": 1018
+      },
+      {
+        "id": 1040,
+        "canonical": 1040
+      },
+      {
+        "id": 1096,
+        "canonical": 1096
+      },
+      {
+        "id": 2112,
+        "canonical": 3389489200
+      },
+      {
+        "id": 2115,
+        "canonical": 1040
+      },
+      {
+        "id": 3389489200,
+        "canonical": 3389489200
+      },
+      {
+        "id": 3292120915,
+        "canonical": 1040
+      },
+      {
+        "id": 822134745,
+        "canonical": 822134745
+      },
+      {
+        "id": 953766949,
+        "canonical": 953766949
+      },
+      {
+        "id": 1460948534,
+        "canonical": 1990014422
+      },
+      {
+        "id": 219877756,
+        "canonical": 1040
+      },
+      {
+        "id": 3050092813,
+        "canonical": 3050092813
+      },
+      {
+        "id": 3460473751,
+        "canonical": 3460473751
+      },
+      {
+        "id": 673541658,
+        "canonical": 3389489200
+      },
+      {
+        "id": 3784977298,
+        "canonical": 1990014422
+      },
+      {
+        "id": 2797380081,
+        "canonical": 1040
+      },
+      {
+        "id": 57682905,
+        "canonical": 1018
+      },
+      {
+        "id": 3417331066,
+        "canonical": 1040
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Dobermann",
+    "id": "dobermann",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      3389489200
+    ],
+    "sourceMatches": [
+      {
+        "id": 2112,
+        "canonical": 3389489200
+      },
+      {
+        "id": 3389489200,
+        "canonical": 3389489200
+      },
+      {
+        "id": 57682905,
+        "canonical": 1018
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Deutsche Dogge",
+    "id": "deutsche-dogge",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2007725449
+    ],
+    "sourceMatches": [
+      {
+        "id": 2007725449,
+        "canonical": 2007725449
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Irischer Wolfshund",
+    "id": "irischer-wolfshund",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1096,
+      3460473751
+    ],
+    "sourceMatches": [
+      {
+        "id": 1096,
+        "canonical": 1096
+      },
+      {
+        "id": 3460473751,
+        "canonical": 3460473751
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Riesenschnauzer",
+    "id": "riesenschnauzer",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1040
+    ],
+    "sourceMatches": [
+      {
+        "id": 1040,
+        "canonical": 1040
+      },
+      {
+        "id": 2115,
+        "canonical": 1040
+      },
+      {
+        "id": 3292120915,
+        "canonical": 1040
+      },
+      {
+        "id": 219877756,
+        "canonical": 1040
+      },
+      {
+        "id": 2797380081,
+        "canonical": 1040
+      },
+      {
+        "id": 3417331066,
+        "canonical": 1040
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Golden Retriever",
+    "id": "golden-retriever",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1040
+    ],
+    "sourceMatches": [
+      {
+        "id": 1040,
+        "canonical": 1040
+      },
+      {
+        "id": 2115,
+        "canonical": 1040
+      },
+      {
+        "id": 3292120915,
+        "canonical": 1040
+      },
+      {
+        "id": 2797380081,
+        "canonical": 1040
+      },
+      {
+        "id": 3417331066,
+        "canonical": 1040
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "West Highland White Terrier",
+    "id": "west-highland-white-terrier",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1040
+    ],
+    "sourceMatches": [
+      {
+        "id": 1040,
+        "canonical": 1040
+      },
+      {
+        "id": 2115,
+        "canonical": 1040
+      },
+      {
+        "id": 3292120915,
+        "canonical": 1040
+      },
+      {
+        "id": 219877756,
+        "canonical": 1040
+      },
+      {
+        "id": 2797380081,
+        "canonical": 1040
+      },
+      {
+        "id": 3417331066,
+        "canonical": 1040
+      }
+    ],
+    "aliases": [
+      "Westie"
+    ]
+  },
+  {
+    "name": "Dackel",
+    "id": "dackel",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      822134745
+    ],
+    "sourceMatches": [
+      {
+        "id": 822134745,
+        "canonical": 822134745
+      },
+      {
+        "id": 219877756,
+        "canonical": 1040
+      }
+    ],
+    "aliases": [
+      "Teckel",
+      "Dachshund"
+    ]
+  },
+  {
+    "name": "Gordon Setter",
+    "id": "gordon-setter",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      3460473751
+    ],
+    "sourceMatches": [
+      {
+        "id": 3460473751,
+        "canonical": 3460473751
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Siberian Husky",
+    "id": "siberian-husky",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      3460473751
+    ],
+    "sourceMatches": [
+      {
+        "id": 3460473751,
+        "canonical": 3460473751
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Kuvasz",
+    "id": "kuvasz",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2093,
+      2094,
+      2095135566
+    ],
+    "sourceMatches": [
+      {
+        "id": 2093,
+        "canonical": 2093
+      },
+      {
+        "id": 2094,
+        "canonical": 2094
+      },
+      {
+        "id": 2095135566,
+        "canonical": 2095135566
+      },
+      {
+        "id": 2638588132,
+        "canonical": 2094
+      },
+      {
+        "id": 3976634873,
+        "canonical": 2094
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Cane Corso Italiano",
+    "id": "cane-corso-italiano",
+    "phaseGroup": "C",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      3389489200
+    ],
+    "sourceMatches": [
+      {
+        "id": 3389489200,
+        "canonical": 3389489200
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Französische Bulldogge",
+    "id": "franzosische-bulldogge",
+    "phaseGroup": "D",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      171,
+      1096
+    ],
+    "sourceMatches": [
+      {
+        "id": 171,
+        "canonical": 171
+      },
+      {
+        "id": 1096,
+        "canonical": 1096
+      },
+      {
+        "id": 3171,
+        "canonical": 171
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Englische Bulldogge",
+    "id": "englische-bulldogge",
+    "phaseGroup": "D",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1018,
+      1887644751,
+      2078909495,
+      2007725449
+    ],
+    "sourceMatches": [
+      {
+        "id": 1018,
+        "canonical": 1018
+      },
+      {
+        "id": 1887644751,
+        "canonical": 1887644751
+      },
+      {
+        "id": 2078909495,
+        "canonical": 2078909495
+      },
+      {
+        "id": 2007725449,
+        "canonical": 2007725449
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Chihuahua",
+    "id": "chihuahua",
+    "phaseGroup": "D",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      186,
+      198
+    ],
+    "sourceMatches": [
+      {
+        "id": 186,
+        "canonical": 186
+      },
+      {
+        "id": 198,
+        "canonical": 198
+      },
+      {
+        "id": 3186,
+        "canonical": 186
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Mops",
+    "id": "mops",
+    "phaseGroup": "D",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1887644751
+    ],
+    "sourceMatches": [
+      {
+        "id": 1887644751,
+        "canonical": 1887644751
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Cavalier King Charles Spaniel",
+    "id": "cavalier-king-charles-spaniel",
+    "phaseGroup": "D",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      1887644751
+    ],
+    "sourceMatches": [
+      {
+        "id": 1887644751,
+        "canonical": 1887644751
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Bordeauxdogge",
+    "id": "bordeauxdogge",
+    "phaseGroup": "D",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2093,
+      2095135566
+    ],
+    "sourceMatches": [
+      {
+        "id": 2093,
+        "canonical": 2093
+      },
+      {
+        "id": 2095135566,
+        "canonical": 2095135566
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Border Collie",
+    "id": "border-collie",
+    "phaseGroup": "E",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      161
+    ],
+    "sourceMatches": [
+      {
+        "id": 161,
+        "canonical": 161
+      },
+      {
+        "id": 3161,
+        "canonical": 161
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Kangal",
+    "id": "kangal",
+    "phaseGroup": "E",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      161
+    ],
+    "sourceMatches": [
+      {
+        "id": 161,
+        "canonical": 161
+      },
+      {
+        "id": 3161,
+        "canonical": 161
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Beagle",
+    "id": "beagle",
+    "phaseGroup": "E",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      161
+    ],
+    "sourceMatches": [
+      {
+        "id": 161,
+        "canonical": 161
+      },
+      {
+        "id": 3161,
+        "canonical": 161
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "American Bully",
+    "id": "american-bully",
+    "phaseGroup": "terms",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2078909495
+    ],
+    "sourceMatches": [
+      {
+        "id": 2078909495,
+        "canonical": 2078909495
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Old English Bulldog",
+    "id": "old-english-bulldog",
+    "phaseGroup": "terms",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2078909495
+    ],
+    "sourceMatches": [
+      {
+        "id": 2078909495,
+        "canonical": 2078909495
+      }
+    ],
+    "aliases": [
+      "Olde English Bulldogge (UKC; Zuordnung prüfen)"
+    ]
+  },
+  {
+    "name": "Alaunt Bull",
+    "id": "alaunt-bull",
+    "phaseGroup": "terms",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2078909495
+    ],
+    "sourceMatches": [
+      {
+        "id": 2078909495,
+        "canonical": 2078909495
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "name": "Alba Bull",
+    "id": "alba-bull",
+    "phaseGroup": "terms",
+    "legalClass": null,
+    "status": "planned",
+    "activeQuestionIds": [
+      2078909495
+    ],
+    "sourceMatches": [
+      {
+        "id": 2078909495,
+        "canonical": 2078909495
+      }
+    ],
+    "aliases": []
+  }
+]

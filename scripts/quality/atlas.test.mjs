@@ -1,0 +1,226 @@
+/* scripts/quality/atlas.test.mjs */
+
+/**
+ * @file Daten- und Funktionsprüfung des Atlasprototyps.
+ * @description Prüft Quelldaten, statische Seitenerzeugung und maßstabsgerechte Interaktion ohne DOM-Abhängigkeit.
+ * @author Benjamin Bennewitz [B²]
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import vm from 'node:vm';
+import { projectRoot } from '../config.mjs';
+import fixtures from './learning-fixtures.cjs';
+
+const read = path => readFileSync(resolve(projectRoot, path), 'utf8');
+const profile = JSON.parse(read('docs/atlas/rottweiler.json'));
+const phase = JSON.parse(read('docs/atlas/phase-1.json'));
+
+function canonicalPool() {
+  const { scope } = fixtures.environment(['data', 'essen', 'regional-packs', 'regional-catalogues']);
+  const pack = scope.LHUNDG_REGIONAL_PACKS;
+  const byId = new Map([...scope.LHUNDG_QUESTIONS, ...pack.questions, ...(pack.ownQuestions || [])].map(question => [question.id, question]));
+  return scope.LHUNDG_BUILD_UNIFIED_QUESTIONS(byId);
+}
+
+test('Atlas-Arbeitsliste besitzt eindeutige IDs, 35 Rassen und vier gesonderte Begriffe', () => {
+  assert.equal(phase.length, 39);
+  assert.equal(new Set(phase.map(breed => breed.id)).size, 39);
+  assert.equal(phase.filter(breed => breed.legalClass === '3').length, 4);
+  assert.equal(phase.filter(breed => breed.legalClass === '10').length, 10);
+  assert.equal(phase.filter(breed => breed.phaseGroup === 'terms').length, 4);
+  const pool = canonicalPool();
+  for (const breed of phase) for (const id of breed.activeQuestionIds) assert(pool.has(id), `${breed.name}: ${id}`);
+  for (const [id] of profile.questions) assert(pool.has(id), `Profilfrage ${id}`);
+});
+
+test('Das Musterprofil enthält lokale Ansichten, eindeutige Markierungen und explizite Quellen', () => {
+  assert.deepEqual(profile.images.views.map(view => view.id), ['side','front','rear']);
+  for (const view of profile.images.views) {
+    for (const suffix of ['', '-small']) assert(existsSync(resolve(projectRoot, `assets/atlas/${profile.slug}-${view.id}${suffix}.webp`)));
+    for (const [name,text,x,y] of view.markers) assert(name && text && x > 0 && x < 100 && y > 0 && y < 100);
+  }
+  for (const sex of Object.values(profile.measurements)) assert(sex.minCm > 0 && sex.minCm < sex.maxCm && sex.weightKgApprox > 0);
+  assert.equal(profile.lifespan, null);
+  assert.equal(profile.images.status, 'ai-draft');
+  for (const url of Object.values(profile.sources)) assert.equal(new URL(url).protocol, 'https:');
+});
+
+test('Die erzeugten Atlas-Seiten stimmen bytebereinigt mit den redaktionellen Quelldaten überein', () => {
+  const result = spawnSync(process.execPath, ['scripts/generate-atlas.mjs','--check'], { cwd: projectRoot, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+});
+
+/** Minimaler Ersatz für die vom Modul tatsächlich genutzten DOM-Schnittstellen. */
+function element(value = '') {
+  return {value, attributes: {}, dataset: {}, listeners: {}, hidden: true, textContent: '',
+    setAttribute(name, val) { this.attributes[name] = String(val); },
+    addEventListener(name, callback) { this.listeners[name] = callback; }};
+}
+
+test('Größenvergleich synchronisiert Geschlecht, manuelle Werte und maßstabstreue SVG-Linien', () => {
+  const selectors = ['human-height','dog-height','human-shape','dog-shape','human-line','dog-line','human-text','dog-text','size-result','size-controls'];
+  const nodes = Object.fromEntries(selectors.map(key => [`[data-${key}]`, element()]));
+  const human = nodes['[data-human-height]']; const dog = nodes['[data-dog-height]'];
+  human.value = '175'; dog.value = '65';
+  const male = element(); male.dataset.sizeSex = '65';
+  const female = element(); female.dataset.sizeSex = '60';
+  const root = {querySelector: key => nodes[key], querySelectorAll: () => [male,female]};
+  vm.runInNewContext(read('scripts/atlas/size.js'), {document: {querySelectorAll: () => [root]}});
+  assert.equal(nodes['[data-human-line]'].attributes.y1, String(248 - 175*1.08));
+  female.listeners.click(); assert.equal(dog.value, '60');
+  assert.equal(nodes['[data-dog-line]'].attributes.y1, String(248 - 60*1.08));
+  assert.equal(Number(nodes['[data-dog-line]'].attributes.x1), 205 + 60.843 * 60 * 1.08 / 100); 
+  assert.equal(female.attributes['aria-pressed'], 'true');
+  dog.value = '70'; dog.listeners.input();
+  assert.equal(female.attributes['aria-pressed'], 'false');
+  assert.match(nodes['[data-size-result]'].textContent, /70 cm Widerristhöhe/);
+  for (const height of [15, 110]) {
+    dog.value = String(height); dog.listeners.input();
+    assert.equal(Number(nodes['[data-dog-line]'].attributes.y1), 248 - height*1.08);
+  }
+});
+
+test('Galerie schaltet nur die aktive Perspektive frei und setzt Zoom beim Wechsel zurück', () => {
+  const views = ['side','front','rear'].map(name => ({...element(), dataset: {atlasView: name}}));
+  const buttons = ['side','front','rear'].map(name => ({...element(), dataset: {atlasPerspective: name}}));
+  const marker = {...element(), style: {}, dataset: {x: '40', y: '50', atlasFeature: 'Testmerkmal'}};
+  const markers = element(); const zoom = element(); const description = element(); const tools = element();
+  const viewport = {scrollLeft: 20}; const classes = new Set();
+  const all = {'[data-atlas-view]': views, '[data-atlas-perspective]': buttons, '[data-atlas-feature]': [marker]};
+  const one = {'[data-atlas-markers]': markers, '[data-atlas-zoom]': zoom, '[data-atlas-description]': description,
+    '.atlas-gallery-viewport': viewport, '[data-atlas-tools]': tools};
+  const gallery = {querySelectorAll: key => all[key], querySelector: key => one[key],
+    classList: {toggle(name, active) { if (active) classes.add(name); else classes.delete(name); }}};
+  vm.runInNewContext(read('scripts/atlas/profile.js'), {document: {querySelectorAll: () => [gallery]}});
+  assert.equal(views[0].hidden, false); assert.equal(views[1].hidden, true);
+  markers.listeners.click(); assert(classes.has('atlas-markers-visible'));
+  marker.listeners.click(); assert.equal(description.textContent, 'Testmerkmal');
+  zoom.listeners.click(); assert(classes.has('atlas-zoomed'));
+  buttons[1].listeners.click(); assert.equal(views[1].hidden, false); assert.equal(views[0].hidden, true);
+  assert.equal(zoom.attributes['aria-pressed'], 'false'); assert.equal(viewport.scrollLeft, 0);
+});
+
+test('Atlaskartensuche erkennt Synonyme und blendet ausschließlich nicht passende Karten aus', () => {
+  const tools = element(); const search = {...element(), closest: () => tools}; const count = element();
+  const cards = ['Rottweiler Metzgerhund','Mastín Español'].map(name => ({...element(), dataset: {atlasCard: name}, hidden: false}));
+  const document = {querySelector: key => key === '[data-atlas-search]' ? search : count, querySelectorAll: () => cards};
+  vm.runInNewContext(read('scripts/atlas/overview.js'), {document});
+  search.value = 'mastin espanol'; search.listeners.input(); assert.equal(cards[0].hidden, true); assert.equal(cards[1].hidden, false);
+  search.value = 'Metzgerhund'; search.listeners.input(); assert.equal(cards[0].hidden, false); assert.equal(cards[1].hidden, true);
+  search.value = ''; search.listeners.input(); assert(cards.every(card => !card.hidden));
+  assert.equal(count.textContent, '2 Rasseprofile');
+});
+
+
+test('Vergleichsprofil verwendet eine einheitliche fünfstufige Skala mit belegten Einzelwerten', () => {
+  const schema = JSON.parse(read('docs/atlas/ratings.json'));
+  assert.equal(schema.version, profile.ratings.version);
+  assert.equal(schema.levels.length, 5);
+  assert.equal(schema.metrics.length, 6);
+  assert.equal(new Set(schema.metrics.map(metric => metric.id)).size, schema.metrics.length);
+  assert.equal(profile.ratings.status, 'editorial');
+  const html = read('hundeatlas-rottweiler.html');
+  for (const metric of schema.metrics) {
+    assert.equal(metric.anchors.length, 5);
+    assert(metric.anchors.every(Boolean));
+    const entry = profile.ratings.values[metric.id];
+    assert(entry && Number.isInteger(entry.value) && entry.value >= 1 && entry.value <= 5);
+    assert(entry.reason && entry.sources.length > 0);
+    for (const key of entry.sources) assert.equal(new URL(profile.sources[key]).protocol, 'https:');
+    const rating = html.split(`data-rating="${metric.id}"`)[1].split('</div>\n          </div>')[0];
+    const track = rating.match(/class="atlas-rating-track"[^>]*>(.*?)<\/div>/)[1];
+    assert.equal((track.match(/<span/g) || []).length, 5);
+    assert.equal((track.match(/is-filled/g) || []).length, entry.value);
+    assert(rating.includes(`${entry.value}/5`));
+  }
+  assert.match(html, /Redaktionelle Orientierung/);
+  assert.doesNotMatch(html, /atlas-rating-source|atlas-rating-method/);
+  for (const entry of Object.values(profile.ratings.values)) assert(!html.includes(entry.reason));
+});
+
+
+test('Atlas bleibt allgemein; Rechtsinformationen sind regional und Quellen bleiben intern', () => {
+  const overview = read('hundeatlas.html');
+  const html = read('hundeatlas-rottweiler.html');
+  const main = html.split('<main ')[1].split('</main>')[0];
+  assert.doesNotMatch(overview.split('<main ')[1].split('</main>')[0], /NRW|LHundG/);
+  assert.doesNotMatch(html.match(/<div class="atlas-profile-heading">.*?<\/div>/s)[0], /NRW|LHundG/);
+  assert.match(main, /Haltung in NRW/);
+  assert.match(main, /Haltungserlaubnis erforderlich/);
+  assert.match(main, /Haltung &amp; Recht in NRW/);
+  assert.match(main, /In anderen Regionen können andere Vorschriften gelten/);
+  for (const url of Object.values(profile.sources)) assert(!main.includes(url));
+});
+
+
+test('Atlasprofil enthält sieben statische Register und freien Größenbereich für ausgewachsene Hunde', () => {
+  const html = read('hundeatlas-rottweiler.html');
+  const tabs = html.match(/<nav id="atlasProfileTabs".*?<\/nav>/s)[0];
+  const targets = [...tabs.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  const panels = [...html.matchAll(/<section id="([^"]+)"[^>]*data-atlasprofile-chapter[^>]*>/g)].map(match => match[1]);
+  assert.equal(targets.length, 7);
+  assert.deepEqual(targets, panels);
+  assert.match(html, /id="atlasDog"[^>]*min="15" max="110"/);
+  assert.match(html, /href="#recht" data-chapter-link="atlasProfile"/);
+  for (const name of ['human', 'dog']) {
+    const path = `assets/atlas/size-${name}.webp`;
+    assert(html.includes(`<image href="${path}?v=5"`));
+    assert(existsSync(resolve(projectRoot, path)));
+    assert(read('deployment/deploy-lhundg-server.sh').includes(`'${path}'`));
+  }
+});
+
+
+test('Neue Atlasprofile sind vollständig, regional korrekt verlinkt und im Deployment enthalten', () => {
+  const pool = canonicalPool();
+  for (const [slug, legal] of [['american-staffordshire-terrier','3'], ['dogo-argentino','10'], ['staffordshire-bullterrier','3'], ['bullmastiff','10']]) {
+    const breed = JSON.parse(read(`docs/atlas/${slug}.json`));
+    const page = `hundeatlas-${slug}.html`;
+    const html = read(page);
+    assert.equal(breed.law.class, legal);
+    assert(phase.some(entry => entry.id === slug && entry.status === 'prototype' && entry.legalClass === legal));
+    assert.match(html, /id="atlasDog"[^>]*min="15" max="110"/);
+    assert(html.includes('class="action-link" href="lernen.html?mode=all'));
+    assert(!html.includes('null kg'));
+    for (const [id] of breed.questions) assert(pool.has(id));
+    for (const view of breed.images.views) {
+      for (const suffix of ['', '-small']) {
+        const path = `assets/atlas/${slug}-${view.id}${suffix}.webp`;
+        assert(existsSync(resolve(projectRoot, path)));
+        assert(read('deployment/deploy-lhundg-server.sh').includes(`'${path}'`));
+      }
+      for (const [name,text,x,y] of view.markers) assert(name && text && x > 0 && x < 100 && y > 0 && y < 100);
+    }
+    for (const entry of Object.values(breed.ratings.values)) {
+      assert(entry.value >= 1 && entry.value <= 5 && entry.reason);
+      for (const key of entry.sources) assert.equal(new URL(breed.sources[key]).protocol, 'https:');
+    }
+    assert(read('sitemap.xml').includes(page));
+    assert(read('deployment/deploy-lhundg-local.cmd').includes(page));
+    assert(read('deployment/deploy-lhundg-server.sh').includes(page));
+  }
+});
+
+
+test('Alltagshinweise sind vollständig, intern belegt und im bestehenden Haltungsregister sichtbar', () => {
+  for (const slug of ['rottweiler', 'american-staffordshire-terrier', 'dogo-argentino', 'staffordshire-bullterrier', 'bullmastiff']) {
+    const breed = JSON.parse(read(`docs/atlas/${slug}.json`));
+    const html = read(`hundeatlas-${slug}.html`);
+    const care = html.split('<section id="haltung"')[1].split('<section id="gesundheit"')[0];
+    assert.match(care, /Alltag &amp; Ausstattung/);
+    assert.deepEqual(Object.keys(breed.everyday), ['coat', 'cold', 'heat', 'equipment']);
+    for (const entry of Object.values(breed.everyday)) {
+      assert(entry.text && entry.sources.length);
+      assert(care.includes(entry.text));
+      for (const key of entry.sources) {
+        const source = breed.sources[key];
+        assert.equal(new URL(source).protocol, 'https:');
+        assert(!care.includes(source));
+      }
+    }
+    assert.match(care, /Temperaturangaben sind keine festen Grenzen/);
+  }
+});
