@@ -64,11 +64,16 @@ window.LHUNDG_TRAINER.Review = class Review {
   }
 
   /** Startet eine feste Fragenfolge ohne die bisherigen Antworten zu löschen. */
-  start() {
+  start(topic = 'all') {
     if (this.session.isExam || this.active) return;
-    const questions = this.errors();
+    const questions = this.errors().filter(question => topic === 'all' || this.core.learningTopics(question).includes(topic));
     if (!questions.length) return;
     this.view.filters.clear();
+    if (topic !== 'all') {
+      this.session.state.category = topic;
+      this.dom.get('categoryFilter').value = topic;
+      this.view.filters.syncTopicUrl();
+    }
     this.questions = questions;
     this.active = true;
     /* Die vorhandene Kartenkomponente erhält nur einen flüchtigen Antwortstand. */

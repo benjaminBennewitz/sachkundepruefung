@@ -287,6 +287,21 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
       .some(question => question.id === last.id);
   }
 
+  /** @returns {SachkundeQuestion[]} Vollständiger Lernkatalog des gewählten Themas, ohne Such- oder Statusfilter. */
+  catalogueQuestions() {
+    return this.state.category === 'all' ? this.session.questions : this.session.questions.filter(question =>
+      this.core.learningTopics(question).includes(this.state.category));
+  }
+
+  /** Erkennt ausschließlich das Ende eines vollständigen Lernkatalogs, nicht das Ende einer Trefferliste. */
+  canCompleteCatalogue() {
+    if (this.session.isExam || this.view.review?.active || this.view.review?.choosing ||
+      this.state.search || this.state.status !== 'all' || !this.state.items.length ||
+      this.state.index + this.view.pageSize() < this.state.items.length) return false;
+    const questions = this.catalogueQuestions();
+    return this.state.items.length === questions.length && this.state.items.at(-1)?.id === questions.at(-1)?.id;
+  }
+
   /**
    * Benennt Blätteraktionen und die Position ausdrücklich innerhalb der aktiven Trefferfolge.
    *
@@ -300,12 +315,13 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
     const range = this.view.pageSize() > 1 ? `–${end}` : '';                                       // Listen zeigen ihre vollständige Seitenspanne.
 
     const completeExam = this.canCompleteExam();
+    const completeCatalogue = this.canCompleteCatalogue();
     this.dom.get('previous').disabled = this.state.index <= 0;
-    this.dom.get('next').disabled = !completeExam && this.state.index + this.view.pageSize() >= this.state.items.length;
+    this.dom.get('next').disabled = !completeExam && !completeCatalogue && this.state.index + this.view.pageSize() >= this.state.items.length;
     this.dom.get('previous').textContent = search ? 'Vorherige Treffer' : 'Zurück';
     const next = this.dom.get('next');
-    next.textContent = completeExam ? 'Test auswerten' : search ? 'Nächste Treffer' : 'Weiter';
-    next.setAttribute('data-evaluate', String(completeExam));
+    next.textContent = completeExam ? 'Test auswerten' : completeCatalogue ? 'Lernstand ansehen' : search ? 'Nächste Treffer' : 'Weiter';
+    next.setAttribute('data-evaluate', String(completeExam || completeCatalogue));
     this.dom.get('position').textContent = this.state.items.length
       ? `${prefix}${this.state.index + 1}${range} von ${this.state.items.length}`
       : 'Keine Treffer';

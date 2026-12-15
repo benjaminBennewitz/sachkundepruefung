@@ -78,6 +78,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
   /** @param {boolean} refilter Ob eine geänderte Frage aus dem aktiven Filter fallen kann. */
   refresh(refilter) {
+    this.closeCatalogueEnd();
     this.updateOverview();  // Synchronisiert Fortschritt, Merker und Bewertungszustände der Fragenverweise.
     // Eine Frage, die den aktiven Merk- oder Fehlerfilter verlässt, erfordert eine neue Trefferliste.
     if (refilter) this.applyFilters({ reset: false, focus: true });
@@ -206,6 +207,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
   /** @param {boolean} [focus=false] Fokussiert die erste sichtbare Frage ohne Scrollsprung. */
   render(focus = false) {
+    this.closeCatalogueEnd();
     window.refreshCustomControls?.();  // Synchronisiert die sichtbaren Custom Controls mit ihren nativen Auswahlwerten.
     this.filters.updateSummary();      // Hält Listenaktion und Filterhinweis auch beim reinen Ansichtswechsel synchron.
     document.body.classList.toggle('tv-mode', this.state.view === 'tv');
@@ -216,6 +218,13 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
     // Ein ausdrücklich angeforderter Fokuswechsel macht die erste sichtbare Frage zum Tastaturziel.
     if (focus) this.focusQuestion();
+  }
+
+  /** Schließt den unveränderten Abschluss bei Navigation oder Änderung des Lernstands. */
+  closeCatalogueEnd() {
+    if (!this.catalogueEndVisible) return;
+    this.catalogueEndVisible = false;
+    this.dom.get('result').hidden = true;
   }
 
   /** Baut ausschließlich die sichtbaren Fragen oder den Leerzustand auf. */

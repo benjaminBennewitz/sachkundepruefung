@@ -19,7 +19,6 @@ window.LHUNDG_TRAINER.Results = class Results {
       'Diese Übungsrunde hat keine verbindliche Bestehensgrenze. ' +
       'Die prüfende Stelle beurteilt deine Sachkunde, gegebenenfalls im Gespräch.'
   };
-
   /** @param {TrainerSession} session Lernzustand. @param {TrainerLearningView} view Sichtbare Lernansicht. */
   constructor(session, view) {
     this.session = session;                // Gemeinsame Sitzung als einzige Quelle für Lern- und Prüfungszustand.
@@ -28,7 +27,6 @@ window.LHUNDG_TRAINER.Results = class Results {
     this.dom = window.LHUNDG_TRAINER.dom;  // Vorhandene sichere Helfer zum Erzeugen und Auffinden von DOM-Elementen.
     this.core = window.LHUNDG_CORE;        // DOM-unabhängige Regeln für Vollständigkeit, Validierung und Wertung.
   }
-
   /** @param {boolean} [intermediate=false] Nur vollständig beantwortete Fragen werten. @returns {Promise<void>} Abschluss. */
   async evaluate(intermediate = false) {
     const chosen = this.questionsToEvaluate(intermediate);                // Für die angeforderte Zwischen- oder Gesamtauswertung relevante Fragen.
@@ -49,7 +47,6 @@ window.LHUNDG_TRAINER.Results = class Results {
 
     this.completeEvaluation(chosen, intermediate);
   }
-
   /** Schließt den offenen Versuch bei Fristende unabhängig von einer laufenden Bestätigungsfrage. */
   finishOnTimeout() {
     if (this.state.finished) return;
@@ -57,13 +54,11 @@ window.LHUNDG_TRAINER.Results = class Results {
     this.state.timedOut = true;
     this.completeEvaluation(this.session.questions, false, true);
   }
-
   /** Zeigt einen bereits wegen Zeitablaufs abgeschlossenen Versuch ohne erneuten Abschluss. */
   restoreTimedResult() {
     this.render(this.calculate(this.session.questions), false);
     this.dom.get('result').hidden = false;
   }
-
   /**
    * Verwendet für manuellen und zeitbedingten Abschluss dieselbe Wertung.
    * @param {SachkundeQuestion[]} chosen Auswahl.
@@ -90,7 +85,6 @@ window.LHUNDG_TRAINER.Results = class Results {
       window.openSupportDialog?.({ automatic: true, returnFocus: this.dom.get('result') });  // Öffnet den optional vorhandenen Unterstützungshinweis mit Rückkehr zum Ergebnis.
     }
   }
-
   /** Beschränkt nur die Zwischenauswertung auf bereits vollständig beantwortete Fragen. */
   questionsToEvaluate(intermediate) {
     // Eine Gesamtauswertung umfasst auch offene und unvollständige Fragen.
@@ -130,7 +124,6 @@ window.LHUNDG_TRAINER.Results = class Results {
     if (!accepted && !signal?.aborted) this.view.goTo?.(chosen[open[0] - 1].id);
     return accepted;
   }
-
   /** @param {SachkundeQuestion[]} chosen Fragen, deren aktuelle Antworten als geprüft markiert werden. */
   markEvaluated(chosen) {
     // Nur Prüfungsmodi benötigen einen sitzungsbezogenen Abschlussstatus.
@@ -144,7 +137,6 @@ window.LHUNDG_TRAINER.Results = class Results {
     this.session.persist();  // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
     this.view.render();      // Zeigt die aktualisierten Karten und synchronisiert ihre Zustände mit der Navigation.
   }
-
   /** @param {SachkundeQuestion[]} chosen Auswahl. @returns {object} Gesamt- und optionale Abschnittswertung. */
   calculate(chosen) {
     // Alle nicht exakt richtigen Fragen, einschließlich offener und unvollständiger.
@@ -160,7 +152,6 @@ window.LHUNDG_TRAINER.Results = class Results {
       sectionScore: sections ? this.core.evaluateSections(chosen, this.state.answers, sections, sectionRate, passCount) : null
     };
   }
-
   /** @param {object} score Ergebnis. @param {boolean} intermediate Zwischenstand. @returns {string} Ergebnistitel. */
   title(score, intermediate) {
     if (score.sectionScore && this.session.mode === 'essenexam') {
@@ -208,8 +199,52 @@ window.LHUNDG_TRAINER.Results = class Results {
     return `Mindestens ${config.passCount} von ${config.examCount} sind in diesem Übungstest erforderlich. Keine Garantie für die echte Prüfung.`;
   }
 
+  /** Zeigt den unveränderten Lernstand des vollständigen aktuellen Themenkatalogs, ohne offene Antworten zu werten. */
+  showCatalogueEnd() {
+    const topic = this.state.category;
+    const questions = this.view.filters.catalogueQuestions();
+    const groups = { correct: [], wrong: [], pending: [], open: [] };
+    for (const question of questions) {
+      const answer = this.state.answers.get(question.id);
+      const status = !this.core.complete(question, answer) ? 'open' :
+        this.state.checked.get(question.id) !== this.session.signature(question) ? 'pending' :
+          this.core.exact(answer, question.correct) ? 'correct' : 'wrong';
+      groups[status].push(question);
+    }
+    const result = this.dom.get('result');
+    const stats = this.dom.node('div', undefined, 'result-stats catalogue-end-stats');
+    const bar = this.dom.node('div', undefined, 'catalogue-end-progress');
+    bar.setAttribute('aria-hidden', 'true');
+    for (const [key, label] of [['correct', 'Richtig'], ['wrong', 'Falsch'], ['pending', 'Ungeprüft'], ['open', 'Offen']]) {
+      const stat = this.createStat(String(groups[key].length), label);
+      stat.className += ` catalogue-end-${key}`;
+      stats.append(stat);
+      const segment = this.dom.node('span', undefined, `catalogue-end-segment-${key}`);
+      segment.style.setProperty('--segment-weight', String(groups[key].length));
+      bar.append(segment);
+    }
+    const actions = this.dom.node('div', undefined, 'catalogue-end-actions');
+    const add = (label, action) => actions.append(this.dom.button(label, actions.children.length ? 'secondary' : 'primary', action));
+    if (groups.open.length) add(`Offene Fragen beantworten (${groups.open.length})`, () => this.view.goTo(groups.open[0].id, { keepFilters: true }));
+    if (groups.pending.length) add(`Antworten auswerten (${groups.pending.length})`, () => { this.markEvaluated(groups.pending); this.showCatalogueEnd(); });
+    if (groups.wrong.length) add(`Fehler wiederholen (${groups.wrong.length})`, () => this.view.review.start(topic));
+    const practice = this.dom.button('Wissen im Übungstest prüfen', actions.children.length ? 'secondary' : 'primary',
+      () => window.LHUNDG_TRAINER.openFreeExamConfigurator(practice, topic));
+    practice.setAttribute('aria-haspopup', 'dialog');
+    actions.append(practice);
+    const catalogues = this.dom.node('a', 'Anderen Katalog wählen ↗', 'button secondary');
+    catalogues.href = 'index.html#kataloge';
+    const exits = this.dom.node('div', undefined, 'catalogue-end-actions catalogue-end-exit');
+    exits.append(catalogues, this.dom.button('Zur letzten Fragenseite', 'secondary', () => { this.view.closeCatalogueEnd(); this.dom.get('next').focus(); }));
+    result.replaceChildren(this.dom.node('h3', `${topic === 'all' ? this.session.config.title : topic} · Katalogende`),
+      this.dom.node('p', 'Du hast das Ende dieses Lernbereichs erreicht. Wie möchtest du weitermachen?'), stats, bar, actions, exits);
+    this.view.catalogueEndVisible = true;
+    this.show();
+  }
+
   /** @param {object} score Ergebnis. @param {boolean} intermediate Zwischenstand. */
   render(score, intermediate) {
+    this.view.catalogueEndVisible = false;
     const result = this.dom.get('result');  // Vorhandener Ergebnisbereich, dessen bisheriger Inhalt vollständig ersetzt wird.
 
     result.replaceChildren(

@@ -173,7 +173,7 @@
   }
 
   /** Öffnet Konfiguration und Vorlagen ohne verschachtelte Modale. */
-  async function openConfigurator(origin, showSaved = false) {
+  async function openConfigurator(origin, showSaved = false, topic = null) {
     origin = origin.closest('#learning-tests') ? document.querySelector('[data-learning-tool="tests"]') : origin;
     await window.LHUNDG_LEARNERS_READY;
     await free.loadPool();
@@ -182,7 +182,9 @@
     const panel = node('div');
     let decision;
     const choose = value => { decision = value; close('apply'); };
-    const edit = (config = free.last(), id = undefined) => {
+    const initial = free.topics.includes(topic) ? { ...free.defaults(), topics: [topic], name: `Übungstest ${topic}` } :
+      topic === null ? free.last() : free.defaults();
+    const edit = (config = initial, id = undefined) => {
       newTab.setAttribute('aria-pressed', 'true');
       savedTab.setAttribute('aria-pressed', 'false');
       panel.replaceChildren(buildForm(config, id, choose));
@@ -232,5 +234,6 @@
 
   document.querySelectorAll('[data-free-random]').forEach(control => control.addEventListener('click', () => random(control).catch(notify)));
   document.querySelectorAll('[data-free-custom]').forEach(control => control.addEventListener('click', () => openConfigurator(control).catch(notify)));
+  trainer.openFreeExamConfigurator = (origin, topic) => openConfigurator(origin, false, topic).catch(notify);
   trainer.launchFreeExam = config => launch(config).catch(notify);
 })();

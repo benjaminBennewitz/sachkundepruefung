@@ -153,6 +153,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     /* Der letzte Testschritt verwendet dieselbe Auswertung und Abschlusswarnung wie die vorhandene Aktion. */
     this.dom.get('next').addEventListener('click', () => {
       if (this.view.filters.canCompleteExam()) this.results.evaluate(false);
+      else if (this.view.filters.canCompleteCatalogue()) this.results.showCatalogueEnd();
       else this.view.step(1);
     });
     this.dom.get('resume').addEventListener('click', () => this.view.resume());                                // Öffnet die nächste noch unvollständig beantwortete Frage.

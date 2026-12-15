@@ -27,6 +27,7 @@
    08   Merkmale an Aufgabenbildern
    09   Antwortstatus und Prüfaktion
    10   Prüfungsabschluss und Abbruch
+   11   Katalogabschluss
    ========================================================================== */
 
 /* ===========================================================================
@@ -1828,5 +1829,76 @@ screen and (max-height: 719px) {
 
   .learning-page .workspace-footer .learning-actions .exam-abort {
     margin-inline-start: 0;
+  }
+}
+
+/* ===========================================================================
+   11   Katalogabschluss
+   ========================================================================== */
+
+/* Der Katalogabschluss unterscheidet geprüfte, ungeprüfte und offene Antworten. */
+.learning-page .catalogue-end-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+}
+
+.learning-page .catalogue-end-correct strong {
+  color: var(--ok);
+}
+
+.learning-page .catalogue-end-wrong strong {
+  color: var(--bad);
+}
+
+.learning-page .catalogue-end-progress {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.learning-page .catalogue-end-progress > span {
+  flex: var(--segment-weight) 1 0;
+}
+
+.learning-page .catalogue-end-segment-correct {
+  background: var(--ok);
+}
+
+.learning-page .catalogue-end-segment-wrong {
+  background: var(--bad);
+}
+
+.learning-page .catalogue-end-segment-pending {
+  background: var(--missing);
+}
+
+.learning-page .catalogue-end-segment-open {
+  background: var(--control-line);
+}
+
+.learning-page .catalogue-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.learning-page .catalogue-end-exit {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+.learning-page .catalogue-end-actions .secondary:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+@media screen and (max-width: 600px) {
+  .learning-page .catalogue-end-actions > * {
+    flex: 1 1 100%;
   }
 }

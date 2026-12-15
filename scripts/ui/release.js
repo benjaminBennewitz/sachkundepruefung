@@ -10,6 +10,18 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.15',
+    date: '15. Dezember 2026',
+    title: 'Dein Wissen. Dein Test. Dein nächster Schritt.',
+    message: 'Mit freien Übungstests und einer verbesserten Nutzerführung entscheidest du selbst, wie du dein Wissen vertiefst und überprüfst.',
+    features: [
+      ['Lass dich überraschen.', 'Der neue Zufallstest stellt dir 30 bis 50 Fragen aus allen Themengebieten zusammen. Das Zeitlimit richtet sich nach der Fragenanzahl. Mit mindestens 75 % erreichst du das Übungsziel.'],
+      ['Erstelle deinen eigenen Übungstest.', 'Wähle deinen Testnamen, deine Themengebiete, die Fragenanzahl, die Bestehensgrenze und auf Wunsch ein Zeitlimit mit eigener Dauer. Persönliche Testvorlagen kannst du speichern, bearbeiten und erneut mit einer neuen Fragenauswahl starten.'],
+      ['Deine Testergebnisse im Griff.', 'Auf der Startseite kannst du einzelne Testergebnisse oder den gesamten Prüfungsverlauf löschen und Tests wiederholen. Dein Lernfortschritt bleibt dabei erhalten.'],
+      ['Klarere Wege durch den Test.', 'Freie und vorgefertigte Testreihen sind deutlich voneinander getrennt. Du kannst einen laufenden Test gezielt abbrechen. Die Auswertung konzentriert sich auf deinen aktuellen Versuch und bietet direkte Wege zu den Testfragen, Lernkatalogen und der Ergebnisübersicht.'],
+      ['Am Katalogende geht es weiter.', 'Dein Lernstand zeigt dir, welche Fragen noch offen, ungeprüft oder falsch sind. Passende Folgeaktionen helfen dir beim Weiterlernen – oder du startest einen eigenen Übungstest mit dem aktuellen Themengebiet.']
+    ]
+  }, {
     version: '2026.12.10',
     date: '10. Dezember 2026',
     title: 'Neues Design. Mehr Orientierung. Noch mehr Möglichkeiten zum Üben.',

@@ -61,6 +61,18 @@ validieren, bevor Speicher verändert wird; inkompatible Sicherungen nicht still
 Export umfasst Lernstände, abgeschlossene Testergebnisse und persönliche Testvorlagen, nicht laufende Prüfungsversuche. Speicherfehler lassen den aktiven
 Arbeitsspeicher nutzbar und erzeugen eine Warnung. Keine unbeabsichtigte Änderung vorhandener Schlüssel.
 
+### Katalogabschluss
+
+Am Ende des vollständigen aktuellen Themenfilters oder des ungefilterten Katalogs bietet
+„Lernstand ansehen“ den Abschluss im vorhandenen Ergebnisbereich an. Suchtreffer, Merklisten,
+Statusfilter, Fehlerübungsrunden und Prüfungen behalten ihre eigene Navigation. Der Abschluss
+unterscheidet geprüfte richtige und falsche, vollständige ungeprüfte sowie offene oder unvollständige
+Antworten. Er verändert den Lernstand nicht. Die angebotene Auswertung prüft ausschließlich die
+vollständigen ungeprüften Antworten des aktuellen Themas. Der Sprung zu offenen Fragen und die
+frische Fehlerrunde behalten das Thema bei. Der freie Testkonfigurator übernimmt das Thema als
+Startauswahl, ohne dadurch eine Testvorlage oder ein Testergebnis anzulegen. Navigation und
+Änderungen an Antworten schließen den Abschluss, damit keine veralteten Kennzahlen sichtbar bleiben.
+
 ### Freie Übungstests
 
 `learning/free-exam.js` validiert die Konfiguration, nutzt die Vereinigungsmenge der ausgewählten
