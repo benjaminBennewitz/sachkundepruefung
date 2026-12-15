@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
   <link rel="stylesheet" href="styles/accessibility.css?v=59">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
-  <link rel="stylesheet" href="styles/learner-profiles.css?v=64">
+  <link rel="stylesheet" href="styles/learner-profiles.css?v=65">
   <link rel="stylesheet" href="styles/magazine.css?v=93">
   <link rel="stylesheet" href="styles/learning-overview.css?v=105">
   <link rel="stylesheet" href="styles/learning-identity.css?v=74">
@@ -261,6 +261,16 @@
               </details><button id="startExam" class="primary" type="button">Test starten ↗</button><a
                 id="testInfoLink" href="gut-zu-wissen.html#testreihen" class="microcopy">Welche Testreihe passt zu mir?</a>
             </div>
+            <!-- BLOCK START: Freier Übungstest -->
+            <div class="free-test-card">
+            <div><p class="eyebrow">Unabhängig von Prüfungsstellen</p><h4>Freier Übungstest</h4>
+              <p>Teste dein Wissen mit einer zufälligen Auswahl oder deinen eigenen Bedingungen.</p></div>
+            <div class="free-test-actions">
+              <button type="button" class="primary" data-free-random>Zufallstest starten ↗</button>
+              <button type="button" class="secondary" data-free-custom>Eigenen Test erstellen ↗</button>
+            </div>
+          </div>
+            <!-- BLOCK END: Freier Übungstest -->
           </details></div>
     </div>
     <!-- BLOCK END: Inhalte der Lernwerkzeuge -->
@@ -269,7 +279,7 @@
     <p class="wrap context-note">Der interaktive Trainer benötigt JavaScript. Die <a
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
-  <script src="scripts/ui/learner-state.js?v=94" defer></script>
+  <script src="scripts/ui/learner-state.js?v=95" defer></script>
   <script src="scripts/ui/include.js?v=6" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
   <script src="scripts/ui/shared.js?v=69" defer></script>
@@ -294,26 +304,29 @@
   <script src="scripts/learning/regional-exams.js?v=9" defer></script>
   <script src="scripts/learning/regional-catalogues.js?v=15" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
-  <script src="scripts/learning/session.js?v=101" defer></script>
+  <script src="scripts/learning/free-exam.js?v=1" defer></script>
+  <script src="scripts/ui/exam-history-actions.js?v=1" defer></script>
+  <script src="scripts/learning/session.js?v=102" defer></script>
   <script src="scripts/learning/explanations.js?v=112" defer></script>
   <script src="scripts/learning/question-feedback.js?v=97" defer></script>
   <script src="scripts/learning/question-view.js?v=105" defer></script>
   <script src="scripts/learning/filter-view.js?v=91" defer></script>
-  <script src="scripts/learning/insights.js?v=101" defer></script>
+  <script src="scripts/learning/insights.js?v=102" defer></script>
   <script src="scripts/learning/review.js?v=76" defer></script>
   <script src="scripts/learning/learning-view.js?v=91" defer></script>
-  <script src="scripts/learning/results.js?v=94" defer></script>
-  <script src="scripts/learning/progress.js?v=78" defer></script>
+  <script src="scripts/learning/results.js?v=95" defer></script>
+  <script src="scripts/learning/progress.js?v=79" defer></script>
   <script src="scripts/learning/keyboard.js?v=40" defer></script>
   <script src="scripts/learning/exam-navigation.js?v=2" defer></script>
-  <script src="scripts/learning/controller.js?v=103" defer></script>
+  <script src="scripts/learning/controller.js?v=104" defer></script>
   <script src="scripts/learning/foundations.js?v=44" defer></script>
   <script src="scripts/learning/app.js?v=66" defer></script>
-  <script src="scripts/learning/workspace-tools.js?v=69" defer></script>
+  <script src="scripts/learning/workspace-tools.js?v=70" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>
   <script src="scripts/ui/select-keyboard.js?v=38" defer></script>
   <script src="scripts/ui/select.js?v=38" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
+  <script src="scripts/ui/free-exam.js?v=1" defer></script>
 </body>
 
 </html>

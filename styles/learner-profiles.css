@@ -20,6 +20,7 @@
    01   Personenwahl und Dialog
    02   Vergleich auf der Startseite
    03   Kleine Viewports und Druck
+   04   Freie Übungstests und Ergebnisaktionen
    ========================================================================== */
 
 /* ===========================================================================
@@ -224,6 +225,7 @@
 
 /* ===========================================================================
    03   Kleine Viewports und Druck
+   04   Freie Übungstests und Ergebnisaktionen
    ========================================================================== */
 
 @media screen and (max-width: 480px) {
@@ -242,5 +244,288 @@
    .learner-switch,
    .profile-comparison {
       display: none;
+   }
+}
+/* ===========================================================================
+   04   Freie Übungstests und Ergebnisaktionen
+   ========================================================================== */
+
+.free-test-card {
+   display: grid;
+   gap: 16px;
+   padding: clamp(16px, 3vw, 24px);
+   margin-block: 16px;
+   border: 1px solid var(--line);
+   border-radius: 16px;
+   background: var(--surface);
+}
+
+.free-test-card h4,
+.free-test-card p {
+   margin: 0;
+}
+
+.free-test-actions,
+.free-test-tabs,
+.exam-attempt-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+}
+
+.free-test-actions > *,
+.free-test-tabs > * {
+   flex: 1 1 10rem;
+}
+
+.free-test-tabs {
+   margin-block: 16px;
+}
+
+.free-test-tabs [aria-pressed="true"] {
+   color: var(--on-accent);
+   background: var(--accent);
+   border-color: var(--accent);
+}
+
+.free-test-form,
+.free-template-list {
+   display: grid;
+   gap: 12px;
+   min-width: 0;
+}
+
+.free-test-form label,
+.free-test-form legend {
+   font-weight: 650;
+}
+
+.free-test-column > input[type="text"] {
+   width: 100%;
+   appearance: none;
+   font: inherit;
+}
+
+.free-topics {
+   min-width: 0;
+   padding: 0;
+   border: 0;
+   margin: 0;
+}
+
+.free-topic-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+   gap: 8px;
+   margin-block: 8px;
+}
+
+.free-check {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   min-height: 44px;
+   cursor: pointer;
+}
+
+.free-check input {
+   appearance: none;
+   position: relative;
+   flex-shrink: 0;
+   width: 22px;
+   height: 22px;
+   min-height: 22px;
+   margin: 0;
+   padding: 0;
+   border: 1.5px solid var(--control-line);
+   border-radius: 6px;
+   background: var(--surface);
+   cursor: pointer;
+}
+
+.free-check input:checked,
+.free-check input:indeterminate {
+   background: var(--accent);
+   border-color: var(--accent);
+}
+
+.free-check input:checked::after {
+   content: '';
+   position: absolute;
+   left: 6px;
+   top: 2px;
+   width: 6px;
+   height: 11px;
+   border: solid var(--on-accent);
+   border-width: 0 2px 2px 0;
+   transform: rotate(45deg);
+}
+
+.free-check input:indeterminate::after {
+   content: '';
+   position: absolute;
+   inset: 9px 4px;
+   background: var(--on-accent);
+}
+
+.free-switch input {
+   width: 42px;
+   border-radius: 999px;
+}
+
+.free-switch input::after,
+.free-switch input:checked::after {
+   content: '';
+   position: absolute;
+   width: 14px;
+   height: 14px;
+   top: 2.5px;
+   left: 3px;
+   border: 0;
+   border-radius: 50%;
+   background: var(--text);
+   transform: none;
+}
+
+.free-switch input:checked::after {
+   left: 23px;
+   background: var(--on-accent);
+}
+
+.free-range-heading {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 6px;
+}
+
+.free-range output {
+   font-weight: 700;
+   font-variant-numeric: tabular-nums;
+}
+
+.free-range input[type="range"] {
+   appearance: none;
+   width: 100%;
+   min-height: 44px;
+   padding: 0;
+   border: 0;
+   background: transparent;
+   cursor: pointer;
+}
+
+.free-range input::-webkit-slider-runnable-track {
+   height: 8px;
+   border-radius: 999px;
+   background: var(--control-line);
+}
+
+.free-range input::-moz-range-track {
+   height: 8px;
+   border-radius: 999px;
+   background: var(--control-line);
+}
+
+.free-range input::-webkit-slider-thumb {
+   appearance: none;
+   width: 24px;
+   height: 24px;
+   margin-top: -8px;
+   border: 2px solid var(--surface);
+   border-radius: 50%;
+   background: var(--accent);
+   box-shadow: 0 0 0 1px var(--accent);
+}
+
+.free-range input::-moz-range-thumb {
+   width: 24px;
+   height: 24px;
+   border: 2px solid var(--surface);
+   border-radius: 50%;
+   background: var(--accent);
+   box-shadow: 0 0 0 1px var(--accent);
+}
+
+.free-range input:disabled {
+   opacity: .5;
+   cursor: not-allowed;
+}
+
+.free-check:hover input:not(:disabled),
+.free-range input:hover:not(:disabled) {
+   border-color: var(--accent);
+}
+
+.free-check input:focus-visible,
+.free-range input:focus-visible {
+   outline: 2px solid var(--focus);
+   outline-offset: 3px;
+}
+
+.free-test-summary {
+   padding: 12px;
+   border-radius: 10px;
+   background: var(--accent-bg);
+   font-weight: 650;
+}
+
+.exam-attempt-config,
+.exam-attempt-actions {
+   grid-column: 1 / -1;
+}
+
+.exam-attempt-actions button,
+.exam-history-delete {
+   font-size: .85rem;
+}
+
+.exam-history-delete {
+   grid-column: 1 / -1;
+   justify-self: start;
+   margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+   .free-test-actions > *,
+   .free-test-tabs > * {
+      flex-basis: 100%;
+   }
+}
+
+.ui-modal:has(.free-test-configurator) {
+   width: min(860px, calc(100% - 32px));
+}
+
+.ui-modal:has(.free-test-configurator) .ui-modal-inner > .dialog-actions:empty {
+   display: none;
+}
+
+.free-test-fields,
+.free-test-column {
+   display: grid;
+   align-content: start;
+   gap: 8px;
+   min-width: 0;
+}
+
+.free-test-fields {
+   gap: 16px;
+}
+
+.free-test-configurator .free-test-form p {
+   margin: 0;
+}
+
+@media (min-width: 760px) {
+   .free-test-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+   }
+}
+
+@media (min-width: 380px) {
+   .free-topic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
    }
 }

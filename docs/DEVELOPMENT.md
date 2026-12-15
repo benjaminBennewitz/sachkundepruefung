@@ -58,8 +58,27 @@ allen Schaubildtypen, geöffneten und geschlossenen Zuständen sowie relevanten 
 Bei zusammengeführten IDs Merker migrieren; Antworten nur bei eindeutig gleicher Antwortsignatur und
 Bewertung übernehmen. Nicht übertragbare Antworten müssen neu bearbeitet werden. Import vollständig
 validieren, bevor Speicher verändert wird; inkompatible Sicherungen nicht stillschweigend umdeuten.
-Export umfasst Lernstände, nicht laufende Prüfungsversuche. Speicherfehler lassen den aktiven
+Export umfasst Lernstände, abgeschlossene Testergebnisse und persönliche Testvorlagen, nicht laufende Prüfungsversuche. Speicherfehler lassen den aktiven
 Arbeitsspeicher nutzbar und erzeugen eine Warnung. Keine unbeabsichtigte Änderung vorhandener Schlüssel.
+
+### Freie Übungstests
+
+`learning/free-exam.js` validiert die Konfiguration, nutzt die Vereinigungsmenge der ausgewählten
+Lernthemen und entfernt bestätigte Frage- und Aufgabenvarianten je Versuch. Zufallstest: 30–50 Fragen,
+90 Sekunden je Frage, 75 %, mindestens ein Schaubild. Eigener Test: 5–100 Fragen (durch die
+verfügbaren Fragengruppen begrenzt), 50–100 % Bestehensgrenze in 5-Prozent-Schritten, optional
+5–150 Minuten in Fünf-Minuten-Schritten, frei wählbarer Name bis 60 Zeichen. Alle Fragen zählen
+bei vollständig richtiger Antwort genau einen Punkt. Themenquoten dienen nur der Auswertung.
+
+`ui/free-exam.js` nutzt das gemeinsame Modal und profilbezogene Testvorlagen. Kein neuer
+Eintrag in der statischen Liste regionaler Prüfungsprofile. Jeder freie Versuch erhält eine
+Sitzungskennung, auch ohne Timer. Name und Konfiguration liegen im Sitzungsspeicher, nicht in der URL.
+Abgeschlossene Ergebnisse enthalten eine Kopie der Bedingungen; Wiederholen zieht neue Fragen mit
+identischen Bedingungen. Freiwillige Vorlagen und zuletzt genutzte Konfiguration liegen im LocalStorage.
+Der Import ergänzt validierte Vorlagen, ohne vorhandene Kennungen zu überschreiben. Löschaktionen
+in `ui/exam-history-actions.js` betreffen nur Ergebnisse bzw. den Prüfungsverlauf, nicht Lernstände oder
+Vorlagen. Die Startseite hält ältere Ergebnisse und weitere Testreihen eingeklappt. Freie Tests sind
+keine amtlichen Prüfungsprofile und bleiben von der Indexierung ausgeschlossen.
 
 ### Personenprofile
 

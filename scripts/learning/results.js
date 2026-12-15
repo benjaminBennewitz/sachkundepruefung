@@ -222,6 +222,15 @@ window.LHUNDG_TRAINER.Results = class Results {
     }
     // Nur Profile mit Abschnitten erhalten zusätzlich die getrennten Teilergebnisse.
     if (score.sectionScore) this.appendSections(result, score.sectionScore);
+    if (!intermediate && this.session.freeSettings) {
+      const topics = this.dom.node('div', undefined, 'result-stats');
+      for (const topic of this.session.freeSettings.topics) {
+        const questions = this.session.questions.filter(question => this.core.learningTopics(question).includes(topic));
+        if (questions.length) topics.append(this.createStat(`${questions.filter(q => !score.wrong.includes(q)).length} / ${questions.length}`, topic));
+      }
+      result.append(this.dom.node('h4', 'Ergebnis nach Themengebieten'), topics,
+        this.dom.node('p', 'Eine Frage kann mehreren Themen zugeordnet sein. Nur die Gesamtquote entscheidet über das Übungsziel.', 'microcopy'));
+    }
     // Fehlernavigation erscheint nur, wenn es falsche oder offene Fragen gibt.
     if (score.wrong.length) {
       result.append(

@@ -128,6 +128,8 @@
     return questionScripts;
   }
 
+  if (window.LHUNDG_TRAINER) window.LHUNDG_TRAINER.loadQuestionScripts = loadQuestionScripts;
+
   /** Ordnet vorhandene Frage-IDs den Katalogen zu, ohne den Trainer zu initialisieren. */
   function questionsFor(mode, byId) {
     const packs = window.LHUNDG_REGIONAL_PACKS;

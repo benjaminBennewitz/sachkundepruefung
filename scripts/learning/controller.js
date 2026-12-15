@@ -71,7 +71,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     // Prüfungen bieten die nächste offene Frage, Kataloge die normale Lernfortsetzung an.
     this.dom.get('resume').textContent = isExam ? 'Nächste offene Frage →' : 'Weiterlernen →';
     // Ein aktiver Test behält sein Profil; Lernkataloge erhalten das dazu passende Startprofil.
-    this.dom.get('testSelect').value = isExam ? mode : defaultTest;
+    this.dom.get('testSelect').value = isExam && !this.session.freeSettings ? mode : defaultTest;
 
     // Nur ein gestarteter Test benötigt den Hinweis auf die bis zum Abschluss gesperrten Lösungen.
     if (isExam) {
@@ -107,6 +107,11 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     const link = this.dom.node('a', 'Grundlage und Annahmen');
     const { examInfo, certificateScope, title } = this.session.config;
     const category = window.LHUNDG_TRAINER.certificateLabels[certificateScope];
+    if (this.session.freeSettings) {
+      const { count, percent, minutes } = this.session.freeSettings;
+      notice.textContent = `${title} · ${count} Fragen · ${percent} % zum Bestehen · ${minutes === null ? 'Kein Zeitlimit' : minutes + ' Minuten'}. Freier Übungstest, keine amtliche Prüfung.`;
+      return;
+    }
     link.href = examInfo || (example ? 'gut-zu-wissen.html#essen-beispiel' : 'gut-zu-wissen.html#simulation');
     notice.replaceChildren(
       this.dom.node('strong', title + ' · '),
@@ -183,6 +188,16 @@ window.LHUNDG_TRAINER.Controller = class Controller {
       ? await this.examNavigation.approve('Test abbrechen und neu starten')
       : await this.confirmReset();
     if (!accepted) return;
+
+    if (this.session.freeSettings) {
+      let url;
+      try { url = window.LHUNDG_TRAINER.FreeExam.createUrl(this.session.freeSettings); }
+      catch (error) { window.LHUNDG_UI.toast(error.message, { type: 'warning' }); return; }
+      if (this.session.state.view === 'tv') url.searchParams.set('tv', '1');
+      if (activeExam) this.examNavigation.discard();
+      location.replace(url);
+      return;
+    }
 
     if (this.session.isExam) {
       const discarded = activeExam && this.examNavigation.discard();

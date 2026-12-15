@@ -10,6 +10,10 @@ Die tatsächlich ausgeführte Auswahl und Wertung stehen in `scripts/learning/pr
 `regional-catalogues.js`, `regional-exams.js` und `essen.js`; öffentliche Angaben in
 [Gut zu wissen](../gut-zu-wissen.html#testreihen) und [Hundewissen](../hundewissen.html).
 
+Freie Übungstests sind eigenständige, nicht regionale Übungen. Ihre Bedingungen werden im Konfigurator
+festgelegt oder für den Zufallstest gezogen; es gibt keine behördliche Zuordnung. Die Bewertungsregeln
+und Speicherarchitektur sind in [DEVELOPMENT.md](DEVELOPMENT.md#freie-übungstests) dokumentiert.
+
 ## Geltungsbereiche und bestätigte Eckdaten
 
 | Prüfungsprofil | Aktueller Geltungsbereich | Begründung |

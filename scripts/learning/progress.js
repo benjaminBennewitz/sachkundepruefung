@@ -53,7 +53,8 @@ window.LHUNDG_TRAINER.Progress = class Progress {
     const person = window.LHUNDG_LEARNERS?.current();
     const profile = person ? { name: person.name, goal: person.goal } : undefined;
     const examHistory = window.LHUNDG_TRAINER.ExamHistory?.read(this.session) || [];
-    const data = { format: 'lhundg-learning', version: 1, profile, catalogues: this.collectCatalogues(), examHistory };
+    const data = { format: 'lhundg-learning', version: 1, profile, catalogues: this.collectCatalogues(), examHistory,
+      ...(window.LHUNDG_TRAINER.FreeExam ? { freeTemplates: window.LHUNDG_TRAINER.FreeExam.templates(this.session) } : {}) };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });          // Als JSON kodierter Dateiinhalt für den lokalen Browserdownload.
     const url = URL.createObjectURL(blob);                                                         // Temporäre Objektadresse; sie wird nach der Download-Anforderung freigegeben.
     const link = this.dom.node('a');                                                               // Nicht sichtbarer Downloadauslöser mit einem datierten Dateinamen.
@@ -79,13 +80,13 @@ window.LHUNDG_TRAINER.Progress = class Progress {
 
     // Dateilesen, Validierung und Übernahme können verständlich gemeldete Fehler auslösen.
     try {
-      const { updates, examHistory } = await this.readFile(file);    // Vollständig validierte Katalogänderungen, noch ohne Speicherzugriff zum Schreiben.
-      const accepted = await this.confirmImport(updates.length, examHistory.length);  // Zustimmung zum Zusammenführen nach erfolgreicher Vorprüfung.
+      const { updates, examHistory, freeTemplates } = await this.readFile(file);    // Vollständig validierte Katalogänderungen, noch ohne Speicherzugriff zum Schreiben.
+      const accepted = await this.confirmImport(updates.length, examHistory.length, freeTemplates.length);  // Zustimmung zum Zusammenführen nach erfolgreicher Vorprüfung.
 
       // Ohne Zustimmung werden die vorvalidierten Änderungen verworfen.
       if (!accepted) return;
 
-      this.applyUpdates(updates, examHistory);  // Führt die bestätigten Katalogänderungen zusammen und aktualisiert anschließend die Oberfläche.
+      this.applyUpdates(updates, examHistory, freeTemplates);  // Führt die bestätigten Katalogänderungen zusammen und aktualisiert anschließend die Oberfläche.
     } catch (error) {
       this.notifyError(error);     // Meldet einen verständlichen Datei- oder Validierungsfehler über die gemeinsame UI.
     } finally {
@@ -95,7 +96,8 @@ window.LHUNDG_TRAINER.Progress = class Progress {
   }
 
   /** Übernimmt bestätigte Änderungen und aktualisiert danach die Lernansicht. */
-  applyUpdates(updates, examHistory) {
+  applyUpdates(updates, examHistory, freeTemplates = []) {
+    if (freeTemplates.length) window.LHUNDG_TRAINER.FreeExam.mergeTemplates(freeTemplates, this.session);
     if (examHistory.length) window.LHUNDG_TRAINER.ExamHistory.merge(this.session, examHistory);
     if (updates.length) this.view.review?.stop();
     // Führt alle zuvor validierten und gemeinsam bestätigten Katalogänderungen nacheinander zusammen.
@@ -117,9 +119,10 @@ window.LHUNDG_TRAINER.Progress = class Progress {
 
     const examHistory = imported.examHistory === undefined ? [] :
       window.LHUNDG_TRAINER.ExamHistory.validate(imported.examHistory, this.session.profiles);
+    const freeTemplates = imported.freeTemplates === undefined ? [] : window.LHUNDG_TRAINER.FreeExam.validateTemplates(imported.freeTemplates);
     const updates = this.collectUpdates(imported);
-    if (!updates.length && !examHistory.length) throw new Error('Die Datei enthält keinen bekannten Lernbereich und keine Testergebnisse.');
-    return { updates, examHistory };
+    if (!updates.length && !examHistory.length && !freeTemplates.length) throw new Error('Die Datei enthält keinen bekannten Lernbereich und keine Testergebnisse.');
+    return { updates, examHistory, freeTemplates };
   }
 
   /** Verwirft fremde Formate vor der katalogbezogenen Antwortvalidierung. */
@@ -203,13 +206,14 @@ window.LHUNDG_TRAINER.Progress = class Progress {
   }
 
   /** @returns {Promise<boolean>} Zustimmung zum Zusammenführen nach vollständiger Validierung. */
-  confirmImport(catalogueCount, resultCount) {
+  confirmImport(catalogueCount, resultCount, templateCount = 0) {
     return window.LHUNDG_UI.confirm({
       title: 'Lernstand laden?',
       message:
         `Die Datei wird in das aktive Profil „${window.LHUNDG_LEARNERS?.current().name || 'Standard'}“ geladen. ` +
         (catalogueCount ? 'Bei derselben Katalogfrage ersetzt die importierte Antwort die bisherige. Ihre Bewertungen werden zurückgesetzt. Pausierte Fragen und Kataloge werden nicht übernommen; bewahre die ursprüngliche Sicherung auf. ' : '') +
-        (resultCount ? 'Testergebnisse werden ergänzt. Bereits vorhandene Versuche werden übersprungen.' : ''),
+        (resultCount ? 'Testergebnisse werden ergänzt. Bereits vorhandene Versuche werden übersprungen. ' : '') +
+        (templateCount ? 'Persönliche Testvorlagen werden ergänzt; vorhandene Vorlagen bleiben unverändert.' : ''),
       confirmLabel: 'Laden und zusammenführen'
     });
   }
