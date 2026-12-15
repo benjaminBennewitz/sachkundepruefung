@@ -260,3 +260,24 @@ test('Gespeicherte Katalogstände werten nur weiterhin passende Prüfungen und F
   assert.equal(metrics.bookmarked, 1);
   assert.equal(env.trainer.Insights.calculateStored('rhein97', current.questions, {}, { bookmarks: [999999] }), null);
 });
+
+
+test('Die aktuelle Testauswertung zeigt nur den Versuch und bietet direkte Rückwege zur Startseite', () => {
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'insights', 'results']);
+  const exam = session(env, '?mode=exam34');
+  env.trainer.ExamHistory.record(exam, { correct: 28, total: 34 });
+  const node = (tag, text, className) => ({ tag, text, className, children: [],
+    append(...children) { this.children.push(...children); },
+    replaceChildren(...children) { this.children = children; },
+    setAttribute() {} });
+  const result = node('div');
+  env.trainer.dom = { get: () => result, node, button: (text, className) => node('button', text, className) };
+  const results = new env.trainer.Results(exam, {});
+  results.render(results.calculate(exam.questions), false);
+  const descendants = element => [element, ...element.children.flatMap(descendants)];
+  const children = descendants(result);
+  assert(!children.some(element => element.className === 'exam-history' || element.text === 'Testergebnisse'));
+  assert(children.some(element => element.href === 'index.html#kataloge'));
+  assert(children.some(element => element.href === 'index.html#testergebnisse'));
+  assert.equal(env.trainer.ExamHistory.read(exam).length, 1);
+});

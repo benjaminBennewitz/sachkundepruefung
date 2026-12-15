@@ -239,7 +239,6 @@ window.LHUNDG_TRAINER.Results = class Results {
       );
     }
     result.append(this.createActions(score.wrong.some(question => this.state.checked.has(question.id))));
-    if (!intermediate) window.LHUNDG_TRAINER.ExamHistory?.append(result, this.session);
   }
 
   /** @param {object} score Ergebnis. @returns {HTMLElement} Gesamtstatistik. */
@@ -310,20 +309,23 @@ window.LHUNDG_TRAINER.Results = class Results {
 
   /** @param {boolean} hasErrors Fehlerwiederholung anbieten. @returns {HTMLElement} Ergebnisaktionen. */
   createActions(hasErrors) {
-    const actions = this.dom.node('div', undefined, 'result-actions');                                 // Aktionen zum Fortsetzen, Wiederholen und Schließen der Auswertung.
-    const continueButton = this.dom.button('Weiterlernen', 'primary', () => this.continueLearning());  // Setzt das Lernen bei der nächsten offenen Frage fort.
-    const closeButton = this.dom.button('Ergebnis schließen', 'secondary', () => this.close());        // Schließt die Auswertung und gibt den Fokus an ihren Auslöser zurück.
-
-    actions.append(continueButton);
-
-    // Fehlerwiederholung wird nur angeboten, wenn tatsächlich falsche oder offene Fragen vorhanden sind.
-    if (hasErrors) {
-      actions.append(this.dom.button('Fehler ansehen', 'secondary', () => this.view.review.show()));
-      if (!this.session.isExam)
+    const actions = this.dom.node('div', undefined, 'result-actions');
+    if (this.session.isExam) {
+      const catalogues = this.dom.node('a', 'Zu den Lernkatalogen ↗', 'button primary');
+      catalogues.href = 'index.html#kataloge';
+      const overview = this.dom.node('a', 'Zur Ergebnisübersicht ↗', 'button secondary');
+      overview.href = 'index.html#testergebnisse';
+      actions.append(catalogues, overview);
+      if (hasErrors) actions.append(this.dom.button('Fehler ansehen', 'secondary', () => this.view.review.show()));
+      actions.append(this.dom.button('Testfragen ansehen', 'secondary', () => this.close()));
+    } else {
+      actions.append(this.dom.button('Weiterlernen', 'primary', () => this.continueLearning()));
+      if (hasErrors) {
+        actions.append(this.dom.button('Fehler ansehen', 'secondary', () => this.view.review.show()));
         actions.append(this.dom.button('Fehler wiederholen', 'secondary', () => this.repeatErrors()));
+      }
+      actions.append(this.dom.button('Ergebnis schließen', 'secondary', () => this.close()));
     }
-
-    actions.append(closeButton);
 
     return actions;
   }

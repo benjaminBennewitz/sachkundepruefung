@@ -64,7 +64,7 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
     try {
       return await window.LHUNDG_UI.confirm({
         title: 'Laufenden Test abbrechen?',
-        message: 'Beim Wechsel wird der laufende Test abgebrochen. Antworten und Teststand werden verworfen. Es wird kein Ergebnis gespeichert.',
+        message: 'Der laufende Test wird abgebrochen. Antworten und Teststand werden verworfen. Es wird kein Ergebnis gespeichert.',
         confirmLabel,
         cancelLabel: 'Im Test bleiben',
         danger: true
@@ -81,9 +81,17 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
     return true;
   }
 
+  /** Beendet einen laufenden Versuch ausdrücklich und führt zur Testauswahl zurück. */
+  async abort() {
+    if (!this.active || !(await this.approve('Test abbrechen')) || !this.discard()) return false;
+    location.replace(new URL('index.html#pruefungssimulationen', location.href));
+    return true;
+  }
+
   discard() {
     if (!this.active) return false;
     this.abandoned = true;
+    this.onDiscard?.();
     window.removeEventListener('beforeunload', this.beforeUnload);
     const { answers, meta, current } = this.keys();
     try {

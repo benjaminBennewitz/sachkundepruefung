@@ -14,7 +14,7 @@ const { environment, plain } = require('./learning-fixtures.cjs');
 
 function setup() {
   const env = environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'regional-exams',
-    'free-exam', 'session', 'progress', 'insights', 'results']);
+    'free-exam', 'session', 'progress', 'insights', 'results', 'exam-navigation']);
   env.scope.document = {
     getElementById: name => name === 'testSelect' ? { append() {} } : null,
     createElement: () => ({})
@@ -141,4 +141,26 @@ test('Persönliche Vorlagen können bearbeitet, getrennt gelöscht und mit Siche
   scope.localStorage.removeItem(exam.storageKey('lhundg-exam-result-v1:' + rows[0].id));
   assert.equal(trainer.ExamHistory.read(exam).length, 1);
   assert.equal(free.templates().length, 1);
+});
+
+
+test('Freie Tests ohne Timer lassen sich verwerfen, ohne Vorlagen und frühere Ergebnisse zu löschen', async () => {
+  const env = setup();
+  const config = { ...env.free.defaults(), count: 10 };
+  env.free.saveTemplate(config);
+  const current = start(env, config);
+  current.startExamClock();
+  current.state.answers.set(current.questions[0].id, new Set(current.questions[0].correct));
+  current.persist();
+  env.trainer.ExamHistory.record(current, { correct: 7, total: 10 });
+  const before = plain(env.trainer.ExamHistory.read(current));
+  const navigation = new env.trainer.ExamNavigation(current);
+  env.scope.removeEventListener = () => {};
+  env.scope.LHUNDG_UI.confirm = async () => true;
+  env.scope.location.replace = () => {};
+  assert.equal(await navigation.abort(), true);
+  assert.equal(env.scope.sessionStorage.getItem(navigation.keys().answers), null);
+  assert.equal(env.scope.sessionStorage.getItem(navigation.keys().meta), null);
+  assert.deepEqual(plain(env.trainer.ExamHistory.read(current)), before);
+  assert.equal(env.free.templates().length, 1);
 });

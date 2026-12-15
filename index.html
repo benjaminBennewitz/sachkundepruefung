@@ -30,9 +30,9 @@
   <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
   <link rel="stylesheet" href="styles/accessibility.css?v=59">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
-  <link rel="stylesheet" href="styles/learner-profiles.css?v=65">
+  <link rel="stylesheet" href="styles/learner-profiles.css?v=66">
   <link rel="stylesheet" href="styles/magazine.css?v=93">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=105">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=106">
 
 
   <link rel="stylesheet" href="styles/foundations.css?v=68">
@@ -188,22 +188,32 @@
         <p class="eyebrow">Prüfungsvorbereitung</p>
         <h3 id="testLauncherTitle">Prüfung simulieren.</h3>
         <div class="test-launcher-body" id="pruefungssimulationen">
+          <!-- BLOCK START: Freier Übungstest -->
+          <div class="free-test-card">
+            <div class="free-test-intro">
+              <p class="eyebrow">Unabhängig von Prüfungsstellen</p>
+              <h4>Dein Wissen. Dein Test.</h4>
+              <p>Freie Übungstests: Lass dich überraschen oder lege deine eigenen Bedingungen fest.</p>
+            </div>
+            <div class="free-test-actions">
+              <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-random>
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3M17 15l4 4-4 4M3 19h2c2 0 4-3 6-7s5-7 7-7h3M17 1l4 4-4 4"/></svg>
+                <span><strong>Zufallstest</strong><small>30–50 Fragen · Zufallsauswahl mit Zeitlimit</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-custom>
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6m0 4v8M12 3v11m0 4v3M20 3v2m0 4v12M1 9h6M9 14h6M17 5h6"/></svg>
+                <span><strong>Eigener Test</strong><small>Themen, Dauer und Schwierigkeit selbst wählen</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <!-- BLOCK END: Freier Übungstest -->
+          <h4 class="regional-test-heading">Vorgefertigte Testreihen</h4>
           <div class="test-launcher-intro">
             <p>Die Simulationen orientieren sich an den Angaben der jeweiligen Prüfstelle. Die als § 3
               gekennzeichneten Tests beziehen sich auf die Sachkundeprüfung nach § 6 für gefährliche Hunde.
               Die Einträge zeigen, für welche Hundekategorie die Angaben gelten.</p>
             <a href="gut-zu-wissen.html#testreihen" class="action-link">Quellen und Bedingungen der Testreihen <span class="action-arrow">→</span></a>
           </div>
-          <!-- BLOCK START: Freier Übungstest -->
-          <div class="free-test-card">
-            <div><p class="eyebrow">Unabhängig von Prüfungsstellen</p><h4>Freier Übungstest</h4>
-              <p>Teste dein Wissen mit einer zufälligen Auswahl oder deinen eigenen Bedingungen.</p></div>
-            <div class="free-test-actions">
-              <button type="button" class="primary" data-free-random>Zufallstest starten ↗</button>
-              <button type="button" class="secondary" data-free-custom>Eigenen Test erstellen ↗</button>
-            </div>
-          </div>
-          <!-- BLOCK END: Freier Übungstest -->
           <div class="test-shortcuts" id="simulationCards">
             <a href="lernen.html?mode=exam11"><strong>Übung für große Hunde</strong>
               <span class="test-certificate">Für große Hunde (20/40-Regelung, § 11)</span>
@@ -335,8 +345,8 @@
   <script src="scripts/learning/regional-catalogues.js?v=15" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
   <script src="scripts/learning/free-exam.js?v=1" defer></script>
-  <script src="scripts/ui/exam-history-actions.js?v=1" defer></script>
-  <script src="scripts/learning/insights.js?v=102" defer></script>
+  <script src="scripts/ui/exam-history-actions.js?v=2" defer></script>
+  <script src="scripts/learning/insights.js?v=103" defer></script>
   <script src="scripts/ui/learning-overview.js?v=103" defer></script>
   <script src="scripts/ui/learning-entry.js?v=55" defer></script>
   <script src="scripts/ui/include.js?v=6" defer></script>

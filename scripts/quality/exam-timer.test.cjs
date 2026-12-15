@@ -14,7 +14,7 @@ const { environment, session } = require('./learning-fixtures.cjs');
 
 /** @returns {object} Echte Lernmodule mit Uhr, Terminwarteschlange und schlanken DOM-Ersatzobjekten. */
 function fixture() {
-  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'results', 'controller']);
+  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'results', 'controller', 'exam-navigation']);
   let now = 60_000;
   let next = 0;
   let url;
@@ -29,6 +29,7 @@ function fixture() {
     AbortController,
     document,
     addEventListener: events.addEventListener.bind(events),
+    removeEventListener: events.removeEventListener.bind(events),
     setTimeout: callback => {
       const id = ++next;
       activeTasks.set(id, callback);
@@ -211,4 +212,61 @@ test('Manueller Abschluss stoppt die Uhr; eine neue Kennung startet selbst bei g
   assert.equal(next.current.readMeta().deadline, f.now() + 45 * 60_000);
   assert.equal(next.current.state.finished, false);
   assert.equal(f.dom.get('examClockValue').textContent, '45:00');
+});
+
+
+test('Expliziter Testabbruch fragt nach und stoppt die Uhr ohne Bewertung oder Lernstandverlust', async () => {
+  const f = fixture();
+  const item = f.setup();
+  item.clock.start();
+  f.advance(3000);
+  f.tick();
+  const { current } = item;
+  current.state.answers.set(current.questions[0].id, new Set(current.questions[0].correct));
+  current.persist();
+  const navigation = new f.env.trainer.ExamNavigation(current);
+  navigation.onDiscard = () => item.clock.stop(false);
+  let destination;
+  f.env.scope.location.replace = url => { destination = new URL(url); };
+  f.env.scope.localStorage.setItem('test-learning', 'unverändert');
+  const keys = navigation.keys();
+
+  const declined = navigation.abort();
+  f.confirmation.settle(false);
+  assert.equal(await declined, false);
+  assert.equal(navigation.active, true);
+  assert(f.env.scope.sessionStorage.getItem(keys.answers));
+  assert(f.pending() > 0);
+  assert.equal(destination, undefined);
+
+  const accepted = navigation.abort();
+  f.confirmation.settle(true);
+  assert.equal(await accepted, true);
+  assert.equal(navigation.active, false);
+  assert.equal(destination.pathname, '/nrw/index.html');
+  assert.equal(destination.hash, '#pruefungssimulationen');
+  for (const key of [keys.answers, keys.meta, keys.current]) assert.equal(f.env.scope.sessionStorage.getItem(key), null);
+  assert.equal(f.env.scope.localStorage.getItem('test-learning'), 'unverändert');
+  assert.equal(f.pending(), 0);
+  f.advance(60 * 60_000);
+  f.tick();
+  assert.equal(f.scores.length, 0);
+});
+
+test('Ein bereits durch Zeitablauf abgeschlossener Versuch wird nicht nachträglich abgebrochen', async () => {
+  const f = fixture();
+  const item = f.setup();
+  item.clock.start();
+  f.advance(3000);
+  f.tick();
+  const navigation = new f.env.trainer.ExamNavigation(item.current);
+  f.env.scope.location.replace = () => assert.fail('Ein abgeschlossenes Ergebnis muss sichtbar bleiben.');
+  const pending = navigation.abort();
+  f.advance(45 * 60_000);
+  f.tick();
+  f.confirmation.settle(true);
+  assert.equal(await pending, false);
+  assert.equal(item.current.state.finished, true);
+  assert.equal(f.scores.length, 1);
+  assert.equal(item.current.readMeta().finished, true);
 });

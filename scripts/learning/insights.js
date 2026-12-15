@@ -161,35 +161,6 @@
   function percent(entry) {
     return entry.correct / entry.total * 100;
   }
-  /** Zeigt die Testergebnisse in der Auswertung. */
-  function appendHistory(container, session) {
-    const dom = trainer.dom;
-    const history = dom.node('section', undefined, 'exam-history');
-    history.setAttribute('aria-labelledby', 'examHistoryHeading');
-    const heading = dom.node('h4', 'Testergebnisse');
-    heading.id = 'examHistoryHeading';
-    history.append(heading);
-    container.append(history);
-    const refresh = () => { history.replaceChildren(heading); renderAttempts(history, session, refresh); };
-    refresh();
-  }
-  /** Rendert dieselben Versuche in der Auswertung und im persönlichen Lernüberblick. */
-  function renderAttempts(history, session, refresh) {
-    const dom = trainer.dom;
-    const rows = readHistory(session);
-    if (!rows.length) {
-      history.append(dom.node('p', 'Hier erscheinen deine abgeschlossenen Übungstests.', 'microcopy'));
-      return;
-    }
-
-    const groups = groupAttempts(rows, session.profiles);
-    const current = session.isExam && groups.some(group => group.key === session.mode)
-      ? session.mode : attemptGroupKey(rows.at(-1));
-    for (const { key, title, attempts, sample } of groups) {
-      appendProfileHistory(history, title + (sample ? ' · Beispielverlauf' : ''), attempts, key === current, session, refresh);
-    }
-    if (trainer.ExamHistoryActions) history.append(trainer.ExamHistoryActions.forAll(rows, session, refresh));
-  }
   /** Bildet getrennte Gruppen für echte und importierte Beispielversuche. */
   function groupAttempts(rows, profiles) {
     const groups = new Map();
@@ -204,23 +175,6 @@
   function attemptGroupKey(row) {
     const key = row.freeSettings?.kind === 'custom' ? `free:${JSON.stringify(row.freeSettings)}` : row.mode;
     return row.sample ? `demo:${key}` : key;
-  }
-  /** @param {HTMLElement} parent Ergebnisverlauf. @param {string} title Testname. @param {object[]} rows Versuche. @param {boolean} open Ausklappzustand. */
-  function appendProfileHistory(parent, title, rows, open, session, refresh) {
-    const dom = trainer.dom;
-    const group = dom.node('details', undefined, 'exam-history-profile');
-    const change = percent(rows.at(-1)) - percent(rows[0]);
-    const best = Math.round(rows.reduce((highest, row) => Math.max(highest, percent(row)), 0));
-    const label = rows.length === 1 ? '1 Versuch' : `${rows.length} Versuche`;
-    group.open = open;
-    group.append(
-      dom.node('summary', `${title} · ${label}`),
-      dom.node('p', `Zuletzt ${Math.round(percent(rows.at(-1)))} % · Bestwert ${best} %` +
-        (rows.length > 1 ? ` · Seit dem ersten Test ${pointFormat.format(change)} Prozentpunkte` : ''), 'microcopy')
-    );
-    if (rows.length > 1) group.append(createCurve(rows.slice(-12)));
-    group.append(createAttemptTable(rows, session, refresh));
-    parent.append(group);
   }
   /** @param {object[]} rows Bis zu zwölf letzte Versuche. @returns {HTMLElement} Verlauf mit einer Prozentachse. */
   function createCurve(rows) {
@@ -244,13 +198,6 @@
       dom.node('p', rows.length === 1 ? 'Erster Versuch' : `Letzte ${rows.length} Versuche, von links nach rechts`, 'microcopy'));
     return chart;
   }
-  /** @param {object[]} rows Vollständiger Ergebnisverlauf des Profils. @returns {HTMLElement} Zugängliche Einzelwerte. */
-  function createAttemptTable(rows, session, refresh) {
-    const dom = trainer.dom;
-    const wrapper = dom.node('details', undefined, 'exam-history-attempts');
-    wrapper.append(dom.node('summary', 'Einzelne Versuche anzeigen'), createAttemptList(rows, session, refresh));
-    return wrapper;
-  }
   /** @param {object[]} rows Versuche in Anzeigereihenfolge. @returns {HTMLOListElement} Zugängliche Einzelwerte. */
   function createAttemptList(rows, session, refresh) {
     const dom = trainer.dom;
@@ -264,12 +211,16 @@
             : row.passed ? 'Bestanden' : 'Nicht bestanden';
       const date = dom.node('time', dateFormat.format(row.time));
       date.dateTime = new Date(row.time).toISOString();
-      item.append(date, dom.node('strong', `${row.correct} / ${row.total} · ${Math.round(percent(row))} %`), dom.node('span', status));
+      const details = dom.node('div', undefined, 'exam-attempt-details');
+      details.append(date, dom.node('strong', `${row.correct} / ${row.total} · ${Math.round(percent(row))} %`), dom.node('span', status));
       if (row.freeSettings) {
         const { topics, percent, minutes } = row.freeSettings;
-        item.append(dom.node('p', `${topics.join(', ')} · ${percent} % zum Bestehen · ${minutes === null ? 'Kein Zeitlimit' : minutes + ' Min.'}`, 'microcopy exam-attempt-config'));
+        details.append(dom.node('p', `${topics.join(', ')} · ${percent} % zum Bestehen · ${minutes === null ? 'Kein Zeitlimit' : minutes + ' Min.'}`, 'microcopy exam-attempt-config'));
       }
-      if (trainer.ExamHistoryActions && session) item.append(trainer.ExamHistoryActions.forRow(row, session, refresh));
+      const attempt = dom.node('div', undefined, 'exam-attempt-row');
+      attempt.append(details);
+      if (trainer.ExamHistoryActions && session) attempt.append(trainer.ExamHistoryActions.forRow(row, session, refresh));
+      item.append(attempt);
       list.append(item);
     }
     return list;
@@ -376,7 +327,7 @@
   }
 
   trainer.ExamHistory = Object.freeze({
-    record, append: appendHistory, read: readHistory, validate: validateHistory, merge: mergeHistory
+    record, read: readHistory, validate: validateHistory, merge: mergeHistory
   });
   const overview = typeof document === 'undefined' ? null : document.getElementById('overviewExamHistory');
   if (overview) {

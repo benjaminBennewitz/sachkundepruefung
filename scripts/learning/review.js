@@ -193,6 +193,7 @@ window.LHUNDG_TRAINER.Review = class Review {
     this.dom.get('finishErrorReview').hidden = !this.active;
     for (const id of ['previous', 'next', 'position', 'evaluate']) this.dom.get(id).hidden = this.choosing;
     this.dom.get('intermediate').hidden = this.choosing || this.session.isExam;
+    this.dom.get('abortExam').hidden = !this.session.isExam || this.session.state.finished;
     const score = this.score();
     if (this.active) this.practice.state.instant = state.instant;
     this.dom.get('errorCollectionTitle').textContent = this.choosing ? 'Meine Fehler' :

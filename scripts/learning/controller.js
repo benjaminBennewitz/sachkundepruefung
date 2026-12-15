@@ -29,6 +29,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.keyboard.bind();               // Ergänzt TV-Tasten und die gesonderte Navigation in den Fragenrastern.
     this.view.initialize();             // Baut Filter, Fragenübersicht und die gespeicherte Lernposition auf.
     this.openRequestedQuestion();
+    if (this.examNavigation) this.examNavigation.onDiscard = () => this.timer?.stop(false);
     this.timer?.start();
     this.session.rememberExam();
     this.session.showStorageWarning();  // Meldet beim Wiederherstellen bereits erkannte Speicherprobleme.
@@ -66,6 +67,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     const defaultTest = this.session.config.defaultExam ?? 'exam34';
 
     this.dom.get('intermediate').hidden = isExam;
+    this.dom.get('abortExam').hidden = !isExam || this.session.state.finished;
     // Ein laufender Test wird als Simulation abgeschlossen, ein Lernkatalog als Katalog ausgewertet.
     this.dom.get('evaluate').textContent = isExam ? 'Simulation auswerten' : 'Katalog auswerten';
     // Prüfungen bieten die nächste offene Frage, Kataloge die normale Lernfortsetzung an.
@@ -175,6 +177,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.dom.get('intermediate').addEventListener('click', () => this.results.evaluate(true));              // Wertet nur bereits vollständig beantwortete Fragen als Zwischenstand aus.
     this.dom.get('evaluate').addEventListener('click', () =>
       this.view.review.active ? this.view.review.primaryAction() : this.results.evaluate(false));                 // Wertet die Wiederholungsrunde oder den Katalog aus.
+    this.dom.get('abortExam').addEventListener('click', () => this.examNavigation?.abort());
     this.dom.get('reset').addEventListener('click', () => this.reset());                                    // Fragt vor dem Löschen des aktuellen Lernstands ausdrücklich nach.
     this.dom.get('exportProgress').addEventListener('click', () => this.progress.export());                 // Stellt eine lokale Sicherung aller Kataloglernstände bereit.
     this.dom.get('importProgress').addEventListener('change', event => this.progress.import(event));        // Prüft die ausgewählte Sicherungsdatei vor Bestätigung und Zusammenführung.

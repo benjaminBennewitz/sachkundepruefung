@@ -30,11 +30,11 @@
   <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
   <link rel="stylesheet" href="styles/accessibility.css?v=59">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
-  <link rel="stylesheet" href="styles/learner-profiles.css?v=65">
+  <link rel="stylesheet" href="styles/learner-profiles.css?v=66">
   <link rel="stylesheet" href="styles/magazine.css?v=93">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=105">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=106">
   <link rel="stylesheet" href="styles/learning-identity.css?v=74">
-  <link rel="stylesheet" href="styles/workspace.css?v=110">
+  <link rel="stylesheet" href="styles/workspace.css?v=111">
 
   <link rel="stylesheet" href="styles/foundations.css?v=68">
 
@@ -207,7 +207,8 @@
             <div class="learning-actions" role="group" aria-label="Feedback und Auswertung"><button id="instantFeedback"
                 class="feedback-toggle" type="button" aria-pressed="true">Sofort-Feedback: An</button><button
                 id="intermediate" class="secondary" type="button">Zwischenergebnis</button><button id="evaluate"
-                class="secondary" type="button">Katalog auswerten</button></div>
+                class="secondary" type="button">Katalog auswerten</button>
+              <button id="abortExam" class="secondary exam-abort" type="button" aria-haspopup="dialog" hidden>Test abbrechen</button></div>
             <div class="pagination" aria-label="Fragenseiten"><button id="previous" class="secondary" type="button">Zurück</button>
               <div class="pagination-center">
                 <div id="examClock" class="exam-clock" role="timer" aria-label="Restzeit" aria-live="off" hidden>
@@ -247,8 +248,27 @@
             </details></div>
       <div id="learning-tests" class="learning-tool-content"><details class="test-options" open>
             <summary>Testreihen <span aria-hidden="true">＋</span></summary>
+            <!-- BLOCK START: Freier Übungstest -->
+            <div class="free-test-card">
+              <div class="free-test-intro">
+                <p class="eyebrow">Unabhängig von Prüfungsstellen</p>
+                <h4>Dein Wissen. Dein Test.</h4>
+                <p>Freie Übungstests: Lass dich überraschen oder lege deine eigenen Bedingungen fest.</p>
+              </div>
+              <div class="free-test-actions">
+                <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-random>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3M17 15l4 4-4 4M3 19h2c2 0 4-3 6-7s5-7 7-7h3M17 1l4 4-4 4"/></svg>
+                  <span><strong>Zufallstest</strong><small>30–50 Fragen · Zufallsauswahl mit Zeitlimit</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-custom>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6m0 4v8M12 3v11m0 4v3M20 3v2m0 4v12M1 9h6M9 14h6M17 5h6"/></svg>
+                  <span><strong>Eigener Test</strong><small>Themen, Dauer und Schwierigkeit selbst wählen</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+            <!-- BLOCK END: Freier Übungstest -->
             <div class="exam-panel">
-              <p class="test-title">Testreihe</p><label for="testSelect">Prüfungsprofil</label><select id="testSelect">
+              <p class="test-title">Vorgefertigte Testreihen</p><label for="testSelect">Prüfungsprofil</label><select id="testSelect">
                 <option value="exam11">Übung für große Hunde (20/40-Regelung, § 11) · 30 Fragen</option>
                 <option value="exam34">Rhein-Erft-Kreis · Für gefährliche Hunde und Hunde bestimmter Rassen (§§ 3, 10) · 34 Fragen</option>
                 <option value="mgexam">Mönchengladbach · Für gefährliche Hunde (§ 3) · 119 Fragen</option>
@@ -261,16 +281,6 @@
               </details><button id="startExam" class="primary" type="button">Test starten ↗</button><a
                 id="testInfoLink" href="gut-zu-wissen.html#testreihen" class="microcopy">Welche Testreihe passt zu mir?</a>
             </div>
-            <!-- BLOCK START: Freier Übungstest -->
-            <div class="free-test-card">
-            <div><p class="eyebrow">Unabhängig von Prüfungsstellen</p><h4>Freier Übungstest</h4>
-              <p>Teste dein Wissen mit einer zufälligen Auswahl oder deinen eigenen Bedingungen.</p></div>
-            <div class="free-test-actions">
-              <button type="button" class="primary" data-free-random>Zufallstest starten ↗</button>
-              <button type="button" class="secondary" data-free-custom>Eigenen Test erstellen ↗</button>
-            </div>
-          </div>
-            <!-- BLOCK END: Freier Übungstest -->
           </details></div>
     </div>
     <!-- BLOCK END: Inhalte der Lernwerkzeuge -->
@@ -305,20 +315,20 @@
   <script src="scripts/learning/regional-catalogues.js?v=15" defer></script>
   <script src="scripts/learning/dom.js?v=33" defer></script>
   <script src="scripts/learning/free-exam.js?v=1" defer></script>
-  <script src="scripts/ui/exam-history-actions.js?v=1" defer></script>
+  <script src="scripts/ui/exam-history-actions.js?v=2" defer></script>
   <script src="scripts/learning/session.js?v=102" defer></script>
   <script src="scripts/learning/explanations.js?v=112" defer></script>
   <script src="scripts/learning/question-feedback.js?v=97" defer></script>
   <script src="scripts/learning/question-view.js?v=105" defer></script>
   <script src="scripts/learning/filter-view.js?v=91" defer></script>
-  <script src="scripts/learning/insights.js?v=102" defer></script>
-  <script src="scripts/learning/review.js?v=76" defer></script>
+  <script src="scripts/learning/insights.js?v=103" defer></script>
+  <script src="scripts/learning/review.js?v=77" defer></script>
   <script src="scripts/learning/learning-view.js?v=91" defer></script>
-  <script src="scripts/learning/results.js?v=95" defer></script>
+  <script src="scripts/learning/results.js?v=96" defer></script>
   <script src="scripts/learning/progress.js?v=79" defer></script>
   <script src="scripts/learning/keyboard.js?v=40" defer></script>
-  <script src="scripts/learning/exam-navigation.js?v=2" defer></script>
-  <script src="scripts/learning/controller.js?v=104" defer></script>
+  <script src="scripts/learning/exam-navigation.js?v=3" defer></script>
+  <script src="scripts/learning/controller.js?v=105" defer></script>
   <script src="scripts/learning/foundations.js?v=44" defer></script>
   <script src="scripts/learning/app.js?v=66" defer></script>
   <script src="scripts/learning/workspace-tools.js?v=70" defer></script>

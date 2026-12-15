@@ -20,7 +20,7 @@
    01   Personenwahl und Dialog
    02   Vergleich auf der Startseite
    03   Kleine Viewports und Druck
-   04   Freie Übungstests und Ergebnisaktionen
+   04   Freie Übungstests und Testkonfigurator
    ========================================================================== */
 
 /* ===========================================================================
@@ -225,7 +225,7 @@
 
 /* ===========================================================================
    03   Kleine Viewports und Druck
-   04   Freie Übungstests und Ergebnisaktionen
+   04   Freie Übungstests und Testkonfigurator
    ========================================================================== */
 
 @media screen and (max-width: 480px) {
@@ -247,33 +247,117 @@
    }
 }
 /* ===========================================================================
-   04   Freie Übungstests und Ergebnisaktionen
+   04   Freie Übungstests und Testkonfigurator
    ========================================================================== */
 
 .free-test-card {
    display: grid;
-   gap: 16px;
-   padding: clamp(16px, 3vw, 24px);
-   margin-block: 16px;
-   border: 1px solid var(--line);
-   border-radius: 16px;
-   background: var(--surface);
+   gap: 20px;
+   padding: clamp(16px, 3vw, 28px);
+   margin-block: 8px 20px;
+   border: 1px solid var(--feature-accent);
+   border-radius: var(--radius-md);
+   background: var(--feature-bg);
+   color: var(--feature-ink);
+}
+
+.free-test-intro {
+   display: grid;
+   gap: 6px;
 }
 
 .free-test-card h4,
 .free-test-card p {
    margin: 0;
+   color: inherit;
 }
 
-.free-test-actions,
-.free-test-tabs,
-.exam-attempt-actions {
+.free-test-card .eyebrow {
+   color: var(--feature-accent);
+}
+
+.free-test-card h4 {
+   font: 600 clamp(1.45rem, 3vw, 2rem)/1.2 var(--editorial-font);
+}
+
+.free-test-actions {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+   gap: 12px;
+}
+
+.free-test-option {
+   display: grid;
+   grid-template-columns: auto minmax(0, 1fr) auto;
+   align-items: center;
+   gap: 12px;
+   min-height: 84px;
+   padding: 14px;
+   border: 1px solid var(--feature-accent);
+   border-radius: var(--radius-sm);
+   background: var(--surface);
+   color: var(--text);
+   text-align: start;
+   cursor: pointer;
+}
+
+.free-test-option > svg {
+   color: var(--accent);
+}
+
+.free-test-option :is(strong, small) {
+   display: block;
+   overflow-wrap: anywhere;
+}
+
+.free-test-option strong {
+   font-size: 1rem;
+}
+
+.free-test-option small {
+   margin-top: 4px;
+   color: var(--muted);
+   font-size: .78rem;
+   line-height: 1.4;
+}
+
+.free-test-arrow {
+   color: var(--accent);
+   font-size: 1.25rem;
+}
+
+.free-test-option:is(:hover, :focus-visible) {
+   background: var(--accent-bg);
+   border-color: var(--feature-accent);
+   box-shadow: inset 0 0 0 1px var(--feature-accent);
+}
+
+.free-test-option:active {
+   box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.free-test-option:focus-visible {
+   outline: 2px solid var(--feature-accent);
+   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   .free-test-option,
+   .free-test-arrow {
+      transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms ease;
+   }
+
+   .free-test-option:is(:hover, :focus-visible) .free-test-arrow {
+      translate: 2px -2px;
+   }
+}
+
+.free-test-tabs {
    display: flex;
    flex-wrap: wrap;
    gap: 8px;
 }
 
-.free-test-actions > *,
 .free-test-tabs > * {
    flex: 1 1 10rem;
 }
@@ -470,26 +554,14 @@
    font-weight: 650;
 }
 
-.exam-attempt-config,
-.exam-attempt-actions {
-   grid-column: 1 / -1;
-}
-
-.exam-attempt-actions button,
-.exam-history-delete {
-   font-size: .85rem;
-}
-
-.exam-history-delete {
-   grid-column: 1 / -1;
-   justify-self: start;
-   margin-top: 16px;
-}
-
 @media (max-width: 480px) {
-   .free-test-actions > *,
    .free-test-tabs > * {
       flex-basis: 100%;
+   }
+
+   .free-test-option {
+      gap: 8px;
+      padding: 12px;
    }
 }
 

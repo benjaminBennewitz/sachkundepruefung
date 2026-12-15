@@ -26,6 +26,7 @@
    07   Zuordnungsbilder und ergänzendes Wissen
    08   Merkmale an Aufgabenbildern
    09   Antwortstatus und Prüfaktion
+   10   Prüfungsabschluss und Abbruch
    ========================================================================== */
 
 /* ===========================================================================
@@ -1714,4 +1715,31 @@ screen and (max-height: 719px) {
 
 @keyframes trainer-reveal {
   from { opacity: 0; }
+}
+
+/* ===========================================================================
+   10   Prüfungsabschluss und Abbruch
+   ========================================================================== */
+
+/* Prüfungsaktionen behalten auf der getönten Ergebnisfläche einen eigenen Interaktionszustand. */
+.learning-page .result-actions .secondary:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.learning-page .result-actions .primary:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--on-accent);
+}
+
+.learning-page .workspace-footer .learning-actions .exam-abort {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: var(--surface);
+}
+
+.learning-page .workspace-footer .learning-actions .exam-abort:is(:hover, :focus-visible) {
+  color: var(--bad-bg);
+  background: var(--bad);
+  border-color: var(--bad);
 }

@@ -372,6 +372,11 @@
     padding-block: 12px 16px;
   }
 
+  .regional-test-heading {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
   .test-launcher-intro {
     display: flex;
     flex-wrap: wrap;
@@ -767,12 +772,6 @@
   border-block-start: 1px solid var(--line);
 }
 
-.exam-history-profile {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
 .exam-history :is(p, ol) {
   margin-block: 8px 0;
 }
@@ -814,9 +813,76 @@
   overflow-wrap: anywhere;
 }
 
-.exam-history-list li > :is(time, strong, span) {
-  display: inline-block;
-  margin-inline-end: 10px;
+.exam-attempt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.exam-attempt-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+  font-size: .85rem;
+}
+
+.exam-attempt-config {
+  flex-basis: 100%;
+}
+
+.exam-attempt-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exam-attempt-actions .icon-button {
+  width: 40px;
+  height: 40px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.exam-attempt-actions .exam-attempt-repeat:is(:hover, :focus-visible) {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.exam-attempt-actions .exam-attempt-delete,
+.exam-history .exam-history-delete {
+  color: var(--bad);
+}
+
+.exam-attempt-actions .exam-attempt-delete:is(:hover, :focus-visible),
+.exam-history .exam-history-delete:is(:hover, :focus-visible) {
+  color: var(--bad-bg);
+  background: var(--bad);
+  border-color: var(--bad);
+}
+
+.exam-history-delete {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.exam-attempt-actions .tool-tip {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+@media (max-width: 480px) {
+  .exam-attempt-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exam-attempt-actions {
+    justify-self: end;
+  }
 }
 
 #overviewExamHistory {

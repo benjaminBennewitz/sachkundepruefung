@@ -80,6 +80,13 @@ in `ui/exam-history-actions.js` betreffen nur Ergebnisse bzw. den Prüfungsverla
 Vorlagen. Die Startseite hält ältere Ergebnisse und weitere Testreihen eingeklappt. Freie Tests sind
 keine amtlichen Prüfungsprofile und bleiben von der Indexierung ausgeschlossen.
 
+Freie Tests werden in der Testauswahl als eigener Funktionsbereich vor den vorgefertigten Profilen
+hervorgehoben. Die Auswertung zeigt ausschließlich den aktuellen Versuch; Lernkurven und alte
+Versuche bleiben unter `index.html#testergebnisse`. Wiederholen und Löschen nutzen kompakte
+Icon-Aktionen mit zugänglicher Beschriftung. Jeder laufende Test kann über die eigene Abbruchaktion
+mit der gemeinsamen Abbruchbestätigung verworfen werden. Dabei wird der Timer gestoppt; es
+entsteht kein Testergebnis. Die Testauswahl ist anschließend der Rücksprungpunkt.
+
 ### Personenprofile
 
 `ui/learner-state.js` verwaltet ausschließlich Personen und Schlüssel.
