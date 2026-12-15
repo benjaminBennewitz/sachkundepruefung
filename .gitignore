@@ -3,3 +3,6 @@
 /assets/*
 !/assets/public/
 /deployment/
+
+# Lokale Projektsicherungen und Patches
+dogtest--*.zip
