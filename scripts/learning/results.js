@@ -310,21 +310,27 @@ window.LHUNDG_TRAINER.Results = class Results {
   /** @param {boolean} hasErrors Fehlerwiederholung anbieten. @returns {HTMLElement} Ergebnisaktionen. */
   createActions(hasErrors) {
     const actions = this.dom.node('div', undefined, 'result-actions');
+    const studyGroup = this.dom.node('div', undefined, 'result-action-group result-action-group-study');
+    const leaveGroup = this.dom.node('div', undefined, 'result-action-group result-action-group-leave');
+
     if (this.session.isExam) {
-      const catalogues = this.dom.node('a', 'Zu den Lernkatalogen ↗', 'button primary');
+      if (hasErrors) studyGroup.append(this.dom.button('Fehler ansehen', 'primary result-action-main', () => this.view.review.show()));
+      studyGroup.append(this.dom.button('Testfragen ansehen', hasErrors ? 'secondary result-action-support' : 'primary result-action-main', () => this.close()));
+
+      const catalogues = this.dom.node('a', 'Zu den Lernkatalogen ↗', 'button secondary result-action-exit');
       catalogues.href = 'index.html#kataloge';
-      const overview = this.dom.node('a', 'Zur Ergebnisübersicht ↗', 'button secondary');
+      const overview = this.dom.node('a', 'Zur Ergebnisübersicht ↗', 'button secondary result-action-exit');
       overview.href = 'index.html#testergebnisse';
-      actions.append(catalogues, overview);
-      if (hasErrors) actions.append(this.dom.button('Fehler ansehen', 'secondary', () => this.view.review.show()));
-      actions.append(this.dom.button('Testfragen ansehen', 'secondary', () => this.close()));
+      leaveGroup.append(catalogues, overview);
+      actions.append(studyGroup, leaveGroup);
     } else {
-      actions.append(this.dom.button('Weiterlernen', 'primary', () => this.continueLearning()));
+      studyGroup.append(this.dom.button('Weiterlernen', 'primary result-action-main', () => this.continueLearning()));
       if (hasErrors) {
-        actions.append(this.dom.button('Fehler ansehen', 'secondary', () => this.view.review.show()));
-        actions.append(this.dom.button('Fehler wiederholen', 'secondary', () => this.repeatErrors()));
+        studyGroup.append(this.dom.button('Fehler ansehen', 'secondary result-action-support', () => this.view.review.show()));
+        studyGroup.append(this.dom.button('Fehler wiederholen', 'secondary result-action-support', () => this.repeatErrors()));
       }
-      actions.append(this.dom.button('Ergebnis schließen', 'secondary', () => this.close()));
+      leaveGroup.append(this.dom.button('Ergebnis schließen', 'secondary result-action-exit', () => this.close()));
+      actions.append(studyGroup, leaveGroup);
     }
 
     return actions;

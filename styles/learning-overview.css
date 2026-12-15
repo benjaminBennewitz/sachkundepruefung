@@ -836,14 +836,14 @@
 .exam-attempt-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .exam-attempt-actions .icon-button {
   width: 40px;
   height: 40px;
-  border-color: transparent;
-  background: transparent;
+  border-color: color-mix(in srgb, var(--line) 84%, transparent);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
 }
 
 .exam-attempt-actions .exam-attempt-repeat:is(:hover, :focus-visible) {
@@ -868,6 +868,11 @@
   grid-column: 1 / -1;
   justify-self: start;
   margin-top: 8px;
+}
+
+.exam-attempt-actions .exam-attempt-delete,
+.exam-attempt-actions .exam-attempt-repeat {
+  box-shadow: none;
 }
 
 .exam-attempt-actions .tool-tip {
