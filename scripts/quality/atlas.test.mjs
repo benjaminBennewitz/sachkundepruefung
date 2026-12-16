@@ -77,7 +77,7 @@ test('Größenvergleich synchronisiert Geschlecht, manuelle Werte und maßstabst
   dog.value = '70'; dog.listeners.input();
   assert.equal(female.attributes['aria-pressed'], 'false');
   assert.match(nodes['[data-size-result]'].textContent, /70 cm Widerristhöhe/);
-  for (const height of [15, 110]) {
+  for (const height of [13, 110]) {
     dog.value = String(height); dog.listeners.input();
     assert.equal(Number(nodes['[data-dog-line]'].attributes.y1), 248 - height*1.08);
   }
@@ -122,7 +122,7 @@ test('Vergleichsprofil verwendet eine einheitliche fünfstufige Skala mit belegt
   assert.equal(schema.metrics.length, 6);
   assert.equal(new Set(schema.metrics.map(metric => metric.id)).size, schema.metrics.length);
   assert.equal(profile.ratings.status, 'editorial');
-  const html = read('hundeatlas-rottweiler.html');
+  const html = read('hundeatlas/rottweiler.html');
   for (const metric of schema.metrics) {
     assert.equal(metric.anchors.length, 5);
     assert(metric.anchors.every(Boolean));
@@ -144,7 +144,7 @@ test('Vergleichsprofil verwendet eine einheitliche fünfstufige Skala mit belegt
 
 test('Atlas bleibt allgemein; Rechtsinformationen sind regional und Quellen bleiben intern', () => {
   const overview = read('hundeatlas.html');
-  const html = read('hundeatlas-rottweiler.html');
+  const html = read('hundeatlas/rottweiler.html');
   const main = html.split('<main ')[1].split('</main>')[0];
   assert.doesNotMatch(overview.split('<main ')[1].split('</main>')[0], /NRW|LHundG/);
   assert.doesNotMatch(html.match(/<div class="atlas-profile-heading">.*?<\/div>/s)[0], /NRW|LHundG/);
@@ -157,17 +157,17 @@ test('Atlas bleibt allgemein; Rechtsinformationen sind regional und Quellen blei
 
 
 test('Atlasprofil enthält sieben statische Register und freien Größenbereich für ausgewachsene Hunde', () => {
-  const html = read('hundeatlas-rottweiler.html');
+  const html = read('hundeatlas/rottweiler.html');
   const tabs = html.match(/<nav id="atlasProfileTabs".*?<\/nav>/s)[0];
   const targets = [...tabs.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
   const panels = [...html.matchAll(/<section id="([^"]+)"[^>]*data-atlasprofile-chapter[^>]*>/g)].map(match => match[1]);
   assert.equal(targets.length, 7);
   assert.deepEqual(targets, panels);
-  assert.match(html, /id="atlasDog"[^>]*min="15" max="110"/);
+  assert.match(html, /id="atlasDog"[^>]*min="13" max="110"/);
   assert.match(html, /href="#recht" data-chapter-link="atlasProfile"/);
   for (const name of ['human', 'dog']) {
     const path = `assets/atlas/size-${name}.webp`;
-    assert(html.includes(`<image href="${path}?v=5"`));
+    assert(html.includes(`<image href="../${path}?v=5"`));
     assert(existsSync(resolve(projectRoot, path)));
     assert(read('deployment/deploy-lhundg-server.sh').includes(`'${path}'`));
   }
@@ -176,17 +176,20 @@ test('Atlasprofil enthält sieben statische Register und freien Größenbereich 
 
 test('Neue Atlasprofile sind vollständig, regional korrekt verlinkt und im Deployment enthalten', () => {
   const pool = canonicalPool();
-  for (const [slug, legal] of [['american-staffordshire-terrier','3'], ['dogo-argentino','10'], ['staffordshire-bullterrier','3'], ['bullmastiff','10']]) {
+  for (const { id: slug, legalClass: legal } of phase.filter(entry => entry.status === 'prototype')) {
     const breed = JSON.parse(read(`docs/atlas/${slug}.json`));
-    const page = `hundeatlas-${slug}.html`;
+    const page = `hundeatlas/${slug}.html`;
     const html = read(page);
-    assert.equal(breed.law.class, legal);
+    if (legal != null) assert.equal(breed.law.class, legal);
+    else assert([null, '11'].includes(breed.law.class));
     assert(phase.some(entry => entry.id === slug && entry.status === 'prototype' && entry.legalClass === legal));
-    assert.match(html, /id="atlasDog"[^>]*min="15" max="110"/);
-    assert(html.includes('class="action-link" href="lernen.html?mode=all'));
+    assert.match(html, /id="atlasDog"[^>]*min="13" max="110"/);
+    assert(html.includes('class="action-link" href="../lernen.html?mode=all'));
     assert(!html.includes('null kg'));
     for (const [id] of breed.questions) assert(pool.has(id));
+    assert.deepEqual(breed.images.views.map(view => view.id), ['side','front','rear']);
     for (const view of breed.images.views) {
+      assert(view.markers.length > 0);
       for (const suffix of ['', '-small']) {
         const path = `assets/atlas/${slug}-${view.id}${suffix}.webp`;
         assert(existsSync(resolve(projectRoot, path)));
@@ -194,21 +197,23 @@ test('Neue Atlasprofile sind vollständig, regional korrekt verlinkt und im Depl
       }
       for (const [name,text,x,y] of view.markers) assert(name && text && x > 0 && x < 100 && y > 0 && y < 100);
     }
+    assert.equal(Object.keys(breed.ratings.values).length, 6);
+    for (const url of Object.values(breed.sources)) assert(!html.includes(url));
     for (const entry of Object.values(breed.ratings.values)) {
       assert(entry.value >= 1 && entry.value <= 5 && entry.reason);
       for (const key of entry.sources) assert.equal(new URL(breed.sources[key]).protocol, 'https:');
     }
     assert(read('sitemap.xml').includes(page));
-    assert(read('deployment/deploy-lhundg-local.cmd').includes(page));
+    assert.match(read('deployment/deploy-lhundg-local.cmd'), /hundeatlas\.html hundeatlas /);
     assert(read('deployment/deploy-lhundg-server.sh').includes(page));
   }
 });
 
 
 test('Alltagshinweise sind vollständig, intern belegt und im bestehenden Haltungsregister sichtbar', () => {
-  for (const slug of ['rottweiler', 'american-staffordshire-terrier', 'dogo-argentino', 'staffordshire-bullterrier', 'bullmastiff']) {
+  for (const { id: slug } of phase.filter(entry => entry.status === 'prototype')) {
     const breed = JSON.parse(read(`docs/atlas/${slug}.json`));
-    const html = read(`hundeatlas-${slug}.html`);
+    const html = read(`hundeatlas/${slug}.html`);
     const care = html.split('<section id="haltung"')[1].split('<section id="gesundheit"')[0];
     assert.match(care, /Alltag &amp; Ausstattung/);
     assert.deepEqual(Object.keys(breed.everyday), ['coat', 'cold', 'heat', 'equipment']);
@@ -223,4 +228,88 @@ test('Alltagshinweise sind vollständig, intern belegt und im bestehenden Haltun
     }
     assert.match(care, /Temperaturangaben sind keine festen Grenzen/);
   }
+});
+
+test('Atlas unterstützt nicht FCI-anerkannte Rassen und gemeinsame Orientierungsmaße ohne Scheingenauigkeit', () => {
+  const overview = read('hundeatlas.html');
+  assert.match(overview, /35 Rasseprofile/);
+  assert.equal(phase.filter(entry => entry.legalClass === '3' && entry.status === 'prototype').length, 4);
+  assert.equal(phase.filter(entry => entry.legalClass === '10' && entry.status === 'prototype').length, 10);
+  for (const slug of ['american-pit-bull-terrier', 'american-bulldog', 'alano']) {
+    const breed = JSON.parse(read(`docs/atlas/${slug}.json`));
+    const html = read(`hundeatlas/${slug}.html`);
+    assert.equal(breed.fci, null);
+    assert.equal(breed.registry, slug === 'alano' ? 'RSCE 406' : 'UKC');
+    assert.match(html, /FCI-Anerkennung<\/dt><dd>Nicht anerkannt/);
+    assert.match(html, /Standard<\/dt><dd>(UKC|RSCE 406)/);
+    assert.match(html, /Mitte der angegebenen Orientierungsspanne/);
+    assert.doesNotMatch(html, /FCI-Größenspanne|FCI null|FCI undefined/);
+  }
+  const bull = read('hundeatlas/bullterrier.html');
+  assert.match(bull, /Typische Maße<\/dt>/);
+  assert.match(bull, /keine Größen- oder Gewichtsgrenzen/);
+  assert.equal((bull.match(/data-size-sex=/g) || []).length, 1);
+  assert.match(bull, /Typische Größe<\/button>/);
+  assert.doesNotMatch(bull, /FCI-Größenspanne|<dt>Rüde<\/dt>|<dt>Hündin<\/dt>/);
+});
+
+
+test('Offene Maßangaben werden als Mindesthöhen und Mindestgewichte ohne erfundene Obergrenze dargestellt', () => {
+  for (const [slug, male, female] of [['mastiff', 76, 70], ['mastin-espanol', 77, 72], ['tosa-inu', 60, 55]]) {
+    const breed = JSON.parse(read(`docs/atlas/${slug}.json`));
+    const html = read(`hundeatlas/${slug}.html`);
+    for (const [sex, height] of [['male', male], ['female', female]]) {
+      assert.equal(breed.measurements[sex].maxCm, null);
+      assert.equal(breed.measurements[sex].minCm, height);
+      assert(html.includes(`<dd>ab ${height} cm`));
+      assert(html.includes(`data-size-sex="${height}"`));
+    }
+    assert.match(html, /Voreinstellung: angegebene Mindesthöhe/);
+    assert.doesNotMatch(html, /null cm|NaN|null kg/);
+    if (slug !== 'mastiff') assert.match(html, /Gewicht \(Orientierung\)/);
+  }
+  const fila = read('hundeatlas/fila-brasileiro.html');
+  assert.match(fila, /mind. 50 kg/);
+  assert.match(fila, /mind. 40 kg/);
+});
+
+test('Alle 35 Rassen sind verfügbar; für nicht genannte Rassen gilt § 11 nur bei Erreichen der Maße', () => {
+  assert.equal(phase.filter(entry => entry.status === 'prototype').length, 35);
+  for (const slug of ['beagle', 'englische-bulldogge', 'cane-corso-italiano', 'deutscher-schaferhund', 'kangal']) {
+    const html = read(`hundeatlas/${slug}.html`);
+    assert.match(html, /§ 11 · Große Hunde/);
+    assert.match(html, /mindestens 40 cm oder ein Gewicht von mindestens 20 kg/);
+    assert.doesNotMatch(html, /§ 11 · Gefährliche Hunde/);
+  }
+  for (const slug of ['chihuahua', 'mops', 'dackel', 'west-highland-white-terrier']) {
+    const html = read(`hundeatlas/${slug}.html`);
+    assert.match(html, /atlas-legal-tag">Allgemeine Pflichten/);
+    assert.doesNotMatch(html, /§ null/);
+  }
+  const chihuahua = read('hundeatlas/chihuahua.html');
+  assert.match(chihuahua, /13–20 cm/);
+  assert.match(chihuahua, /id="atlasDog"[^>]*min="13" max="110"/);
+  assert.match(read('hundeatlas/gordon-setter.html'), /<dd>66 cm · ca. 29,5 kg<\/dd>/);
+  assert.doesNotMatch(read('hundeatlas/gordon-setter.html'), /66–66 cm/);
+});
+
+
+test('Profil-Migration ist vollständig und behält eindeutige öffentliche Adressen', () => {
+  const overview = read('hundeatlas.html');
+  const sitemap = read('sitemap.xml');
+  const redirects = read('.htaccess');
+  assert.match(redirects, /RewriteCond %1hundeatlas\/\$1\.html -f/);
+  assert(redirects.includes('RewriteRule ^hundeatlas-([a-z0-9-]+)\\.html$ hundeatlas/$1.html [R=301,L]'));
+  for (const { id } of phase.filter(entry => entry.status === 'prototype')) {
+    const page = `hundeatlas/${id}.html`;
+    const url = `https://hunde-sachkundetrainer.de/nrw/${page}`;
+    const html = read(page);
+    assert(!existsSync(resolve(projectRoot, `hundeatlas-${id}.html`)), id);
+    assert(overview.includes(`href="${page}"`), id);
+    assert(html.includes(`rel="canonical" href="${url}"`), id);
+    assert(html.includes(`property="og:url" content="${url}"`), id);
+    assert(sitemap.includes(`<loc>${url}</loc>`), id);
+    assert(html.includes('href="../hundeatlas.html"'), id);
+  }
+  assert(!/\/nrw\/hundeatlas-[a-z0-9-]+\.html/.test(sitemap));
 });

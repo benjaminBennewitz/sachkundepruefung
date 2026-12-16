@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Großer, kräftiger Kopf mit breitem, deutlich ausgeprägtem Fang.",
+            14.5,
+            16.5
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            41.8,
+            24.4
+          ],
+          [
+            "Brust",
+            "Sehr großer, kräftiger Körper mit tiefer Brust, ausgeprägter doppelter Halswamme und stabilen Beinen.",
+            25.4,
+            48.9
+          ],
+          [
+            "Rute",
+            "Kräftige, lange, dicht behaarte Rute.",
+            90.2,
+            67.3
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Mittelgroße dreieckige Hängeohren und vergleichsweise kleine, dunkle Augen.",
+            42.1,
+            18.2
+          ],
+          [
+            "Augen",
+            "Mittelgroße dreieckige Hängeohren und vergleichsweise kleine, dunkle Augen.",
+            47.7,
+            13.6
+          ],
+          [
+            "Brust",
+            "Sehr großer, kräftiger Körper mit tiefer Brust, ausgeprägter doppelter Halswamme und stabilen Beinen.",
+            50.6,
+            50.8
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Kräftige, lange, dicht behaarte Rute.",
+            51.0,
+            51.8
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.6,
+            82.5
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "mastin-espanol",
+  "slug": "mastin-espanol",
+  "name": "Mastín Español",
+  "aliases": [
+    "Mastino Espanol",
+    "Mastin Español",
+    "Spanischer Mastiff",
+    "Spanish Mastiff"
+  ],
+  "origin": "Spanien",
+  "fci": {
+    "group": 2,
+    "section": "2.2 – Berghunde",
+    "standard": 91,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "typicalWeightKgRange": [
+    64,
+    91
+  ],
+  "measurementNote": "Der FCI-Standard nennt Mindesthöhen, aber keine Höchstmaße oder Gewichtsgrenzen. Das Gewicht ist eine allgemeine Orientierung.",
+  "use": "Traditioneller Herdenschutz- und Wachhund.",
+  "intro": "Großer spanischer Herdenschutzhund mit dichtem Fell, kräftigem Körper und ausgeprägter Halswamme.",
+  "measurements": {
+    "male": {
+      "minCm": 77,
+      "maxCm": null,
+      "weightKgApprox": null
+    },
+    "female": {
+      "minCm": 72,
+      "maxCm": null,
+      "weightKgApprox": null
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Großer, kräftiger Kopf mit breitem, deutlich ausgeprägtem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Mittelgroße dreieckige Hängeohren und vergleichsweise kleine, dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Sehr großer, kräftiger Körper mit tiefer Brust, ausgeprägter doppelter Halswamme und stabilen Beinen."
+    ],
+    [
+      "Rute",
+      "Kräftige, lange, dicht behaarte Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Dichtes, mittellanges Haar. Viele Farben sind möglich, darunter falb, gelb, rot, schwarz und Kombinationen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Mastín Español ist ein spanischer Herdenschutzhund. Er wurde eingesetzt, um Schafherden vor Beutegreifern zu schützen. Selbstständiges Entscheiden und Wachsamkeit sind für seine Herkunft bedeutsam."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige ruhige Spaziergänge, Erkundung und Nasenarbeit. Die Beschäftigung sollte seiner Größe und der selbstständigen Arbeitsweise entsprechen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Sicher eingefriedeter, ausreichend großer Lebensraum und Familienanschluss. Dichtes Fell regelmäßig gründlich bürsten, im Fellwechsel häufiger."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Dichtes, mittellanges Fell mit schützender Haarstruktur; am Schwanz länger, an den Beinen kürzer. Anders als bei vielen kurzhaarigen Molossern ist der Wetterschutz ausgeprägter.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei gesunden ausgewachsenen Hunden mit dichtem Fell ist ein Mantel bei etwa 5 °C nicht automatisch nötig. Nässe, Wind, Krankheit und langes Stillstehen bleiben wichtige Faktoren.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Das dichte Fell und die große Körpermasse erfordern besondere Rücksicht bei Hitze. Kühlere Tageszeiten, Schatten und Trinkwasser nutzen. Fell nicht pauschal abscheren.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein stabiles, verstellbares Y-Geschirr muss zur tiefen Brust und Wamme passen und darf nicht scheuern. Wegen Größe und Kraft sind kontrollierte Leinenführung und sichere Einfriedung wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke",
+      "Bei großen und schweren Hunden sind Gelenke besonders belastet. Angepasste Bewegung, gesundes Körpergewicht und tierärztliche Untersuchungen helfen, Beschwerden früh zu erkennen."
+    ],
+    [
+      "Magendrehung",
+      "Große, tiefbrüstige Hunde haben ein erhöhtes Risiko. Ein plötzlich aufgeblähter Bauch, erfolgloses Würgen oder ausgeprägte Unruhe können Warnzeichen sein: sofort tierärztliche Notfallhilfe aufsuchen."
+    ],
+    [
+      "Augen und Haut",
+      "Ausgeprägte Hautfalten oder nicht gut anliegende Augenlider können Probleme verursachen. Haut, Augen und Halswamme regelmäßig kontrollieren."
+    ]
+  ],
+  "questions": [
+    [
+      3749454492,
+      "Regeln für Hunde nach § 10"
+    ],
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ],
+    [
+      1990014422,
+      "Abgrenzung zu § 3"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/Nomenclature/Standards/091g02-en.pdf",
+    "club": "https://www.akc.org/dog-breeds/spanish-mastiff/",
+    "health": "https://www.petmd.com/dog/breeds/spanish-mastiff",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der Mastín Español fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Tägliche Bewegung angepasst an Größe.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Selbstständige Wachaufgaben und ruhige Lernangebote.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Dichtes mittellanges Fell häufiger bürsten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 4,
+        "reason": "Dichtes Fell mit saisonalem Haarverlust.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Größe, Kraft und selbstständiges Wachverhalten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Herdenschutz ist eigenständig, Lernmotivation situationsabhängig.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

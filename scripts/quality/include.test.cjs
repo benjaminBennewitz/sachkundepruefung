@@ -22,15 +22,18 @@ function fixture(pathname) {
   const attributes = {};
   const localControl = { id: 'importTrigger' };
   const trainer = pathname.startsWith('/nrw/lernen.html');
+  const prefix = pathname.startsWith('/nrw/hundeatlas/') ? '../' : '';
   const reset = trainer ? { id: 'reset' } : { href: 'lernen.html?action=reset' };
   const oldLink = { href: 'lernen.html?action=import' };
   const link = href => ({
-    getAttribute: () => href,
-    setAttribute: (name, value) => { attributes[href] = [name, value]; }
+    href,
+    getAttribute(name) { return name === 'href' ? this.href : null; },
+    setAttribute(name, value) {
+      if (name === 'href') this.href = value;
+      else attributes[this.href] = [name, value];
+    }
   });
-  const canonicalLinks = ['import', 'export', 'reset'].map(action => ({
-    href: `lernen.html?action=${action}`
-  }));
+  const canonicalLinks = ['import', 'export', 'reset'].map(action => link(`lernen.html?action=${action}`));
   const controls = {
     children: [...canonicalLinks],
     replaceChildren(...children) { this.children = children; }
@@ -44,24 +47,28 @@ function fixture(pathname) {
   };
   const slots = ['header', 'footer'].map(name => ({
     tagName: name.toUpperCase(),
-    dataset: { layoutSrc: `templates/site-${name}.html` },
+    dataset: { layoutSrc: `${prefix}templates/site-${name}.html` },
     contains: () => false,
     querySelector: () => trainer ? { children: [localControl, reset] } : null,
     replaceChildren(...nodes) { this.content = nodes; },
     removeAttribute() { delete this.dataset.layoutSrc; }
   }));
+  const nav = ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html',
+    'hundewissen.html', 'hundeatlas.html', 'quellen.html'].map(link);
+  const footerLinks = ['./#geschichte', 'impressum.html', 'mailto:test@example.test', 'https://example.test/'].map(link);
   const fragments = ['header', 'footer'].map(name => ({
     matches: selector => selector === `${name}.site-${name}`,
     querySelector: () => actions,
     append() {},
-    querySelectorAll: () => ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html',
-      'hundewissen.html', 'quellen.html'].map(link),
+    querySelectorAll: selector => name === 'footer' ? footerLinks :
+      selector === '[href], [src]' ? [...nav, ...controls.children] : nav,
     childNodes: [name]
   }));
   const requests = new Map();
   const errors = [];
   const window = {};
   const document = {
+    documentElement: { dataset: { siteRoot: prefix } },
     querySelectorAll: () => slots,
     createElement: tag => tag === 'template' ? {
       content: {},
@@ -82,7 +89,7 @@ function fixture(pathname) {
     URL, AbortSignal, console: { error: message => errors.push(message) },
     fetch: path => new Promise(resolve => requests.set(path, resolve))
   });
-  return { window, requests, slots, controls, attributes, oldLink, localControl, errors, actions, reset, canonicalLinks };
+  return { window, requests, slots, controls, attributes, oldLink, localControl, errors, actions, reset, canonicalLinks, nav, footerLinks };
 }
 
 test('Beide Fragmente starten parallel; der Lerntrainer behält seine Originalcontrols', async () => {
@@ -136,4 +143,18 @@ test('Die Hauptnavigation markiert auf allen Routen ausschließlich den passende
     assert.deepEqual(attributes, expectedHref ? { [expectedHref]: ['aria-current', 'page'] } : {}, path);
     assert.deepEqual(errors, [], path);
   }
+});
+
+
+test('Verschachteltes Atlasprofil lädt beide Vorlagen, korrigiert lokale Links und markiert den Atlas', async () => {
+  const { requests, window, attributes, nav, footerLinks, canonicalLinks, errors } = fixture('/nrw/hundeatlas/rottweiler.html');
+  assert.deepEqual([...requests.keys()], ['../templates/site-header.html', '../templates/site-footer.html']);
+  requests.get('../templates/site-header.html')({ ok: true, text: async () => 0 });
+  requests.get('../templates/site-footer.html')({ ok: true, text: async () => 1 });
+  await window.LHUNDG_LAYOUT_READY;
+  assert.deepEqual(errors, []);
+  assert.deepEqual(attributes, { '../hundeatlas.html': ['aria-current', 'location'] });
+  assert(nav.every(item => item.href.startsWith('../')));
+  assert(canonicalLinks.every(item => item.href.startsWith('../lernen.html?action=')));
+  assert.deepEqual(footerLinks.map(item => item.href), ['.././#geschichte', '../impressum.html', 'mailto:test@example.test', 'https://example.test/']);
 });

@@ -17,24 +17,26 @@ import { edit, snapshot } from './quality-fixtures.mjs';
 
 const navigationLinks = ['./', 'lernen.html#trainer', 'grundlagen.html', 'gut-zu-wissen.html', 'hundewissen.html', 'hundeatlas.html', 'quellen.html'];
 
-test('Root-Seiten referenzieren gemeinsame Layoutvorlagen und erhalten die Traineraktionen', () => {
+test('Öffentliche Seiten referenzieren gemeinsame Layoutvorlagen und erhalten die Traineraktionen', () => {
   const pages = snapshot(projectRoot);
   for (const [name, html] of pages) {
     const source = html.toString('utf8');
     const tags = elements(source);
     const isWorkspace = name === 'lernen.html';
+    const prefix = name.startsWith('hundeatlas/') ? '../' : '';
+    assert.equal(tags.find(tag => tag.name === 'html')?.attributes['data-site-root'] || '', prefix, name);
     const headers = tags.filter(tag => tag.name === 'header' && tag.attributes.class === 'site-header wrap');
     const footers = tags.filter(tag => tag.name === 'footer' && tag.attributes.class === 'site-footer wrap');
     assert.equal(headers.length, 1, name);
-    assert.match(headers[0].attributes['data-layout-src'], /^templates\/site-header\.html(?:\?v=\d+)?$/, name);
+    assert.match(headers[0].attributes['data-layout-src'].slice(prefix.length), /^templates\/site-header\.html(?:\?v=\d+)?$/, name);
     assert.equal(footers.length, isWorkspace ? 0 : 1, name);
     if (!isWorkspace) {
-      assert.match(footers[0].attributes['data-layout-src'], /^templates\/site-footer\.html(?:\?v=\d+)?$/, name);
+      assert.match(footers[0].attributes['data-layout-src'].slice(prefix.length), /^templates\/site-footer\.html(?:\?v=\d+)?$/, name);
       const footer = elements(readLayoutFragment(join(projectRoot, name), 'footer'));
       assert.equal(footer[0].name, 'footer', name);
       assert.equal(footer[0].attributes.class, 'site-footer wrap', name);
     }
-    const includes = tags.filter(tag => tag.name === 'script' && /^scripts\/ui\/include\.js(?:\?v=\d+)?$/.test(tag.attributes.src ?? ''));
+    const includes = tags.filter(tag => tag.name === 'script' && /^scripts\/ui\/include\.js(?:\?v=\d+)?$/.test((tag.attributes.src ?? '').slice(prefix.length)));
     assert.equal(includes.length, 1, name);
     assert(Object.hasOwn(includes[0].attributes, 'defer'), name);
     assert.doesNotMatch(source, /<!--#(?:include|if|else|endif)\b/, name);
@@ -60,7 +62,7 @@ test('Root-Seiten referenzieren gemeinsame Layoutvorlagen und erhalten die Train
 test('Eine Änderung an der referenzierten Vorlage wirkt zentral, ohne Root-HTML zu verändern', context => {
   const root = mkdtempSync(join(tmpdir(), 'lhundg-layout-'));
   context.after(() => rmSync(root, { force: true, recursive: true }));
-  for (const name of ['index.html', 'quellen.html', 'templates']) {
+  for (const name of ['index.html', 'quellen.html', 'templates', 'hundeatlas']) {
     cpSync(join(projectRoot, name), join(root, name), { recursive: true });
   }
 

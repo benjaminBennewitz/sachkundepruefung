@@ -19,7 +19,7 @@
     article.className = 'story-content';
     article.innerHTML = `
       <figure class="story-photo">
-        <img src="assets/public/du-und-ich.webp" width="1440" height="956"
+        <img src="${document.documentElement?.dataset?.siteRoot || ''}assets/public/du-und-ich.webp" width="1440" height="956"
           alt="Benjamin und seine Hündin auf einem Felsen vor einem Wasserfall." decoding="async">
       </figure>
       <div class="story-copy">

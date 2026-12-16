@@ -73,12 +73,30 @@
     actions.replaceChildren(utilities, learningTools, display);
     header.append(actions);
 
+  }
+
+  /** Passt die projektbezogenen Fragmentlinks an verschachtelte öffentliche Seiten an. */
+  function rebaseFragment(fragment) {
+    const root = document.documentElement?.dataset.siteRoot || '';
+    if (!root) return;
+    for (const element of fragment.querySelectorAll('[href], [src]')) {
+      for (const attribute of ['href', 'src']) {
+        const value = element.getAttribute(attribute);
+        if (value && !/^(?:[#?/]|[a-z][a-z\d+.-]*:)/i.test(value)) {
+          element.setAttribute(attribute, root + value);
+        }
+      }
+    }
+  }
+
+  /** Markiert die aktuelle Seite bzw. den Atlas als übergeordneten Bereich. */
+  function markCurrent(header) {
     const current = new URL(location.href);
     const currentPath = current.pathname.replace(/\/index\.html$/, '/');
     for (const link of header.querySelectorAll('.header-nav a[href]')) {
       const target = new URL(link.getAttribute('href'), current);
       if (target.pathname === currentPath) link.setAttribute('aria-current', 'page');
-      else if (target.pathname.endsWith('/hundeatlas.html') && /\/hundeatlas-[a-z0-9-]+\.html$/.test(currentPath)) link.setAttribute('aria-current', 'location');
+      else if (target.pathname.endsWith('/hundeatlas.html') && /\/hundeatlas\/[a-z0-9-]+\.html$/.test(currentPath)) link.setAttribute('aria-current', 'location');
     }
   }
 
@@ -108,6 +126,8 @@
       const active = document.activeElement;
       const hadFocus = slot.contains(active);
       if (isHeader) prepareHeader(slot, fragment);
+      rebaseFragment(fragment);
+      if (isHeader) markCurrent(fragment);
       slot.replaceChildren(...fragment.childNodes);
       slot.removeAttribute('data-layout-src');
       if (hadFocus) {

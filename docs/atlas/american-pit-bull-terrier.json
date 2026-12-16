@@ -1,0 +1,296 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter, keilförmiger Kopf mit ausgeprägten Wangen und deutlich erkennbarem Fang. Der Kopf soll zum gesamten Körper passen.",
+            19.0,
+            19.6
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            41.4,
+            31.5
+          ],
+          [
+            "Brust",
+            "Athletischer, muskulöser Körper mit tiefer Brust, beweglichen Beinen und erkennbarer Taille. Übermäßig schwere Körper sind nicht typisch für das angestrebte Ideal.",
+            31.1,
+            46.2
+          ],
+          [
+            "Rute",
+            "Natürlich angesetzte, sich verjüngende Rute; in Ruhe wird sie tief getragen.",
+            84.3,
+            65.5
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Natürlich belassene Ohren können als Rosenohren oder halb aufgerichtet getragen werden. Die Augen stehen weit auseinander.",
+            42.4,
+            8.3
+          ],
+          [
+            "Augen",
+            "Natürlich belassene Ohren können als Rosenohren oder halb aufgerichtet getragen werden. Die Augen stehen weit auseinander.",
+            46.6,
+            15.2
+          ],
+          [
+            "Brust",
+            "Athletischer, muskulöser Körper mit tiefer Brust, beweglichen Beinen und erkennbarer Taille. Übermäßig schwere Körper sind nicht typisch für das angestrebte Ideal.",
+            50.5,
+            43.8
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Natürlich angesetzte, sich verjüngende Rute; in Ruhe wird sie tief getragen.",
+            50.0,
+            57.2
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            57.1,
+            81.3
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "american-pit-bull-terrier",
+  "slug": "american-pit-bull-terrier",
+  "name": "American Pit Bull Terrier",
+  "aliases": [
+    "Pitbull Terrier",
+    "Pittbull Terrier",
+    "American Pitbull Terrier",
+    "APBT"
+  ],
+  "origin": "USA",
+  "fci": null,
+  "registry": "UKC",
+  "measurementNote": "Ungefähre Orientierungsmaße, keine verbindlichen Größen- oder Gewichtsgrenzen.",
+  "lifespan": null,
+  "use": "Historisch Arbeitshund und Bull-and-Terrier-Typ; heute unter anderem Begleit- und Sporthund.",
+  "intro": "Athletischer, mittelgroßer Terrier mit kurzem Fell, kräftigen Muskeln und beweglichem Körper.",
+  "measurements": {
+    "male": {
+      "minCm": 46,
+      "maxCm": 53,
+      "weightKgRange": [
+        16,
+        27
+      ]
+    },
+    "female": {
+      "minCm": 43,
+      "maxCm": 51,
+      "weightKgRange": [
+        14,
+        23
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter, keilförmiger Kopf mit ausgeprägten Wangen und deutlich erkennbarem Fang. Der Kopf soll zum gesamten Körper passen."
+    ],
+    [
+      "Ohren und Augen",
+      "Natürlich belassene Ohren können als Rosenohren oder halb aufgerichtet getragen werden. Die Augen stehen weit auseinander."
+    ],
+    [
+      "Körper und Beine",
+      "Athletischer, muskulöser Körper mit tiefer Brust, beweglichen Beinen und erkennbarer Taille. Übermäßig schwere Körper sind nicht typisch für das angestrebte Ideal."
+    ],
+    [
+      "Rute",
+      "Natürlich angesetzte, sich verjüngende Rute; in Ruhe wird sie tief getragen."
+    ],
+    [
+      "Fell und Farbe",
+      "Glattes, kurzes, eng anliegendes Fell. Viele Farben und Abzeichen kommen vor. Merle und Albino sind im UKC-Standard ausgeschlossen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Rasse entstand aus Bull-and-Terrier-Linien und wurde historisch auch für Hundekämpfe missbraucht. Athletik und Ausdauer sind charakteristische körperliche Merkmale. Verhalten hängt auch von Entwicklung, Lernen und Erfahrungen ab."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Abwechslungsreiche Spaziergänge, Nasenarbeit und belohnungsorientiertes Training verbinden Bewegung mit Kopfarbeit. Pausen und ruhige Beschäftigung gehören ebenso dazu."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzhaar regelmäßig bürsten und Haut, Pfoten, Ohren und Krallen kontrollieren. Die Kraft des Hundes und Begegnungen mit Artgenossen erfordern abgestimmtes Training und vorausschauende Führung."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, glattes und eng anliegendes Fell. Der Standard gibt keine Menge an Unterwolle vor; der Kälteschutz variiert.",
+      "sources": [
+        "standard"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter einen gut sitzenden Mantel erwägen, besonders bei Nässe, Wind und längeren Pausen. Zittern oder Unbehagen ernst nehmen.",
+      "sources": [
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "An heißen Tagen Bewegung in kühlere Stunden verlegen. Kurzes Fell verhindert keine Überhitzung; Schatten, Wasser und Pausen anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein stabiles, passend eingestelltes Y-Geschirr kann den Hals bei Zug entlasten. Eine feste Leine, sichere Beschläge und belohnungsorientiertes Leinenführigkeitstraining sind sinnvoll.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke",
+      "Hüftgelenksdysplasie kann Schmerzen und Bewegungseinschränkungen verursachen. Gesundes Körpergewicht und tierärztliche Vorsorge sind wichtig."
+    ],
+    [
+      "Haut und Allergien",
+      "Hautallergien können sich durch Juckreiz, Rötungen oder wiederkehrende Ohrenprobleme zeigen. Anhaltende Beschwerden tierärztlich untersuchen lassen."
+    ],
+    [
+      "Augen",
+      "Grauer Star kann das Sehvermögen beeinträchtigen. Veränderungen am Auge zeitnah abklären lassen."
+    ]
+  ],
+  "questions": [
+    [
+      2007725449,
+      "Gesetzliche Einordnung nach § 3"
+    ],
+    [
+      2114,
+      "Leinen- und Maulkorbbefreiung"
+    ],
+    [
+      1039,
+      "Voraussetzungen zur Befreiung"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.ukcdogs.com/american-pit-bull-terrier",
+    "club": "https://www.petmd.com/dog/breeds/american-pit-bull-terrier",
+    "health": "https://www.petmd.com/dog/breeds/american-pit-bull-terrier",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/"
+  },
+  "law": {
+    "class": "3",
+    "summary": "Haltungserlaubnis erforderlich (§ 3 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der im Gesetz als Pittbull Terrier bezeichnete American Pit Bull Terrier gehört zu den gefährlichen Hunden nach § 3 Abs. 2 LHundG NRW. Eine Erlaubnis nach § 4 setzt unter anderem Volljährigkeit, Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip voraus. Zusätzlich muss ein besonderes privates oder öffentliches Interesse an der Haltung nachgewiesen werden."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht im Umfang des § 5. Für Hunde nach § 3 Abs. 2 ist eine behördliche Befreiung unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 3 Abs. 2 erfasst auch Kreuzungen. Entscheidend ist bei Kreuzungen das deutliche Hervortreten des Phänotyps einer gelisteten Rasse. Ein Bild allein ersetzt die behördliche Einzelfallprüfung nicht."
+      ],
+      [
+        "Zucht und Erwerb",
+        "Nach § 9 Satz 2 muss der Halter sicherstellen, dass der Hund nicht verpaart wird. Für die Verbringung oder Einfuhr aus dem Ausland gelten zusätzlich bundesrechtliche Beschränkungen."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Athletische Rasse mit regelmäßiger Bewegung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Aktiver Hund mit Bedarf an Lern-, Such- und Spielaufgaben.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell mit einfacher regelmäßiger Pflege.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar verliert Haare; individueller Umfang variiert.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Kraft und Aktivität erfordern vorausschauendes Handling.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Arbeitsorientierter, aktiver Hund; Motivation variiert individuell.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

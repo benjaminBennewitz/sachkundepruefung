@@ -31,6 +31,11 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Frühere Atlasprofil-URLs dauerhaft auf tatsächlich vorhandene Profile umleiten.
+  RewriteCond %{REQUEST_FILENAME} ^(.*/)hundeatlas-[a-z0-9-]+\.html$
+  RewriteCond %1hundeatlas/$1.html -f
+  RewriteRule ^hundeatlas-([a-z0-9-]+)\.html$ hundeatlas/$1.html [R=301,L]
+  RewriteRule ^hundeatlas/?$ hundeatlas.html [R=301,L]
   RewriteRule ^scripts/(?!learning(?:/|$)|atlas(?:/|$)|ui(?:/|$)|site-config\.js$) - [F,L]
   RewriteRule ^(?:deployment|docs|dist|\.openai|\.git|\.vscode)(?:/|$) - [F,L]
   RewriteRule ^(?:README\.md|VALIDATION\.md|QUESTION_AUDIT\.json|validation\.json)$ - [F,L]

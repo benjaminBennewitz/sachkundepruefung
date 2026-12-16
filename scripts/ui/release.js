@@ -10,6 +10,18 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.16',
+    date: '16. Dezember 2026',
+    title: '14 Rassen. Mehr Wissen für den Alltag.',
+    message: 'Der Hundeatlas ist gewachsen: Entdecke neun weitere Hunderassen und finde praktische Hinweise für die Haltung im Alltag.',
+    features: [
+      ['Alle 14 gesetzlich genannten Rassen.', 'Der Atlas enthält jetzt alle im Landeshundegesetz NRW nach Rasse benannten Hunde. Die besonderen Auflagen findest du in den jeweiligen Profilen; der Atlas bleibt ein allgemeiner Wissensbereich.'],
+      ['Neun weitere Rasseprofile.', 'American Pit Bull Terrier, Bullterrier, American Bulldog, Alano Español, Mastiff, Mastín Español, Mastino Napoletano, Fila Brasileiro und Tosa Inu ergänzen die bisherigen fünf Profile.'],
+      ['Fell, Sommer und Winter.', 'Erfahre, wie das Fell aufgebaut ist, wann ein Hund Schutz vor Kälte oder Hitze braucht und welche Ausstattung seinen Alltag erleichtern kann.'],
+      ['Größen realistisch vergleichen.', 'Gibt ein Rassestandard nur Mindestmaße vor, zeigen wir diese anstelle erfundener Größen- oder Gewichtsgrenzen. Den Größenvergleich kannst du frei einstellen.'],
+      ['Unterschiede entdecken.', 'Alle Profile bieten drei Bildperspektiven, anatomische Markierungen, einheitliche Skalen und passende Links zu Sachkundefragen.']
+    ]
+  }, {
     version: '2026.12.15.2',
     date: '15. Dezember 2026',
     title: 'Entdecke den Hundeatlas.',

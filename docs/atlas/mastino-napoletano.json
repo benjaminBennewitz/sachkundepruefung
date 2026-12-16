@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Massiver Kopf mit breitem, kurzem Fang und typischen Hautfalten. Übermäßige Falten, die Augen oder Atmung beeinträchtigen, sind nicht erwünscht.",
+            13.9,
+            16.7
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            39.3,
+            25.1
+          ],
+          [
+            "Brust",
+            "Schwerer, etwas längerer als hoher Körper mit tiefer Brust, kräftigen Gliedmaßen und sichtbarer Halswamme.",
+            25.9,
+            45.4
+          ],
+          [
+            "Rute",
+            "Breite Rute, die sich zur Spitze verjüngt.",
+            87.1,
+            62.0
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine, dreieckige natürlich hängende Ohren. Die Augenlider sollen die Augen nicht reizen oder verdecken.",
+            42.6,
+            15.3
+          ],
+          [
+            "Augen",
+            "Kleine, dreieckige natürlich hängende Ohren. Die Augenlider sollen die Augen nicht reizen oder verdecken.",
+            48.2,
+            13.2
+          ],
+          [
+            "Brust",
+            "Schwerer, etwas längerer als hoher Körper mit tiefer Brust, kräftigen Gliedmaßen und sichtbarer Halswamme.",
+            52.2,
+            53.6
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Breite Rute, die sich zur Spitze verjüngt.",
+            50.2,
+            56.1
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.9,
+            80.8
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "mastino-napoletano",
+  "slug": "mastino-napoletano",
+  "name": "Mastino Napoletano",
+  "aliases": [
+    "Neapolitan Mastiff",
+    "Neapolitanischer Mastiff",
+    "Neapolitanische Dogge"
+  ],
+  "origin": "Italien",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 197,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Historischer Wach- und Schutzhund aus Süditalien.",
+  "intro": "Massiger italienischer Molosser mit markanter loser Haut, breitem Kopf und kurzer grauer Behaarung.",
+  "measurements": {
+    "male": {
+      "minCm": 65,
+      "maxCm": 75,
+      "weightKgRange": [
+        60,
+        70
+      ]
+    },
+    "female": {
+      "minCm": 60,
+      "maxCm": 68,
+      "weightKgRange": [
+        50,
+        60
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Massiver Kopf mit breitem, kurzem Fang und typischen Hautfalten. Übermäßige Falten, die Augen oder Atmung beeinträchtigen, sind nicht erwünscht."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine, dreieckige natürlich hängende Ohren. Die Augenlider sollen die Augen nicht reizen oder verdecken."
+    ],
+    [
+      "Körper und Beine",
+      "Schwerer, etwas längerer als hoher Körper mit tiefer Brust, kräftigen Gliedmaßen und sichtbarer Halswamme."
+    ],
+    [
+      "Rute",
+      "Breite Rute, die sich zur Spitze verjüngt."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, dichtes, hartes Haar; grau, bleigrau, schwarz, braun oder falb, auch gestromt."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Rasse entwickelte sich im Süden Italiens als Wach- und Schutzhund. Kraft und Größe machen einen verantwortungsbewussten Umgang notwendig."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Ruhige regelmäßige Spaziergänge, Suchspiele und kurze Trainingseinheiten. Belastung und Dauer an Gelenke, Atmung, Alter und Wetter anpassen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Fell bürsten; Hautfalten und Lefzen kontrollieren und trocken halten. Rutschfeste Böden und geeignete Liegeplätze berücksichtigen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, relativ hartes, dichtes Haar bis etwa 1,5 cm. Lose Haut und Falten sind kein Ersatz für schützendes Winterfell.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und darunter bei langen Ruhezeiten, Wind oder Regen einen passenden Mantel erwägen. Falten nach Nässe kontrollieren.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Bei hohen Temperaturen Belastung deutlich reduzieren. Kurzer Fang, Masse und Hautfalten können den Alltag bei Hitze erschweren; auf Atemnot und Erschöpfung achten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein breites und belastbares Y-Geschirr kann bei Zug den Hals entlasten. Es muss über der Wamme frei sitzen und darf nicht in Hautfalten scheuern.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Haut und Augen",
+      "Zu ausgeprägte Falten können Hautentzündungen hervorrufen. Ein- oder auswärts gerollte Augenlider können die Augen schädigen. Regelmäßig tierärztlich kontrollieren."
+    ],
+    [
+      "Gelenke",
+      "Bei großen und schweren Hunden sind Gelenke besonders belastet. Angepasste Bewegung, gesundes Körpergewicht und tierärztliche Untersuchungen helfen, Beschwerden früh zu erkennen."
+    ],
+    [
+      "Magendrehung",
+      "Große, tiefbrüstige Hunde haben ein erhöhtes Risiko. Ein plötzlich aufgeblähter Bauch, erfolgloses Würgen oder ausgeprägte Unruhe können Warnzeichen sein: sofort tierärztliche Notfallhilfe aufsuchen."
+    ]
+  ],
+  "questions": [
+    [
+      3749454492,
+      "Regeln für Hunde nach § 10"
+    ],
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ],
+    [
+      1990014422,
+      "Abgrenzung zu § 3"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/Nomenclature/Standards/197g02-en.pdf",
+    "club": "https://www.vdh.de/tl_files/media/lexikon/320/mastino_napoletano.pdf",
+    "health": "https://tierschutz.vdh.de/fileadmin/VDH/media/tierschutz/bsi/BSI-EN-20240603.pdf",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der Mastino Napoletano fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 2,
+        "reason": "Massiger Körper, moderate Bewegung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Regelmäßige ruhige Beschäftigung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell; Hautfaltenpflege gesondert beachten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar verliert Haare.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Enorme Masse, Kraft und Wachveranlagung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Ruhige gemeinsame Lernaufgaben.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

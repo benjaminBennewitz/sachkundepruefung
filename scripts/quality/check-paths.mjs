@@ -2,19 +2,19 @@
 
 /**
  * @file Prüfung lokaler Dateiverweise.
- * @description Prüft Root-HTML, CSS-Dateiverweise, Paketgrenzen und HTML-Sprungziele ohne Dateien zu ändern.
+ * @description Prüft öffentliches HTML, CSS-Dateiverweise, Paketgrenzen und HTML-Sprungziele ohne Dateien zu ändern.
  * @author Benjamin Bennewitz [B²]
  */
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from 'node:fs';
 import { resolve, relative, extname, sep, isAbsolute } from 'node:path';
 import assert from 'node:assert/strict';
-import { projectRoot, readSiteConfig } from '../config.mjs';
+import { projectRoot, readSiteConfig, listPublicPages } from '../config.mjs';
 import { elements } from './markup.mjs';
 
 const root = resolve(process.argv[2] || projectRoot);                        // Optionales Prüfverzeichnis, keine Ausgabeablage.
 const config = readSiteConfig();                                             // Origin und Landespfad entsprechen der Veröffentlichung.
 const origin = config.origin || 'https://local.invalid';                     // Konfigurierte Projekt-Origin oder lokale Ersatz-Origin zur Auflösung relativer Verweise.
-const htmlFiles = readdirSync(root).filter(name => name.endsWith('.html'));  // Root-Seiten, deren IDs und lokale Dateiverweise geprüft werden.
+const htmlFiles = listPublicPages(root);  // Öffentliche Seiten einschließlich Atlasprofilen.
 let checked = 0;                                                             // Zählt geprüfte lokale Vorkommen, auch mehrfach verwendete Assets.
 
 /**
@@ -141,20 +141,30 @@ function checkIds(tags, name) {
  * @returns {object[]} Markup für die Pfadprüfung mit relativen Verweisen zur einbindenden Seite.
  */
 function pageTags(file) {
-  return elements(readFileSync(file, 'utf8')).flatMap(tag => {
+  const tags = elements(readFileSync(file, 'utf8'));
+  const prefix = tags.find(tag => tag.name === 'html')?.attributes['data-site-root'] || '';
+  return tags.flatMap(tag => {
     const source = tag.attributes['data-layout-src'];
     if (!source) return [tag];
     const url = localUrl(source, file);
     assert(url, `Layoutvorlage muss eine lokale Datei sein: ${source}`);
     const includes = elements(readFileSync(targetPath(url, source), 'utf8'));
+    for (const include of includes) {
+      for (const attribute of ['href', 'src']) {
+        const value = include.attributes[attribute];
+        if (prefix && value && !/^(?:[#?/]|[a-z][a-z\d+.-]*:)/i.test(value)) {
+          include.attributes[attribute] = prefix + value;
+        }
+      }
+    }
     return [tag, ...includes.slice(1)];
   });
 }
 
 /**
- * Prüft echte Element-IDs und lokale Dateiverweise einer Root-Seite.
+ * Prüft echte Element-IDs und lokale Dateiverweise einer öffentlichen Seite.
  *
- * @param {string} name Dateiname einer HTML-Seite im Projekt-Root.
+ * @param {string} name Dateiname einer öffentlichen HTML-Seite.
  * @returns {void} Kein Rückgabewert.
  */
 function checkPage(name) {
@@ -167,6 +177,11 @@ function checkPage(name) {
   for (const tag of tags) {
     checkReference(tag.attributes.href, file);  // Links, Stylesheets und andere href-Ziele.
     checkReference(tag.attributes.src, file);   // Eingebundene Scripts, Bilder und andere src-Ziele.
+    if (tag.attributes.srcset) {
+      for (const candidate of tag.attributes.srcset.split(',')) {
+        checkReference(candidate.trim().split(/\s+/)[0], file);
+      }
+    }
   }
 }
 

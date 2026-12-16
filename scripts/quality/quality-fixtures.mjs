@@ -9,7 +9,7 @@ import { cpSync, readdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync, 
 import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { projectRoot } from '../config.mjs';
+import { projectRoot, listPublicPages } from '../config.mjs';
 
 /**
  * Erzeugt eine begrenzte Projektkopie und registriert ihre Bereinigung nach dem Test.
@@ -25,7 +25,7 @@ export function fixture(context) {
   context.after(() => rmSync(root, { recursive: true, force: true }));
 
   // Öffentliche Root-Dateien und CSP bilden dieselben Eingaben wie im echten Vorbereitungsprozess.
-  for (const name of [...files, '.htaccess', 'scripts', 'styles', 'templates', 'assets']) {
+  for (const name of [...files, '.htaccess', 'scripts', 'styles', 'templates', 'assets', 'hundeatlas']) {
     cpSync(resolve(projectRoot, name), resolve(root, name), { recursive: true });
   }
 
@@ -72,13 +72,13 @@ export function run(root, script, options = []) {
 }
 
 /**
- * Sichert sämtliche Root-HTML-Dateien einer Testkopie als unveränderte Bytes.
+ * Sichert sämtliche öffentlichen HTML-Dateien einer Testkopie als unveränderte Bytes.
  *
  * @param {string} root Testwurzel.
  * @returns {Map<string, Buffer>} Root-Dateinamen und zugehörige unveränderte Dateibytes.
  */
 export function snapshot(root) {
-  const names = readdirSync(root).filter(name => name.endsWith('.html'));  // Erzeugte und entfernte Seiten würden mit auffallen.
+  const names = listPublicPages(root);  // Erzeugte und entfernte Seiten würden mit auffallen.
 
   return new Map(names.map(name => [name, readFileSync(resolve(root, name))]));
 }

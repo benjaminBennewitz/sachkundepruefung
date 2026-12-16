@@ -1,0 +1,299 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter, annähernd quadratischer Kopf mit deutlich ausgeprägtem Stirnabsatz und kurzem, tiefem Fang.",
+            16.1,
+            14.3
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            39.9,
+            28.5
+          ],
+          [
+            "Brust",
+            "Kraftvoller, dabei beweglicher und ausdauernder Körper mit tiefer Brust und deutlich bemuskelten, vergleichsweise langen Beinen.",
+            28.1,
+            48.2
+          ],
+          [
+            "Rute",
+            "Natürlich angesetzte, sich zur Spitze verjüngende Rute.",
+            84.3,
+            61.4
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Natürlich belassene Ohren sind mittelgroß und können gefaltet oder hängend getragen werden. Die Augen sind rundlich und aufmerksam.",
+            41.5,
+            10.6
+          ],
+          [
+            "Augen",
+            "Natürlich belassene Ohren sind mittelgroß und können gefaltet oder hängend getragen werden. Die Augen sind rundlich und aufmerksam.",
+            47.1,
+            12.3
+          ],
+          [
+            "Brust",
+            "Kraftvoller, dabei beweglicher und ausdauernder Körper mit tiefer Brust und deutlich bemuskelten, vergleichsweise langen Beinen.",
+            49.7,
+            48.1
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Natürlich angesetzte, sich zur Spitze verjüngende Rute.",
+            50.6,
+            52.6
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.3,
+            79.0
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "alano",
+  "slug": "alano",
+  "name": "Alano Español",
+  "aliases": [
+    "Alano",
+    "Spanischer Alano",
+    "Spanish Alano"
+  ],
+  "origin": "Spanien",
+  "fci": null,
+  "registry": "RSCE 406",
+  "lifespan": null,
+  "use": "Historisch Arbeit mit Rindern, Jagd und Bewachung; heute auch Begleithund.",
+  "intro": "Athletischer spanischer Molosser mit kräftigem Kopf, gestromtem Kurzhaar und ausgeprägter Beweglichkeit.",
+  "measurements": {
+    "male": {
+      "minCm": 58,
+      "maxCm": 63,
+      "weightKgRange": [
+        30,
+        40
+      ]
+    },
+    "female": {
+      "minCm": 55,
+      "maxCm": 60,
+      "weightKgRange": [
+        25,
+        35
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter, annähernd quadratischer Kopf mit deutlich ausgeprägtem Stirnabsatz und kurzem, tiefem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Natürlich belassene Ohren sind mittelgroß und können gefaltet oder hängend getragen werden. Die Augen sind rundlich und aufmerksam."
+    ],
+    [
+      "Körper und Beine",
+      "Kraftvoller, dabei beweglicher und ausdauernder Körper mit tiefer Brust und deutlich bemuskelten, vergleichsweise langen Beinen."
+    ],
+    [
+      "Rute",
+      "Natürlich angesetzte, sich zur Spitze verjüngende Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, dichtes Haar mit feiner Unterwolle. Falb und gestromt kommen häufig vor, mit oder ohne dunkle Maske."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Alano stammt aus Spanien und wurde traditionell bei der Arbeit mit Rindern, der Jagd und zum Bewachen eingesetzt. Die ursprüngliche Verwendung erklärt seine körperliche Ausdauer, nicht das Verhalten eines einzelnen Hundes."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche abwechslungsreiche Bewegung und Suchaufgaben bieten dem athletischen Hund Beschäftigung. Ruhepausen und belohnungsorientiertes Training sind ebenso wichtig."
+    ],
+    [
+      "Pflege und Haltung",
+      "Regelmäßiges Bürsten, Kontrolle von Haut, Ohren, Pfoten und Krallen. Kraft und Arbeitsveranlagung erfordern eine verlässliche Leinenführung und kontrollierte Begegnungen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes und dichtes Deckhaar mit kurzer, feiner Unterwolle. Damit ist das Fell nicht völlig ohne Kälteschutz.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter vor allem bei Wind, Regen oder Wartezeiten prüfen, ob ein Mantel sinnvoll ist. Der Bedarf variiert mit dem einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Bewegung an heißen Tagen in kühlere Tageszeiten verlegen, Trinkwasser und Schatten anbieten. Den Hund nicht bis zur Erschöpfung belasten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes, gut sitzendes Y-Geschirr kann den Hals bei Zug entlasten. Eine feste Leine und zuverlässige Beschläge sind angesichts der Kraft sinnvoll.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke",
+      "Bei großen und schweren Hunden sind Gelenke besonders belastet. Angepasste Bewegung, gesundes Körpergewicht und tierärztliche Untersuchungen helfen, Beschwerden früh zu erkennen."
+    ],
+    [
+      "Magendrehung",
+      "Große, tiefbrüstige Hunde haben ein erhöhtes Risiko. Ein plötzlich aufgeblähter Bauch, erfolgloses Würgen oder ausgeprägte Unruhe können Warnzeichen sein: sofort tierärztliche Notfallhilfe aufsuchen."
+    ],
+    [
+      "Vorsorge",
+      "Für den Alano liegen nur begrenzt belastbare rassespezifische Gesundheitsdaten vor. Vorsorge und Untersuchungen sollten mit der Tierarztpraxis individuell geplant werden."
+    ]
+  ],
+  "questions": [
+    [
+      3460473751,
+      "Einordnung von Alano und American Bulldog nach § 10"
+    ],
+    [
+      3749454492,
+      "Regeln für Hunde nach § 10"
+    ],
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.rsce.es/razas-espanolas-alano-espanol/",
+    "club": "https://www.rsce.es/images/rsce/RREE/Standards/Standard_Alano_Espanyol_ingles.pdf",
+    "health": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "recognition": "https://www.rsce.es/razas-nacionales-de-la-alianza-canina-latina-y-otras-razas-no-reconocidas-por-la-fci/"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der Alano fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht. Alano Español ist nicht mit Dogo Canario oder Cane Corso gleichzusetzen."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Athletische Arbeitsrasse mit Ausdauer.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Arbeitsorientierung legt strukturierte Aufgaben nahe.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell mit einfacher regelmäßiger Pflege.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzes Fell mit feiner Unterwolle; Umfang variiert.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Kraft und Aktivität erfordern vorausschauende Führung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Ursprüngliche Arbeit mit Menschen und Nutztieren.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "Orientierung nach nationalem Rassestandard; keine individuellen Messwerte."
+}

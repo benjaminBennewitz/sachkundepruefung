@@ -10,6 +10,7 @@ Website: https://hunde-sachkundetrainer.de/nrw/.
 | Pfad | Aufgabe |
 | --- | --- |
 | `*.html`, `templates/` | Maßgebliche Seiten, Metadaten und gemeinsame Layoutfragmente |
+| `hundeatlas/` | Statische, einzeln indexierbare Rasseprofile |
 | `styles/` | Design-Tokens, Komponenten, responsive Layouts und A11y |
 | `scripts/learning/`, `scripts/ui/` | Trainer, Fragen, Profile, Bewertung und gemeinsame UI |
 | `scripts/quality/` | Automatisierte Prüfungen |

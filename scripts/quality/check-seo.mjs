@@ -2,21 +2,21 @@
 
 /**
  * @file Prüfung der öffentlichen Suchmaschinen-Metadaten.
- * @description Prüft Root-Metadaten, Sitemap und JSON-LD samt Freigabe in der wirksamen script-src-Richtlinie.
+ * @description Prüft öffentliche Metadaten, Sitemap und JSON-LD samt Freigabe in der wirksamen script-src-Richtlinie.
  * @author Benjamin Bennewitz [B²]
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { projectRoot, readSiteConfig } from '../config.mjs';
+import { projectRoot, readSiteConfig, listPublicPages } from '../config.mjs';
 import { elements, decodeEntities } from './markup.mjs';
 
 const config = readSiteConfig();                                                // Ein gemeinsamer Sollwert für Canonical, OpenGraph und Sitemap.
 const titles = new Set();                                                       // Seitentitel müssen im öffentlichen Angebot eindeutig sein.
 const descriptions = new Set();                                                 // Identische Beschreibungen würden fehlende Seitenpflege verdecken.
 const addresses = new Set();                                                    // Diese Seiten müssen vollständig in der Sitemap vorkommen.
-const pages = readdirSync(projectRoot).filter(name => name.endsWith('.html'));  // Öffentliche HTML-Dateien im Projekt-Root; jede erhält ihre eigene Solladresse.
+const pages = listPublicPages();  // Öffentliche HTML-Dateien einschließlich Atlasprofilen.
 
 /**
  * Liest eine vorhandene Projektdatei unverändert als UTF-8-Text.
@@ -134,11 +134,11 @@ function checkDiscovery() {
   assert(robots.includes(`Sitemap: ${config.siteUrl}/sitemap.xml`), 'Sitemap-Verweis fehlt in robots.txt.');
 }
 
-// Jede Root-Seite wird genau einmal gegen die gemeinsame Veröffentlichungsadresse geprüft.
+// Jede öffentliche Seite wird genau einmal gegen die gemeinsame Veröffentlichungsadresse geprüft.
 for (const file of pages) {
   // Erkannte aktive Elemente; Kommentare und eingebetteter Rohtext erzeugen keine zusätzlichen Tags.
   const tags = elements(read(file));
-  const url = `${config.siteUrl}/${file === 'index.html' ? '' : file}`;  // Erwartete öffentliche Adresse dieser Root-Seite.
+  const url = `${config.siteUrl}/${file === 'index.html' ? '' : file}`;  // Erwartete öffentliche Adresse dieser Seite.
 
   checkMetadata(pageMetadata(tags, file), file, url);  // Prüft Titel, Beschreibung, Canonical, OpenGraph und Indexierung.
   checkStructuredData(tags, file, url);                // Prüft vorhandenes JSON-LD samt Adresse und CSP-Freigabe.

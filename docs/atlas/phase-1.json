@@ -4,7 +4,7 @@
     "id": "american-pit-bull-terrier",
     "phaseGroup": "A",
     "legalClass": "3",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       2007725449,
       2592664377,
@@ -174,7 +174,7 @@
     "id": "bullterrier",
     "phaseGroup": "A",
     "legalClass": "3",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1018,
       1096,
@@ -295,7 +295,7 @@
     "id": "alano",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3460473751
     ],
@@ -318,7 +318,7 @@
     "id": "american-bulldog",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3389489200,
       3050092813,
@@ -407,7 +407,7 @@
     "id": "mastiff",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [],
     "sourceMatches": [
       {
@@ -424,7 +424,7 @@
     "id": "mastin-espanol",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [],
     "sourceMatches": [
       {
@@ -442,7 +442,7 @@
     "id": "mastino-napoletano",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1096,
       2093,
@@ -490,7 +490,7 @@
     "id": "fila-brasileiro",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [],
     "sourceMatches": [
       {
@@ -648,7 +648,7 @@
     "id": "tosa-inu",
     "phaseGroup": "B",
     "legalClass": "10",
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3749454492
     ],

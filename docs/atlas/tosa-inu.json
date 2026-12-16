@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter Schädel mit ausgeprägtem Stirnabsatz und kräftigem, mäßig langem Fang.",
+            15.3,
+            14.0
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            41.8,
+            25.4
+          ],
+          [
+            "Brust",
+            "Großer, kräftiger und muskulöser Molosser mit breiter Brust, starkem Hals und stabilen, geraden Läufen.",
+            26.5,
+            45.6
+          ],
+          [
+            "Rute",
+            "Dick am Ansatz, zur Spitze verjüngt und in Ruhe hängend.",
+            86.3,
+            59.2
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Relativ kleine, hoch angesetzte natürliche Hängeohren; kleine dunkelbraune Augen.",
+            41.7,
+            14.5
+          ],
+          [
+            "Augen",
+            "Relativ kleine, hoch angesetzte natürliche Hängeohren; kleine dunkelbraune Augen.",
+            46.2,
+            12.4
+          ],
+          [
+            "Brust",
+            "Großer, kräftiger und muskulöser Molosser mit breiter Brust, starkem Hals und stabilen, geraden Läufen.",
+            50.5,
+            44.4
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Dick am Ansatz, zur Spitze verjüngt und in Ruhe hängend.",
+            50.8,
+            55.0
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.4,
+            81.9
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "tosa-inu",
+  "slug": "tosa-inu",
+  "name": "Tosa Inu",
+  "aliases": [
+    "Tosa",
+    "Japanischer Tosa",
+    "Tosa Ken"
+  ],
+  "origin": "Japan",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 260,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "typicalWeightKgRange": [
+    45,
+    91
+  ],
+  "measurementNote": "Der FCI-Standard nennt Mindesthöhen, aber keine Höchstmaße oder Gewichtsgrenzen. Das Gewicht ist eine allgemeine Orientierung.",
+  "use": "Historisch japanischer Hundekampf- und Wachhund; heute auch Begleithund.",
+  "intro": "Großer japanischer Molosser mit kräftigem Körper, kurzem Fell und breitem Kopf.",
+  "measurements": {
+    "male": {
+      "minCm": 60,
+      "maxCm": null,
+      "weightKgApprox": null
+    },
+    "female": {
+      "minCm": 55,
+      "maxCm": null,
+      "weightKgApprox": null
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter Schädel mit ausgeprägtem Stirnabsatz und kräftigem, mäßig langem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Relativ kleine, hoch angesetzte natürliche Hängeohren; kleine dunkelbraune Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Großer, kräftiger und muskulöser Molosser mit breiter Brust, starkem Hals und stabilen, geraden Läufen."
+    ],
+    [
+      "Rute",
+      "Dick am Ansatz, zur Spitze verjüngt und in Ruhe hängend."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, hartes, dichtes Haar, unter anderem rot, falb, apricot, schwarz oder gestromt."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Tosa entstand in Japan und wurde historisch auch für Hundekämpfe gezüchtet. Heute sind unter anderem Wach- und Begleithaltung bekannt. Das Verhalten einzelner Hunde hängt nicht allein von ihrer Herkunft ab."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige Bewegung, ruhige Erkundung und abwechslungsreiche Lernaufgaben. Lautes, hartes Training vermeiden; klare Regeln und belohnungsorientiertes Lernen unterstützen die Zusammenarbeit."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzhaar regelmäßig bürsten. Sichere Einfriedung, vorausschauende Begegnungen und verlässliche Leinenführigkeit sind angesichts des großen, kräftigen Körpers wichtig."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, hartes, dichtes Haar. Die genaue Unterwollmenge ist im Rassestandard nicht festgelegt.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter besonders bei Wind, Nässe und Wartezeiten prüfen, ob ein Mantel hilft. Individuelle Kältezeichen beobachten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Bei Hitze intensive Bewegung vermeiden und Pausen, Schatten und Wasser einplanen. Belastung an Körpermasse und Wetter anpassen.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes, gut passendes Y-Geschirr kann den Hals bei Zug entlasten. Auf breiten Brustbereich, sichere Beschläge sowie feste Leine und Leinenführigkeitstraining achten.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke",
+      "Bei großen und schweren Hunden sind Gelenke besonders belastet. Angepasste Bewegung, gesundes Körpergewicht und tierärztliche Untersuchungen helfen, Beschwerden früh zu erkennen."
+    ],
+    [
+      "Magendrehung",
+      "Große, tiefbrüstige Hunde haben ein erhöhtes Risiko. Ein plötzlich aufgeblähter Bauch, erfolgloses Würgen oder ausgeprägte Unruhe können Warnzeichen sein: sofort tierärztliche Notfallhilfe aufsuchen."
+    ],
+    [
+      "Vorsorge",
+      "Bei Leistungsschwäche, auffälliger Atmung oder Bewegungsproblemen tierärztlich untersuchen lassen. Für den Tosa sind belastbare rassespezifische Häufigkeitsangaben begrenzt."
+    ]
+  ],
+  "questions": [
+    [
+      3749454492,
+      "Regeln für Tosa Inu und andere Hunde nach § 10"
+    ],
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ],
+    [
+      1990014422,
+      "Abgrenzung zu § 3"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/Nomenclature/Standards/260g02-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/tosa",
+    "health": "https://www.agila.de/wissenswertes/hunde/rassen/117-tosa-inu-hunderasse",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "measurements": "https://www.akc.org/dog-breeds/tosa/"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der Tosa Inu fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Großer, kraftvoller Hund mit regelmäßigem Bewegungsbedarf.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Ruhige strukturierte Aufgaben und Lernen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell mit einfacher Pflege.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar verliert Haare, individueller Umfang.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Größe, Kraft und Wachsamkeit machen sichere Führung wichtig.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Lernmotivation von Aufgaben und individuellem Hund abhängig.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter, kräftiger Kopf mit ausgeprägtem Stirnabsatz. Je nach Typ ist der Fang unterschiedlich lang. Eine freie Atmung ist wichtig.",
+            17.7,
+            16.3
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            42.7,
+            29.0
+          ],
+          [
+            "Brust",
+            "Großer, muskulöser Körper mit tiefer Brust. Der Standard-Typ ist meist athletischer, der Bully-Typ breiter und schwerer gebaut.",
+            27.4,
+            46.2
+          ],
+          [
+            "Rute",
+            "Natürlich angesetzte Rute, die sich zur Spitze verjüngt.",
+            85.8,
+            59.9
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Natürlich belassene Ohren können gefaltet, hängend oder als Rosenohren getragen werden.",
+            40.8,
+            10.1
+          ],
+          [
+            "Augen",
+            "Breiter, kräftiger Kopf mit ausgeprägtem Stirnabsatz. Je nach Typ ist der Fang unterschiedlich lang. Eine freie Atmung ist wichtig.",
+            45.3,
+            15.0
+          ],
+          [
+            "Brust",
+            "Großer, muskulöser Körper mit tiefer Brust. Der Standard-Typ ist meist athletischer, der Bully-Typ breiter und schwerer gebaut.",
+            49.9,
+            48.1
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Natürlich angesetzte Rute, die sich zur Spitze verjüngt.",
+            51.0,
+            59.7
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.0,
+            81.9
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "american-bulldog",
+  "slug": "american-bulldog",
+  "name": "American Bulldog",
+  "aliases": [
+    "Amerikanische Bulldogge",
+    "AB"
+  ],
+  "origin": "USA",
+  "fci": null,
+  "registry": "UKC",
+  "measurementNote": "Ungefähre Orientierungsmaße; die Größe und das Gewicht können je nach Zuchttyp deutlich variieren.",
+  "lifespan": null,
+  "use": "Historisch Farm- und Arbeitshund; heute auch Begleithund.",
+  "intro": "Großer, kräftiger Hund mit breiter Brust, kurzem Fell und unterschiedlichen Körperbautypen.",
+  "measurements": {
+    "male": {
+      "minCm": 56,
+      "maxCm": 64,
+      "weightKgRange": [
+        34,
+        45
+      ]
+    },
+    "female": {
+      "minCm": 51,
+      "maxCm": 58,
+      "weightKgRange": [
+        27,
+        36
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter, kräftiger Kopf mit ausgeprägtem Stirnabsatz. Je nach Typ ist der Fang unterschiedlich lang. Eine freie Atmung ist wichtig."
+    ],
+    [
+      "Ohren und Augen",
+      "Natürlich belassene Ohren können gefaltet, hängend oder als Rosenohren getragen werden."
+    ],
+    [
+      "Körper und Beine",
+      "Großer, muskulöser Körper mit tiefer Brust. Der Standard-Typ ist meist athletischer, der Bully-Typ breiter und schwerer gebaut."
+    ],
+    [
+      "Rute",
+      "Natürlich angesetzte Rute, die sich zur Spitze verjüngt."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, dicht anliegendes Fell, häufig weiß mit farbigen oder gestromten Abzeichen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Rasse geht auf amerikanische Farmhunde zurück, die unter anderem zur Arbeit mit Vieh und zur Bewachung eingesetzt wurden. Die heutige Rasse umfasst unterschiedliche körperliche Typen."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige Bewegung, Nasenarbeit und gemeinsame Trainingsaufgaben anbieten. Ausdauer und Belastungsdauer an den Körperbau, das Alter und die Atmung anpassen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Regelmäßiges Bürsten, Kontrolle von Haut, Ohren und Krallen. Wegen Größe und Kraft sind frühzeitiges Leinenführigkeitstraining, ruhiges Handling und sichere Begegnungen wichtig."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, eng anliegendes Fell; die Menge an Unterwolle wird im Rassestandard nicht festgelegt. Kälteschutz kann je nach Hund variieren.",
+      "sources": [
+        "standard"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter insbesondere bei Wind, Nässe oder längeren Ruhezeiten prüfen, ob ein gut sitzender Mantel sinnvoll ist.",
+      "sources": [
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "Bei hohen Temperaturen Belastung reduzieren. Besonders kurzschnäuzige Hunde können Wärme schlechter abgeben. Bei auffälliger Atmung Belastung sofort beenden.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein belastbares, gut sitzendes Y-Geschirr mit ausreichend breiten Gurten kann den Hals bei Zug entlasten. Eine feste Leine, sichere Verschlüsse und Leinenführigkeitstraining sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke",
+      "Hüft- und Ellbogengelenksdysplasie können Schmerzen und Bewegungseinschränkungen verursachen. Körpergewicht und angepasste Bewegung sind wichtige Vorsorgethemen."
+    ],
+    [
+      "Atmung",
+      "Bei kurzschnäuzigen Typen können verengte Atemwege die Belastbarkeit beeinträchtigen. Auffälliges Atemgeräusch oder Atemnot tierärztlich beurteilen lassen."
+    ],
+    [
+      "Erbliche Erkrankungen",
+      "Ichthyose kann zu stark schuppiger Haut führen. Für bestimmte erbliche Erkrankungen wie neuronale Ceroid-Lipofuszinose stehen Gentests zur Verfügung."
+    ]
+  ],
+  "questions": [
+    [
+      3389489200,
+      "Haltungserlaubnis für American Bulldogs"
+    ],
+    [
+      3050092813,
+      "Erlaubnispflicht bestimmter Rassen"
+    ],
+    [
+      3460473751,
+      "Einordnung nach § 10"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.ukcdogs.com/american-bulldog",
+    "club": "https://www.akc.org/dog-breeds/american-bulldog/",
+    "health": "https://vcahospitals.com/know-your-pet/american-",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "measurements": "https://www.akc.org/dog-breeds/american-bulldog/"
+  },
+  "law": {
+    "class": "10",
+    "summary": "Haltungserlaubnis erforderlich (§ 10 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Der American Bulldog fällt ausdrücklich unter § 10 Abs. 1. Es gelten insbesondere § 4 (außer Abs. 2) und §§ 5–8 entsprechend: unter anderem Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Leinen- und Maulkorbpflicht gelten nach § 5 grundsätzlich außerhalb des befriedeten Besitztums im dort geregelten Umfang. Eine Befreiung ist auf Antrag unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 10 erfasst auch Kreuzungen. Bei der rechtlichen Beurteilung ist der deutlich hervortretende Phänotyp einer gelisteten Rasse relevant; die zuständige Behörde beurteilt den Einzelfall. Ein Bild allein ersetzt diese Prüfung nicht. § 11 ist keine Rasseliste und ersetzt die Pflichten nach § 10 nicht. Der American Bulldog ist nicht mit der Züchtung American Bully gleichzusetzen."
+      ],
+      [
+        "Unterschied zu § 3",
+        "Das besondere private oder öffentliche Interesse aus § 4 Abs. 2 ist bei einer Einstufung allein nach § 10 nicht erforderlich. Eine individuelle Gefährlichkeitsfeststellung nach § 3 Abs. 3 bleibt möglich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Regelmäßige angepasste Aktivität; Typen unterscheiden sich.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Arbeitsorientierte Herkunft; strukturierte gemeinsame Aufgaben sinnvoll.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes Fell ist einfach regelmäßig zu bürsten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Regelmäßiger Haarverlust bei Kurzhaar; variabel.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Große Körperkraft, Gewicht und Arbeitsveranlagung erfordern sichere Führung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Arbeitsorientierter Hund; Motivation individuell.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

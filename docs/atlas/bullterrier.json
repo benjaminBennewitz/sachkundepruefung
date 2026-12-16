@@ -1,0 +1,302 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Langer, eiförmiger Kopf mit gleichmäßig nach unten gewölbter Profillinie und ohne ausgeprägte Stirnstufe.",
+            16.6,
+            25.7
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            41.0,
+            34.9
+          ],
+          [
+            "Brust",
+            "Kräftiger und ausgewogener Körper mit breiter Brust, kurzem Rücken und muskulösen Läufen. Extreme Körperformen sind nicht erwünscht.",
+            31.4,
+            51.9
+          ],
+          [
+            "Rute",
+            "Relativ kurze, tief angesetzte und zur Spitze hin schmaler werdende Rute.",
+            83.5,
+            54.1
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine, dünne, eng beieinander stehende Ohren werden aufrecht getragen. Die schmalen, dreieckigen Augen sind dunkel.",
+            43.2,
+            11.9
+          ],
+          [
+            "Augen",
+            "Kleine, dünne, eng beieinander stehende Ohren werden aufrecht getragen. Die schmalen, dreieckigen Augen sind dunkel.",
+            45.7,
+            21.9
+          ],
+          [
+            "Brust",
+            "Kräftiger und ausgewogener Körper mit breiter Brust, kurzem Rücken und muskulösen Läufen. Extreme Körperformen sind nicht erwünscht.",
+            49.1,
+            48.8
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Relativ kurze, tief angesetzte und zur Spitze hin schmaler werdende Rute.",
+            50.0,
+            56.7
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            57.5,
+            80.3
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "bullterrier",
+  "slug": "bullterrier",
+  "name": "Bullterrier",
+  "aliases": [
+    "Bull Terrier",
+    "English Bull Terrier",
+    "Englischer Bullterrier"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 3,
+    "section": "3 – Bullartige Terrier",
+    "standard": 11,
+    "recognition": "Endgültig anerkannt"
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "Typische Maße ausgewachsener Standard-Bullterrier; der Rassestandard legt keine Größen- oder Gewichtsgrenzen fest.",
+  "lifespan": null,
+  "use": "Historisch Bull-and-Terrier-Linien; heute vor allem Begleithund.",
+  "intro": "Kräftiger Terrier mit unverwechselbarem eiförmigem Kopf, aufrechten Ohren und kurzem Fell.",
+  "measurements": {
+    "male": {
+      "minCm": 53,
+      "maxCm": 56,
+      "weightKgRange": [
+        23,
+        32
+      ]
+    },
+    "female": {
+      "minCm": 53,
+      "maxCm": 56,
+      "weightKgRange": [
+        23,
+        32
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Langer, eiförmiger Kopf mit gleichmäßig nach unten gewölbter Profillinie und ohne ausgeprägte Stirnstufe."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine, dünne, eng beieinander stehende Ohren werden aufrecht getragen. Die schmalen, dreieckigen Augen sind dunkel."
+    ],
+    [
+      "Körper und Beine",
+      "Kräftiger und ausgewogener Körper mit breiter Brust, kurzem Rücken und muskulösen Läufen. Extreme Körperformen sind nicht erwünscht."
+    ],
+    [
+      "Rute",
+      "Relativ kurze, tief angesetzte und zur Spitze hin schmaler werdende Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, glattes und festes Fell. Einfarbig weiße Hunde können Kopfabzeichen tragen; auch farbige und gestromte Hunde kommen vor."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der moderne Bullterrier wurde im 19. Jahrhundert in Großbritannien entwickelt. Heute wird er vor allem als Begleithund gehalten. Verspieltheit und Aktivität können den Alltag prägen."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche Bewegung, Suchspiele und kurze, abwechslungsreiche Trainingseinheiten anbieten. Konsequenz bedeutet klare Regeln und belohnungsorientiertes Lernen, nicht Härte."
+    ],
+    [
+      "Pflege und Haltung",
+      "Das kurze Fell regelmäßig bürsten. Zähne und Gebiss aufmerksam beobachten, da eine sehr ausgeprägte Kopfform Zahnfehlstellungen begünstigen kann. Begegnungen mit anderen Hunden kontrolliert gestalten."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzhaar mit fester, glatter Oberfläche; im Winter kann sich weiche Unterwolle bilden. Die individuelle Felldichte variiert.",
+      "sources": [
+        "standard"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter einen passenden Mantel erwägen, insbesondere bei Wind, Nässe und Ruhephasen. Der individuelle Kälteschutz ist ausschlaggebend.",
+      "sources": [
+        "winterCare",
+        "winterCoat"
+      ]
+    },
+    "heat": {
+      "text": "Bei Hitze intensive Spiele vermeiden. Schatten, Wasser und Pausen einplanen; helle, wenig behaarte Hautpartien vor starker Sonne schützen.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr kann beim kräftigen Bullterrier den Hals bei Zug entlasten. Auf genügend Bewegungsfreiheit an Schulter und Achseln sowie zuverlässige Verschlüsse achten.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gehör",
+      "Angeborene Taubheit ist möglich. Ein Hörtest (BAER) kann einseitige und beidseitige Hörstörungen erkennen."
+    ],
+    [
+      "Nieren und Herz",
+      "Erbliche Nierenerkrankungen und Herzerkrankungen kommen vor. Geeignete Untersuchungen mit der Tierarztpraxis abstimmen."
+    ],
+    [
+      "Haut und Gelenke",
+      "Allergien, Kniescheibenprobleme und die seltene erbliche Haut- und Entwicklungsstörung letale Akrodermatitis sind mögliche Risiken."
+    ]
+  ],
+  "questions": [
+    [
+      2007725449,
+      "Gesetzliche Einordnung nach § 3"
+    ],
+    [
+      1990014422,
+      "Besonderes Interesse bei § 3"
+    ],
+    [
+      1039,
+      "Leinen- und Maulkorbbefreiung"
+    ]
+  ],
+  "sources": {
+    "standard": "https://www.fci.be/Nomenclature/Standards/011g03-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/bull-terrier",
+    "health": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/medium-dogs/english-bull-terrier",
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "measurements": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11773297/",
+    "registry": "https://www.fci.be/de/nomenclature/BULL-TERRIER-11.html"
+  },
+  "law": {
+    "class": "3",
+    "summary": "Haltungserlaubnis erforderlich (§ 3 LHundG NRW).",
+    "items": [
+      [
+        "Haltungserlaubnis",
+        "Die Rasse gehört zu den gefährlichen Hunden nach § 3 Abs. 2 LHundG NRW. Eine Erlaubnis nach § 4 setzt unter anderem Volljährigkeit, Sachkunde, Zuverlässigkeit, sichere Unterbringung, Haftpflicht und Mikrochip voraus. Zusätzlich muss ein besonderes privates oder öffentliches Interesse an der Haltung nachgewiesen werden."
+      ],
+      [
+        "Ausführen und Meldungen",
+        "Außerhalb des befriedeten Besitztums gelten grundsätzlich Leinen- und Maulkorbpflicht im Umfang des § 5. Für Hunde nach § 3 Abs. 2 ist eine behördliche Befreiung unter den gesetzlichen Voraussetzungen möglich. Änderungen der Haltung sind nach § 8 anzuzeigen."
+      ],
+      [
+        "Kreuzungen und Abgrenzung",
+        "§ 3 Abs. 2 erfasst auch Kreuzungen. Entscheidend ist bei Kreuzungen das deutliche Hervortreten des Phänotyps einer gelisteten Rasse. Ein Bild allein ersetzt die behördliche Einzelfallprüfung nicht. Der Standard-Bullterrier ist vom Miniature Bull Terrier zu unterscheiden; bei Zweifeln entscheidet die Behörde."
+      ],
+      [
+        "Zucht und Erwerb",
+        "Nach § 9 Satz 2 muss der Halter sicherstellen, dass der Hund nicht verpaart wird. Für die Verbringung oder Einfuhr aus dem Ausland gelten zusätzlich bundesrechtliche Beschränkungen."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Aktiver, beweglicher Terrier.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Spiel- und Lernaufgaben bieten wichtige Beschäftigung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzhaar ist einfach regelmäßig zu bürsten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzes Fell verliert Haare, Umfang variiert.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Körperkraft und aktives Verhalten erfordern Management.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Gemeinsame Aufgaben passen zur aktiven Rasse; Lernverhalten variiert.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

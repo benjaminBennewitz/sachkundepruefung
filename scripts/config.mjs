@@ -5,13 +5,21 @@
  * @description Liest zentrale Prüfwerte, normalisiert Domain und Landespfad und verändert keine Projektdateien.
  * @author Benjamin Bennewitz [B²]
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 // Gemeinsame absolute Projektwurzel, unabhängig vom Arbeitsverzeichnis des aufrufenden Prozesses.
 export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+/** Liefert öffentliche HTML-Seiten, ohne Vorlagen und redaktionelle Quelldateien einzubeziehen. */
+export function listPublicPages(root = projectRoot) {
+  const htmlFiles = directory => readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.html')).map(entry => entry.name);
+  const atlas = resolve(root, 'hundeatlas');
+  return [...htmlFiles(root), ...(existsSync(atlas) ? htmlFiles(atlas).map(name => `hundeatlas/${name}`) : [])].sort();
+}
 
 /**
  * Normalisiert eine Produktionsdomain; ein leerer Wert kennzeichnet eine lokale Vorschau.
