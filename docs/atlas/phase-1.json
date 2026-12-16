@@ -665,7 +665,7 @@
     "id": "deutscher-schaferhund",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1018,
       1040,
@@ -757,7 +757,7 @@
     "id": "dobermann",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3389489200
     ],
@@ -782,7 +782,7 @@
     "id": "deutsche-dogge",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       2007725449
     ],
@@ -799,7 +799,7 @@
     "id": "irischer-wolfshund",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1096,
       3460473751
@@ -821,7 +821,7 @@
     "id": "riesenschnauzer",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1040
     ],
@@ -858,7 +858,7 @@
     "id": "golden-retriever",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1040
     ],
@@ -891,7 +891,7 @@
     "id": "west-highland-white-terrier",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1040
     ],
@@ -930,7 +930,7 @@
     "id": "dackel",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       822134745
     ],
@@ -954,7 +954,7 @@
     "id": "gordon-setter",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3460473751
     ],
@@ -971,7 +971,7 @@
     "id": "siberian-husky",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3460473751
     ],
@@ -988,7 +988,7 @@
     "id": "kuvasz",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       2093,
       2094,
@@ -1023,7 +1023,7 @@
     "id": "cane-corso-italiano",
     "phaseGroup": "C",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       3389489200
     ],
@@ -1040,7 +1040,7 @@
     "id": "franzosische-bulldogge",
     "phaseGroup": "D",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       171,
       1096
@@ -1066,7 +1066,7 @@
     "id": "englische-bulldogge",
     "phaseGroup": "D",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1018,
       1887644751,
@@ -1098,7 +1098,7 @@
     "id": "chihuahua",
     "phaseGroup": "D",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       186,
       198
@@ -1124,7 +1124,7 @@
     "id": "mops",
     "phaseGroup": "D",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1887644751
     ],
@@ -1141,7 +1141,7 @@
     "id": "cavalier-king-charles-spaniel",
     "phaseGroup": "D",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       1887644751
     ],
@@ -1158,7 +1158,7 @@
     "id": "bordeauxdogge",
     "phaseGroup": "D",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       2093,
       2095135566
@@ -1180,7 +1180,7 @@
     "id": "border-collie",
     "phaseGroup": "E",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       161
     ],
@@ -1201,7 +1201,7 @@
     "id": "kangal",
     "phaseGroup": "E",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       161
     ],
@@ -1222,7 +1222,7 @@
     "id": "beagle",
     "phaseGroup": "E",
     "legalClass": null,
-    "status": "planned",
+    "status": "prototype",
     "activeQuestionIds": [
       161
     ],

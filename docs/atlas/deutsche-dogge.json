@@ -1,0 +1,302 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Langer, markanter Kopf mit kantigem Fang.",
+            20.6,
+            14.0
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            39.7,
+            26.6
+          ],
+          [
+            "Brust",
+            "Hoher, harmonischer Körper mit breiter Brust und langen Läufen.",
+            29.8,
+            47.1
+          ],
+          [
+            "Rute",
+            "Lang, kräftig am Ansatz und zur Spitze schmaler.",
+            82.3,
+            65.0
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Natürliche hoch angesetzte Hängeohren, mittelgroße Augen.",
+            43.9,
+            13.9
+          ],
+          [
+            "Augen",
+            "Natürliche hoch angesetzte Hängeohren, mittelgroße Augen.",
+            46.7,
+            12.5
+          ],
+          [
+            "Brust",
+            "Hoher, harmonischer Körper mit breiter Brust und langen Läufen.",
+            50.1,
+            45.0
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Lang, kräftig am Ansatz und zur Spitze schmaler.",
+            50.7,
+            62.2
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            57.2,
+            82.9
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "deutsche-dogge",
+  "slug": "deutsche-dogge",
+  "name": "Deutsche Dogge",
+  "aliases": [
+    "Great Dane",
+    "German Mastiff"
+  ],
+  "origin": "Deutschland",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 235,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Historisch Jagd- und Wachhund; heute Begleithund.",
+  "intro": "Sehr großer, hochbeiniger und kräftiger Molosser mit langem Kopf.",
+  "measurements": {
+    "male": {
+      "minCm": 80,
+      "maxCm": 90,
+      "weightKgRange": [
+        64,
+        79
+      ]
+    },
+    "female": {
+      "minCm": 72,
+      "maxCm": 84,
+      "weightKgRange": [
+        50,
+        64
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Langer, markanter Kopf mit kantigem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Natürliche hoch angesetzte Hängeohren, mittelgroße Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Hoher, harmonischer Körper mit breiter Brust und langen Läufen."
+    ],
+    [
+      "Rute",
+      "Lang, kräftig am Ansatz und zur Spitze schmaler."
+    ],
+    [
+      "Fell und Farbe",
+      "Sehr kurzes, eng anliegendes Haar; verschiedene Farbschläge, unter anderem falb mit schwarzer Maske."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Die Dogge ist trotz ihrer Größe häufig eng an Menschen orientiert; individuelle Unterschiede sind groß."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige, ruhige Bewegung in angepasstem Umfang; Wachstum nicht durch erzwungene Belastung überfordern."
+    ],
+    [
+      "Pflege und Haltung",
+      "Fell bürsten, große Liegefläche und rutschfeste Böden vorsehen; Kraft und Körperhöhe im Alltag berücksichtigen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Sehr kurzes, eng anliegendes Haar; verschiedene Farbschläge, unter anderem falb mit schwarzer Maske.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter, besonders bei Wind, Nässe oder langen Wartezeiten, einen passenden Mantel erwägen. Auf individuelle Kältezeichen achten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr mit sicheren Beschlägen und geeigneter Leine kann den Hals bei Zug entlasten. Verlässliche Leinenführigkeit und kontrollierte Begegnungen sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Magendrehung",
+      "Bei großen, tiefbrüstigen Hunden besteht ein Risiko für eine Magendrehung. Erfolgloses Würgen, plötzliche Bauchaufblähung oder starke Unruhe sind Notfallzeichen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/235g02-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/deutsche-dogge",
+    "health": "https://www.vetmeduni.ac.at/hochschulschriften/diplomarbeiten/AC09012853.pdf",
+    "measurements": "https://www.akc.org/dog-breeds/Great-Dane/"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Regelmäßige, ruhige Bewegung in angepasstem Umfang; Wachstum nicht durch erzwungene Belastung überfordern.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Regelmäßige, ruhige Bewegung in angepasstem Umfang; Wachstum nicht durch erzwungene Belastung überfordern.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 1,
+        "reason": "Sehr kurzes, eng anliegendes Haar; verschiedene Farbschläge, unter anderem falb mit schwarzer Maske.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Sehr kurzes, eng anliegendes Haar; verschiedene Farbschläge, unter anderem falb mit schwarzer Maske.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Fell bürsten, große Liegefläche und rutschfeste Böden vorsehen; Kraft und Körperhöhe im Alltag berücksichtigen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Die Dogge ist trotz ihrer Größe häufig eng an Menschen orientiert; individuelle Unterschiede sind groß.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "FCI-Mindesthöhen und empfohlene Obergrenzen. Gewicht als gerundete Orientierung nach AKC; kein FCI-Standardgewicht."
+}

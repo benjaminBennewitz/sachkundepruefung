@@ -1,0 +1,295 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Rundlicher Kopf mit verkürztem Fang; offene Nasenlöcher wichtig.",
+            19.3,
+            18.7
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            43.4,
+            22.3
+          ],
+          [
+            "Brust",
+            "Quadratisch wirkender Körper mit breiter Brust.",
+            28.9,
+            47.0
+          ],
+          [
+            "Rute",
+            "Hoch angesetzte, über der Hüfte eingerollte Rute.",
+            75.5,
+            22.0
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine gefaltete Ohren und große dunkle Augen.",
+            42.4,
+            12.9
+          ],
+          [
+            "Augen",
+            "Kleine gefaltete Ohren und große dunkle Augen.",
+            46.8,
+            17.3
+          ],
+          [
+            "Brust",
+            "Quadratisch wirkender Körper mit breiter Brust.",
+            50.5,
+            56.1
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Hoch angesetzte, über der Hüfte eingerollte Rute.",
+            50.6,
+            31.5
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            60.6,
+            78.6
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "mops",
+  "slug": "mops",
+  "name": "Mops",
+  "aliases": [
+    "Pug",
+    "Carlin"
+  ],
+  "origin": "Großbritannien (Ursprung China)",
+  "fci": {
+    "group": 9,
+    "section": "11 – Kleine doggenartige Hunde",
+    "standard": 253,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Gesellschafts- und Begleithund.",
+  "intro": "Kleiner stämmiger Begleithund mit kurzem Fell, rundem Kopf und Ringelrute.",
+  "measurements": {
+    "male": {
+      "minCm": 25,
+      "maxCm": 33,
+      "weightKgRange": [
+        6.3,
+        8.1
+      ]
+    },
+    "female": {
+      "minCm": 25,
+      "maxCm": 33,
+      "weightKgRange": [
+        6.3,
+        8.1
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Rundlicher Kopf mit verkürztem Fang; offene Nasenlöcher wichtig."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine gefaltete Ohren und große dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Quadratisch wirkender Körper mit breiter Brust."
+    ],
+    [
+      "Rute",
+      "Hoch angesetzte, über der Hüfte eingerollte Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Feines, weiches, kurzes Haar, falb mit dunkler Maske, apricot, silber oder schwarz."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Mops ist überwiegend Gesellschaftshund und häufig auf Nähe zum Menschen ausgerichtet."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige ruhige Spaziergänge und kurze Lernspiele; Atmung beachten."
+    ],
+    [
+      "Pflege und Haltung",
+      "Fell bürsten, Augen und Hautfalten kontrollieren. Freie Atmung und gesundes Gewicht haben Vorrang."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Feines, weiches, kurzes Haar, falb mit dunkler Maske, apricot, silber oder schwarz.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Kleine Hunde verlieren besonders bei Wind, Nässe und Ruhephasen schnell Wärme. Bei etwa 5 °C und kälter kann ein passender Mantel sinnvoll sein.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Wegen eingeschränkter Wärmeregulation besonders vorsichtig sein. Bei Wärme nur kurze angepasste Runden, Schatten und Trinkwasser; Atemnot ist ein Notfall.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein leichtes, gut sitzendes Geschirr entlastet den empfindlichen Hals bei Zug. Leichte Leine und passende Verschlüsse wählen; nicht an der Leine hochheben.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Atmung und Belastbarkeit",
+      "Ein stark verkürzter Fang kann die Atmung und Wärmeregulation erheblich beeinträchtigen (BOAS). Atemgeräusche, Atemnot und rasche Erschöpfung sind nicht normal. Tierärztliche Untersuchung und eine auf freie Atmung ausgerichtete Zucht sind wichtig."
+    ],
+    [
+      "Augen und Haut",
+      "Hervorstehende Augen und tiefe Hautfalten können Verletzungen und Reizungen begünstigen. Bei Rötung, Kneifen oder Schmerzen frühzeitig in die Tierarztpraxis."
+    ]
+  ],
+  "questions": [
+    [
+      1887644751,
+      "Untersuchung der Atemfunktion"
+    ],
+    [
+      171,
+      "Gesundheitsprobleme bei extrem kurzen Köpfen"
+    ],
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/253g09-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/mops",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf",
+    "measurements": "https://www.akc.org/dog-breeds/pug/"
+  },
+  "law": {
+    "class": null,
+    "summary": "Normalerweise keine besonderen Auflagen nach § 11; allgemeine Pflichten gelten.",
+    "items": [
+      [
+        "Größe und Gewicht",
+        "Diese Rasse bleibt üblicherweise unter 40 cm Widerristhöhe und 20 kg Gewicht. Erreicht ein ausgewachsener Hund dennoch mindestens einen der beiden Grenzwerte, gelten die Vorgaben für große Hunde nach § 11."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 2,
+        "reason": "Regelmäßige ruhige Spaziergänge und kurze Lernspiele; Atmung beachten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Regelmäßige ruhige Spaziergänge und kurze Lernspiele; Atmung beachten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Feines, weiches, kurzes Haar, falb mit dunkler Maske, apricot, silber oder schwarz.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 4,
+        "reason": "Feines, weiches, kurzes Haar, falb mit dunkler Maske, apricot, silber oder schwarz.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 2,
+        "reason": "Fell bürsten, Augen und Hautfalten kontrollieren. Freie Atmung und gesundes Gewicht haben Vorrang.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Der Mops ist überwiegend Gesellschaftshund und häufig auf Nähe zum Menschen ausgerichtet.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "FCI-Idealgewicht 6,3–8,1 kg; Größenbereich nach AKC gerundet, keine FCI-Höhengrenze."
+}

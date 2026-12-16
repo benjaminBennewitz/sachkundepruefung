@@ -1,0 +1,295 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter Kopf mit kürzerem kräftigem Fang.",
+            22.0,
+            19.5
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            43.1,
+            40.5
+          ],
+          [
+            "Brust",
+            "Kompakte, kräftige Statur auf kurzen, stabilen Beinen.",
+            30.3,
+            59.4
+          ],
+          [
+            "Rute",
+            "Kurze, gerade und selbstbewusst aufrecht getragene Rute.",
+            78.0,
+            32.5
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine, spitze Stehohren und dunkle Augen.",
+            42.2,
+            12.5
+          ],
+          [
+            "Augen",
+            "Kleine, spitze Stehohren und dunkle Augen.",
+            45.7,
+            24.5
+          ],
+          [
+            "Brust",
+            "Kompakte, kräftige Statur auf kurzen, stabilen Beinen.",
+            50.3,
+            60.2
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Kurze, gerade und selbstbewusst aufrecht getragene Rute.",
+            49.0,
+            42.8
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            60.3,
+            82.7
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "west-highland-white-terrier",
+  "slug": "west-highland-white-terrier",
+  "name": "West Highland White Terrier",
+  "aliases": [
+    "Westie",
+    "West Highland Terrier"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 3,
+    "section": "2 – Niederläufige Terrier",
+    "standard": 85,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Historisch Jagd auf Kleintiere; heute Begleithund.",
+  "intro": "Kleiner, kompakter weißer Terrier mit rauem Fell und aufrechten Ohren.",
+  "measurements": {
+    "male": {
+      "minCm": 28,
+      "maxCm": 28,
+      "weightKgRange": [
+        7,
+        9
+      ]
+    },
+    "female": {
+      "minCm": 28,
+      "maxCm": 28,
+      "weightKgRange": [
+        7,
+        9
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter Kopf mit kürzerem kräftigem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine, spitze Stehohren und dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kompakte, kräftige Statur auf kurzen, stabilen Beinen."
+    ],
+    [
+      "Rute",
+      "Kurze, gerade und selbstbewusst aufrecht getragene Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Weißes, hartes Deckhaar mit weicher, dichter Unterwolle."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Typisch ist ein eigenständiger, neugieriger Terrier mit jagdlicher Motivation."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche Spaziergänge, Schnüffelspiele und kurze Lernaufgaben; Rückruf üben."
+    ],
+    [
+      "Pflege und Haltung",
+      "Rauhaar regelmäßig bürsten und trimmen; Haut und Pfoten kontrollieren."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Weißes, hartes Deckhaar mit weicher, dichter Unterwolle.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Die dichte Unterwolle schützt meist gut vor Kälte. Nasses Fell, Wind, Alter und Ruhezeiten verändern den Bedarf; beobachte den einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein leichtes, gut sitzendes Geschirr entlastet den empfindlichen Hals bei Zug. Leichte Leine und passende Verschlüsse wählen; nicht an der Leine hochheben.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Ohren und Fell",
+      "Ohren und Haut regelmäßig kontrollieren; bei Juckreiz, Geruch, Rötung oder Schmerz tierärztlich untersuchen lassen."
+    ],
+    [
+      "Zähne",
+      "Zähne und Zahnfleisch regelmäßig kontrollieren. Zahnstein, Mundgeruch oder Schmerzen beim Fressen tierärztlich abklären."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/085g03-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/west-highland-white-terrier",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf",
+    "measurements": "https://www.akc.org/expert-advice/nutrition/breed-weight-chart/"
+  },
+  "law": {
+    "class": null,
+    "summary": "Normalerweise keine besonderen Auflagen nach § 11; allgemeine Pflichten gelten.",
+    "items": [
+      [
+        "Größe und Gewicht",
+        "Diese Rasse bleibt üblicherweise unter 40 cm Widerristhöhe und 20 kg Gewicht. Erreicht ein ausgewachsener Hund dennoch mindestens einen der beiden Grenzwerte, gelten die Vorgaben für große Hunde nach § 11."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Tägliche Spaziergänge, Schnüffelspiele und kurze Lernaufgaben; Rückruf üben.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Tägliche Spaziergänge, Schnüffelspiele und kurze Lernaufgaben; Rückruf üben.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 4,
+        "reason": "Weißes, hartes Deckhaar mit weicher, dichter Unterwolle.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 2,
+        "reason": "Weißes, hartes Deckhaar mit weicher, dichter Unterwolle.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 3,
+        "reason": "Rauhaar regelmäßig bürsten und trimmen; Haut und Pfoten kontrollieren.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Typisch ist ein eigenständiger, neugieriger Terrier mit jagdlicher Motivation.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "Ungefähre FCI-Schulterhöhe 28 cm; Gewicht gerundete Orientierung nach AKC, kein FCI-Gewichtsbereich."
+}

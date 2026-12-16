@@ -1,0 +1,295 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Relativ flacher Schädel und mäßig kurzer Fang.",
+            13.6,
+            22.7
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            36.3,
+            35.8
+          ],
+          [
+            "Brust",
+            "Kompakter, beweglicher Körper mit ausgewogenen Beinen.",
+            22.1,
+            51.4
+          ],
+          [
+            "Rute",
+            "Befederte Rute, in Bewegung fröhlich getragen.",
+            87.1,
+            70.4
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Lang behaarte Hängeohren, große dunkle Augen.",
+            39.6,
+            25.8
+          ],
+          [
+            "Augen",
+            "Lang behaarte Hängeohren, große dunkle Augen.",
+            46.1,
+            14.4
+          ],
+          [
+            "Brust",
+            "Kompakter, beweglicher Körper mit ausgewogenen Beinen.",
+            49.7,
+            51.6
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Befederte Rute, in Bewegung fröhlich getragen.",
+            50.4,
+            64.0
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            60.2,
+            85.4
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "cavalier-king-charles-spaniel",
+  "slug": "cavalier-king-charles-spaniel",
+  "name": "Cavalier King Charles Spaniel",
+  "aliases": [
+    "Cavalier",
+    "Cavalier King Charles"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 9,
+    "section": "7 – Englische Gesellschaftsspaniel",
+    "standard": 136,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Gesellschafts- und Begleithund.",
+  "intro": "Kleiner, harmonischer Gesellschaftsspaniel mit langen befederten Ohren.",
+  "measurements": {
+    "male": {
+      "minCm": 30,
+      "maxCm": 33,
+      "weightKgRange": [
+        5.4,
+        8
+      ]
+    },
+    "female": {
+      "minCm": 30,
+      "maxCm": 33,
+      "weightKgRange": [
+        5.4,
+        8
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Relativ flacher Schädel und mäßig kurzer Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Lang behaarte Hängeohren, große dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kompakter, beweglicher Körper mit ausgewogenen Beinen."
+    ],
+    [
+      "Rute",
+      "Befederte Rute, in Bewegung fröhlich getragen."
+    ],
+    [
+      "Fell und Farbe",
+      "Langes, seidiges Fell mit Befederung; Blenheim, Tricolor, Ruby oder Black and Tan."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Cavalier wurde als Gesellschaftshund gehalten und bleibt ein beweglicher Spaniel."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige Spaziergänge, Such- und Apportierspiele und gemeinsames Lernen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Befederung und Ohren regelmäßig kämmen, vorsorgliche Herz- und Gesundheitskontrollen einplanen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Langes, seidiges Fell mit Befederung; Blenheim, Tricolor, Ruby oder Black and Tan.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Kleine Hunde verlieren besonders bei Wind, Nässe und Ruhephasen schnell Wärme. Bei etwa 5 °C und kälter kann ein passender Mantel sinnvoll sein.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein leichtes, gut sitzendes Geschirr entlastet den empfindlichen Hals bei Zug. Leichte Leine und passende Verschlüsse wählen; nicht an der Leine hochheben.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Herz und Nervensystem",
+      "Herzklappenerkrankungen und Chiari-ähnliche Fehlbildung mit Syringomyelie sind bekannte Gesundheitsprobleme. Herzgeräusche, Schmerz, auffälliges Kratzen oder Bewegungsveränderungen tierärztlich abklären."
+    ],
+    [
+      "Ohren und Fell",
+      "Ohren und Haut regelmäßig kontrollieren; bei Juckreiz, Geruch, Rötung oder Schmerz tierärztlich untersuchen lassen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/136g09-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/cavalier-king-charles-spaniel",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Entwurf_Qualzuchtverordnung_Deutscher_Tierschutzbund.pdf",
+    "healthNeurology": "https://www.uni-giessen.de/de/fbz/fb10/institute_klinikum/klinikum/kleintierklinik/Chirurgie/neurologie/Patienteninformation/c/chiari-malformation"
+  },
+  "law": {
+    "class": null,
+    "summary": "Normalerweise keine besonderen Auflagen nach § 11; allgemeine Pflichten gelten.",
+    "items": [
+      [
+        "Größe und Gewicht",
+        "Diese Rasse bleibt üblicherweise unter 40 cm Widerristhöhe und 20 kg Gewicht. Erreicht ein ausgewachsener Hund dennoch mindestens einen der beiden Grenzwerte, gelten die Vorgaben für große Hunde nach § 11."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Regelmäßige Spaziergänge, Such- und Apportierspiele und gemeinsames Lernen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Regelmäßige Spaziergänge, Such- und Apportierspiele und gemeinsames Lernen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Langes, seidiges Fell mit Befederung; Blenheim, Tricolor, Ruby oder Black and Tan.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Langes, seidiges Fell mit Befederung; Blenheim, Tricolor, Ruby oder Black and Tan.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 2,
+        "reason": "Befederung und Ohren regelmäßig kämmen, vorsorgliche Herz- und Gesundheitskontrollen einplanen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Der Cavalier wurde als Gesellschaftshund gehalten und bleibt ein beweglicher Spaniel.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "VDH-Orientierungsgröße; FCI nennt Gewichtsbereich 5,4–8 kg und keine feste Widerristhöhe."
+}

@@ -1,0 +1,296 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Länglicher, zur Nase schmaler werdender Kopf.",
+            16.8,
+            33.4
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            35.9,
+            50.8
+          ],
+          [
+            "Brust",
+            "Langer, muskulöser Körper mit besonders kurzen, belastbaren Läufen.",
+            24.1,
+            67.5
+          ],
+          [
+            "Rute",
+            "Natürlich lange, nicht zu hoch getragene Rute.",
+            87.9,
+            77.0
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Lange, abgerundete, dicht am Kopf hängende Ohren; mandelförmige Augen.",
+            37.3,
+            21.7
+          ],
+          [
+            "Augen",
+            "Lange, abgerundete, dicht am Kopf hängende Ohren; mandelförmige Augen.",
+            45.6,
+            15.2
+          ],
+          [
+            "Brust",
+            "Langer, muskulöser Körper mit besonders kurzen, belastbaren Läufen.",
+            49.9,
+            55.8
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Natürlich lange, nicht zu hoch getragene Rute.",
+            50.1,
+            62.6
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.3,
+            85.6
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "dackel",
+  "slug": "dackel",
+  "name": "Dackel",
+  "aliases": [
+    "Teckel",
+    "Dachshund",
+    "Kurzhaardackel"
+  ],
+  "origin": "Deutschland",
+  "fci": {
+    "group": 4,
+    "section": "Dachshunde",
+    "standard": 148,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Erd-, Stöber- und Jagdhund; heute auch Begleithund.",
+  "intro": "Niederläufiger Jagdhund mit langem Körper, kräftigem Fang und Hängeohren.",
+  "measurements": {
+    "male": {
+      "minCm": 20,
+      "maxCm": 23,
+      "weightKgRange": [
+        7,
+        15
+      ]
+    },
+    "female": {
+      "minCm": 20,
+      "maxCm": 23,
+      "weightKgRange": [
+        7,
+        15
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Länglicher, zur Nase schmaler werdender Kopf."
+    ],
+    [
+      "Ohren und Augen",
+      "Lange, abgerundete, dicht am Kopf hängende Ohren; mandelförmige Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Langer, muskulöser Körper mit besonders kurzen, belastbaren Läufen."
+    ],
+    [
+      "Rute",
+      "Natürlich lange, nicht zu hoch getragene Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzhaar, Langhaar oder Rauhaar; Farben variieren. Die Abbildung zeigt einen roten Kurzhaardackel."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Dackel ist auf eigenständiges Arbeiten und Spurensuche gezüchtet."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige angepasste Bewegung, Suchspiele und Rückruftraining; hohe Sprünge vermeiden."
+    ],
+    [
+      "Pflege und Haltung",
+      "Fellpflege richtet sich nach Haarvarietät, sichere Wege und rutschfeste Böden können den langen Rücken entlasten."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzhaar, Langhaar oder Rauhaar; Farben variieren. Die Abbildung zeigt einen roten Kurzhaardackel.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Kleine Hunde verlieren besonders bei Wind, Nässe und Ruhephasen schnell Wärme. Bei etwa 5 °C und kälter kann ein passender Mantel sinnvoll sein.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Leichtes Geschirr für den länglichen Brustkorb wählen, damit der Bauchgurt nicht zu weit vorn sitzt; sichere Leine.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Rücken und Bandscheiben",
+      "Der niederläufige Körperbau ist mit einem erhöhten Risiko für Bandscheibenerkrankungen verbunden. Rückenschmerzen, plötzliche Schwäche oder Lähmungen tierärztlich dringend abklären."
+    ],
+    [
+      "Zähne",
+      "Zähne und Zahnfleisch regelmäßig kontrollieren. Zahnstein, Mundgeruch oder Schmerzen beim Fressen tierärztlich abklären."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/148g04-en.pdf",
+    "club": "https://www.fci.be/Nomenclature/Standards/148g04-en.pdf",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Berichte/Tierschutzbund_Jahresbericht.pdf",
+    "measurements": "https://www.akc.org/dog-breeds/dachshund/"
+  },
+  "law": {
+    "class": null,
+    "summary": "Normalerweise keine besonderen Auflagen nach § 11; allgemeine Pflichten gelten.",
+    "items": [
+      [
+        "Größe und Gewicht",
+        "Diese Rasse bleibt üblicherweise unter 40 cm Widerristhöhe und 20 kg Gewicht. Erreicht ein ausgewachsener Hund dennoch mindestens einen der beiden Grenzwerte, gelten die Vorgaben für große Hunde nach § 11."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Regelmäßige angepasste Bewegung, Suchspiele und Rückruftraining; hohe Sprünge vermeiden.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Regelmäßige angepasste Bewegung, Suchspiele und Rückruftraining; hohe Sprünge vermeiden.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzhaar, Langhaar oder Rauhaar; Farben variieren. Die Abbildung zeigt einen roten Kurzhaardackel.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar, Langhaar oder Rauhaar; Farben variieren. Die Abbildung zeigt einen roten Kurzhaardackel.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 3,
+        "reason": "Fellpflege richtet sich nach Haarvarietät, sichere Wege und rutschfeste Böden können den langen Rücken entlasten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Der Dackel ist auf eigenständiges Arbeiten und Spurensuche gezüchtet.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "Orientierung für Standard-Dackel nach AKC (gerundet). FCI unterscheidet über den Brustumfang: Standard Rüden über 37 bis 47 cm, Hündinnen über 35 bis 45 cm; kleinere Varianten separat. Keine feste Widerristhöhe im FCI-Standard."
+}

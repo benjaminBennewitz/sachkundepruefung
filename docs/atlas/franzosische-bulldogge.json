@@ -1,0 +1,297 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter Kopf mit verkürztem Fang; freie Nasenöffnungen sind wichtig.",
+            18.0,
+            24.5
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            42.4,
+            32.7
+          ],
+          [
+            "Brust",
+            "Kompakt und muskulös mit kurzen kräftigen Beinen.",
+            31.0,
+            53.7
+          ],
+          [
+            "Rute",
+            "Von Natur aus kurze, tief sitzende Rute.",
+            76.9,
+            37.3
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Große aufrechte Fledermausohren und runde Augen.",
+            41.3,
+            12.6
+          ],
+          [
+            "Augen",
+            "Große aufrechte Fledermausohren und runde Augen.",
+            45.0,
+            24.3
+          ],
+          [
+            "Brust",
+            "Kompakt und muskulös mit kurzen kräftigen Beinen.",
+            50.2,
+            52.6
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Von Natur aus kurze, tief sitzende Rute.",
+            50.2,
+            43.6
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.9,
+            77.8
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "franzosische-bulldogge",
+  "slug": "franzosische-bulldogge",
+  "name": "Französische Bulldogge",
+  "aliases": [
+    "French Bulldog",
+    "Bouledogue Français",
+    "Frenchie"
+  ],
+  "origin": "Frankreich",
+  "fci": {
+    "group": 9,
+    "section": "11 – Kleine doggenartige Hunde",
+    "standard": 101,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Gesellschafts- und Begleithund.",
+  "intro": "Kleiner kompakter Molosser mit Fledermausohren, kurzem Fang und natürlicher Kurzrute.",
+  "measurements": {
+    "male": {
+      "minCm": 27,
+      "maxCm": 35,
+      "weightKgRange": [
+        9,
+        14
+      ]
+    },
+    "female": {
+      "minCm": 24,
+      "maxCm": 32,
+      "weightKgRange": [
+        8,
+        13
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter Kopf mit verkürztem Fang; freie Nasenöffnungen sind wichtig."
+    ],
+    [
+      "Ohren und Augen",
+      "Große aufrechte Fledermausohren und runde Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kompakt und muskulös mit kurzen kräftigen Beinen."
+    ],
+    [
+      "Rute",
+      "Von Natur aus kurze, tief sitzende Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, glattes, eng anliegendes Fell ohne Unterwolle; falb, gestromt oder gescheckt."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Meist auf das Zusammenleben mit Menschen ausgerichtet; Spiel- und Lernmotivation sind individuell."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche angepasste Bewegung, Suchspiele und kurze Aufgaben; bei Atemproblemen nicht überlasten."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzhaar bürsten, Falten und Augen kontrollieren; auf freie Atmung und beweglichen Körper achten."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, glattes, eng anliegendes Fell ohne Unterwolle; falb, gestromt oder gescheckt.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter, besonders bei Wind, Nässe oder langen Wartezeiten, einen passenden Mantel erwägen. Auf individuelle Kältezeichen achten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Wegen eingeschränkter Wärmeregulation besonders vorsichtig sein. Bei Wärme nur kurze angepasste Runden, Schatten und Trinkwasser; Atemnot ist ein Notfall.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein leichtes, gut sitzendes Geschirr entlastet den empfindlichen Hals bei Zug. Leichte Leine und passende Verschlüsse wählen; nicht an der Leine hochheben.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Atmung und Belastbarkeit",
+      "Ein stark verkürzter Fang kann die Atmung und Wärmeregulation erheblich beeinträchtigen (BOAS). Atemgeräusche, Atemnot und rasche Erschöpfung sind nicht normal. Tierärztliche Untersuchung und eine auf freie Atmung ausgerichtete Zucht sind wichtig."
+    ],
+    [
+      "Augen und Haut",
+      "Hervorstehende Augen und tiefe Hautfalten können Verletzungen und Reizungen begünstigen. Bei Rötung, Kneifen oder Schmerzen frühzeitig in die Tierarztpraxis."
+    ],
+    [
+      "Rücken und Bewegung",
+      "Kurze oder verformte Wirbel können Rückenbeschwerden verursachen. Schmerzen und Gangveränderungen tierärztlich abklären."
+    ]
+  ],
+  "questions": [
+    [
+      171,
+      "Gesundheitsprobleme bei extrem kurzen Köpfen"
+    ],
+    [
+      1887644751,
+      "Untersuchung der Atemfunktion"
+    ],
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/101g09-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/franzoesische-bulldogge",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf"
+  },
+  "law": {
+    "class": null,
+    "summary": "Normalerweise keine besonderen Auflagen nach § 11; allgemeine Pflichten gelten.",
+    "items": [
+      [
+        "Größe und Gewicht",
+        "Diese Rasse bleibt üblicherweise unter 40 cm Widerristhöhe und 20 kg Gewicht. Erreicht ein ausgewachsener Hund dennoch mindestens einen der beiden Grenzwerte, gelten die Vorgaben für große Hunde nach § 11."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 2,
+        "reason": "Tägliche angepasste Bewegung, Suchspiele und kurze Aufgaben; bei Atemproblemen nicht überlasten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Tägliche angepasste Bewegung, Suchspiele und kurze Aufgaben; bei Atemproblemen nicht überlasten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes, glattes, eng anliegendes Fell ohne Unterwolle; falb, gestromt oder gescheckt.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzes, glattes, eng anliegendes Fell ohne Unterwolle; falb, gestromt oder gescheckt.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 3,
+        "reason": "Kurzhaar bürsten, Falten und Augen kontrollieren; auf freie Atmung und beweglichen Körper achten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Meist auf das Zusammenleben mit Menschen ausgerichtet; Spiel- und Lernmotivation sind individuell.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

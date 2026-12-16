@@ -1,0 +1,302 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter Kopf mit kräftigem Fang und schwarzer Maske.",
+            21.1,
+            16.8
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            42.8,
+            24.3
+          ],
+          [
+            "Brust",
+            "Groß, kräftig, beweglich, mit tiefem Brustkorb und stabilen Läufen.",
+            30.7,
+            47.0
+          ],
+          [
+            "Rute",
+            "Lange Rute, bei Aufmerksamkeit hoch und gebogen getragen.",
+            82.8,
+            20.0
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Dunkle, mittelgroße dreieckige Hängeohren.",
+            42.7,
+            15.9
+          ],
+          [
+            "Augen",
+            "Dunkle, mittelgroße dreieckige Hängeohren.",
+            47.4,
+            12.3
+          ],
+          [
+            "Brust",
+            "Groß, kräftig, beweglich, mit tiefem Brustkorb und stabilen Läufen.",
+            50.3,
+            49.5
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Lange Rute, bei Aufmerksamkeit hoch und gebogen getragen.",
+            50.6,
+            31.4
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.6,
+            78.6
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "kangal",
+  "slug": "kangal",
+  "name": "Kangal",
+  "aliases": [
+    "Kangal-Hirtenhund",
+    "Kangal Shepherd Dog",
+    "Kangal Çoban Köpeği"
+  ],
+  "origin": "Türkei",
+  "fci": {
+    "group": 2,
+    "section": "2.2 – Berghunde",
+    "standard": 331,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Traditioneller Herdenschutzhund.",
+  "intro": "Großer, kräftiger türkischer Herdenschutzhund mit falbfarbenem Deckhaar und dunkler Maske.",
+  "measurements": {
+    "male": {
+      "minCm": 72,
+      "maxCm": 78,
+      "weightKgRange": [
+        48,
+        60
+      ]
+    },
+    "female": {
+      "minCm": 65,
+      "maxCm": 73,
+      "weightKgRange": [
+        40,
+        50
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter Kopf mit kräftigem Fang und schwarzer Maske."
+    ],
+    [
+      "Ohren und Augen",
+      "Dunkle, mittelgroße dreieckige Hängeohren."
+    ],
+    [
+      "Körper und Beine",
+      "Groß, kräftig, beweglich, mit tiefem Brustkorb und stabilen Läufen."
+    ],
+    [
+      "Rute",
+      "Lange Rute, bei Aufmerksamkeit hoch und gebogen getragen."
+    ],
+    [
+      "Fell und Farbe",
+      "Dichtes, hartes Deckhaar von etwa 3–7 cm mit dichter Unterwolle, falb bis wolfsfarben und dunkler Maske."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Kangal bewacht traditionell Herden und entscheidet häufig selbstständig. Er benötigt passende Lebensbedingungen und erfahrene Führung."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige Bewegung und kontrollierte Erkundung; ruhige, belohnungsorientierte Ausbildung und sicheres Management von Besuch und Begegnungen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Dichtes Fell ausbürsten; sichere Einfriedung, Platz und regelmäßige Ruhezeiten vorsehen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Dichtes, hartes Deckhaar von etwa 3–7 cm mit dichter Unterwolle, falb bis wolfsfarben und dunkler Maske.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Die dichte Unterwolle schützt meist gut vor Kälte. Nasses Fell, Wind, Alter und Ruhezeiten verändern den Bedarf; beobachte den einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr mit sicheren Beschlägen und geeigneter Leine kann den Hals bei Zug entlasten. Verlässliche Leinenführigkeit und kontrollierte Begegnungen sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Magendrehung",
+      "Bei großen, tiefbrüstigen Hunden besteht ein Risiko für eine Magendrehung. Erfolgloses Würgen, plötzliche Bauchaufblähung oder starke Unruhe sind Notfallzeichen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/331g02-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/kangal",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Regelmäßige Bewegung und kontrollierte Erkundung; ruhige, belohnungsorientierte Ausbildung und sicheres Management von Besuch und Begegnungen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Regelmäßige Bewegung und kontrollierte Erkundung; ruhige, belohnungsorientierte Ausbildung und sicheres Management von Besuch und Begegnungen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Dichtes, hartes Deckhaar von etwa 3–7 cm mit dichter Unterwolle, falb bis wolfsfarben und dunkler Maske.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 5,
+        "reason": "Dichtes, hartes Deckhaar von etwa 3–7 cm mit dichter Unterwolle, falb bis wolfsfarben und dunkler Maske.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Dichtes Fell ausbürsten; sichere Einfriedung, Platz und regelmäßige Ruhezeiten vorsehen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Der Kangal bewacht traditionell Herden und entscheidet häufig selbstständig. Er benötigt passende Lebensbedingungen und erfahrene Führung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "FCI-Maße; bei der Schulterhöhe nennt der Standard eine Toleranz von ±2 cm."
+}

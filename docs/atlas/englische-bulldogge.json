@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Breiter, vergleichsweise kurzer Kopf mit kräftigem Kiefer.",
+            16.4,
+            18.1
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            42.5,
+            23.9
+          ],
+          [
+            "Brust",
+            "Kompakt, mit breiter Brust und kräftigen, kurzen Läufen.",
+            27.0,
+            54.5
+          ],
+          [
+            "Rute",
+            "Natürlich kurze, tief angesetzte Rute.",
+            86.6,
+            22.0
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine Rosenohren und weit auseinander stehende Augen.",
+            40.7,
+            7.8
+          ],
+          [
+            "Augen",
+            "Kleine Rosenohren und weit auseinander stehende Augen.",
+            44.1,
+            17.0
+          ],
+          [
+            "Brust",
+            "Kompakt, mit breiter Brust und kräftigen, kurzen Läufen.",
+            50.6,
+            54.6
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Natürlich kurze, tief angesetzte Rute.",
+            51.0,
+            36.0
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            61.7,
+            76.2
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "englische-bulldogge",
+  "slug": "englische-bulldogge",
+  "name": "Englische Bulldogge",
+  "aliases": [
+    "Bulldog",
+    "English Bulldog",
+    "Englischer Bulldog"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 149,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Historisch Bulldog; heute Gesellschafts- und Begleithund.",
+  "intro": "Kompakter, breiter Hund mit kräftigem Körper, kurzem Fang und natürlicher Kurzrute.",
+  "measurements": {
+    "male": {
+      "minCm": 36,
+      "maxCm": 38,
+      "weightKgApprox": 25
+    },
+    "female": {
+      "minCm": 36,
+      "maxCm": 38,
+      "weightKgApprox": 23
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Breiter, vergleichsweise kurzer Kopf mit kräftigem Kiefer."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine Rosenohren und weit auseinander stehende Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kompakt, mit breiter Brust und kräftigen, kurzen Läufen."
+    ],
+    [
+      "Rute",
+      "Natürlich kurze, tief angesetzte Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, glattes, dichtes Fell, verschiedene Farben und Abzeichen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Als Begleithund gezüchtet, häufig menschenbezogen; individuelle Belastbarkeit beachten."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Täglich moderate, an Atmung und Wetter angepasste Bewegung und ruhige Lernspiele."
+    ],
+    [
+      "Pflege und Haltung",
+      "Falten, Augen und Pfoten kontrollieren und Übergewicht vermeiden. Züchterische Übertreibungen beeinträchtigen die Gesundheit."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, glattes, dichtes Fell, verschiedene Farben und Abzeichen.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter, besonders bei Wind, Nässe oder langen Wartezeiten, einen passenden Mantel erwägen. Auf individuelle Kältezeichen achten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Wegen eingeschränkter Wärmeregulation besonders vorsichtig sein. Bei Wärme nur kurze angepasste Runden, Schatten und Trinkwasser; Atemnot ist ein Notfall.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein gut sitzendes Y-Geschirr kann den Hals bei Zug entlasten. Freie Schulterbewegung, passende Leine und ruhiges Leinenführigkeitstraining sind wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Atmung und Belastbarkeit",
+      "Ein stark verkürzter Fang kann die Atmung und Wärmeregulation erheblich beeinträchtigen (BOAS). Atemgeräusche, Atemnot und rasche Erschöpfung sind nicht normal. Tierärztliche Untersuchung und eine auf freie Atmung ausgerichtete Zucht sind wichtig."
+    ],
+    [
+      "Augen und Haut",
+      "Hervorstehende Augen und tiefe Hautfalten können Verletzungen und Reizungen begünstigen. Bei Rötung, Kneifen oder Schmerzen frühzeitig in die Tierarztpraxis."
+    ],
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ]
+  ],
+  "questions": [
+    [
+      1887644751,
+      "Untersuchung der Atemfunktion"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      171,
+      "Gesundheitsprobleme bei extrem kurzen Köpfen"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/149g02-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/bulldog",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf",
+    "measurements": "https://www.akc.org/dog-breeds/bulldog/"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 2,
+        "reason": "Täglich moderate, an Atmung und Wetter angepasste Bewegung und ruhige Lernspiele.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 2,
+        "reason": "Täglich moderate, an Atmung und Wetter angepasste Bewegung und ruhige Lernspiele.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes, glattes, dichtes Fell, verschiedene Farben und Abzeichen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzes, glattes, dichtes Fell, verschiedene Farben und Abzeichen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 3,
+        "reason": "Falten, Augen und Pfoten kontrollieren und Übergewicht vermeiden. Züchterische Übertreibungen beeinträchtigen die Gesundheit.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 2,
+        "reason": "Als Begleithund gezüchtet, häufig menschenbezogen; individuelle Belastbarkeit beachten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "Orientierungshöhe nach AKC (gerundet, beide Geschlechter); FCI nennt Gewichtsrichtwerte von 25 kg bzw. 23 kg."
+}

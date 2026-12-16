@@ -1,0 +1,299 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Rundlicher Apfelkopf mit mäßig kurzem Fang.",
+            21.9,
+            26.3
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            42.6,
+            37.8
+          ],
+          [
+            "Brust",
+            "Sehr kleiner, kompakter Körper mit zierlichen, aber stabilen Beinen.",
+            31.6,
+            58.9
+          ],
+          [
+            "Rute",
+            "Mäßig lange Rute, hoch im Bogen oder Halbkreis getragen.",
+            74.9,
+            25.2
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Große aufrechte Ohren und große rundliche Augen.",
+            39.9,
+            13.7
+          ],
+          [
+            "Augen",
+            "Große aufrechte Ohren und große rundliche Augen.",
+            45.4,
+            25.1
+          ],
+          [
+            "Brust",
+            "Sehr kleiner, kompakter Körper mit zierlichen, aber stabilen Beinen.",
+            50.0,
+            57.5
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Mäßig lange Rute, hoch im Bogen oder Halbkreis getragen.",
+            49.1,
+            32.6
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            57.3,
+            83.3
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "chihuahua",
+  "slug": "chihuahua",
+  "name": "Chihuahua",
+  "aliases": [
+    "Chihuahueño",
+    "Chiwawa"
+  ],
+  "origin": "Mexiko",
+  "fci": {
+    "group": 9,
+    "section": "6 – Chihuahueño",
+    "standard": 218,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Gesellschafts- und Begleithund.",
+  "intro": "Sehr kleiner, kompakter Begleithund mit charakteristischen großen Stehohren.",
+  "measurements": {
+    "male": {
+      "minCm": 13,
+      "maxCm": 20,
+      "weightKgRange": [
+        1,
+        3
+      ]
+    },
+    "female": {
+      "minCm": 13,
+      "maxCm": 20,
+      "weightKgRange": [
+        1,
+        3
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Rundlicher Apfelkopf mit mäßig kurzem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Große aufrechte Ohren und große rundliche Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Sehr kleiner, kompakter Körper mit zierlichen, aber stabilen Beinen."
+    ],
+    [
+      "Rute",
+      "Mäßig lange Rute, hoch im Bogen oder Halbkreis getragen."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzhaar oder Langhaar, Fellfarben vielfältig; individuelle Unterwolle und Kälteempfindlichkeit."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Chihuahua ist häufig lebhaft und aufmerksam; auch kleine Hunde brauchen Training, Kontakte und Bewegung."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche kurze bis mittlere angepasste Spaziergänge, Nasenarbeit und Lernspiele."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurz- oder Langhaar pflegen, Zähne häufig kontrollieren; vor Stürzen und grobem Handling schützen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzhaar oder Langhaar, Fellfarben vielfältig; individuelle Unterwolle und Kälteempfindlichkeit.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Kleine Hunde verlieren besonders bei Wind, Nässe und Ruhephasen schnell Wärme. Bei etwa 5 °C und kälter kann ein passender Mantel sinnvoll sein.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein leichtes, gut sitzendes Geschirr entlastet den empfindlichen Hals bei Zug. Leichte Leine und passende Verschlüsse wählen; nicht an der Leine hochheben.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Zähne",
+      "Zähne und Zahnfleisch regelmäßig kontrollieren. Zahnstein, Mundgeruch oder Schmerzen beim Fressen tierärztlich abklären."
+    ],
+    [
+      "Kleine Körpergröße",
+      "Extrem kleine Zuchtformen können empfindliche Knochen, Zahnprobleme oder weitere angeborene Beeinträchtigungen haben. Auf gesunde Proportionen achten."
+    ],
+    [
+      "Kniescheiben",
+      "Bei auffälligem Hüpfen, Lahmheit oder Schmerz die Knie tierärztlich untersuchen lassen."
+    ]
+  ],
+  "questions": [
+    [
+      186,
+      "Gesundheitsprobleme sehr klein gezüchteter Hunde"
+    ],
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/218g09-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/chihuahua",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf",
+    "measurements": "https://www.akc.org/dog-breeds/chihuahua/"
+  },
+  "law": {
+    "class": null,
+    "summary": "Normalerweise keine besonderen Auflagen nach § 11; allgemeine Pflichten gelten.",
+    "items": [
+      [
+        "Größe und Gewicht",
+        "Diese Rasse bleibt üblicherweise unter 40 cm Widerristhöhe und 20 kg Gewicht. Erreicht ein ausgewachsener Hund dennoch mindestens einen der beiden Grenzwerte, gelten die Vorgaben für große Hunde nach § 11."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 2,
+        "reason": "Tägliche kurze bis mittlere angepasste Spaziergänge, Nasenarbeit und Lernspiele.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Tägliche kurze bis mittlere angepasste Spaziergänge, Nasenarbeit und Lernspiele.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzhaar oder Langhaar, Fellfarben vielfältig; individuelle Unterwolle und Kälteempfindlichkeit.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Kurzhaar oder Langhaar, Fellfarben vielfältig; individuelle Unterwolle und Kälteempfindlichkeit.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 2,
+        "reason": "Kurz- oder Langhaar pflegen, Zähne häufig kontrollieren; vor Stürzen und grobem Handling schützen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Der Chihuahua ist häufig lebhaft und aufmerksam; auch kleine Hunde brauchen Training, Kontakte und Bewegung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "FCI: Gewicht 1–3 kg, ideal 1,5–2,5 kg; keine festgelegte Widerristhöhe. Größenbereich nach AKC gerundet."
+}

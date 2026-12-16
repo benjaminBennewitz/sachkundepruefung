@@ -78,7 +78,7 @@ test('Ein neues Release überschreibt denselben Schlüssel statt weitere Schlüs
   f.close('close');
   await pending;
   assert.equal(f.values.size, 1);
-  assert.equal(f.values.get(key), '2026.12.16');
+  assert.equal(f.values.get(key), f.opened[0].eyebrow.split(' ').at(-1));
   assert.deepEqual(f.writes.map(([name]) => name), [key]);
 });
 
@@ -153,31 +153,38 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
   const f = fixture();
   const pending = f.ui.bindRelease(f.modal);
   const entries = f.opened[0].content.children;
-  assert.equal(entries.length, 11);
+  assert(entries.length >= 12);
   assert(entries.every(entry => entry.tag === 'details' && entry.children[0].tag === 'summary'));
   assert.equal(entries[0].open, true);
   assert(entries.slice(1).every(entry => entry.open === false));
-  const expansion = nodes(entries[0]).map(node => node.text).join(' ');
+  const textFor = version => {
+    const entry = entries.find(item => item.children[0].children[0].text.endsWith(`Version ${version}`));
+    assert(entry, `Historieneintrag ${version} fehlt.`);
+    return nodes(entry).map(node => node.text).join(' ');
+  };
+  const latest = textFor('2026.12.16.2');
+  for (const text of ['2026.12.16.2', '35 Rasseprofile', '21 weitere Rasseprofile', 'Chihuahua', 'Irischen Wolfshund']) assert(latest.includes(text));
+  const expansion = textFor('2026.12.16');
   for (const text of ['2026.12.16', '14 gesetzlich genannten Rassen', 'Tosa Inu', 'Fell, Sommer und Winter', 'Mindestmaße', 'Sachkundefragen']) assert(expansion.includes(text));
-  const atlasText = nodes(entries[1]).map(node => node.text).join(' ');
+  const atlasText = textFor('2026.12.15.2');
   for (const text of ['2026.12.15.2', 'Hundeatlas', 'Staffordshire Bullterrier', 'Bullmastiff', 'drei Perspektiven', 'Widerristhöhe', 'Sachkundefragen']) assert(atlasText.includes(text));
-  const currentText = nodes(entries[2]).map(node => node.text).join(' ');
+  const currentText = textFor('2026.12.15');
   for (const text of ['2026.12.15', 'Zufallstest', '30 bis 50 Fragen', '75 %', 'Testvorlagen', 'Bestehensgrenze',
     'Zeitlimit', 'Prüfungsverlauf löschen', 'abbrechen', 'Katalogende']) assert(currentText.includes(text));
-  const designText = nodes(entries[3]).map(node => node.text).join(' ');
+  const designText = textFor('2026.12.10');
   for (const text of ['2026.12.10', 'Registerkarten', '587 Lernfragen', '20 Prüfungssimulationen', 'Solingen', 'Oberhausen',
     'Rhein-Kreis Neuss', 'Rhein-Sieg-Kreis', 'Paderborn']) assert(designText.includes(text));
-  const previousReleaseText = nodes(entries[4]).map(node => node.text).join(' ');
+  const previousReleaseText = textFor('2026.12.07.2');
   for (const text of ['Zwölf neu gezeichnete Aufgabenbilder', 'Merkmale anzeigen', 'Testversuche vergleichen',
     'Alle begonnenen Lernkataloge', 'Minden-Lübbecke']) assert(previousReleaseText.includes(text));
-  const aachenText = nodes(entries[5]).map(node => node.text).join(' ');
+  const aachenText = textFor('2026.12.07');
   for (const text of ['Prüfungsangaben der StädteRegion Aachen', '35 vollständig richtigen Antworten', 'Single-Choice-Fragen']) assert(aachenText.includes(text));
-  const rbkText = nodes(entries[6]).map(node => node.text).join(' ');
+  const rbkText = textFor('2026.12.04.2');
   for (const text of ['Rheinisch-Bergischen Kreis', '27 von 38 Fragen', 'keine Teilpunkte']) assert(rbkText.includes(text));
-  const previousText = nodes(entries[7]).map(node => node.text).join(' ');
+  const previousText = textFor('2026.12.04');
   for (const text of ['Bonn', 'Aachen', 'Leverkusen', 'Köln', 'Rhein-Sieg-Kreis',
     'Rhein-Kreis Neuss', 'Zusätzliche Übungsfragen', 'Originalunterlagen']) assert(previousText.includes(text));
-  assert.match(nodes(entries[8]).map(node => node.text).join(' '), /Meine Fehler/);
+  assert.match(textFor('2026.11.20'), /Meine Fehler/);
   const historyText = nodes(entries.at(-1)).map(node => node.text).join(' ');
   for (const text of ['2026.11.17', 'Design-Refactoring', 'Naturfarben', 'Magazinformat', 'eigenständiger Lernbereich']) {
     assert(historyText.includes(text));
@@ -204,4 +211,32 @@ test('Auch der manuelle Einstieg zeigt die Historie und speichert keine einzelne
   await manual;
   assert.equal(f.values.size, 1);
   assert(f.writes.every(([name, value]) => name === key && value === current));
+});
+
+
+test('Das globale Release-Modal erhält auf jeder öffentlichen Seite dieselben Styles', async () => {
+  const { projectRoot, listPublicPages } = await import('../config.mjs');
+  const global = readFileSync(resolve(projectRoot, 'styles/interface.css'), 'utf8');
+  const magazine = readFileSync(resolve(projectRoot, 'styles/magazine.css'), 'utf8');
+
+  assert.match(global, /\.release-entry>summary\s*\{[^}]*display:\s*grid/);
+  assert.match(global, /\.release-entry-meta\s*\{[^}]*font-size:/);
+  assert.match(global, /\.release-entry-content\s*\{[^}]*padding:/);
+  assert.doesNotMatch(magazine, /\.release-entry(?:[\s>:{\[]|-)/);
+
+  const globalVersions = new Set();
+  const magazineVersions = new Set();
+  for (const page of listPublicPages()) {
+    const html = readFileSync(resolve(projectRoot, page), 'utf8');
+    assert.match(html, /<script src="(?:\.\.\/)?scripts\/ui\/release\.js\?v=\d+"/, page);
+    const globalStyle = html.match(/<link rel="stylesheet" href="(?:\.\.\/)?styles\/interface\.css\?v=(\d+)">/);
+    const magazineStyle = html.match(/<link rel="stylesheet" href="(?:\.\.\/)?styles\/magazine\.css\?v=(\d+)">/);
+    assert(globalStyle, page);
+    globalVersions.add(globalStyle[1]);
+    if (magazineStyle) magazineVersions.add(magazineStyle[1]);
+  }
+  assert.equal(globalVersions.size, 1, 'Uneinheitliche Cache-Version der globalen Styles.');
+  assert.equal(magazineVersions.size, 1, 'Uneinheitliche Cache-Version der Magazin-Styles.');
+  const overview = readFileSync(resolve(projectRoot, 'hundeatlas.html'), 'utf8');
+  assert.doesNotMatch(overview, /styles\/magazine\.css/);
 });

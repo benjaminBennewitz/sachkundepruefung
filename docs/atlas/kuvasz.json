@@ -1,0 +1,300 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Keilförmiger, trockener Kopf mit kräftigem Fang.",
+            16.2,
+            17.2
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            38.4,
+            27.4
+          ],
+          [
+            "Brust",
+            "Großer, beweglicher, kraftvoller Körper mit tiefem Brustkorb.",
+            23.2,
+            47.7
+          ],
+          [
+            "Rute",
+            "Tief angesetzte, lange, in Ruhe herabhängende Rute.",
+            87.2,
+            67.7
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "V-förmig herabhängende Ohren und mandelförmige dunkle Augen.",
+            42.7,
+            16.5
+          ],
+          [
+            "Augen",
+            "V-förmig herabhängende Ohren und mandelförmige dunkle Augen.",
+            46.8,
+            13.2
+          ],
+          [
+            "Brust",
+            "Großer, beweglicher, kraftvoller Körper mit tiefem Brustkorb.",
+            49.8,
+            49.2
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Tief angesetzte, lange, in Ruhe herabhängende Rute.",
+            51.3,
+            65.6
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.0,
+            81.3
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "kuvasz",
+  "slug": "kuvasz",
+  "name": "Kuvasz",
+  "aliases": [
+    "Ungarischer Kuvasz",
+    "Hungarian Kuvasz"
+  ],
+  "origin": "Ungarn",
+  "fci": {
+    "group": 1,
+    "section": "1 – Schäferhunde",
+    "standard": 54,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Traditioneller Herden- und Hofschutzhund.",
+  "intro": "Großer weißer Hirtenhund mit kräftigem Körper und dichtem, gewelltem Fell.",
+  "measurements": {
+    "male": {
+      "minCm": 71,
+      "maxCm": 76,
+      "weightKgRange": [
+        48,
+        62
+      ]
+    },
+    "female": {
+      "minCm": 66,
+      "maxCm": 70,
+      "weightKgRange": [
+        37,
+        50
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Keilförmiger, trockener Kopf mit kräftigem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "V-förmig herabhängende Ohren und mandelförmige dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Großer, beweglicher, kraftvoller Körper mit tiefem Brustkorb."
+    ],
+    [
+      "Rute",
+      "Tief angesetzte, lange, in Ruhe herabhängende Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Weißes, dichtes, meist welliges Deckhaar mit Unterwolle."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Herdenschutzhunde sind häufig auf selbstständige Entscheidungen und Bewachung ausgerichtet."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige Bewegung und ruhige, kontrollierte Erkundung; Besuch, Reize und Begegnungen vorausschauend gestalten."
+    ],
+    [
+      "Pflege und Haltung",
+      "Dichtes Fell bürsten; sichere Einfriedung, Platz und erfahrenes Management einplanen."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Weißes, dichtes, meist welliges Deckhaar mit Unterwolle.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Die dichte Unterwolle schützt meist gut vor Kälte. Nasses Fell, Wind, Alter und Ruhezeiten verändern den Bedarf; beobachte den einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr mit sicheren Beschlägen und geeigneter Leine kann den Hals bei Zug entlasten. Verlässliche Leinenführigkeit und kontrollierte Begegnungen sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Magendrehung",
+      "Bei großen, tiefbrüstigen Hunden besteht ein Risiko für eine Magendrehung. Erfolgloses Würgen, plötzliche Bauchaufblähung oder starke Unruhe sind Notfallzeichen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/054g01-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/kuvasz",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Regelmäßige Bewegung und ruhige, kontrollierte Erkundung; Besuch, Reize und Begegnungen vorausschauend gestalten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Regelmäßige Bewegung und ruhige, kontrollierte Erkundung; Besuch, Reize und Begegnungen vorausschauend gestalten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Weißes, dichtes, meist welliges Deckhaar mit Unterwolle.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 5,
+        "reason": "Weißes, dichtes, meist welliges Deckhaar mit Unterwolle.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Dichtes Fell bürsten; sichere Einfriedung, Platz und erfahrenes Management einplanen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Herdenschutzhunde sind häufig auf selbstständige Entscheidungen und Bewachung ausgerichtet.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

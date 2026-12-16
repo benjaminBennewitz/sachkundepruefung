@@ -1,0 +1,302 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Ausgewogener Kopf mit kräftigem, nicht grobem Fang.",
+            14.0,
+            19.9
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            35.9,
+            34.6
+          ],
+          [
+            "Brust",
+            "Ausgewogener, muskulöser Körper mit kräftigen Läufen.",
+            24.7,
+            55.1
+          ],
+          [
+            "Rute",
+            "Befederte, rückenhoch angesetzte Rute, nicht über dem Rücken eingerollt.",
+            86.9,
+            70.2
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Mittelgroße Hängeohren und dunkle Augen.",
+            41.2,
+            16.9
+          ],
+          [
+            "Augen",
+            "Mittelgroße Hängeohren und dunkle Augen.",
+            46.4,
+            13.8
+          ],
+          [
+            "Brust",
+            "Ausgewogener, muskulöser Körper mit kräftigen Läufen.",
+            50.5,
+            51.5
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Befederte, rückenhoch angesetzte Rute, nicht über dem Rücken eingerollt.",
+            50.1,
+            60.4
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.2,
+            83.5
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "golden-retriever",
+  "slug": "golden-retriever",
+  "name": "Golden Retriever",
+  "aliases": [
+    "Golden",
+    "Goldie"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 8,
+    "section": "1 – Apportierhunde",
+    "standard": 111,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Apportier-, Assistenz-, Such- und Begleithund.",
+  "intro": "Harmonischer, kräftiger Apportierhund mit goldenem, wasserabweisendem Fell.",
+  "measurements": {
+    "male": {
+      "minCm": 56,
+      "maxCm": 61,
+      "weightKgRange": [
+        29,
+        34
+      ]
+    },
+    "female": {
+      "minCm": 51,
+      "maxCm": 56,
+      "weightKgRange": [
+        25,
+        29
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Ausgewogener Kopf mit kräftigem, nicht grobem Fang."
+    ],
+    [
+      "Ohren und Augen",
+      "Mittelgroße Hängeohren und dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Ausgewogener, muskulöser Körper mit kräftigen Läufen."
+    ],
+    [
+      "Rute",
+      "Befederte, rückenhoch angesetzte Rute, nicht über dem Rücken eingerollt."
+    ],
+    [
+      "Fell und Farbe",
+      "Glattes oder welliges Deckhaar mit Befederung und dichter wasserabweisender Unterwolle in Gold- oder Cremetönen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Als Apportierhund ist er häufig auf gemeinsame Arbeit und das Tragen von Gegenständen ausgerichtet."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Viel abwechslungsreiche Bewegung, kontrollierte Apportierarbeit, Nasenarbeit und Lernspiele."
+    ],
+    [
+      "Pflege und Haltung",
+      "Befederung regelmäßig kämmen; nach Wasserarbeit gut trocknen und Ohren kontrollieren."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Glattes oder welliges Deckhaar mit Befederung und dichter wasserabweisender Unterwolle in Gold- oder Cremetönen.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Die dichte Unterwolle schützt meist gut vor Kälte. Nasses Fell, Wind, Alter und Ruhezeiten verändern den Bedarf; beobachte den einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein gut sitzendes Y-Geschirr kann den Hals bei Zug entlasten. Freie Schulterbewegung, passende Leine und ruhiges Leinenführigkeitstraining sind wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Ohren und Fell",
+      "Ohren und Haut regelmäßig kontrollieren; bei Juckreiz, Geruch, Rötung oder Schmerz tierärztlich untersuchen lassen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/111g08-en.pdf",
+    "club": "https://www.fci.be/Nomenclature/Standards/111g08-en.pdf",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf",
+    "measurements": "https://www.akc.org/dog-breeds/golden-retriever/"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Viel abwechslungsreiche Bewegung, kontrollierte Apportierarbeit, Nasenarbeit und Lernspiele.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Viel abwechslungsreiche Bewegung, kontrollierte Apportierarbeit, Nasenarbeit und Lernspiele.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Glattes oder welliges Deckhaar mit Befederung und dichter wasserabweisender Unterwolle in Gold- oder Cremetönen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 4,
+        "reason": "Glattes oder welliges Deckhaar mit Befederung und dichter wasserabweisender Unterwolle in Gold- oder Cremetönen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 3,
+        "reason": "Befederung regelmäßig kämmen; nach Wasserarbeit gut trocknen und Ohren kontrollieren.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 5,
+        "reason": "Als Apportierhund ist er häufig auf gemeinsame Arbeit und das Tragen von Gegenständen ausgerichtet.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "FCI-Größenbereiche; gerundete Gewichtsorientierung nach AKC, kein FCI-Standardgewicht."
+}

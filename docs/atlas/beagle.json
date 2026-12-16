@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Mäßig langer, kräftiger Kopf mit klarer Stirnstufe.",
+            18.7,
+            19.0
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            42.7,
+            33.0
+          ],
+          [
+            "Brust",
+            "Kompakt, robust und beweglich, mit guter Brusttiefe.",
+            31.6,
+            52.1
+          ],
+          [
+            "Rute",
+            "Kräftige, fröhlich aufrecht getragene Rute, häufig mit weißer Spitze.",
+            80.1,
+            21.1
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Lange, abgerundete Hängeohren und große dunkle Augen.",
+            39.9,
+            22.2
+          ],
+          [
+            "Augen",
+            "Lange, abgerundete Hängeohren und große dunkle Augen.",
+            45.6,
+            14.6
+          ],
+          [
+            "Brust",
+            "Kompakt, robust und beweglich, mit guter Brusttiefe.",
+            49.6,
+            53.3
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Kräftige, fröhlich aufrecht getragene Rute, häufig mit weißer Spitze.",
+            50.4,
+            25.7
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.5,
+            82.0
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "beagle",
+  "slug": "beagle",
+  "name": "Beagle",
+  "aliases": [
+    "English Beagle"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 6,
+    "section": "1.3 – Kleine Laufhunde",
+    "standard": 161,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Traditionell Laufhund für die Hasenjagd; heute auch Begleithund.",
+  "intro": "Kompakter, ausdauernder Laufhund mit Hängeohren, kurzem Fell und weißer Rutenspitze.",
+  "measurements": {
+    "male": {
+      "minCm": 33,
+      "maxCm": 40,
+      "weightKgRange": [
+        10,
+        18
+      ]
+    },
+    "female": {
+      "minCm": 33,
+      "maxCm": 40,
+      "weightKgRange": [
+        10,
+        18
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Mäßig langer, kräftiger Kopf mit klarer Stirnstufe."
+    ],
+    [
+      "Ohren und Augen",
+      "Lange, abgerundete Hängeohren und große dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kompakt, robust und beweglich, mit guter Brusttiefe."
+    ],
+    [
+      "Rute",
+      "Kräftige, fröhlich aufrecht getragene Rute, häufig mit weißer Spitze."
+    ],
+    [
+      "Fell und Farbe",
+      "Kurzes, dichtes, wetterbeständiges Haar, häufig dreifarbig schwarz-braun-weiß."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Beagle wurde für Spurensuche in der Meute gezüchtet. Gerüche können ihn stark motivieren."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Tägliche Bewegung, ausgedehnte Schnüffelrunden und Suchspiele; Rückruf und gesicherte Freilaufbereiche."
+    ],
+    [
+      "Pflege und Haltung",
+      "Kurzhaar bürsten und Ohren prüfen; Futtermenge am Gesundheitszustand und der Aktivität ausrichten."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Kurzes, dichtes, wetterbeständiges Haar, häufig dreifarbig schwarz-braun-weiß.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Dichtes Kurzhaar schützt etwas; bei Nässe, Wind und Frost auf Kältezeichen achten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein gut sitzendes Y-Geschirr kann den Hals bei Zug entlasten. Freie Schulterbewegung, passende Leine und ruhiges Leinenführigkeitstraining sind wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Ohren und Fell",
+      "Ohren und Haut regelmäßig kontrollieren; bei Juckreiz, Geruch, Rötung oder Schmerz tierärztlich untersuchen lassen."
+    ],
+    [
+      "Gewicht und Bewegung",
+      "Viele Beagles sind futtermotiviert. Auf angemessene Portionen und regelmäßige Bewegung achten; bei deutlicher Gewichtsveränderung tierärztlichen Rat einholen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/161g06-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/beagle",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "§ 11 gilt, wenn der ausgewachsene Hund mindestens 40 cm oder 20 kg erreicht.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Die Einordnung hängt bei dieser Rasse von den Maßen des einzelnen Hundes ab."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 4,
+        "reason": "Tägliche Bewegung, ausgedehnte Schnüffelrunden und Suchspiele; Rückruf und gesicherte Freilaufbereiche.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 4,
+        "reason": "Tägliche Bewegung, ausgedehnte Schnüffelrunden und Suchspiele; Rückruf und gesicherte Freilaufbereiche.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Kurzes, dichtes, wetterbeständiges Haar, häufig dreifarbig schwarz-braun-weiß.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 4,
+        "reason": "Kurzes, dichtes, wetterbeständiges Haar, häufig dreifarbig schwarz-braun-weiß.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 3,
+        "reason": "Kurzhaar bürsten und Ohren prüfen; Futtermenge am Gesundheitszustand und der Aktivität ausrichten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Der Beagle wurde für Spurensuche in der Meute gezüchtet. Gerüche können ihn stark motivieren.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "FCI-Größenspanne für beide Geschlechter; Gewicht nach VDH als Orientierung, keine FCI-Gewichtsgrenze."
+}

@@ -10,6 +10,18 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.16.2',
+    date: '16. Dezember 2026',
+    title: '35 Rassen. Ein Atlas für alle Hundefreunde.',
+    message: 'Der Hundeatlas umfasst jetzt 35 Rasseprofile. Lerne kleine, mittelgroße und große Hunde kennen und entdecke ihre Unterschiede.',
+    features: [
+      ['21 weitere Rasseprofile.', 'Vom Chihuahua und Dackel über Golden Retriever und Border Collie bis zur Deutschen Dogge und zum Irischen Wolfshund.'],
+      ['Aussehen und Größe vergleichen.', 'Alle Rassen sind mit drei Bildperspektiven, anatomischen Hinweisen und einheitlichen Eigenschaftsskalen ausgestattet.'],
+      ['Alltag besser verstehen.', 'Informationen zu Fell, Kälte, Hitze, Gesundheit und passender Ausstattung helfen bei der Vorbereitung auf das Zusammenleben.'],
+      ['Besondere Regeln in NRW.', 'Entdecke in jedem Profil, welche Auflagen für den einzelnen Hund gelten können. Die 20/40-Regel ist von der Rasseliste getrennt.'],
+      ['Wissen vertiefen.', 'Passende Links zu vorhandenen Sachkundefragen führen direkt zurück in den Trainer.']
+    ]
+  }, {
     version: '2026.12.16',
     date: '16. Dezember 2026',
     title: '14 Rassen. Mehr Wissen für den Alltag.',

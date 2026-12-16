@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Langer, kräftiger Kopf mit ausgeprägtem Bart.",
+            11.9,
+            18.4
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            37.7,
+            30.4
+          ],
+          [
+            "Brust",
+            "Kräftiger, annähernd quadratischer und gut bemuskelter Körper.",
+            24.3,
+            47.0
+          ],
+          [
+            "Rute",
+            "Natürliche Säbel- oder Sichelrute.",
+            85.2,
+            58.9
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Natürlich gefaltete V-förmige Hängeohren; dunkle Augen.",
+            42.2,
+            13.6
+          ],
+          [
+            "Augen",
+            "Natürlich gefaltete V-förmige Hängeohren; dunkle Augen.",
+            46.1,
+            11.1
+          ],
+          [
+            "Brust",
+            "Kräftiger, annähernd quadratischer und gut bemuskelter Körper.",
+            49.6,
+            46.2
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Natürliche Säbel- oder Sichelrute.",
+            50.5,
+            58.0
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            58.5,
+            80.2
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "riesenschnauzer",
+  "slug": "riesenschnauzer",
+  "name": "Riesenschnauzer",
+  "aliases": [
+    "Giant Schnauzer"
+  ],
+  "origin": "Deutschland",
+  "fci": {
+    "group": 2,
+    "section": "1.2 – Schnauzer",
+    "standard": 181,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Wach-, Dienst-, Sport- und Begleithund.",
+  "intro": "Großer, drahthaariger Arbeitshund mit kräftigem Kopf, Bart und Augenbrauen.",
+  "measurements": {
+    "male": {
+      "minCm": 60,
+      "maxCm": 70,
+      "weightKgRange": [
+        35,
+        47
+      ]
+    },
+    "female": {
+      "minCm": 60,
+      "maxCm": 70,
+      "weightKgRange": [
+        35,
+        47
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Langer, kräftiger Kopf mit ausgeprägtem Bart."
+    ],
+    [
+      "Ohren und Augen",
+      "Natürlich gefaltete V-förmige Hängeohren; dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kräftiger, annähernd quadratischer und gut bemuskelter Körper."
+    ],
+    [
+      "Rute",
+      "Natürliche Säbel- oder Sichelrute."
+    ],
+    [
+      "Fell und Farbe",
+      "Dichtes, drahtiges Deckhaar mit Unterwolle; schwarz oder weitere standardgemäße Farbschläge."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Riesenschnauzer ist ein ausdauernder, häufig wachsamer Arbeitshund."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Täglich Bewegung und anspruchsvolle Such- oder Lernaufgaben; ruhige Phasen gezielt üben."
+    ],
+    [
+      "Pflege und Haltung",
+      "Drahtiges Haarkleid regelmäßig fachgerecht trimmen; Bart und Pfoten säubern."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Dichtes, drahtiges Deckhaar mit Unterwolle; schwarz oder weitere standardgemäße Farbschläge.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Die dichte Unterwolle schützt meist gut vor Kälte. Nasses Fell, Wind, Alter und Ruhezeiten verändern den Bedarf; beobachte den einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr mit sicheren Beschlägen und geeigneter Leine kann den Hals bei Zug entlasten. Verlässliche Leinenführigkeit und kontrollierte Begegnungen sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Haut und Fell",
+      "Regelmäßige Fell- und Hautkontrolle unterstützt die frühe Erkennung von Reizungen. Abgestimmte Vorsorge mit der Tierarztpraxis."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/181g02-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/riesenschnauzer",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 5,
+        "reason": "Täglich Bewegung und anspruchsvolle Such- oder Lernaufgaben; ruhige Phasen gezielt üben.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 5,
+        "reason": "Täglich Bewegung und anspruchsvolle Such- oder Lernaufgaben; ruhige Phasen gezielt üben.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 4,
+        "reason": "Dichtes, drahtiges Deckhaar mit Unterwolle; schwarz oder weitere standardgemäße Farbschläge.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 2,
+        "reason": "Dichtes, drahtiges Deckhaar mit Unterwolle; schwarz oder weitere standardgemäße Farbschläge.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Drahtiges Haarkleid regelmäßig fachgerecht trimmen; Bart und Pfoten säubern.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 5,
+        "reason": "Der Riesenschnauzer ist ein ausdauernder, häufig wachsamer Arbeitshund.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "sharedMeasurements": true,
+  "measurementNote": "FCI-Größen- und Gewichtsbereiche gelten für beide Geschlechter."
+}

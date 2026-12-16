@@ -1,0 +1,295 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Langer, kräftiger Kopf mit ausgeprägtem Stirnabsatz.",
+            14.6,
+            18.3
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            32.3,
+            32.2
+          ],
+          [
+            "Brust",
+            "Athletischer, harmonischer Körper mit tiefer Brust.",
+            24.7,
+            55.9
+          ],
+          [
+            "Rute",
+            "Mittellange, befederte, gerade oder leicht gebogene Rute.",
+            85.6,
+            50.2
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Dünne Hängeohren und dunkle Augen.",
+            42.3,
+            20.2
+          ],
+          [
+            "Augen",
+            "Dünne Hängeohren und dunkle Augen.",
+            47.0,
+            16.7
+          ],
+          [
+            "Brust",
+            "Athletischer, harmonischer Körper mit tiefer Brust.",
+            50.6,
+            54.5
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Mittellange, befederte, gerade oder leicht gebogene Rute.",
+            50.8,
+            60.0
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.5,
+            83.7
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "gordon-setter",
+  "slug": "gordon-setter",
+  "name": "Gordon Setter",
+  "aliases": [
+    "Scottish Setter",
+    "Gordon"
+  ],
+  "origin": "Großbritannien",
+  "fci": {
+    "group": 7,
+    "section": "2.2 – Setter",
+    "standard": 6,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Vorstehhund für die Jagd; auch Sport- und Begleithund.",
+  "intro": "Eleganter, ausdauernder Vorstehhund mit schwarzem Fell und lohfarbenen Abzeichen.",
+  "measurements": {
+    "male": {
+      "minCm": 66,
+      "maxCm": 66,
+      "weightKgApprox": 29.5
+    },
+    "female": {
+      "minCm": 62,
+      "maxCm": 62,
+      "weightKgApprox": 25.5
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Langer, kräftiger Kopf mit ausgeprägtem Stirnabsatz."
+    ],
+    [
+      "Ohren und Augen",
+      "Dünne Hängeohren und dunkle Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Athletischer, harmonischer Körper mit tiefer Brust."
+    ],
+    [
+      "Rute",
+      "Mittellange, befederte, gerade oder leicht gebogene Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Schwarzes, glänzendes, mäßig langes Haar mit lohfarbenen Abzeichen und Befederung."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Gordon Setter wurde für ausdauernde Suche und Vorstehen gezüchtet."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Viel Bewegung, kontrollierte Nasenarbeit und Rückruftraining, sichere Freilaufbedingungen."
+    ],
+    [
+      "Pflege und Haltung",
+      "Befederung häufig kämmen; Ohren nach Ausflügen auf Fremdkörper kontrollieren."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Schwarzes, glänzendes, mäßig langes Haar mit lohfarbenen Abzeichen und Befederung.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Mittellanges Fell bietet je nach Dichte mäßigen Schutz; bei Nässe und Kälte trocknen und Bedarf prüfen.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein gut sitzendes Y-Geschirr kann den Hals bei Zug entlasten. Freie Schulterbewegung, passende Leine und ruhiges Leinenführigkeitstraining sind wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Ohren und Fell",
+      "Ohren und Haut regelmäßig kontrollieren; bei Juckreiz, Geruch, Rötung oder Schmerz tierärztlich untersuchen lassen."
+    ],
+    [
+      "Magendrehung",
+      "Bei großen, tiefbrüstigen Hunden besteht ein Risiko für eine Magendrehung. Erfolgloses Würgen, plötzliche Bauchaufblähung oder starke Unruhe sind Notfallzeichen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/006g07-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/gordon-setter",
+    "health": "https://www.vetmeduni.ac.at/hochschulschriften/diplomarbeiten/AC09012853.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 5,
+        "reason": "Viel Bewegung, kontrollierte Nasenarbeit und Rückruftraining, sichere Freilaufbedingungen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 5,
+        "reason": "Viel Bewegung, kontrollierte Nasenarbeit und Rückruftraining, sichere Freilaufbedingungen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Schwarzes, glänzendes, mäßig langes Haar mit lohfarbenen Abzeichen und Befederung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 4,
+        "reason": "Schwarzes, glänzendes, mäßig langes Haar mit lohfarbenen Abzeichen und Befederung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Befederung häufig kämmen; Ohren nach Ausflügen auf Fremdkörper kontrollieren.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 4,
+        "reason": "Der Gordon Setter wurde für ausdauernde Suche und Vorstehen gezüchtet.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "Im FCI-Standard genannte Einzelmaße; keine Mindest- und Höchstgrenzen daraus ableiten."
+}

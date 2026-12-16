@@ -1,0 +1,301 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Kräftiger keilförmiger Kopf mit geradem Nasenrücken.",
+            18.7,
+            24.9
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            39.9,
+            34.2
+          ],
+          [
+            "Brust",
+            "Leicht länglicher, kräftiger Körper mit stabiler Rückenlinie und ausdauernder Bewegung.",
+            27.2,
+            55.2
+          ],
+          [
+            "Rute",
+            "Buschige, in Ruhe bogenförmig herabhängende Rute.",
+            87.5,
+            79.8
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Mittelgroße aufrechte Ohren und mandelförmige Augen.",
+            45.0,
+            11.6
+          ],
+          [
+            "Augen",
+            "Mittelgroße aufrechte Ohren und mandelförmige Augen.",
+            46.8,
+            22.4
+          ],
+          [
+            "Brust",
+            "Leicht länglicher, kräftiger Körper mit stabiler Rückenlinie und ausdauernder Bewegung.",
+            50.5,
+            50.5
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Buschige, in Ruhe bogenförmig herabhängende Rute.",
+            50.0,
+            70.1
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            56.8,
+            84.4
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "deutscher-schaferhund",
+  "slug": "deutscher-schaferhund",
+  "name": "Deutscher Schäferhund",
+  "aliases": [
+    "Schäferhund",
+    "German Shepherd Dog",
+    "DSH"
+  ],
+  "origin": "Deutschland",
+  "fci": {
+    "group": 1,
+    "section": "1 – Schäferhunde",
+    "standard": 166,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Hüte-, Dienst-, Rettungs- und Begleithund.",
+  "intro": "Athletischer, vielseitiger Arbeitshund mit aufrechten Ohren und dichtem Stockhaar.",
+  "measurements": {
+    "male": {
+      "minCm": 60,
+      "maxCm": 65,
+      "weightKgRange": [
+        30,
+        40
+      ]
+    },
+    "female": {
+      "minCm": 55,
+      "maxCm": 60,
+      "weightKgRange": [
+        22,
+        32
+      ]
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Kräftiger keilförmiger Kopf mit geradem Nasenrücken."
+    ],
+    [
+      "Ohren und Augen",
+      "Mittelgroße aufrechte Ohren und mandelförmige Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Leicht länglicher, kräftiger Körper mit stabiler Rückenlinie und ausdauernder Bewegung."
+    ],
+    [
+      "Rute",
+      "Buschige, in Ruhe bogenförmig herabhängende Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Dichtes Stockhaar oder Langstockhaar mit Unterwolle, unter anderem schwarzer Sattel mit braunen Abzeichen."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der Schäferhund wurde für vielseitige Arbeit mit Menschen gezüchtet; Arbeitslinien können sehr anspruchsvoll sein."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Viel abwechslungsreiche Bewegung, Nasenarbeit, Suchaufgaben und ruhiges Training. Auch Entspannung gezielt fördern."
+    ],
+    [
+      "Pflege und Haltung",
+      "Stockhaar regelmäßig bürsten und bei Fellwechsel häufiger; sichere Leinenführung bei Kraft und Wachsamkeit."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Dichtes Stockhaar oder Langstockhaar mit Unterwolle, unter anderem schwarzer Sattel mit braunen Abzeichen.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Die dichte Unterwolle schützt meist gut vor Kälte. Nasses Fell, Wind, Alter und Ruhezeiten verändern den Bedarf; beobachte den einzelnen Hund.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "An warmen Tagen intensive Bewegung in kühle Tageszeiten verlegen, Schatten, Pausen und Trinkwasser anbieten.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr mit sicheren Beschlägen und geeigneter Leine kann den Hals bei Zug entlasten. Verlässliche Leinenführigkeit und kontrollierte Begegnungen sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Magendrehung",
+      "Bei großen, tiefbrüstigen Hunden besteht ein Risiko für eine Magendrehung. Erfolgloses Würgen, plötzliche Bauchaufblähung oder starke Unruhe sind Notfallzeichen."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/166g01-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/deutscher-schaeferhund",
+    "health": "https://www.vetmeduni.ac.at/hochschulschriften/diplomarbeiten/AC09012853.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 5,
+        "reason": "Viel abwechslungsreiche Bewegung, Nasenarbeit, Suchaufgaben und ruhiges Training. Auch Entspannung gezielt fördern.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 5,
+        "reason": "Viel abwechslungsreiche Bewegung, Nasenarbeit, Suchaufgaben und ruhiges Training. Auch Entspannung gezielt fördern.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 3,
+        "reason": "Dichtes Stockhaar oder Langstockhaar mit Unterwolle, unter anderem schwarzer Sattel mit braunen Abzeichen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 5,
+        "reason": "Dichtes Stockhaar oder Langstockhaar mit Unterwolle, unter anderem schwarzer Sattel mit braunen Abzeichen.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 4,
+        "reason": "Stockhaar regelmäßig bürsten und bei Fellwechsel häufiger; sichere Leinenführung bei Kraft und Wachsamkeit.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 5,
+        "reason": "Der Schäferhund wurde für vielseitige Arbeit mit Menschen gezüchtet; Arbeitslinien können sehr anspruchsvoll sein.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  }
+}

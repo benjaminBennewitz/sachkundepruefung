@@ -1,0 +1,299 @@
+{
+  "images": {
+    "status": "ai-draft",
+    "width": 1100,
+    "height": 820,
+    "views": [
+      {
+        "id": "side",
+        "label": "Seite",
+        "markers": [
+          [
+            "Kopf",
+            "Sehr breiter Kopf mit kurzem kräftigem Fang und sichtbarer Hautfalte.",
+            16.4,
+            17.0
+          ],
+          [
+            "Widerrist",
+            "Höchster Punkt im Schulterbereich: Hier wird die Widerristhöhe gemessen.",
+            40.8,
+            25.6
+          ],
+          [
+            "Brust",
+            "Kräftiger, niedriger und muskulöser Körper mit tiefer Brust.",
+            28.5,
+            50.1
+          ],
+          [
+            "Rute",
+            "Kräftige, tief getragene, zur Spitze verjüngte Rute.",
+            87.4,
+            63.7
+          ]
+        ]
+      },
+      {
+        "id": "front",
+        "label": "Vorne",
+        "markers": [
+          [
+            "Ohren",
+            "Kleine Hängeohren und weit stehende ovale Augen.",
+            41.7,
+            13.3
+          ],
+          [
+            "Augen",
+            "Kleine Hängeohren und weit stehende ovale Augen.",
+            45.4,
+            12.6
+          ],
+          [
+            "Brust",
+            "Kräftiger, niedriger und muskulöser Körper mit tiefer Brust.",
+            50.0,
+            50.4
+          ]
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Hinten",
+        "markers": [
+          [
+            "Rute",
+            "Kräftige, tief getragene, zur Spitze verjüngte Rute.",
+            49.9,
+            57.8
+          ],
+          [
+            "Hinterläufe",
+            "Muskulöse Hinterläufe; die Abbildung ersetzt keine anatomische Beurteilung.",
+            59.0,
+            83.5
+          ]
+        ]
+      }
+    ]
+  },
+  "reviewed": "2026-12-16",
+  "id": "bordeauxdogge",
+  "slug": "bordeauxdogge",
+  "name": "Bordeauxdogge",
+  "aliases": [
+    "Dogue de Bordeaux",
+    "French Mastiff"
+  ],
+  "origin": "Frankreich",
+  "fci": {
+    "group": 2,
+    "section": "2.1 – Doggenartige Hunde",
+    "standard": 116,
+    "recognition": "Endgültig anerkannt"
+  },
+  "lifespan": null,
+  "use": "Historisch Wach- und Arbeitshund; heute Begleithund.",
+  "intro": "Schwerer französischer Molosser mit breitem Kopf und falbfarbenem Kurzhaar.",
+  "measurements": {
+    "male": {
+      "minCm": 60,
+      "maxCm": 68,
+      "weightKgMin": 50.0
+    },
+    "female": {
+      "minCm": 58,
+      "maxCm": 66,
+      "weightKgMin": 45.0
+    }
+  },
+  "anatomy": [
+    [
+      "Kopf und Fang",
+      "Sehr breiter Kopf mit kurzem kräftigem Fang und sichtbarer Hautfalte."
+    ],
+    [
+      "Ohren und Augen",
+      "Kleine Hängeohren und weit stehende ovale Augen."
+    ],
+    [
+      "Körper und Beine",
+      "Kräftiger, niedriger und muskulöser Körper mit tiefer Brust."
+    ],
+    [
+      "Rute",
+      "Kräftige, tief getragene, zur Spitze verjüngte Rute."
+    ],
+    [
+      "Fell und Farbe",
+      "Feines, kurzes, weiches Fell in Falbtönen von hell bis mahagoni."
+    ]
+  ],
+  "care": [
+    [
+      "Aufgaben und Veranlagungen",
+      "Der kräftige Hund wurde unter anderem für Bewachungsaufgaben gehalten."
+    ],
+    [
+      "Bewegung und Beschäftigung",
+      "Regelmäßige angepasste Bewegung und ruhige Such- und Lernaufgaben; Wärme und Belastbarkeit beachten."
+    ],
+    [
+      "Pflege und Haltung",
+      "Fell und Falten reinigen, große Liegefläche und rutschfeste Wege anbieten; sichere Führung."
+    ]
+  ],
+  "everyday": {
+    "coat": {
+      "text": "Feines, kurzes, weiches Fell in Falbtönen von hell bis mahagoni.",
+      "sources": [
+        "standard",
+        "club"
+      ]
+    },
+    "cold": {
+      "text": "Bei etwa 5 °C und kälter, besonders bei Wind, Nässe oder langen Wartezeiten, einen passenden Mantel erwägen. Auf individuelle Kältezeichen achten.",
+      "sources": [
+        "winterCare",
+        "winterCoat",
+        "standard"
+      ]
+    },
+    "heat": {
+      "text": "Wegen eingeschränkter Wärmeregulation besonders vorsichtig sein. Bei Wärme nur kurze angepasste Runden, Schatten und Trinkwasser; Atemnot ist ein Notfall.",
+      "sources": [
+        "heatCare"
+      ]
+    },
+    "equipment": {
+      "text": "Ein robustes Y-Geschirr mit sicheren Beschlägen und geeigneter Leine kann den Hals bei Zug entlasten. Verlässliche Leinenführigkeit und kontrollierte Begegnungen sind besonders wichtig.",
+      "sources": [
+        "walkingEquipment",
+        "training"
+      ]
+    }
+  },
+  "health": [
+    [
+      "Gelenke und Bewegung",
+      "Bei großen oder schweren Hunden sind Gelenke besonders belastet. Auf gesundes Körpergewicht, angepasstes Wachstum und freie Bewegung achten; Lahmheit tierärztlich untersuchen lassen."
+    ],
+    [
+      "Magendrehung",
+      "Bei großen, tiefbrüstigen Hunden besteht ein Risiko für eine Magendrehung. Erfolgloses Würgen, plötzliche Bauchaufblähung oder starke Unruhe sind Notfallzeichen."
+    ],
+    [
+      "Atmung und Belastbarkeit",
+      "Ein stark verkürzter Fang kann die Atmung und Wärmeregulation erheblich beeinträchtigen (BOAS). Atemgeräusche, Atemnot und rasche Erschöpfung sind nicht normal. Tierärztliche Untersuchung und eine auf freie Atmung ausgerichtete Zucht sind wichtig."
+    ]
+  ],
+  "questions": [
+    [
+      161,
+      "Unterschiede zwischen Hunderassen"
+    ],
+    [
+      1040,
+      "Chip-Pflicht und 20/40-Regel"
+    ],
+    [
+      198,
+      "Gefährlichkeit im Einzelfall"
+    ]
+  ],
+  "sources": {
+    "law": "https://recht.nrw.de/lrgv/gesetz/27092016-hundegesetz-fuer-das-land-nordrhein-westfalen-landeshundegesetz-lhundg-nrw/",
+    "administration": "https://recht.nrw.de/lrmb/verwaltungsvorschrift/28112026-verwaltungsvorschriften-zum-landeshundegesetz-vv-lhundg-nrw/",
+    "training": "https://avsab.org/resources/position-statements/",
+    "winterCare": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/winter-safety-tips",
+    "winterCoat": "https://www.rspca.org.uk/adviceandwelfare/seasonal/winter/pets/dogs",
+    "heatCare": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+    "walkingEquipment": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345489/",
+    "bloat": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+    "standard": "https://www.fci.be/Nomenclature/Standards/116g02-en.pdf",
+    "club": "https://welpen.vdh.de/hunderassen/rasselexikon/ergebnis/bordeauxdogge",
+    "health": "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Sonstiges/Handout_Runder_Tisch_Tierheime_Heimtiere.pdf"
+  },
+  "law": {
+    "class": "11",
+    "summary": "In der Regel großer Hund nach § 11 LHundG NRW.",
+    "items": [
+      [
+        "20/40-Regel",
+        "Für § 11 genügt eine Widerristhöhe von mindestens 40 cm oder ein Gewicht von mindestens 20 kg im ausgewachsenen Zustand. Diese Rasse überschreitet üblicherweise mindestens einen Grenzwert."
+      ],
+      [
+        "Anzeige und Nachweise",
+        "Die Haltung ist bei der zuständigen Behörde anzuzeigen. Sachkunde, Zuverlässigkeit, Chip und Haftpflichtversicherung sind nachzuweisen. Eine Haltungserlaubnis allein wegen § 11 ist nicht erforderlich."
+      ],
+      [
+        "Leine und Maulkorb",
+        "Große Hunde müssen innerhalb im Zusammenhang bebauter Ortsteile auf öffentlichen Straßen, Wegen und Plätzen angeleint geführt werden, soweit keine ausgewiesene Hundeauslauffläche vorliegt. Eine allgemeine Maulkorbpflicht allein nach § 11 besteht nicht."
+      ],
+      [
+        "Allgemeine Pflichten",
+        "Für alle Hunde gelten die allgemeinen Sorgfalts- und Anleinpflichten, insbesondere an den in § 2 genannten öffentlichen Orten. Kommunale Vorschriften können weitergehen."
+      ],
+      [
+        "Einzelfall",
+        "Unabhängig von der Rasse kann ein Hund nach § 3 Abs. 3 im Einzelfall als gefährlich eingestuft werden. Bei Kreuzungen ist gegebenenfalls eine gesonderte Einordnung erforderlich."
+      ]
+    ]
+  },
+  "ratings": {
+    "version": 1,
+    "status": "editorial",
+    "values": {
+      "exercise": {
+        "value": 3,
+        "reason": "Regelmäßige angepasste Bewegung und ruhige Such- und Lernaufgaben; Wärme und Belastbarkeit beachten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "enrichment": {
+        "value": 3,
+        "reason": "Regelmäßige angepasste Bewegung und ruhige Such- und Lernaufgaben; Wärme und Belastbarkeit beachten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "grooming": {
+        "value": 2,
+        "reason": "Feines, kurzes, weiches Fell in Falbtönen von hell bis mahagoni.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "shedding": {
+        "value": 3,
+        "reason": "Feines, kurzes, weiches Fell in Falbtönen von hell bis mahagoni.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "handling": {
+        "value": 5,
+        "reason": "Fell und Falten reinigen, große Liegefläche und rutschfeste Wege anbieten; sichere Führung.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      },
+      "learning": {
+        "value": 3,
+        "reason": "Der kräftige Hund wurde unter anderem für Bewachungsaufgaben gehalten.",
+        "sources": [
+          "standard",
+          "club"
+        ]
+      }
+    }
+  },
+  "measurementNote": "FCI-Größenbereiche und Mindestgewichte; keine festen Höchstgewichte."
+}

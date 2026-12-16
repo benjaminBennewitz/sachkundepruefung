@@ -19,12 +19,11 @@
    INHALTSVERZEICHNIS
    01   Seitenauftakt und Orientierung
    02   Kapitel, Bildstrecken und Quellen
-   03   Release-Informationen
-   04   Kleine Viewports, Dialog und Druck
-   05   Redaktionelle Seitentypen und Inhaltsnavigation
-   06   Gemeinsame redaktionelle Register
-   07   Responsive Vergleichstabellen und Quellenregister
-   08   Mobile Register und kompakte Testreihenauswahl
+   03   Kleine Viewports, Dialog und Druck
+   04   Redaktionelle Seitentypen und Inhaltsnavigation
+   05   Gemeinsame redaktionelle Register
+   06   Responsive Vergleichstabellen und Quellenregister
+   07   Mobile Register und kompakte Testreihenauswahl
    ========================================================================== */
 
 /* ===========================================================================
@@ -591,109 +590,7 @@
 }
 
 /* ===========================================================================
-   03   Release-Informationen
-   ========================================================================== */
-
-@media screen {
-  .release-content,
-  .release-entry-content {
-    display: grid;
-    gap: 16px;
-  }
-
-  .release-content {
-    margin-block: 24px;
-  }
-
-  .release-entry {
-    min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-  }
-
-  .release-entry>summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 16px;
-    min-height: 44px;
-    padding: 16px;
-    border-radius: var(--radius-sm);
-    background: var(--subtle);
-    color: var(--text);
-    list-style: none;
-  }
-
-  .release-entry>summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .release-entry>summary::after {
-    content: '＋';
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: center;
-    color: var(--accent);
-  }
-
-  .release-entry[open]>summary::after {
-    content: '−';
-  }
-
-  .release-entry>summary:hover {
-    background: var(--control-hover);
-  }
-
-  .release-entry-meta,
-  .release-entry-title {
-    grid-column: 1;
-    overflow-wrap: anywhere;
-  }
-
-  .release-entry-meta {
-    color: var(--muted);
-    font-size: .75rem;
-    font-weight: 400;
-  }
-
-  .release-entry-title {
-    font-size: 1.05rem;
-    line-height: 1.4;
-  }
-
-  .release-entry-content {
-    padding: 16px;
-  }
-
-  .release-entry-content>section {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-  }
-
-  .release-number {
-    color: var(--accent);
-    font-size: .8rem;
-    font-weight: 750;
-  }
-
-  .release-content h3 {
-    margin: 0 0 6px;
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
-  .release-content p {
-    margin: 0;
-    font-size: .9rem;
-    line-height: 1.6;
-  }
-}
-
-/* ===========================================================================
-   04   Kleine Viewports, Dialog und Druck
+   03   Kleine Viewports, Dialog und Druck
    ========================================================================== */
 
 @media screen and (max-width: 1100px) {
@@ -806,7 +703,7 @@
   }
 }
 /* ===========================================================================
-   05   Redaktionelle Seitentypen und Inhaltsnavigation
+   04   Redaktionelle Seitentypen und Inhaltsnavigation
    ========================================================================== */
 
 @media screen {
@@ -1296,7 +1193,7 @@
 
 
 /* ===========================================================================
-   06   Gemeinsame redaktionelle Register
+   05   Gemeinsame redaktionelle Register
    ========================================================================== */
 
 @media screen {
@@ -1487,7 +1384,7 @@
 
 
 /* ===========================================================================
-   07   Responsive Vergleichstabellen und Quellenregister
+   06   Responsive Vergleichstabellen und Quellenregister
    ========================================================================== */
 
 .table-field-label {
@@ -1631,7 +1528,7 @@
 }
 
 /* ===========================================================================
-   08   Mobile Register und kompakte Testreihenauswahl
+   07   Mobile Register und kompakte Testreihenauswahl
    ========================================================================== */
 
 .exam-comparison-picker {
