@@ -2,7 +2,7 @@
 
 /**
  * @file Prüfung vor dem direkten Deployment.
- * @description Prüft vorhandene Projektdateien; HTML bleibt unverändert, nur der CSP-Hash wird bei Bedarf aktualisiert.
+ * @description Kurze technische Vorprüfung ohne Regressionstests; HTML bleibt unverändert, nur der CSP-Hash wird bei Bedarf aktualisiert.
  * @author Benjamin Bennewitz [B²]
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -12,29 +12,33 @@ import { spawnSync } from 'node:child_process';
 import { projectRoot, readSiteConfig } from './config.mjs';
 import { elements } from './quality/markup.mjs';
 
-const checkOnly = process.argv.includes('--check-only');  // Reine Prüfung verzichtet auf CSP-Schreiben und Release-Freigabe.
-const config = readSiteConfig();                          // Bestehende zentrale Konfiguration einschließlich Umgebungsüberschreibungen.
-
-// Ein Produktionspaket benötigt im Gegensatz zur reinen Vorprüfung eine verbindliche Domain.
-if (!checkOnly && !config.origin) {
-  throw new Error('Die Domain ist noch offen. Vor dem Deployment LHUNDG_ORIGIN oder scripts/site-config.js ergänzen.');
-}
+const args = process.argv.slice(2);
+const checkOnly = args.includes('--check-only');
+const verbose = args.includes('--verbose');
 
 /**
- * Führt einen vorhandenen Prüfeinstieg im Projektordner aus und erhält dessen Konsolenausgabe.
+ * Führt einen vorhandenen Prüfeinstieg im Projektordner aus. Erfolgreiche Detailausgaben
+ * erscheinen nur im ausführlichen Modus; Fehlerdiagnosen bleiben immer sichtbar.
  *
- * @param {string[]} args Argumente für denselben Node-Prozess wie beim Aufruf dieser Vorbereitung.
+ * @param {string[]} command Argumente für den Node-Prozess.
  * @returns {void} Kein Rückgabewert.
  * @throws {Error} Bei Startfehlern oder einem fehlgeschlagenen Prüfschritt.
  */
-function run(args) {
-  const result = spawnSync(process.execPath, args, { cwd: projectRoot, stdio: 'inherit', env: process.env });  // Unveränderte Umgebung und sichtbare Werkzeugdiagnose.
+function run(command) {
+  const result = spawnSync(process.execPath, command, {
+    cwd: projectRoot,
+    stdio: verbose ? 'inherit' : 'pipe',
+    encoding: 'utf8',
+    maxBuffer: 4 * 1024 * 1024
+  });
 
-  // Ein Startfehler hat noch keinen fachlich auswertbaren Exitstatus.
+  if (!verbose) {
+    if (result.status !== 0 && result.stdout) process.stdout.write(result.stdout);
+    if (result.stderr) process.stderr.write(result.stderr);
+  }
+
   if (result.error) throw result.error;
-
-  // Ein einziger fehlgeschlagener Schritt verhindert alle nachfolgenden Vorbereitungsschritte.
-  if (result.status !== 0) throw new Error(`Prüfschritt fehlgeschlagen: node ${args.join(' ')}`);
+  if (result.status !== 0) throw new Error(`Prüfschritt fehlgeschlagen: node ${command.join(' ')}`);
 }
 
 /**
@@ -98,46 +102,39 @@ function syncStructuredDataHash() {
   if (updated !== headers) writeFileSync(path, updated);
 }
 
-run(['scripts/quality/validate-data.mjs']);  // Prüft Fragen, eigene Beispiele und Poolreferenzen ohne Berichtsschreiben.
-// Prüft Bewertung, Zustand und die Qualitätswerkzeuge.
-run([
-  '--test',
-  'scripts/quality/core.test.cjs',
-  'scripts/quality/session.test.cjs',
-  'scripts/quality/exam-timer.test.cjs',
-  'scripts/quality/free-exam.test.cjs',
-  'scripts/quality/regional-catalogues.test.mjs',
-  'scripts/quality/regional-exams.test.cjs',
-  'scripts/quality/learners.test.cjs',
-  'scripts/quality/learner-deletion.test.cjs',
-  'scripts/quality/filters.test.cjs',
-  'scripts/quality/review.test.cjs',
-  'scripts/quality/wording-audit.test.cjs',
-  'scripts/quality/explanations.test.cjs',
-  'scripts/quality/navigation.test.cjs',
-  'scripts/quality/include.test.cjs',
-  'scripts/quality/layout.test.mjs',
-  'scripts/quality/workspace.test.cjs',
-  'scripts/quality/workspace-tools.test.cjs',
-  'scripts/quality/insights.test.cjs',
-  'scripts/quality/release.test.cjs',
-  'scripts/quality/page-tools.test.cjs',
-  'scripts/quality/checks.test.mjs',
-  'scripts/quality/atlas.test.mjs'
-]);
+/**
+ * Prüft die tatsächlich auszuliefernden Dateien, ohne die separate Testsuite zu starten.
+ *
+ * @returns {void} Kein Rückgabewert.
+ */
+function main() {
+  if (args.some(arg => !['--check-only', '--verbose'].includes(arg))) {
+    throw new Error('Aufruf: node scripts/prepare-deployment.mjs [--check-only] [--verbose]');
+  }
 
-// Die reine Vorprüfung darf auch den bestehenden CSP-Hash nicht neu schreiben.
-if (!checkOnly) syncStructuredDataHash();
+  if (!checkOnly && !readSiteConfig().origin) {
+    throw new Error('Die Domain ist noch offen. Vor dem Deployment LHUNDG_ORIGIN oder scripts/site-config.js ergänzen.');
+  }
 
-run(['scripts/quality/check-paths.mjs']);  // Prüft vorhandene lokale Verweise und HTML-Sprungziele.
-run(['scripts/quality/check-seo.mjs']);    // Prüft Metadaten, Sitemap und die tatsächliche JSON-LD-Freigabe.
+  run(['scripts/quality/validate-data.mjs']);
 
-// Die bisherige manuelle Rechtebestätigung bleibt ausschließlich Teil der echten Release-Prüfung.
-if (!checkOnly)
-  run(['scripts/quality/check-release.mjs', ...process.argv.slice(2).filter(arg => arg === '--rights-confirmed')]);
+  // Der reine Prüflauf darf auch die CSP nicht neu schreiben.
+  if (!checkOnly) syncStructuredDataHash();
 
-console.log(
-  checkOnly
-    ? 'Aktuelle Projektdateien erfolgreich geprüft.'
-    : 'Aktuelle Projektdateien für das direkte Deployment vorbereitet.'
-);
+  run(['scripts/quality/check-paths.mjs']);
+  run(['scripts/quality/check-seo.mjs']);
+
+  // Im Produktionslauf bleiben die technischen Betreiberangaben verpflichtend.
+  if (!checkOnly) run(['scripts/quality/check-release.mjs']);
+
+  console.log(checkOnly
+    ? '[LHUNDG] Daten, Pfade und SEO/CSP geprueft.'
+    : '[LHUNDG] Daten, Pfade, SEO/CSP und Release-Konfiguration OK.');
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`[LHUNDG][FEHLER] ${error.message}`);
+  process.exitCode = 1;
+}

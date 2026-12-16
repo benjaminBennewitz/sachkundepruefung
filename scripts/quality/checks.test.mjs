@@ -242,11 +242,19 @@ test('Nur --write-report aktualisiert den Prüfbericht einschließlich Herkunfts
   assert(!/(?<!\r)\n/.test(report), 'Bericht muss CRLF verwenden.');
 });
 
-test('Release-Prüfung erhält die vorhandene manuelle Rechtefreigabe als Pflicht', context => {
-  const result = run(fixture(context), 'quality/check-release.mjs');  // Ausgabe und Exitstatus des tatsächlich ausgeführten Prüfeinstiegs.
+test('Technische Release-Prüfung benötigt keine manuelle Freigabeoption', context => {
+  const result = run(fixture(context), 'quality/check-release.mjs');
+  expectStatus(result);
+  assert.match(result.stdout, /Technische Release-Konfiguration vollständig/);
+});
 
+test('Technische Release-Prüfung lehnt weiterhin Platzhalter in Rechtstexten ab', context => {
+  const root = fixture(context);
+  edit(root, 'impressum.html', html => html.replace('</body>', '<span class="missing-field">Test</span></body>'));
+
+  const result = run(root, 'quality/check-release.mjs');
   expectStatus(result, 1);
-  assert.match(result.stderr, /Freigabe zur öffentlichen Übernahme/);
+  assert.match(result.stderr, /impressum.html: Fehlende Angaben/);
 });
 
 test('Der echte Daten-CLI verwirft eine ungültige Lösung im Quelldatenmodul', context => {

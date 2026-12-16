@@ -25,7 +25,8 @@ die übrigen abhängigen Skripte werden mit `defer` geladen. Node-Werkzeuge verw
 | `learning/foundations.js`, `insights.js` | Grundlagen und Lernkennzahlen |
 | `ui/` | Theme, Navigation, Headerwerkzeuge, Dialoge, Toasts, Custom Controls, A11y und Personenprofile |
 | `site-config.js`, `config.mjs` | Zentrale Laufzeit- und Prüfkonfiguration einschließlich Origin und Landespfad |
-| `quality/`, `prepare-deployment.mjs` | Daten-, Funktions-, Pfad-, SEO- und Release-Prüfung |
+| `quality/`, `quality/run-tests.mjs` | Separater Testlauf und technische Prüfwerkzeuge |
+| `prepare-deployment.mjs` | Kurze Daten-, Pfad-, SEO/CSP- und Release-Vorprüfung |
 
 Die Modulregistrierung erfolgt unter `window.LHUNDG_TRAINER`. Fachlogik und Darstellung
 bleiben getrennt. Bestehende Services und Komponenten wiederverwenden. Fragenpflege und
@@ -264,7 +265,7 @@ ausgeliefert werden ausschließlich die benötigten Frageobjekte und Katalogrefe
 ```cmd
 node scripts\import-regional-catalogues.mjs daten\kataloge.json --check-only
 node scripts\import-regional-catalogues.mjs daten\kataloge.json
-node scripts\prepare-deployment.mjs --check-only
+node scripts\quality\run-tests.mjs
 ```
 
 Der Import liest keine PDF-Dateien und lädt keine Daten aus dem Internet. Er verlangt eine
@@ -321,11 +322,15 @@ prüfen. Keine unkontrollierte Neuübernahme aus PDF oder Internet.
 
 Metadaten, Canonical, OpenGraph und JSON-LD direkt im HTML pflegen; Sitemap, robots.txt und
 `site-config.js` bei URL-Änderungen abgleichen. Prüfungsvarianten bleiben noindex.
-`prepare-deployment.mjs` prüft Originaldateien und passt im Freigabelauf nur den erforderlichen
-CSP-Hash an, nicht die HTML-Formatierung. Keine Minifizierung, kein dist-Ordner.
+`prepare-deployment.mjs` prüft die tatsächlich auszuliefernden Dateien und passt im Produktionslauf
+nur den erforderlichen CSP-Hash an, nicht die HTML-Formatierung. Ohne Optionen startet das
+Deployment nur diese technische Vorprüfung; die vollständigen Regressionstests einschließlich
+HTML-Erhaltung werden separat über `node scripts/quality/run-tests.mjs` ausgeführt.
+`--check-only` ist die kurze schreibfreie Vorprüfung; `--verbose` zeigt Prüfschritte im Detail.
+Keine Minifizierung, kein dist-Ordner.
 Die serverseitige Archiv-Positivliste bei neuen öffentlichen Dateien pflegen. Die Dokumentation
 und Qualitätswerkzeuge werden nicht veröffentlicht. Einzelheiten in der [Deployment-Anleitung](../deployment/README.md).
 
 ## Hundeatlas – redaktionelle Profildaten
 
-Der Atlas verwendet `docs/atlas/` als redaktionelle Datenquelle und statische, eigenständig indexierbare Root-HTML-Seiten. Änderungen an den Profilen werden bewusst mit `node scripts/generate-atlas.mjs` übernommen. Die reine Kontrolle erfolgt über `node scripts/generate-atlas.mjs --check` und die Atlas-Tests in der bestehenden Deployment-Prüfung. Das Deployment generiert oder formatiert keine HTML-Dateien. Architektur, Quellabgleich und offene Prüfungen sind in `docs/atlas/README.md` dokumentiert.
+Der Atlas verwendet `docs/atlas/` als redaktionelle Datenquelle und statische, eigenständig indexierbare Root-HTML-Seiten. Änderungen an den Profilen werden bewusst mit `node scripts/generate-atlas.mjs` übernommen. Die reine Kontrolle erfolgt über `node scripts/generate-atlas.mjs --check` und die Atlas-Tests im separaten Testlauf. Das Deployment generiert oder formatiert keine HTML-Dateien. Architektur, Quellabgleich und offene Prüfungen sind in `docs/atlas/README.md` dokumentiert.

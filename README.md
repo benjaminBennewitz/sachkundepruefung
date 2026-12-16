@@ -27,12 +27,13 @@ verwenden, nicht `file://`. Kein npm-Install oder Build erforderlich. Ein Git-Cl
 alle ausgeschlossenen Bildressourcen; diese müssen vor einer vollständigen Prüfung bereitliegen.
 
 ```cmd
-node scripts\prepare-deployment.mjs --check-only
-node --test scripts\quality\html-preservation.test.mjs
+node scripts\quality\run-tests.mjs
 ```
 
-Die Vorprüfung umfasst Daten, reguläre Regressionstests, lokale Pfade und SEO. Der separate
-HTML-Erhaltungstest prüft die Deployment-Vorbereitung in temporären Kopien ohne Rekursion.
+Der separate Prüfeinstieg umfasst die schreibfreie Daten-, Pfad- und SEO-Prüfung sowie alle
+Regressionstests einschließlich HTML-Erhaltung. Mit `--verbose` erscheinen die einzelnen
+Testergebnisse und die technischen Prüfdetails. Die schnelle technische Vorprüfung ohne
+Regressionstests ist mit `node scripts/prepare-deployment.mjs --check-only` verfügbar.
 Optional den gespeicherten Prüfbericht bewusst aktualisieren:
 
 ```cmd

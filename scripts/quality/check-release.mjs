@@ -2,7 +2,7 @@
 
 /**
  * @file Prüfung der Veröffentlichungsangaben.
- * @description Prüft Betreiberkonfiguration und die ausdrücklich anzugebende Freigabe, ohne Rechte selbst zu bestätigen.
+ * @description Prüft technische Betreiberangaben, die Unterstützungsadresse und Platzhalter; keine Prüfung der Nutzungsrechte.
  * @author Benjamin Bennewitz [B²]
  */
 import { readFileSync } from 'node:fs';
@@ -57,18 +57,11 @@ function checkPaypal() {
 }
 
 /**
- * Sammelt eine fehlende Rechtebestätigung und Platzhalter in den Root-Rechtstexten.
+ * Sammelt Platzhalter in den Root-Rechtstexten.
  *
  * @returns {void} Kein Rückgabewert.
  */
-function checkApproval() {
-  // Die bestehende manuelle Freigabe bleibt verpflichtend und wird nicht aus grünen Tests abgeleitet.
-  if (!process.argv.includes('--rights-confirmed')) {
-    missing.push(
-      'Freigabe zur öffentlichen Übernahme der Fragen und Abbildungen; nach Klärung --rights-confirmed angeben'
-    );
-  }
-
+function checkLegalPlaceholders() {
   // Betreiber pflegen fehlende Angaben unmittelbar in diesen Seiten, ohne Generator oder Template.
   for (const file of ['impressum.html', 'datenschutz.html']) {
     // Die bestehende Platzhaltermarkierung kennzeichnet noch nicht vervollständigte Angaben.
@@ -92,11 +85,11 @@ function showResult() {
     return;
   }
   console.log(
-    'Betreiberangaben vollständig; Freigabe zur Übernahme wurde bestätigt. Technische und rechtliche Endkontrolle am Live-Server bleibt erforderlich.'
+    'Technische Release-Konfiguration vollständig.'
   );
 }
 
 checkOperator();  // Sammelt fehlende Domain-, Betreiber- und Hostingangaben.
 checkPaypal();    // Kontrolliert die optionale Unterstützungsadresse.
-checkApproval();  // Erhält die bestehende manuelle Freigabe und die Platzhalterprüfung.
+checkLegalPlaceholders();  // Prüft verbleibende Platzhalter in den Rechtstexten.
 showResult();     // Gibt das Gesamtergebnis mit maschinenlesbarem Exitstatus aus.
