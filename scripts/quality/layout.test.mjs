@@ -75,3 +75,46 @@ test('Eine Änderung an der referenzierten Vorlage wirkt zentral, ohne Root-HTML
     assert.deepEqual(readFileSync(file), original.get(name));
   }
 });
+
+
+test('Der gemeinsame Header nutzt eine zugängliche Wortmarke, eindeutige Cache-Versionen und einen aktiven Positionsmarker', () => {
+  const versions = { character: new Set(), navigation: new Set(), header: new Set(), favicon: new Set() };
+  const header = readFileSync(join(projectRoot, 'templates/site-header.html'), 'utf8');
+  const brand = header.match(/<a class="brand"[\s\S]*?<\/a>/)?.[0];
+  assert(brand);
+  assert.match(brand, /href="\.\/" aria-label="Hunde-Sachkundetrainer NRW – Startseite"/);
+  assert.match(brand, /<svg[^>]*focusable="false"[^>]*aria-hidden="true"/);
+  assert.match(brand, /class="brand-name">Hundesachkunde/);
+  assert.match(brand, /class="brand-monogram"/);
+  assert.match(brand, /class="brand-accent"/);
+  const logoPaths = elements(brand).filter(tag => tag.name === 'path').map(tag => tag.attributes.d);
+  const favicon = readFileSync(join(projectRoot, 'favicon.svg'), 'utf8');
+  const faviconPaths = elements(favicon).filter(tag => tag.name === 'path').map(tag => tag.attributes.d);
+  assert.equal(logoPaths.length, 3);
+  assert.deepEqual(faviconPaths, logoPaths);
+
+  const character = readFileSync(join(projectRoot, 'styles/character.css'), 'utf8');
+  assert.match(character, /\.header-nav a:is\(\[aria-current=page\], \[aria-current=location\]\)::after\s*\{/);
+  assert.match(character, /\.header-nav a:focus-visible\s*\{[^}]*outline: 2px solid var\(--focus\)/);
+  assert.match(character, /\.mobile-navigation-overlay \.header-nav a:is\(\[aria-current=page\], \[aria-current=location\]\)::after\s*\{[^}]*width: 3px/);
+
+  for (const [name, html] of snapshot(projectRoot)) {
+    const source = html.toString('utf8');
+    for (const style of ['character', 'navigation']) {
+      const match = source.match(new RegExp(`styles/${style}\\.css\\?v=(\\d+)"`));
+      assert(match, name);
+      versions[style].add(match[1]);
+    }
+    const match = source.match(/templates\/site-header\.html\?v=(\d+)"/);
+    assert(match, name);
+    versions.header.add(match[1]);
+    for (const extension of ['svg', 'png', 'ico']) {
+      const icon = source.match(new RegExp(`favicon\\.${extension}\\?v=(\\d+)"`));
+      assert(icon, name);
+      versions.favicon.add(icon[1]);
+    }
+  }
+  for (const [name, values] of Object.entries(versions)) {
+    assert.equal(values.size, 1, `Uneinheitliche Cache-Version: ${name}`);
+  }
+});
