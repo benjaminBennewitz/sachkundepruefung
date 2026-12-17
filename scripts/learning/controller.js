@@ -157,6 +157,12 @@ window.LHUNDG_TRAINER.Controller = class Controller {
       else this.view.step(1);
     });
     this.dom.get('resume').addEventListener('click', () => this.view.resume());                                // Öffnet die nächste noch unvollständig beantwortete Frage.
+    const tv = document.getElementById('tvToggle');
+    tv?.addEventListener('click', () => {
+      const current = this.session.state.view;
+      if (current !== 'tv') this.previousView = current;
+      this.view.changeView(current === 'tv' ? this.previousView || 'focus' : 'tv');
+    });
     this.dom.get('viewSelect').addEventListener('change', event => this.view.changeView(event.target.value));  // Wechselt Fokus-, Listen- oder TV-Ansicht mit passender Position.
     this.dom.get('instantFeedback').addEventListener('click', () => this.view.toggleFeedback());               // Schaltet die manuelle Einzelprüfung im Lernmodus um.
   }

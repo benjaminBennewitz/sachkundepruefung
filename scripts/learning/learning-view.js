@@ -23,7 +23,13 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.observeHeader();                 // Hält den benötigten Platz des Headers im responsiven Lernlayout aktuell.
     this.populateCategories();            // Baut die Themenauswahl aus dem tatsächlich geladenen Katalog auf.
     this.dom.get('categoryFilter').value = this.state.category;
-    this.createNavigation();              // Erzeugt direkte Fragenverweise, ohne alle Fragenkarten in das DOM zu laden.
+    // Das Raster wird ausschließlich beim Öffnen benötigt.
+    document.querySelector('[data-learning-tool="overview"]')?.addEventListener('click', () => {
+      if (!this.navButtons.size) this.createNavigation();
+      this.gridDirty = true;
+      this.filters.updateNavigation();
+      this.syncQuestionGrid();
+    }, true);
     this.applyFilters({ reset: false });  // Stellt die gespeicherte Lernposition dar, ohne wieder am Anfang zu beginnen.
   }
 
@@ -61,6 +67,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
   /** Erstellt die Fragenübersicht gesammelt; nur sichtbare Karten werden später gerendert. */
   createNavigation() {
+    this.gridById = new Map(this.session.questions.map(question => [question.id, question]));
     const fragment = document.createDocumentFragment();                                                     // Sammelt die Fragenbuttons vor dem gemeinsamen Einfügen ins DOM.
     this.session.questions.forEach((question, index) => {
       const button = this.dom.button(String(index + 1), 'nav-q', () => this.goTo(question.id, { keepFilters: true }));
@@ -88,7 +95,13 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
   updateOverview() {
     this.review?.update();
     this.filters.updateBookmarks();  // Aktualisiert die direkt sichtbare Anzahl nach jedem Setzen oder Entfernen eines Sterns.
+    if (this.navButtons.size && document.getElementById('learningActions')?.dataset.tool === 'overview') {
+      this.syncQuestionGrid();
+    }
     this.updateProgress();           // Aktualisiert die Anzahl vollständig beantworteter Fragen unabhängig von ihrer Richtigkeit.
+  }
+
+  syncQuestionGrid() {
     // IDs der aktuell angezeigten Fragen für aria-current im Fragenraster.
     const visible = new Set(
       this.state.items
@@ -97,7 +110,17 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     );
 
     // Synchronisiert alle Fragenverweise, auch wenn ihre Karte gerade nicht gerendert ist.
-    for (const question of this.session.questions) this.updateNavigationButton(question, visible);
+    const previous = this.gridSelection || new Set();
+    if (this.gridDirty || !this.gridSelection) {
+      for (const question of this.session.questions) this.updateNavigationButton(question, visible);
+      this.gridDirty = false;
+    } else {
+      for (const id of new Set([...previous, ...visible])) {
+        const question = this.gridById.get(id);
+        if (question) this.updateNavigationButton(question, visible);
+      }
+    }
+    this.gridSelection = visible;
   }
 
   /** Aktualisiert sichtbare und zugängliche Fortschrittsangaben. */
@@ -108,11 +131,13 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     const answered = this.session.questions.filter(question =>
       this.core.complete(question, this.state.answers.get(question.id))
     ).length;
-    const percent = Math.round(answered / total * 100);  // Gerundeter Anteil beantworteter Fragen für die sichtbare Prozentangabe.
+    const percent = (total ? 100 * answered / total : 0).toLocaleString('de-DE', { maximumFractionDigits: 1 });  // Gerundeter Anteil beantworteter Fragen für die sichtbare Prozentangabe.
 
-    this.dom.get('progressText').textContent = `${answered} / ${total} beantwortet`;
+    this.dom.get('progressText').textContent = `${answered} / ${total}`;
     this.dom.get('progressPercent').textContent = `${percent} %`;
 
+    const arc = document.getElementById('completionArc');
+    if (arc) arc.setAttribute('stroke-dasharray', (total ? 100 * answered / total : 0) + ' 100');
     progress.value = answered;
     progress.max = total;
     progress.textContent = `${percent} %`;
@@ -210,7 +235,10 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.closeCatalogueEnd();
     window.refreshCustomControls?.();  // Synchronisiert die sichtbaren Custom Controls mit ihren nativen Auswahlwerten.
     this.filters.updateSummary();      // Hält Listenaktion und Filterhinweis auch beim reinen Ansichtswechsel synchron.
-    document.body.classList.toggle('tv-mode', this.state.view === 'tv');
+    const tv = this.state.view === 'tv';
+    document.body.classList.toggle('tv-mode', tv);
+    const switcher = document.getElementById('tvToggle');
+    switcher?.setAttribute('aria-pressed', String(tv));
 
     this.dom.get('questions').replaceChildren(this.createQuestionPage());
     this.updatePagination();  // Gleicht Blätterbuttons und Positionsangabe mit der aktuellen Treffermenge ab.
@@ -218,6 +246,9 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
 
     // Ein ausdrücklich angeforderter Fokuswechsel macht die erste sichtbare Frage zum Tastaturziel.
     if (focus) this.focusQuestion();
+    if (tv && focus && !document.querySelector('dialog[open]')) {
+      this.dom.get('questions').querySelector('input:enabled')?.focus({ preventScroll: true });
+    }
   }
 
   /** Schließt den unveränderten Abschluss bei Navigation oder Änderung des Lernstands. */
@@ -300,7 +331,9 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
   step(direction) {
     const last = Math.max(0, Math.floor((this.state.items.length - 1) / this.pageSize()) * this.pageSize());  // Startindex der letzten vollständigen oder angebrochenen Fragenseite.
 
-    this.state.index = Math.max(0, Math.min(last, this.state.index + direction * this.pageSize()));
+    const next = Math.max(0, Math.min(last, this.state.index + direction * this.pageSize()));
+    if (next === this.state.index) return;
+    this.state.index = next;
     this.render(true);       // Zeigt die neue Fragenseite und führt den Tastaturfokus auf ihre erste Frage.
     this.session.persist();  // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
   }
@@ -365,3 +398,4 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.render();                // Baut die aktuelle Darstellung aus dem bereits bestehenden Lernzustand auf.
   }
 };
+

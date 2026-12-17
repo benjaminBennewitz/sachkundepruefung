@@ -18,6 +18,8 @@
     /** @returns {void} Aktualisiert die sichtbare Person und die passende Orientierung. */
     function refresh() {
       const person = people.current();
+      for (const face of document.querySelectorAll('[data-current-dog]')) face.dataset.currentDog = person.dog || 'fuelli';
+      for (const caption of document.querySelectorAll('[data-dog-name]')) caption.textContent = people.dogs[person.dog] || people.dogs.fuelli;
       for (const label of document.querySelectorAll('[data-learner-name]')) label.textContent = person.name;
       for (const label of document.querySelectorAll('[data-learner-goal]')) label.textContent = people.goals[person.goal];
     }
@@ -124,8 +126,29 @@
       error.setAttribute('role', 'alert');
       const submit = ui.node('button', 'Profil anlegen und verwenden', 'primary');
       submit.type = 'submit';
-      form.append(title, nameLabel, name, goalLabel, goal, inheritLabel, hint, error, submit);
+      const picker = ui.node('fieldset', '', 'dog-picker');
+      picker.append(ui.node('legend', 'Dein Companion'));
+      const radios = new Map();
+      for (const [id, caption] of Object.entries(people.dogs)) {
+        const label = ui.node('label');
+        const radio = ui.node('input');
+        Object.assign(radio, { type: 'radio', name: 'profileDog', value: id, checked: id === 'fuelli' });
+        const face = ui.node('span', '', 'dog-face');
+        face.dataset.currentDog = id;
+        face.setAttribute('aria-hidden', 'true');
+        label.append(radio, face, ui.node('span', caption, 'dog-name'));
+        picker.append(label);
+        radios.set(id, radio);
+      }
+      form.append(title, nameLabel, name, picker, goalLabel, goal, inheritLabel, hint, error, submit);
       content.append(list, form);
+      const goalControl = ui.CustomSelect ? new ui.CustomSelect(goal) : null;
+      if (goalControl) {
+        goalLabel.htmlFor = goalControl.trigger.id;
+        goalControl.caption = goalLabel.textContent;
+        goalControl.menu.setAttribute('aria-label', goalLabel.textContent);
+        goalControl.refresh();
+      }
       let editing;
 
       /** @returns {void} Zeigt alle Personen; Profilnamen werden ausschließlich als Text gesetzt. */
@@ -133,11 +156,15 @@
         list.replaceChildren();
         for (const person of people.list()) {
           const row = ui.node('div', '', 'learner-option');
-          const choose = ui.node('button', person.name, 'secondary');
+          const choose = ui.node('button', '', 'secondary');
           choose.type = 'button';
           choose.dataset.personId = person.id;
           choose.setAttribute('aria-pressed', String(person.id === people.current().id));
           const detail = ui.node('span', people.goals[person.goal], 'microcopy');
+          const picture = ui.node('span', '', 'dog-face');
+          picture.dataset.currentDog = person.dog;
+          picture.setAttribute('aria-hidden', 'true');
+          choose.append(picture, document.createTextNode(person.name));
           choose.append(detail);
           const edit = ui.node('button', 'Bearbeiten', 'secondary');
           edit.type = 'button';
@@ -147,7 +174,9 @@
             inherit.checked = false;
             inheritLabel.hidden = true;
             name.value = person.name;
+            radios.get(person.dog || 'fuelli').checked = true;
             goal.value = person.goal;
+            goalControl?.refresh();
             title.textContent = 'Profil bearbeiten';
             submit.textContent = 'Speichern und auswählen';
             error.textContent = '';
@@ -171,7 +200,8 @@
         event.preventDefault();
         try {
           window.dispatchEvent(new Event('lhundg:before-profile-change'));
-          const person = people.save(name.value, goal.value, editing, !editing && inherit.checked);
+          const person = people.save(name.value, goal.value, editing, !editing && inherit.checked, [...radios.values()].find(radio => radio.checked)?.value);
+          if (!editing && window.CustomEvent) window.dispatchEvent(new CustomEvent('lhundg:new-companion', { detail: person.id }));
           modal.dialog.close(`saved:${person.id}`);
         } catch (failure) {
           error.textContent = failure.message;
@@ -188,6 +218,8 @@
         refresh();
         window.dispatchEvent(new Event('lhundg:profile-change'));
       } finally {
+        if (goalControl && ui.activeSelect === goalControl) goalControl.close();
+        goalControl?.menu.remove();
         opening = false;
       }
     }
@@ -206,3 +238,5 @@
     return Promise.resolve();
   };
 })(window.LHUNDG_UI_PARTS);
+
+

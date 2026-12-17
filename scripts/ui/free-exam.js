@@ -7,6 +7,7 @@
  */
 (() => {
   'use strict';
+  const learning = document.body.classList.contains("learning-page");
   const trainer = window.LHUNDG_TRAINER;
   const free = trainer.FreeExam;
   const { node } = trainer.dom;
@@ -201,8 +202,8 @@
     tabs.append(newTab, savedTab);
     content.append(tabs, panel);
     if (showSaved) show(); else edit();
-    const result = await window.LHUNDG_UI.modal({ title: 'Eigenen Übungstest erstellen',
-      message: 'Deine Themen. Deine Schwierigkeit. Deine Zeit.', content, closeButton: true,
+    const result = await window.LHUNDG_UI.modal({ title: learning ? 'Eigener Test' : 'Eigenen Übungstest erstellen',
+      message: learning ? 'Wähle deine Themen und lege die Testbedingungen fest.' : 'Deine Themen. Deine Schwierigkeit. Deine Zeit.', content, closeButton: true,
       returnFocus: origin, actions: [] });
     if (result !== 'apply' || !decision) return;
     if (decision.action === 'delete') {
@@ -220,14 +221,29 @@
     await launch(config);
   }
 
+  function randomOverview(config) {
+    const overview = node('dl', undefined, 'random-overview');
+    for (const [label, value] of [
+      ['Fragen', config.count],
+      ['Minuten', config.minutes.toLocaleString('de-DE')],
+      ['Richtig nötig', Math.ceil(config.count * .75)]
+    ]) {
+      const item = node('div');
+      item.append(node('dt', label), node('dd', String(value)));
+      overview.append(item);
+    }
+    return overview;
+  }
+
   async function random(origin) {
     origin = origin.closest('#learning-tests') ? document.querySelector('[data-learning-tool="tests"]') : origin;
     await window.LHUNDG_LEARNERS_READY;
     await free.loadPool();
     const config = free.randomSettings();
     const result = await window.LHUNDG_UI.modal({ title: 'Dein Zufallstest',
-      message: `${config.count} Fragen · ${config.minutes.toLocaleString('de-DE')} Minuten · 75 % zum Bestehen (${Math.ceil(config.count * .75)} richtig).`,
-      note: 'Freier Übungstest mit allen Themengebieten, keine amtliche Prüfung.', returnFocus: origin,
+      content: learning ? randomOverview(config) : undefined, closeButton: learning,
+      message: learning ? 'Du bekommst Fragen aus allen Themen. Mit 75 % richtigen Antworten bestehst du.' : `${config.count} Fragen · ${config.minutes.toLocaleString('de-DE')} Minuten · 75 % zum Bestehen (${Math.ceil(config.count * .75)} richtig).`,
+      note: learning ? 'Dieser Übungstest ist keine amtliche Prüfung.' : 'Freier Übungstest mit allen Themengebieten, keine amtliche Prüfung.', returnFocus: origin,
       actions: [{ label: 'Abbrechen', value: 'cancel' }, { label: 'Test starten ↗', value: 'start', primary: true }] });
     if (result === 'start') await launch(config);
   }

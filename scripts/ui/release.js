@@ -10,6 +10,17 @@
 (ui => {
   const storageKey = 'lhundg-release-seen';
   const releases = Object.freeze([{
+    version: '2026.12.17',
+    date: '17. Dezember 2026',
+    title: 'Neues Design. Dein Lernbereich. Dein Companion.',
+    message: 'Der Trainer wurde umfassend überarbeitet. Entdecke deinen neuen Lernbereich, deinen persönlichen Lernbegleiter und den direkten Rassenvergleich im Hundeatlas.',
+    features: [
+      ['Neues Design.', 'Eine überarbeitete Oberfläche mit klareren Strukturen und besserer Orientierung begleitet dich durch den Trainer.'],
+      ['Dein neuer Lernbereich.', 'Lernprofile, Fragenübersicht, Suche und Filter helfen dir, gezielt zu lernen. Mit dem Ruhemodus kannst du dich ganz auf die Fragen konzentrieren.'],
+      ['Dein persönlicher Companion.', 'Dein Lernbegleiter erklärt dir die Bedienung und reagiert auf deine Antworten. Seine Reaktionen kannst du beim Lernen auch stummschalten.'],
+      ['Hunderassen direkt vergleichen.', 'Vergleiche bis zu drei Rassen anhand einheitlicher Eigenschaftsskalen und entdecke ihre Gemeinsamkeiten und Unterschiede. Die Skalen dienen der Orientierung.']
+    ]
+  }, {
     version: '2026.12.16.2',
     date: '16. Dezember 2026',
     title: '35 Rassen. Ein Atlas für alle Hundefreunde.',
@@ -201,7 +212,7 @@
    * @param {Modal} modal Gemeinsame native Dialogsteuerung.
    * @returns {Promise<void>} Abschluss des gegebenenfalls automatisch angezeigten Updates.
    */
-  ui.bindRelease = async modal => {
+  ui.bindRelease = async (modal, { automatic = true } = {}) => {
     let opening = false;
 
     /**
@@ -242,6 +253,6 @@
       });
     }
     /* Die Anmeldung erfolgt vor dem ersten await dieser Bindung und behält dadurch ihren Vorrang. */
-    if (seenVersion() !== release.version) await openUpdate();
+    if (automatic && seenVersion() !== release.version) await openUpdate();
   };
 })(window.LHUNDG_UI_PARTS);

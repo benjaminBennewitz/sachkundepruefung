@@ -313,3 +313,25 @@ test('Profil-Migration ist vollständig und behält eindeutige öffentliche Adre
   }
   assert(!/\/nrw\/hundeatlas-[a-z0-9-]+\.html/.test(sitemap));
 });
+
+test('Vergleich übernimmt die sechs Skalen und Höhenvorgaben jedes veröffentlichten Profils', () => {
+  const scope = {window: {}};
+  vm.runInNewContext(read('scripts/atlas/scales.js'), scope);
+  const {labels, dogs} = scope.window.LHUNDG_SCALES;
+  const schema = JSON.parse(read('docs/atlas/ratings.json'));
+  assert.deepEqual([...labels], schema.metrics.map(metric => metric.label));
+  assert.equal(new Set(dogs.map(dog => dog.slug)).size, dogs.length);
+  assert.equal(dogs.length, 35);
+  const overview = read('hundeatlas.html');
+  for (const dog of dogs) {
+    const source = JSON.parse(read('docs/atlas/' + dog.slug + '.json'));
+    const html = read('hundeatlas/' + dog.slug + '.html');
+    assert.deepEqual([...dog.values], schema.metrics.map(metric => source.ratings?.values?.[metric.id]?.value ?? null));
+    for (const page of [html,overview]) assert.ok(page.includes('data-compare="' + dog.slug + '"'));
+    const {male, female} = source.measurements;
+    const heights = (source.sharedMeasurements ? [male] : [male,female]).map(sex =>
+      Math.round((sex.minCm + (sex.maxCm ?? sex.minCm)) / 2));
+    assert.deepEqual([...html.matchAll(/data-size-sex="([0-9]+)"/g)].map(match => Number(match[1])), heights);
+    assert.ok(html.includes('data-size-output for="atlasDog">' + heights[0] + ' cm'));
+  }
+});

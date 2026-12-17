@@ -103,7 +103,7 @@
           content = build();
           update();
           await modal.open({ title: 'Barrierefreiheit', message: 'Text, Kontrast und Vorlesen anpassen.',
-            content, returnFocus: trigger, actions: [{ label: 'Fertig', value: 'close', primary: true }] });
+            content, closeButton: true, returnFocus: trigger, actions: [{ label: 'Fertig', value: 'close', primary: true }] });
         } finally {
           opening = false;
           content = null;

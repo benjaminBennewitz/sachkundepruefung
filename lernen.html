@@ -23,16 +23,16 @@
   <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=65">
+  <link rel="stylesheet" href="styles/tokens.css?v=66">
   <link rel="stylesheet" href="styles/interface.css?v=54">
   <link rel="stylesheet" href="styles/navigation.css?v=84">
   <link rel="stylesheet" href="styles/character.css?v=71">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
-  <link rel="stylesheet" href="styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="styles/editorial-identity.css?v=70">
+  <link rel="stylesheet" href="styles/accessibility.css?v=60">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
   <link rel="stylesheet" href="styles/learner-profiles.css?v=66">
   <link rel="stylesheet" href="styles/magazine.css?v=95">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=106">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=107">
   <link rel="stylesheet" href="styles/learning-identity.css?v=74">
   <link rel="stylesheet" href="styles/workspace.css?v=112">
 
@@ -44,9 +44,13 @@
 
   <link rel="canonical" href="https://hunde-sachkundetrainer.de/nrw/lernen.html">
   <meta property="og:url" content="https://hunde-sachkundetrainer.de/nrw/lernen.html">
+  <link rel="stylesheet" href="styles/studio.css?v=4">
+  <link rel="stylesheet" href="styles/fokus.css?v=5">
+  <link rel="stylesheet" href="styles/companion.css?v=2">
+  <script src="scripts/ui/companion.js?v=2" defer></script>
 </head>
 
-<body class="learning-page">
+<body class="learning-page" data-manual-updates>
   <a class="skip-link" href="#trainer">Zu den Fragen</a>
   <header class="site-header wrap" data-layout-src="templates/site-header.html?v=11" id="geschichte">
     <a href="./">Startseite</a>
@@ -85,11 +89,19 @@
     <!-- BLOCK END: Ladezustand -->
     <!-- BLOCK START: Bildschirmfüllender Lernarbeitsplatz -->
     <div class="learning-layout" aria-busy="true" inert>
+      <div class="study-tools" role="group" aria-label="Lernwerkzeuge">
+      <div class="session-progress">
+        <svg class="study-meter" aria-hidden="true" viewBox="0 0 84 84" fill="none" stroke-width="5">
+          <circle cx="42" cy="42" r="37" stroke="var(--line)"/>
+          <circle id="completionArc" cx="42" cy="42" r="37" stroke="currentColor" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 42 42)"/>
+        </svg><div class="progress-meta"><strong class="answer-count"><span id="progressText">0</span><span class="answer-caption"> beantwortet</span></strong><span id="progressPercent">0
+                    %</span></div><progress id="progressBar" value="0" max="100">0 %</progress></div>
       <aside class="sidebar" aria-label="Lernbereiche und Fragenübersicht">
           <!-- BLOCK START: Mobiles Aktionsmenü -->
-          <button class="workspace-panel-toggle" type="button" data-mobile-toggle aria-controls="learningActions"
-            aria-expanded="false" hidden><span>Lernbereich &amp; Aktionen</span><span data-learner-name>Dein Lernstand</span></button>
-          <div id="learningActions" class="workspace-panel-content">
+          <button class="workspace-panel-toggle" type="button" data-mobile-toggle data-fold="always" aria-controls="learningActions"
+            aria-expanded="false" hidden><span aria-hidden="true" class="dog-face" data-current-dog="fuelli"></span><span>Lernprofil</span><span class="visually-hidden" data-learner-name>Dein Lernstand</span></button>
+          <div id="learningActions" class="workspace-panel-content" role="region" aria-label="Lernprofil" hidden>
+              <div class="drawer-heading"><strong>Lernprofil</strong><button type="button" class="drawer-close" aria-label="Lernprofil schließen" title="Schließen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
           <div class="side-panel">
             <p class="panel-kicker">Lernen &amp; Wiederholen</p>
             <!-- BLOCK START: Aktives Personenprofil -->
@@ -100,8 +112,7 @@
             <!-- BLOCK START: Katalogauswahl und Lernstand -->
             <div class="sidebar-catalog">
               <div class="sidebar-progress" role="group" aria-label="Lernstand dieses Katalogs">
-                <div class="progress-meta"><strong id="progressText">0 beantwortet</strong><span id="progressPercent">0
-                    %</span></div><progress id="progressBar" value="0" max="100">0 %</progress>
+                
                 <!-- BLOCK START: Kennzahlen des aktiven Lernkatalogs -->
                 <section id="learningInsights" class="learning-insights" aria-label="Kennzahlen dieses Katalogs">
                   <dl class="learning-kpis">
@@ -142,18 +153,14 @@
           </div>
           <!-- BLOCK END: Mobiles Aktionsmenü -->
         </aside>
-      <div class="workspace">
+      
           <div class="workspace-toolbar">
-            <!-- BLOCK START: Prüfungszeit -->
-            <p id="examClockNotice" class="visually-hidden" role="status"></p>
-            <button id="examClockResult" class="text-button" type="button" hidden>
-              Zeit abgelaufen · Zur Auswertung
-            </button>
-            <!-- BLOCK END: Prüfungszeit -->
+            
             <!-- BLOCK START: Mobile Filtersteuerung -->
-            <button class="workspace-panel-toggle" type="button" data-mobile-toggle aria-controls="learningFilters"
-              aria-expanded="false" hidden><span>Suche &amp; Filter</span><span id="filterToggleSummary">Alle Fragen</span></button>
-            <div id="learningFilters" class="workspace-panel-content">
+            <button class="workspace-panel-toggle" type="button" data-mobile-toggle data-fold="always" aria-controls="learningFilters"
+              aria-expanded="false" hidden><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span><span class="search-prefix">Suche &amp; </span>Filter</span><span id="filterToggleSummary">Alle Fragen</span></button>
+            <div id="learningFilters" class="workspace-panel-content" role="region" aria-label="Suche &amp; Filter" hidden>
+              <div class="drawer-heading"><strong>Suche &amp; Filter</strong><button type="button" class="drawer-close" aria-label="Suche &amp; Filter schließen" title="Schließen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
             <h2 id="modeTitle" class="workspace-mode-title">Alle Fragen</h2>
             <!-- BLOCK START: Direkte Suche und Lernfilter -->
             <div class="filters"><label class="search-label" for="search">Fragen durchsuchen<input id="search"
@@ -178,7 +185,23 @@
             </div>
             <!-- BLOCK END: Mobile Filtersteuerung -->
           </div>
+        <button type="button" class="quiet-toggle tv-switch" id="tvToggle" aria-pressed="false" title="TV-Modus ein- oder ausschalten">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          <span>TV-Modus</span>
+        </button>
+        <button type="button" class="quiet-toggle" id="quietToggle" aria-pressed="false" title="Ruhemodus ein- oder ausschalten">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Ruhemodus</span>
+        </button>
+      </div>
+      <div class="workspace">
           <div class="question-stage" id="questionStage" role="region" aria-label="Fragen und Rückmeldung" tabindex="0">
+            <!-- BLOCK START: Prüfungszeit -->
+            <p id="examClockNotice" class="visually-hidden" role="status"></p>
+            <button id="examClockResult" class="text-button" type="button" hidden>
+              Zeit abgelaufen · Zur Auswertung
+            </button>
+            <!-- BLOCK END: Prüfungszeit -->
             <div id="result" class="result-panel" tabindex="-1" hidden></div>
             <!-- BLOCK START: Fehler ansehen oder frisch üben -->
             <section id="errorCollection" class="error-collection" aria-labelledby="errorCollectionTitle" hidden>
@@ -200,6 +223,7 @@
               </div>
             </section>
             <!-- BLOCK END: Fehler ansehen oder frisch üben -->
+            <div class="tv-guide" aria-label="Fernbedienung"><span><b>↑ ↓</b> Auswählen</span><span><b>OK</b> Bestätigen</span><span><b>← →</b> Frage wechseln</span></div>
             <div id="questions" class="questions"></div>
           </div>
           <!-- BLOCK START: Direkte Lernaktionen und Fragennavigation -->
@@ -258,11 +282,11 @@
               <div class="free-test-actions">
                 <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-random>
                   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3M17 15l4 4-4 4M3 19h2c2 0 4-3 6-7s5-7 7-7h3M17 1l4 4-4 4"/></svg>
-                  <span><strong>Zufallstest</strong><small>30–50 Fragen · Zufallsauswahl mit Zeitlimit</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+                  <span><strong>Zufallstest</strong><small>30–50 Fragen mit Zeitlimit</small></span><span class="free-test-arrow" aria-hidden="true">→</span>
                 </button>
                 <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-custom>
                   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6m0 4v8M12 3v11m0 4v3M20 3v2m0 4v12M1 9h6M9 14h6M17 5h6"/></svg>
-                  <span><strong>Eigener Test</strong><small>Themen, Dauer und Schwierigkeit selbst wählen</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+                  <span><strong>Eigener Test</strong><small>Themen und Zeit festlegen</small></span><span class="free-test-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
@@ -289,7 +313,7 @@
     <p class="wrap context-note">Der interaktive Trainer benötigt JavaScript. Die <a
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
-  <script src="scripts/ui/learner-state.js?v=95" defer></script>
+  <script src="scripts/ui/learner-state.js?v=97" defer></script>
   <script src="scripts/ui/include.js?v=7" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
   <script src="scripts/ui/shared.js?v=69" defer></script>
@@ -300,11 +324,11 @@
   <script src="scripts/ui/support.js?v=38" defer></script>
   <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
-  <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=96" defer></script>
+  <script src="scripts/ui/accessibility-panel.js?v=59" defer></script>
+  <script src="scripts/ui/release.js?v=98" defer></script>
   <script src="scripts/ui/page-tools.js?v=78" defer></script>
-  <script src="scripts/ui/learner-panel.js?v=95" defer></script>
-  <script src="scripts/ui/common.js?v=90" defer></script>
+  <script src="scripts/ui/learner-panel.js?v=97" defer></script>
+  <script src="scripts/ui/common.js?v=91" defer></script>
   <script src="scripts/learning/data.js?v=98" defer></script>
   <script src="scripts/learning/essen.js?v=34" defer></script>
   <script src="scripts/learning/sources.js?v=36" defer></script>
@@ -319,24 +343,25 @@
   <script src="scripts/learning/session.js?v=102" defer></script>
   <script src="scripts/learning/explanations.js?v=112" defer></script>
   <script src="scripts/learning/question-feedback.js?v=97" defer></script>
-  <script src="scripts/learning/question-view.js?v=105" defer></script>
-  <script src="scripts/learning/filter-view.js?v=92" defer></script>
-  <script src="scripts/learning/insights.js?v=103" defer></script>
+  <script src="scripts/learning/question-view.js?v=106" defer></script>
+  <script src="scripts/learning/filter-view.js?v=93" defer></script>
+  <script src="scripts/learning/insights.js?v=104" defer></script>
   <script src="scripts/learning/review.js?v=78" defer></script>
-  <script src="scripts/learning/learning-view.js?v=92" defer></script>
-  <script src="scripts/learning/results.js?v=97" defer></script>
+  <script src="scripts/learning/learning-view.js?v=95" defer></script>
+  <script src="scripts/learning/results.js?v=98" defer></script>
   <script src="scripts/learning/progress.js?v=79" defer></script>
-  <script src="scripts/learning/keyboard.js?v=40" defer></script>
+  <script src="scripts/learning/keyboard.js?v=41" defer></script>
   <script src="scripts/learning/exam-navigation.js?v=3" defer></script>
-  <script src="scripts/learning/controller.js?v=106" defer></script>
+  <script src="scripts/learning/controller.js?v=107" defer></script>
   <script src="scripts/learning/foundations.js?v=44" defer></script>
-  <script src="scripts/learning/app.js?v=66" defer></script>
-  <script src="scripts/learning/workspace-tools.js?v=70" defer></script>
+  <script src="scripts/learning/app.js?v=67" defer></script>
+  <script src="scripts/learning/workspace-tools.js?v=74" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>
   <script src="scripts/ui/select-keyboard.js?v=38" defer></script>
   <script src="scripts/ui/select.js?v=38" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
-  <script src="scripts/ui/free-exam.js?v=2" defer></script>
+  <script src="scripts/ui/free-exam.js?v=3" defer></script>
 </body>
 
 </html>
+

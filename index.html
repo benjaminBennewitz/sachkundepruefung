@@ -23,16 +23,16 @@
   <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=65">
+  <link rel="stylesheet" href="styles/tokens.css?v=66">
   <link rel="stylesheet" href="styles/interface.css?v=54">
   <link rel="stylesheet" href="styles/navigation.css?v=84">
   <link rel="stylesheet" href="styles/character.css?v=71">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
-  <link rel="stylesheet" href="styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="styles/editorial-identity.css?v=70">
+  <link rel="stylesheet" href="styles/accessibility.css?v=60">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
   <link rel="stylesheet" href="styles/learner-profiles.css?v=66">
   <link rel="stylesheet" href="styles/magazine.css?v=95">
-  <link rel="stylesheet" href="styles/learning-overview.css?v=106">
+  <link rel="stylesheet" href="styles/learning-overview.css?v=107">
 
 
   <link rel="stylesheet" href="styles/foundations.css?v=68">
@@ -44,9 +44,13 @@
 
   <link rel="canonical" href="https://hunde-sachkundetrainer.de/nrw/">
   <meta property="og:url" content="https://hunde-sachkundetrainer.de/nrw/">
+  <link rel="stylesheet" href="styles/studio.css?v=4">
+  <link rel="stylesheet" href="styles/start.css?v=5">
+  <link rel="stylesheet" href="styles/companion.css?v=2">
+  <script src="scripts/ui/companion.js?v=2" defer></script>
 </head>
 
-<body>
+<body data-manual-updates>
   <a class="skip-link" href="lernen.html#trainer">Zum Lerntrainer</a>
   <header class="site-header wrap" data-layout-src="templates/site-header.html?v=11" id="geschichte">
     <a href="lernen.html#trainer">Zum Lerntrainer</a>
@@ -55,80 +59,39 @@
     <!-- BLOCK START: Einstieg für Mensch und Hund -->
     <section class="hero hero--companion wrap" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow">Sachkundenachweis für Hunde in NRW</p>
-        <h1 id="heroTitle">Sachkunde lernen.<span>Hunde verstehen.</span></h1>
-        <p class="hero-intro">Lerne nach Themen mit Sofort-Feedback oder bereite dich mit regionalen
-          Prüfungssimulationen auf deinen Sachkundenachweis in NRW vor.</p>
-        <p class="hero-principles">Kostenlos. Ohne Konto. Ohne Werbung.</p>
+        <p class="eyebrow">Sachkundetrainer NRW</p>
+        <h1 id="heroTitle">Hunde <span>verstehen.</span></h1>
+        <p class="hero-intro">Übe mit 531 Fragen für deinen Sachkundenachweis in NRW. Wähle ein Thema oder simuliere die Prüfung deiner Region.</p>
+        <p class="hero-principles">Kostenlos und ohne Anmeldung. <a href="#trainer">Mein Lernstand ↓</a></p>
         <div class="hero-links">
           <a class="primary button action-link" href="#kataloge">Lernen starten <span aria-hidden="true" class="action-arrow action-arrow--down">↓</span></a>
           <a class="secondary button action-link" href="#pruefungssimulationen">Prüfung simulieren <span aria-hidden="true" class="action-arrow action-arrow--down">↓</span></a>
           <a class="secondary button action-link" id="continueExam" hidden>Test fortsetzen <span class="action-arrow">↗</span></a>
         </div>
-        <div class="hero-text-actions">
-          <a href="#geschichte" data-open-story aria-haspopup="dialog" class="action-link">Unsere Geschichte <span aria-hidden="true" class="action-arrow">→</span></a>
-        </div>
+        
         <p class="hero-warning">Unabhängige Lernhilfe · keine behördliche Prüfung oder Bescheinigung.</p>
       </div>
-      <figure class="companion">
-        <div class="companion-image">
-          <img src="assets/public/huendin-sonne.webp" width="1100" height="1467"
-            alt="Meine gestromte Hündin genießt Streicheleinheiten in der Sonne."
-            fetchpriority="high" decoding="async">
-        </div>
-        <figcaption>Wissen für Mensch &amp; Hund.</figcaption>
+      <figure class="portrait">
+        <img src="assets/public/huendin-sonne.webp" width="1100" height="1467" fetchpriority="high" alt="Meine gestromte Hündin genießt Streicheleinheiten in der Sonne.">
+        <svg class="sun" viewBox="0 0 124 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+          <path d="M56 39Q50 21 51 6M74 42L88 15M87 54Q104 44 117 45M89 73L114 81M75 85L88 111M56 88L51 111M39 79L17 94M32 63L5 61M39 47Q28 34 14 29"/>
+          <path d="M59 55C45 42 39 61 60 74C82 57 70 46 59 55Z" fill="currentColor" stroke-width="3"/>
+        </svg>
       </figure>
     </section>
     <!-- BLOCK END: Einstieg für Mensch und Hund -->
     <!--legal-disclaimer:start--><!--legal-disclaimer:end-->
-    <!-- BLOCK START: Persönlicher Lernüberblick -->
-    <section id="trainer" class="learning-overview wrap" aria-labelledby="trainerTitle">
-      <!-- BLOCK START: Lokale Personenprofile -->
-      <div class="learner-bar">
-        <div><p class="eyebrow">Dein lokales Profil</p><strong data-learner-name>Dein Lernstand</strong>
-          <span class="microcopy" data-learner-goal>Noch offen</span></div>
-        <button class="secondary" type="button" id="lernprofil" data-open-learners aria-haspopup="dialog">Profil anlegen / wechseln</button>
-      </div>
-      <!-- BLOCK END: Lokale Personenprofile -->
-      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=98"
-        data-example-script="scripts/learning/essen.js?v=34"
-        data-core-script="scripts/learning/core.js?v=39">
-        <div class="overview-heading"><div><p class="eyebrow">01 / Dein Lernplatz</p>
-          <h2 id="trainerTitle" data-overview-title>Dein Lernüberblick</h2></div>
-          <a class="primary button action-link" href="lernen.html" data-overview-continue>Weiterlernen <span class="action-arrow">↗</span></a></div>
-        <div id="catalogueProgressGrid" class="catalogue-progress-grid" hidden></div>
-        <div id="catalogueProgressFallback">
-          <dl class="overview-kpis">
-            <div><dt>Beantwortet</dt><dd data-overview="answered">—</dd></div>
-            <div><dt>Richtig geprüft</dt><dd data-overview="correct">—</dd></div>
-            <div><dt>Zum Wiederholen</dt><dd data-overview="wrong">—</dd></div>
-            <div><dt>Gemerkt</dt><dd data-overview="bookmarked">—</dd></div>
-          </dl>
-          <p class="overview-note" data-overview-note>Dein Überblick wird beim nächsten Lernen aktualisiert.</p>
-        </div>
-        <p class="microcopy overview-context">Ein Katalog, ein Lernstand. Kein Zusammenzählen überlappender Fragen, keine Prüfungsvorhersage.</p>
-      </div>
-      <section id="testergebnisse" class="exam-history" aria-labelledby="overviewExamHistoryTitle">
-        <h3 id="overviewExamHistoryTitle">Testergebnisse</h3>
-        <div id="overviewExamHistory">
-          <p class="microcopy">Hier erscheinen deine abgeschlossenen Übungstests.</p>
-        </div>
-      </section>
-    </section>
-    <!-- BLOCK END: Persönlicher Lernüberblick -->
-    <!-- BLOCK START: Vergleich der lokalen Personenprofile -->
-    <section class="profile-comparison wrap" aria-labelledby="comparisonTitle" hidden>
-      <div class="overview-heading"><h2 id="comparisonTitle">Gemeinsam lernen.</h2>
-        <p class="microcopy">Vergleicht denselben Katalog und die Zahl geprüfter Fragen. Unterschiedliche Kataloge sind nicht direkt vergleichbar.</p></div>
-      <div class="profile-comparison-grid" data-profile-comparison></div>
-    </section>
-    <!-- BLOCK END: Vergleich der lokalen Personenprofile -->
+
     <!-- BLOCK START: Direkte Katalog- und Testauswahl -->
     <section id="kataloge" class="catalogue-section wrap" aria-labelledby="cataloguesTitle">
-      <div class="catalogue-heading"><div><p class="eyebrow">02 / Wähle deinen Einstieg</p>
-        <h2 id="cataloguesTitle">Kataloge nach Themen</h2></div>
+      <div class="catalogue-heading"><div><p class="eyebrow">Fragenkatalog NRW</p>
+        <h2 id="cataloguesTitle">Was möchtest du üben?</h2></div>
         <p>Lerne nach Themen für die Sachkundenachweise nach §§ 3, 10 und 11.
           <a href="hundewissen.html#sachkunde">Die Nachweise im Überblick</a></p></div>
+      <fieldset class="layout-switch"><legend class="visually-hidden">Darstellung der Themen</legend>
+        <label><input type="radio" name="darstellung" value="liste" checked><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>Liste</span></label>
+        <label><input type="radio" name="darstellung" value="karten"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Karten</span></label>
+      </fieldset>
       <div class="catalogue-grid" id="catalogueGrid">
         <article class="catalogue-card" data-catalogue-mode="all" data-question-count="531">
           <svg class="catalogue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
@@ -184,21 +147,23 @@
           <p class="microcopy"><a href="quellen.html#regionale-kataloge">Regionale Originalquellen</a></p>
         </div>
       </div>
-      <section class="test-launcher" aria-labelledby="testLauncherTitle">
+      <section id="pruefungssimulationen" class="test-launcher" aria-labelledby="testLauncherTitle">
         <p class="eyebrow">Prüfungsvorbereitung</p>
-        <h3 id="testLauncherTitle">Prüfung simulieren.</h3>
-        <div class="test-launcher-body" id="pruefungssimulationen">
+        <h3 id="testLauncherTitle">Wie möchtest du testen?</h3>
+        <div class="test-launcher-body">
           <!-- BLOCK START: Freier Übungstest -->
           <div class="free-test-card">
             <div class="free-test-intro">
-              <p class="eyebrow">Unabhängig von Prüfungsstellen</p>
-              <h4>Dein Wissen. Dein Test.</h4>
-              <p>Freie Übungstests: Lass dich überraschen oder lege deine eigenen Bedingungen fest.</p>
+              <svg class="timer-art" width="104" height="104" viewBox="0 0 104 104" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="53" cy="58" r="36"/><path d="M53 22V10M44 9h18M80 33l7-7m-4-4 8 8M53 32v5m26 21h-5M53 84v-5M27 58h5M53 58l16-15M8 44h-5m10 14H3m6 14H5"/><circle cx="53" cy="58" r="3" fill="currentColor"/>
+              </svg>
+              <h4>Freier Übungstest</h4>
+              <p>Starte mit zufälligen Fragen oder stelle dir einen eigenen Test zusammen.</p>
             </div>
             <div class="free-test-actions">
               <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-random>
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3M17 15l4 4-4 4M3 19h2c2 0 4-3 6-7s5-7 7-7h3M17 1l4 4-4 4"/></svg>
-                <span><strong>Zufallstest</strong><small>30–50 Fragen · Zufallsauswahl mit Zeitlimit</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
+                <span><strong>Zufallstest</strong><small>30–50 Fragen mit Zeitlimit</small></span><span class="free-test-arrow" aria-hidden="true">↗</span>
               </button>
               <button type="button" class="free-test-option" aria-haspopup="dialog" data-free-custom>
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6m0 4v8M12 3v11m0 4v3M20 3v2m0 4v12M1 9h6M9 14h6M17 5h6"/></svg>
@@ -207,12 +172,16 @@
             </div>
           </div>
           <!-- BLOCK END: Freier Übungstest -->
-          <h4 class="regional-test-heading">Vorgefertigte Testreihen</h4>
+          <div class="exam-directory">
+          <h4 class="regional-test-heading">Testreihen nach Prüfstelle</h4>
           <div class="test-launcher-intro">
-            <p>Die Simulationen orientieren sich an den Angaben der jeweiligen Prüfstelle. Die als § 3
-              gekennzeichneten Tests beziehen sich auf die Sachkundeprüfung nach § 6 für gefährliche Hunde.
-              Die Einträge zeigen, für welche Hundekategorie die Angaben gelten.</p>
-            <a href="gut-zu-wissen.html#testreihen" class="action-link">Quellen und Bedingungen der Testreihen <span class="action-arrow">→</span></a>
+            <p>Wähle den passenden Nachweis oder deine Region. Die Tests für gefährliche Hunde (§ 3) orientieren sich an der Sachkundeprüfung nach § 6.</p>
+            <a href="gut-zu-wissen.html#testreihen" class="action-link">Quellen und Bedingungen <span class="action-arrow">→</span></a>
+          </div>
+          <div class="exam-search" hidden>
+            <label for="examSearch">Testreihe suchen</label>
+            <input id="examSearch" type="search" autocomplete="off" placeholder="Ort, Kreis oder Hundekategorie" aria-controls="simulationCards extraSimulationCards">
+            <p id="examMatches" role="status" class="microcopy"></p>
           </div>
           <div class="test-shortcuts" id="simulationCards">
             <a href="lernen.html?mode=exam11"><strong>Übung für große Hunde</strong>
@@ -249,17 +218,67 @@
             <button class="test-shortcuts-toggle" id="showMoreSimulations" type="button" aria-expanded="false"
               aria-controls="extraSimulations" aria-labelledby="simulationToggleLabel">
               <span class="test-shortcuts-icon" aria-hidden="true"></span>
-              <span id="simulationToggleLabel">Weitere Simulationen anzeigen</span>
+              <span id="simulationToggleLabel">Weitere Testreihen anzeigen</span>
             </button>
+          </div>
           </div>
         </div>
       </section>
     </section>
     <!-- BLOCK END: Direkte Katalog- und Testauswahl -->
+    <!-- BLOCK START: Persönlicher Lernüberblick -->
+    <section id="trainer" class="learning-overview wrap" aria-labelledby="trainerTitle">
+      <!-- BLOCK START: Lokale Personenprofile -->
+      <div class="learner-bar">
+        <figure class="profile-dog"><span class="dog-face" data-current-dog="fuelli" aria-hidden="true"></span><figcaption data-dog-name>Fülli</figcaption></figure>
+        <div><p class="eyebrow">Dein lokales Profil</p><strong data-learner-name>Dein Lernstand</strong>
+          <span class="goal-line">Lernziel · <span data-learner-goal>Noch offen</span></span></div>
+        <button class="secondary" type="button" id="lernprofil" data-open-learners aria-haspopup="dialog">Profil wählen oder anlegen</button>
+        <p class="local-note">Dein Fortschritt bleibt in diesem Browser.</p>
+      </div>
+      <!-- BLOCK END: Lokale Personenprofile -->
+      <div id="learningOverview" data-question-script="scripts/learning/data.js?v=98"
+        data-example-script="scripts/learning/essen.js?v=34"
+        data-core-script="scripts/learning/core.js?v=39">
+        <div class="overview-heading"><div><p class="eyebrow">Fortschritt</p>
+          <h2 id="trainerTitle" data-overview-title>Dein Lernüberblick</h2></div>
+          <a class="primary button action-link" href="lernen.html" data-overview-continue>Weiterlernen <span class="action-arrow">↗</span></a></div>
+        <div id="catalogueProgressGrid" class="catalogue-progress-grid" hidden></div>
+        <div id="catalogueProgressFallback">
+          <div class="first-session">
+            <h3>Bereit für die erste Frage?</h3>
+            <p>Nach deiner ersten Antwort siehst du hier deinen Fortschritt und welche Fragen du wiederholen kannst.</p>
+          </div>
+          <dl class="overview-kpis">
+            <div><dt>Beantwortet</dt><dd data-overview="answered">—</dd></div>
+            <div><dt>Richtig geprüft</dt><dd data-overview="correct">—</dd></div>
+            <div><dt>Zum Wiederholen</dt><dd data-overview="wrong">—</dd></div>
+            <div><dt>Gemerkt</dt><dd data-overview="bookmarked">—</dd></div>
+          </dl>
+          <p class="overview-note" data-overview-note>Dein Überblick wird beim nächsten Lernen aktualisiert.</p>
+        </div>
+        <p class="microcopy overview-context">Jeder Katalog zählt für sich. Dein Lernstand ist keine Prüfungsprognose.</p>
+      </div>
+      <section id="testergebnisse" class="exam-history" aria-labelledby="overviewExamHistoryTitle">
+        <h3 id="overviewExamHistoryTitle">Testergebnisse</h3>
+        <div id="overviewExamHistory">
+          <p class="microcopy">Hier erscheinen deine abgeschlossenen Übungstests.</p>
+        </div>
+      </section>
+    </section>
+    <!-- BLOCK END: Persönlicher Lernüberblick -->
+    <!-- BLOCK START: Vergleich der lokalen Personenprofile -->
+    <section class="profile-comparison wrap" aria-labelledby="comparisonTitle" hidden>
+      <div class="overview-heading"><h2 id="comparisonTitle">Gemeinsam lernen.</h2>
+        <p class="microcopy">Vergleicht denselben Katalog und die Zahl geprüfter Fragen. Unterschiedliche Kataloge sind nicht direkt vergleichbar.</p></div>
+      <div class="profile-comparison-grid" data-profile-comparison></div>
+    </section>
+    <!-- BLOCK END: Vergleich der lokalen Personenprofile -->
     <!-- BLOCK START: Bildabschnitt und Lernwege -->
     <section class="learning-story wrap" aria-labelledby="learningStoryTitle">
-      <div><p class="eyebrow">03 / Wissen im Alltag</p>
+      <div><p class="eyebrow">Wissen im Alltag</p>
         <h2 id="learningStoryTitle">Es geht um mehr<br>als die Prüfung.</h2>
+        <a href="#geschichte" data-open-story aria-haspopup="dialog" class="action-link">Unsere Geschichte <span aria-hidden="true" class="action-arrow">→</span></a>
         <p>Verhalten verstehen, Begegnungen aufmerksam begleiten und Verantwortung übernehmen.
           Unsere Grundlagen verbinden die Themen der Fragenkataloge mit dem Leben mit Hund.</p>
         <ul><li>Fehler gezielt wiederholen.</li><li>Bei ausgewählten Fragen die Antwort verstehen.</li>
@@ -272,7 +291,7 @@
     <!-- BLOCK END: Bildabschnitt und Lernwege -->
     <section class="info-section wrap" aria-labelledby="trainerFaqTitle">
       <div class="section-intro">
-        <p class="eyebrow">04 / Gut vorbereitet</p>
+        <p class="eyebrow">Gut vorbereitet</p>
         <h2 id="trainerFaqTitle">Sachkunde,<br>kurz erklärt.</h2>
       </div>
       <div class="faq-grid" data-exclusive-details>
@@ -320,7 +339,7 @@
     </section>
     <section class="support-section wrap">
       <div>
-        <p class="eyebrow">05 / Wissen teilen statt verkaufen</p>
+        <p class="eyebrow">Wissen teilen statt verkaufen</p>
         <h2>Für dich kostenlos.<br>Mit deiner Hilfe für viele.</h2>
       </div>
       <div class="support-action"><a data-paypal class="primary button action-link" href="#" rel="noopener noreferrer external"
@@ -338,7 +357,7 @@
     <p class="wrap context-note">Der interaktive Trainer benötigt JavaScript. Die <a
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
-  <script src="scripts/ui/learner-state.js?v=95" defer></script>
+  <script src="scripts/ui/learner-state.js?v=97" defer></script>
   <script src="scripts/learning/regional-packs.js?v=38" defer></script>
   <script src="scripts/learning/profiles.js?v=95" defer></script>
   <script src="scripts/learning/regional-exams.js?v=9" defer></script>
@@ -346,8 +365,8 @@
   <script src="scripts/learning/dom.js?v=33" defer></script>
   <script src="scripts/learning/free-exam.js?v=1" defer></script>
   <script src="scripts/ui/exam-history-actions.js?v=2" defer></script>
-  <script src="scripts/learning/insights.js?v=103" defer></script>
-  <script src="scripts/ui/learning-overview.js?v=103" defer></script>
+  <script src="scripts/learning/insights.js?v=104" defer></script>
+  <script src="scripts/ui/learning-overview.js?v=104" defer></script>
   <script src="scripts/ui/learning-entry.js?v=55" defer></script>
   <script src="scripts/ui/include.js?v=7" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
@@ -359,11 +378,11 @@
   <script src="scripts/ui/support.js?v=38" defer></script>
   <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
-  <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=96" defer></script>
+  <script src="scripts/ui/accessibility-panel.js?v=59" defer></script>
+  <script src="scripts/ui/release.js?v=98" defer></script>
   <script src="scripts/ui/page-tools.js?v=78" defer></script>
-  <script src="scripts/ui/learner-panel.js?v=95" defer></script>
-  <script src="scripts/ui/common.js?v=90" defer></script>
+  <script src="scripts/ui/learner-panel.js?v=97" defer></script>
+  <script src="scripts/ui/common.js?v=91" defer></script>
   <script src="scripts/ui/select-view.js?v=55" defer></script>
   <script src="scripts/ui/select-keyboard.js?v=38" defer></script>
   <script src="scripts/ui/select.js?v=38" defer></script>
@@ -372,3 +391,4 @@
 </body>
 
 </html>
+

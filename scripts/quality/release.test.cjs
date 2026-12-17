@@ -51,7 +51,7 @@ test('Release wird sofort eingereiht und erst nach dem Schließen als gesehen ge
   const f = fixture();
   const pending = f.ui.bindRelease(f.modal);
   assert.equal(f.opened.length, 1);
-  assert.equal(f.opened[0].content.children[0].children[1].children.filter(node => node.tag === 'section').length, 5);
+  assert.equal(f.opened[0].content.children[0].children[1].children.filter(node => node.tag === 'section').length, 4);
   assert.equal(f.writes.length, 0);
   f.close('close');
   await pending;
@@ -162,6 +162,9 @@ test('Nur das neueste Update startet geöffnet; ältere Einträge behalten ihren
     assert(entry, `Historieneintrag ${version} fehlt.`);
     return nodes(entry).map(node => node.text).join(' ');
   };
+  const current = textFor('2026.12.17');
+  for (const text of ['Neues Design', 'Dein neuer Lernbereich', 'Dein persönlicher Companion', 'Hunderassen direkt vergleichen', 'bis zu drei Rassen']) assert(current.includes(text));
+  assert(entries[0].children[0].children[0].text.endsWith('Version 2026.12.17'));
   const latest = textFor('2026.12.16.2');
   for (const text of ['2026.12.16.2', '35 Rasseprofile', '21 weitere Rasseprofile', 'Chihuahua', 'Irischen Wolfshund']) assert(latest.includes(text));
   const expansion = textFor('2026.12.16');
@@ -239,4 +242,15 @@ test('Das globale Release-Modal erhält auf jeder öffentlichen Seite dieselben 
   assert.equal(magazineVersions.size, 1, 'Uneinheitliche Cache-Version der Magazin-Styles.');
   const overview = readFileSync(resolve(projectRoot, 'hundeatlas.html'), 'utf8');
   assert.doesNotMatch(overview, /styles\/magazine\.css/);
+});
+
+test('Startseite stellt die Neuigkeiten nur auf ausdrücklichen Aufruf dar', async () => {
+  const f = fixture();
+  await f.ui.bindRelease(f.modal, { automatic: false });
+  assert.equal(f.opened.length, 0);
+  assert.equal(f.values.has(key), false);
+  const manual = f.trigger.handlers.click({ preventDefault() {} });
+  assert.equal(f.opened.length, 1);
+  f.close('close');
+  await manual;
 });

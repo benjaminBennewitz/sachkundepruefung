@@ -28,11 +28,34 @@
     const label = document.getElementById('simulationToggleLabel');
     const links = [...grid.querySelectorAll('a')];
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const search = document.getElementById('examSearch');
+    const status = document.getElementById('examMatches');
+    const normalize = value => value.toLocaleLowerCase('de-DE').normalize('NFD')
+      .replace(/\p{M}/gu, '').replace(/ß/g, 'ss').replace(/([aou])e/g, '$1');
+    const entries = links.map(link => ({
+      link, text: normalize([link.querySelector('strong'), link.querySelector('.test-certificate')]
+        .map(part => part?.textContent || '').join(' '))
+    }));
     let previewCount = 0;
+    let lastQuery;
+
 
     const showPreviewRow = () => {
       const rowSize = Number(getComputedStyle(grid).getPropertyValue('--simulation-columns')) * 2;
-      if (!Number.isInteger(rowSize) || rowSize < 1 || rowSize === previewCount) return;
+      const query = normalize(search?.value.trim() || '');
+      if (!Number.isInteger(rowSize) || rowSize < 1 || (rowSize === previewCount && query === lastQuery)) return;
+      lastQuery = query;
+      if (query) {
+        const words = query.split(/\s+/);
+        const matches = entries.filter(entry => words.every(word => entry.text.includes(word)));
+        grid.replaceChildren(...matches.map(entry => entry.link));
+        extra.replaceChildren();
+        control.hidden = true;
+        status.textContent = matches.length ? (matches.length === 1 ? '1 Testreihe' : matches.length + ' Testreihen') :
+          'Keine passende Testreihe. Versuche es mit dem Kreis oder der Hundekategorie.';
+        return;
+      }
+      if (status) status.textContent = '';
 
       const focusedLink = links.includes(document.activeElement) ? document.activeElement : null;
       previewCount = rowSize;
@@ -53,7 +76,7 @@
       toggle.setAttribute('aria-expanded', String(expand));
       more.inert = !expand;
       more.toggleAttribute('data-open', expand);
-      label.textContent = expand ? 'Simulationen einklappen' : 'Weitere Simulationen anzeigen';
+      label.textContent = expand ? 'Weniger anzeigen' : 'Weitere Testreihen anzeigen';
       if (expand) extra.firstElementChild?.focus({ preventScroll: true });
       else {
         toggle.focus({ preventScroll: true });
@@ -63,6 +86,10 @@
     more.addEventListener('transitionend', event => {
       if (event.target === more && event.propertyName === 'grid-template-rows') keepToggleVisible();
     });
+    if (search && status) {
+      search.parentElement.hidden = false;
+      search.addEventListener('input', showPreviewRow);
+    }
     window.addEventListener('resize', showPreviewRow);
     showPreviewRow();
   }
@@ -162,7 +189,11 @@
     const link = dom.node('a', 'Weiterlernen ↗', 'action-link');
     link.href = continuationLink(card);
     link.setAttribute('aria-label', `${title.textContent} weiterlernen`);
-    article.append(title, values, link);
+    const bar = document.createElement('progress');
+    bar.max = summary.total;
+    bar.value = summary.answered;
+    bar.setAttribute('aria-label', title.textContent + ' · beantwortete Fragen');
+    article.append(title, bar, values, link);
     return article;
   }
 
@@ -191,7 +222,7 @@
       if (!progressGrid.childElementCount) return;
       progressGrid.hidden = false;
       fallback.hidden = true;
-      root.querySelector('[data-overview-title]').textContent = 'Deine Lernkataloge';
+      root.querySelector('[data-overview-title]').textContent = 'Dein Lernstand';
     } catch {
       /* Der bisherige Überblick bleibt verfügbar, wenn die Katalogdaten nicht geladen werden. */
     }

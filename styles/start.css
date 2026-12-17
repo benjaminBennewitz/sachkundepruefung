@@ -1,0 +1,288 @@
+@media screen {
+  /* Inhaltsverzeichnis */
+  main .catalogue-section.wrap {margin-top:0;padding-block:var(--section);border:0}
+  main :is(.catalogue-heading,.overview-heading,.section-intro,.learning-story) h2,main #testLauncherTitle {font:490 var(--folio)/1.08 var(--editorial-font);letter-spacing:-.05em}
+  #catalogueGrid {display:block;border-top:2px solid var(--accent);margin-top:28px}
+  #catalogueGrid .catalogue-card {position:relative;display:grid;grid-template-columns:44px 1.2fr 2fr 7rem 11rem;grid-template-rows:auto;gap:20px;align-items:center;padding:20px 10px;background:transparent;border:0;border-bottom:var(--rule);border-radius:0}
+  #catalogueGrid article:is(:hover,:focus-within) {background:var(--accent-bg)}
+  #catalogueGrid article>* {grid-column:auto;grid-row:1;margin:0;align-self:center}
+  #catalogueGrid article h3 {font:620 clamp(1.12rem,1.7vw,1.6rem)/1.22 var(--body-font);letter-spacing:-.04em}
+  #catalogueGrid article .catalogue-count {grid-column:4;justify-self:end;text-align:right;font-size:.86rem;font-variant-numeric:tabular-nums}
+  #catalogueGrid .catalogue-count strong {font:inherit;font-weight:700}
+  #catalogueGrid article>a {grid-column:5;position:static;border:0;justify-content:flex-end}
+  #catalogueGrid article>a:after {content:"";position:absolute;inset:0}
+  #catalogueGrid article .catalogue-icon {border-radius:50%;width:42px;height:42px;padding:9px}
+  #catalogueGrid .catalogue-notes {display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 0;background:none;border:0}
+  main .learning-overview.wrap {border:0;border-radius:0;border-block:var(--rule);padding:var(--section) 0;background:none;box-shadow:none}
+  main .learner-bar,main .catalogue-progress-grid>*,main .overview-kpis>div {border-radius:4px;box-shadow:none}
+  main .test-launcher {border-radius:0;background:none;padding:var(--section) 0 0;border:0}
+  main .test-launcher .free-test-card {border-radius:6px;padding:clamp(18px,3vw,44px);background:var(--accent-bg);color:var(--text)}
+  main .test-launcher .free-test-intro :is(p,h4) {color:var(--text)}
+  main .test-shortcuts>* {border-radius:4px;box-shadow:none}
+  main .learning-story,main .support-section,main .learning-story img {border-radius:4px}
+  main .faq-grid {grid-template-columns:1fr;gap:0}
+  main .faq-grid details {border:0;border-top:var(--rule);border-radius:0;background:transparent;padding:16px 0}
+}
+@media screen and (max-width:1000px){
+  #catalogueGrid .catalogue-card {grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;gap:6px 12px;padding:16px 0}
+  #catalogueGrid article .catalogue-count {grid-column:3}
+  #catalogueGrid article>p:not(.catalogue-count) {grid-area:2/2/3/3}
+  #catalogueGrid article>a {grid-area:2/3/3/4}
+}
+@media screen and (max-width:800px){
+
+}
+@media screen and (max-width:600px){
+  #catalogueGrid .catalogue-card {grid-template-columns:36px 1fr auto;gap:6px 10px}
+  #catalogueGrid article .catalogue-icon {width:36px;height:36px}
+  #catalogueGrid article>a {grid-area:1/3/2/4}
+  #catalogueGrid article>a span:first-child {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #catalogueGrid article .catalogue-count {grid-area:2/2/3/4;justify-self:start}
+  #catalogueGrid article>p:not(.catalogue-count) {grid-area:3/2/4/4}
+}
+
+@media screen {
+  main .hero.hero--companion {
+    --sun:#ffd19b; --night:#18367a;
+    display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+    width:100%;max-width:none;padding:0 0 0 max(var(--page-gutter),calc((100vw - 1480px)/2));
+    gap:0;margin:0;background:var(--night);color:white;border:0;overflow:hidden;
+  }
+  .hero--companion .hero-copy {display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(44px,5vw,86px) 20px clamp(36px,4vw,70px) 0}
+  .hero.hero--companion .eyebrow {color:var(--sun);letter-spacing:.16em}
+  .hero--companion .eyebrow:before {background:currentColor;height:2px;flex-basis:32px}
+  .hero.hero--companion h1 {font:680 clamp(4rem,8.5vw,9rem)/.95 var(--body-font);letter-spacing:-.08em;color:white;margin:28px 0 0}
+  .hero.hero--companion h1 span {display:block;font:italic 440 .98em/1.04 var(--editorial-font);color:var(--sun);letter-spacing:-.06em}
+  .hero.hero--companion .hero-intro {max-width:42ch;color:#f0f3ff;font-size:clamp(1rem,1.35vw,1.23rem);line-height:1.55;margin-top:24px}
+  .hero--companion .hero-links {margin-top:30px;gap:12px}
+  .hero.hero--companion .hero-links .button {display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:12px 22px;border-radius:32px;background:var(--sun);color:#152653;border:1px solid transparent;font-weight:690}
+  .hero.hero--companion .hero-links .secondary {color:white;background:#ffffff0b;border-color:#bcccec}
+  .hero.hero--companion .hero-links .button:hover {background:#fff;color:var(--night)}
+  .hero.hero--companion .hero-links [hidden] {display:none}
+  .hero.hero--companion a:focus-visible {outline:3px solid white;outline-offset:4px}
+  .hero.hero--companion .hero-principles {order:1;color:white;font-weight:480;margin-top:24px}
+  .hero-principles a {color:white;display:inline-block;margin-left:12px;text-decoration:underline;text-underline-offset:4px}
+  .hero.hero--companion .hero-warning {order:2;font-size:.75rem;color:#cfd9ef;line-height:1.5}
+  .portrait {position:relative;margin:0;min-width:0}
+  .portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;border-radius:46% 0 0 0}
+  .portrait .sun {position:absolute;top:14%;left:3%;width:clamp(76px,9vw,145px);color:var(--sun);transform:rotate(-12deg)}
+  .layout-switch {display:flex;gap:3px;width:fit-content;margin:24px 0 0;padding:4px;border:var(--rule);border-radius:28px;background:var(--subtle)}
+  .layout-switch label {position:relative;cursor:pointer}
+  .layout-switch input {position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .layout-switch span {display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:620;padding:0 18px;min-height:42px;border-radius:24px}
+  .layout-switch svg {width:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+  .layout-switch input:checked+span {background:var(--accent);color:var(--on-accent)}
+  .layout-switch input:focus-visible+span {outline:3px solid var(--focus);outline-offset:3px}
+  .layout-switch label:hover input:not(:checked)+span {background:var(--accent-bg);color:var(--accent)}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border:0}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid .catalogue-card {grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;gap:12px;background:var(--surface);border:var(--rule);border-radius:20px;padding:clamp(18px,2vw,32px)}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid article:is(:hover,:focus-within) {border-color:var(--accent);background:var(--accent-bg)}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid article>* {grid-area:auto;align-self:start}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid article .catalogue-count {align-self:center;justify-self:end}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid article :is(h3,p:not(.catalogue-count),a) {grid-column:1/-1}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid article>a {justify-content:space-between}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid article>a span:first-child {position:static;clip-path:none;width:auto;height:auto}
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid :is(article:first-child,.catalogue-notes) {grid-column:1/-1}
+  #catalogueGrid article:first-child>a {border-radius:24px;padding:10px 13px;white-space:nowrap}
+
+  .test-launcher .free-test-actions .free-test-option:first-child :is(strong,small,span) {color:inherit}
+  .test-launcher .free-test-actions .free-test-option:hover {outline:2px solid var(--accent);outline-offset:2px}
+}
+@media screen and (max-width:1000px){
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero.hero--companion .hero-links .button {padding-inline:13px;font-size:.85rem;gap:7px}
+}
+@media screen and (max-width:800px){
+  main .hero.hero--companion {grid-template-columns:1fr;padding:0}
+  .hero--companion .hero-copy {padding:32px var(--page-gutter) 26px}
+  .hero.hero--companion h1 {font-size:clamp(3.6rem,17.4vw,6.6rem);margin-top:18px}
+  .hero.hero--companion .hero-intro {margin-top:16px}
+  .hero--companion .hero-links {width:100%;margin-top:20px;gap:8px}
+  .hero.hero--companion .hero-links .button {flex:1 1 152px;padding:10px 6px;min-height:48px;font-size:.82rem}
+  .hero.hero--companion .hero-principles {margin-top:16px}
+  .portrait {height:clamp(240px,65vw,390px);margin-left:var(--page-gutter)}
+  .portrait img {border-radius:120px 0 0;object-position:50% 22%}
+  .portrait .sun {top:2%;left:0;width:68px}
+}
+@media screen and (max-width:600px){
+  .layout-switch:has([value=karten]:checked)+#catalogueGrid {grid-template-columns:1fr}
+  #catalogueGrid article:first-child>a {padding:10px}
+}
+
+/* Die Strahlen bewegen sich um das feststehende Herz. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .portrait .sun {overflow:visible}
+  .portrait .sun path:first-child {
+    transform-box:view-box;
+    transform-origin:60px 62px;
+    animation:sonnenstrahlen 5.6s ease-in-out infinite;
+  }
+  @keyframes sonnenstrahlen {
+    0%,100% {transform:rotate(-7deg) scale(.93)}
+    50% {transform:rotate(8deg) scale(1.055)}
+  }
+}
+@media screen {
+  #pruefungssimulationen {margin-top:var(--section);border-top:var(--rule);scroll-margin-top:94px}
+  #testLauncherTitle {margin-block:10px 32px}
+  #pruefungssimulationen .test-launcher-body {display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.3fr);gap:clamp(28px,5vw,84px);align-items:start}
+  #pruefungssimulationen .free-test-card {
+    display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;
+    gap:36px;border:0;border-radius:26px;padding:clamp(24px,3vw,48px);
+    background:#18367a;color:white;box-shadow:none
+  }
+  #pruefungssimulationen .free-test-intro {display:block}
+  #pruefungssimulationen .timer-art {width:clamp(72px,7vw,100px);height:auto;color:#ffd19b;transform:rotate(9deg);margin:0 0 24px}
+  #pruefungssimulationen h4,#trainer .first-session h3,#trainer .exam-history>h3 {font:520 clamp(1.6rem,2.4vw,2.45rem)/1.1 var(--editorial-font);letter-spacing:-.04em;margin:0;text-wrap:balance}
+  #pruefungssimulationen .free-test-intro h4 {color:white}
+  #pruefungssimulationen .free-test-intro p {color:#ebf0ff;line-height:1.55;font-size:1rem;margin:14px 0 0;max-width:37ch}
+  #pruefungssimulationen .free-test-actions {display:grid;grid-template-columns:1fr;gap:12px}
+  #pruefungssimulationen .free-test-option {
+    display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;
+    text-align:left;padding:18px;border-radius:16px;background:transparent;color:#fff;border:1px solid #9aafdc;min-height:84px
+  }
+  #pruefungssimulationen [data-free-random] {background:#ffd19b;color:#152653;border-color:transparent}
+  #pruefungssimulationen .free-test-option :is(svg,span,strong,small) {color:inherit;opacity:1}
+  #pruefungssimulationen .free-test-option strong {font-size:1.05rem}
+  #pruefungssimulationen .free-test-option small {display:block;font-size:.81rem;line-height:1.4;margin-top:3px}
+  #pruefungssimulationen .free-test-option:hover {background:#fff;color:#152653;outline:0}
+  #pruefungssimulationen .free-test-option:focus-visible {outline:3px solid white;outline-offset:4px}
+  #pruefungssimulationen .exam-directory {min-width:0;padding-top:6px}
+  #pruefungssimulationen .test-launcher-intro {display:block;padding:0;margin:12px 0 20px;font-size:.9rem;line-height:1.6;color:var(--muted)}
+  #pruefungssimulationen .test-launcher-intro p {max-width:68ch;margin:0 0 6px}
+  #pruefungssimulationen .test-launcher-intro a {font-size:.875rem;display:inline-flex;gap:8px;min-height:32px;align-items:center}
+  #pruefungssimulationen .test-shortcuts {--simulation-columns:2;display:grid;grid-template-columns:1fr;gap:0;margin:0}
+  #simulationCards {border-top:2px solid var(--accent)}
+  #pruefungssimulationen .test-shortcuts a {
+    display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:4px 12px;padding:16px 6px;
+    border:0;border-bottom:var(--rule);border-radius:0;background:transparent;color:var(--text);box-shadow:none
+  }
+  #pruefungssimulationen .test-shortcuts a:is(:hover,:focus-visible) {background:var(--accent-bg);color:var(--accent)}
+  #pruefungssimulationen .test-shortcuts a strong {font:670 1.07rem/1.3 var(--body-font);letter-spacing:-.02em;color:inherit}
+  #pruefungssimulationen .test-shortcuts a span {font-size:.83rem;line-height:1.45;color:var(--muted)}
+  #pruefungssimulationen .test-shortcuts a .test-parameters {color:var(--accent);font-weight:560}
+  #pruefungssimulationen .test-shortcuts a:after {content:"↗";display:grid;place-items:center;width:34px;height:34px;border:0;transform:none;border-radius:50%;background:var(--accent-bg);color:var(--accent);font:600 1rem var(--body-font)}
+  #pruefungssimulationen .test-shortcuts a:is(:hover,:focus-visible):after {background:var(--accent);color:var(--on-accent)}
+  #simulationControl {justify-content:start;margin-top:14px}
+  #showMoreSimulations {background:var(--accent-bg);color:var(--accent);border:0;border-radius:28px;padding:6px 20px 6px 10px}
+  #showMoreSimulations:hover {background:var(--accent);color:var(--on-accent)}
+  /* Lokales Profil und Lernstand */
+  #trainer.learning-overview {display:grid;grid-template-columns:minmax(270px,.68fr) minmax(0,1.65fr);gap:28px clamp(28px,5vw,84px);align-items:start;scroll-margin-top:88px;margin-block:0 var(--section)}
+  #trainer.learning-overview .learner-bar {
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;grid-row:1/3;
+    gap:20px;padding:clamp(22px,2.6vw,42px);border:0;background:var(--accent-bg);color:var(--text);border-radius:24px
+  }
+  #trainer .profile-picture {width:100px;height:100px;border-radius:50%;overflow:hidden;background:#ffd19b;position:relative}
+  #trainer .profile-picture img {position:absolute;width:224%;max-width:none;height:auto;left:-62%;top:0;mix-blend-mode:multiply}
+  #trainer .learner-bar .eyebrow {color:var(--accent);margin-bottom:10px}
+  #trainer .learner-bar strong {display:block;color:var(--text);font:550 clamp(1.7rem,2.3vw,2.5rem)/1.1 var(--editorial-font);letter-spacing:-.04em;overflow-wrap:anywhere}
+  #trainer .learner-bar>div {min-width:0;max-width:100%}
+  #trainer .goal-line,#trainer .local-note {display:block;font-size:.86rem;line-height:1.5;color:var(--text);margin:10px 0 0}
+  #trainer .local-note {margin:0;border-top:1px solid currentColor;padding-top:16px;font-size:.8rem}
+  #trainer #lernprofil {min-height:46px;border-radius:28px;background:transparent;color:var(--accent);border:1px solid currentColor;font-size:.87rem;padding:10px 18px;white-space:normal}
+  #trainer #lernprofil:hover {background:var(--accent);color:var(--on-accent)}
+  #learningOverview {min-width:0;display:block;margin:0;padding:0;border:0}
+  #learningOverview .overview-heading {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:16px;margin:0 0 24px}
+  #learningOverview #trainerTitle {font-size:clamp(2rem,3.3vw,3.4rem);margin:6px 0 0}
+  #learningOverview [data-overview-continue] {background:var(--accent);color:var(--on-accent);padding:14px 24px;border-radius:30px;min-height:50px;font-weight:650}
+  #learningOverview [data-overview-continue]:hover {background:var(--accent-hover)}
+  #catalogueProgressFallback .first-session {display:none}
+  #catalogueProgressFallback[data-empty] .first-session {display:block;padding:26px 0 0;border-top:var(--rule)}
+  #catalogueProgressFallback[data-empty] .overview-note {display:none}
+  #trainer .first-session h3,#trainer .exam-history>h3 {font-size:clamp(1.4rem,2vw,2rem)}
+  #trainer .first-session p,#trainer .exam-history .microcopy {margin:10px 0 0;color:var(--muted);max-width:60ch;font-size:.94rem;line-height:1.6}
+  #trainer #testergebnisse {grid-column:2;min-width:0;margin:0;padding:24px 0 0;border:0;border-top:var(--rule);background:none}
+  #catalogueProgressGrid:not([hidden]) {display:grid;grid-template-columns:1fr;gap:16px}
+  #catalogueProgressGrid .catalogue-progress-card {padding:22px;border:var(--rule);border-radius:18px;background:var(--surface);display:grid;gap:16px}
+  #catalogueProgressGrid progress {width:100%;height:8px;accent-color:var(--accent);border-radius:5px;overflow:hidden}
+  #catalogueProgressGrid .profile-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+  #catalogueProgressGrid .profile-kpis dd {font:640 1.35rem var(--body-font);margin:6px 0 0}
+  #catalogueProgressGrid .catalogue-progress-card a {justify-self:start}
+}
+@media screen and (max-width:900px) {
+  #pruefungssimulationen .test-launcher-body,#trainer.learning-overview {grid-template-columns:minmax(0,1fr);gap:32px}
+  #trainer.learning-overview .learner-bar {grid-row:auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}
+  #trainer #lernprofil,#trainer .local-note {grid-column:1/-1}
+  #trainer #testergebnisse {grid-column:1}
+  #trainer .profile-picture {width:76px;height:76px}
+  #pruefungssimulationen .timer-art {width:66px;margin-bottom:12px}
+  #pruefungssimulationen .free-test-card {gap:22px}
+}
+@media screen and (max-width:580px) {
+  #catalogueProgressGrid .profile-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pruefungssimulationen .free-test-option {padding:14px;gap:10px}
+  #trainer .learner-bar strong {font-size:1.5rem}
+  #trainer .profile-picture {width:64px;height:64px}
+}
+
+@media screen {
+  #pruefungssimulationen .exam-search:not([hidden]) {display:grid;gap:6px;margin-bottom:16px}
+  .exam-search label {font-size:.84rem;font-weight:650}
+  #examSearch {width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--control-line);background:var(--surface);color:var(--text);border-radius:12px;font:inherit;font-size:1rem}
+  #examSearch::placeholder {color:var(--muted)}
+  #examMatches {margin:0;color:var(--muted)}
+  #examMatches:empty {display:none}
+}
+
+/* Profil und Auswertung */
+@media screen {
+  #showMoreSimulations .test-shortcuts-icon {
+    width:20px;flex:0 0 20px;height:20px;min-height:0;
+    border:0;border-radius:0;color:inherit;background:transparent;box-shadow:none;padding:0
+  }
+  #showMoreSimulations {padding:10px 20px 10px 16px;gap:9px}
+  #trainer .profile-dog {width:96px;margin:0;text-align:center}
+  #trainer .profile-dog figcaption {color:var(--accent);font-size:.87rem;font-weight:650;margin-top:8px}
+  #trainer #testergebnisse {grid-column:1/-1;margin-top:12px;padding-top:36px}
+  #trainer #testergebnisse>h3 {font-size:clamp(1.9rem,3vw,3rem);margin-bottom:22px}
+  #overviewExamHistory .result-empty {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,40px);background:var(--subtle);border-radius:22px}
+  #overviewExamHistory .result-empty strong {font:540 clamp(1.25rem,2vw,1.8rem) var(--editorial-font);letter-spacing:-.03em}
+  #trainer #testergebnisse .result-empty p {max-width:66ch;margin-top:8px}
+  #overviewExamHistory .result-empty a {display:inline-flex;align-items:center;min-height:46px;padding:12px 20px;background:var(--accent);color:var(--on-accent);border-radius:32px;font-size:.88rem;font-weight:650;text-decoration:none}
+  #overviewExamHistory .result-empty a:hover {background:var(--accent-hover)}
+  #overviewExamHistory {display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+  #overviewExamHistory .exam-overview-tests {gap:8px;min-width:0;align-content:start;margin:0;padding:0}
+  #overviewExamHistory .exam-overview-choice {border-radius:14px;padding:16px;border:var(--rule);background:var(--surface);color:var(--text);width:100%;text-align:left}
+  #overviewExamHistory .exam-overview-choice:hover {border-color:var(--accent)}
+  #overviewExamHistory .exam-overview-choice[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
+  #overviewExamHistory .exam-overview-choice span {color:inherit;display:block;font-size:.83rem;margin-top:5px}
+  #overviewExamSelection {min-width:0;padding:clamp(18px,2.4vw,36px);background:var(--surface);border:var(--rule);border-radius:22px}
+  #overviewExamSelection h4 {font:540 clamp(1.4rem,2.2vw,2.1rem)/1.16 var(--editorial-font);letter-spacing:-.035em;margin:0}
+  #overviewExamSelection .exam-overview-stats {display:flex;flex-wrap:wrap;gap:20px 34px;margin:22px 0;padding:20px 24px;border-radius:16px;background:#18367a}
+  #overviewExamSelection .exam-overview-stats>div {padding:0;background:none;flex:1 1 118px}
+  #overviewExamSelection dt {color:white;font-size:.84rem}
+  #overviewExamSelection dd {margin:6px 0 0;color:#ffd19b;line-height:1.24;font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  #overviewExamSelection .exam-overview-breakdown {display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1fr)}
+  #overviewExamSelection .exam-history-curve {padding:18px;border-radius:16px;background:var(--bg);margin:0;max-width:none;min-width:0}
+  #overviewExamSelection svg[viewBox="0 0 360 112"] {background:linear-gradient(transparent 49.5%,var(--line) 49.5% 50.5%,transparent 50.5%);margin:6px 0}
+  #overviewExamSelection .exam-history-curve polyline {stroke-width:3;stroke-linejoin:round}
+  #overviewExamSelection .exam-history-curve circle {stroke:var(--accent);stroke-width:2;fill:var(--surface)}
+  #overviewExamSelection .exam-history-curve circle:last-child {fill:var(--accent)}
+  #overviewExamSelection .exam-overview-values {min-width:0}
+  #overviewExamSelection h5 {font-size:1rem;margin:0 0 8px}
+  #overviewExamSelection .exam-history-list {list-style:none;padding:0;margin:0}
+  #overviewExamSelection .exam-history-list li {border:0;border-top:var(--rule);padding:13px 0;margin:0}
+  #overviewExamSelection .exam-attempt-details {display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:.86rem}
+  #overviewExamSelection time {color:var(--muted);font-size:.8rem}
+  #overviewExamSelection .exam-attempt-details strong {font-variant-numeric:tabular-nums}
+  #overviewExamSelection .exam-attempt-details>span {padding:5px 10px;border-radius:20px;font-size:.78rem;font-weight:650;background:var(--accent-bg);color:var(--accent)}
+  #overviewExamSelection [data-outcome=pass]>span {background:var(--ok-bg);color:var(--ok)}
+  #overviewExamSelection [data-outcome=retry]>span {background:var(--bad-bg);color:var(--bad)}
+  #overviewExamHistory .exam-history-delete {justify-self:end;grid-column:1/-1;color:var(--bad);border-color:transparent;background:transparent}
+  #overviewExamHistory .exam-history-delete:hover {background:var(--bad-bg)}
+}
+@media screen and (min-width:950px) {
+  #trainer #overviewExamHistory:has(>.exam-overview-tests) {grid-template-columns:minmax(225px,1fr) minmax(0,3fr)}
+  #overviewExamSelection .exam-overview-breakdown:has(.exam-history-curve) {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+}
+@media screen and (max-width:900px) {
+  #trainer .profile-dog {width:68px}
+  #overviewExamHistory .result-empty {align-items:start;flex-direction:column}
+  #overviewExamSelection .exam-overview-stats {gap:16px;padding:16px}
+  #overviewExamSelection .exam-overview-stats>div {flex:1 1 88px}
+  #overviewExamHistory .exam-overview-tests {grid-template-columns:1fr}
+}
+@media screen and (min-width:355px) and (max-width:480px) {
+  #overviewExamSelection .exam-attempt-row {grid-template-columns:minmax(0,1fr) auto}
+  #overviewExamSelection .exam-attempt-actions {gap:4px}
+}

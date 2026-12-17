@@ -316,3 +316,16 @@ test('Erst beide bestätigten Löschdialoge entfernen die aktive Person und verl
   assert.equal(result.calls.length, 1);
   assert.match(result.calls[0], /lernen.html#trainer$/);
 });
+
+test('Profilbilder bleiben beim Umbenennen erhalten und sind je Person getrennt', () => {
+  const { people } = setup();
+  const first = people.current();
+  assert.equal(first.dog, 'fuelli');
+  const second = people.save('Zweite Person', 'open', undefined, false, 'ice');
+  people.save('Neuer Name', 'para11', second.id);
+  people.select(second.id);
+  assert.equal(people.current().dog, 'ice');
+  people.select(first.id);
+  assert.equal(people.current().dog, 'fuelli');
+  assert.equal(people.save('Dritte Person', 'open', undefined, false, 'fremd').dog, 'fuelli');
+});

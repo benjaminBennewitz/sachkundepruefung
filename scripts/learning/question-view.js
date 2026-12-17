@@ -359,6 +359,9 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     this.session.persist();       // Sichert Antworten und Metadaten im zuständigen Katalog- oder Sitzungsspeicher.
     this.update(question, card);
     this.feedback.animateCheck(card);
+    if (!this.session.isExam) {
+      window.LHUNDG_COMPANION?.react(question, this.state.answers.get(question.id) || new Set());
+    }
 
     this.onChange(
       this.state.status === 'wrong' &&

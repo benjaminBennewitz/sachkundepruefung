@@ -73,7 +73,8 @@ window.LHUNDG_TRAINER.Results = class Results {
     }
     this.markEvaluated(chosen);  // Sichert den gegebenenfalls abgeschlossenen Test samt Bewertungen.
 
-    this.render(score, intermediate);  // Baut die Ergebnisübersicht aus der gerade berechneten Gesamt- und Teilwertung auf.
+    this.render(score, intermediate);
+    if (!this.session.isExam) window.LHUNDG_COMPANION?.summary(score);
     if (expired) {
       this.dom.get('result').hidden = false;
       return;

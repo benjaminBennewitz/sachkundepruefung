@@ -127,29 +127,6 @@
     border-color: var(--accent);
   }
 
-  .hero--companion .hero-text-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 18px;
-    margin-top: 8px;
-  }
-
-  .hero--companion .hero-text-actions a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    color: var(--accent);
-    font-size: .85rem;
-    text-decoration: none;
-  }
-
-  .hero--companion .hero-text-actions a:hover {
-    color: var(--accent-hover);
-    text-decoration: none;
-  }
-
   .hero--companion :is(a, button):focus-visible {
     outline-color: var(--focus);
   }
@@ -167,52 +144,6 @@
     color: var(--text);
   }
 
-  .companion {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto auto;
-    gap: 12px;
-    min-width: 0;
-    margin: 0;
-    padding: 0 16px 0 0;
-    background: transparent;
-    border-radius: 0;
-    overflow: visible;
-  }
-
-  .companion::before {
-    content: '';
-    position: absolute;
-    inset: 20px 0 42px 24px;
-    background: var(--accent-bg);
-    border-radius: 2px var(--radius-lg) 2px 2px;
-  }
-
-  .companion-image {
-    position: relative;
-    aspect-ratio: 5 / 4;
-    overflow: hidden;
-    border-radius: 2px var(--radius-lg) 2px 2px;
-  }
-
-  .companion-image img {
-    display: block;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 36%;
-  }
-
-  .companion figcaption {
-    position: relative;
-    justify-self: end;
-    color: var(--muted);
-    font-family: var(--editorial-font);
-    font-style: italic;
-    font-size: .95rem;
-    text-align: right;
-  }
 
 }
 
@@ -449,23 +380,6 @@
   .hero--companion h1 {
     font-size: clamp(2.15rem, 7.3vw, 4rem);
     max-width: none;
-  }
-
-  .companion {
-    padding-inline-end: 12px;
-  }
-
-  .companion::before {
-    inset: 12px 0 38px 16px;
-  }
-
-  .companion-image {
-    aspect-ratio: 16 / 9;
-    max-height: 340px;
-  }
-
-  .companion-image img {
-    object-position: center 28%;
   }
 
   .info-section {

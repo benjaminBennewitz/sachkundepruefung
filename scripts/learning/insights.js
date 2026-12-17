@@ -212,6 +212,7 @@
       const date = dom.node('time', dateFormat.format(row.time));
       date.dateTime = new Date(row.time).toISOString();
       const details = dom.node('div', undefined, 'exam-attempt-details');
+      details.setAttribute('data-outcome', row.passed === null ? 'score' : row.passed ? 'pass' : 'retry');
       details.append(date, dom.node('strong', `${row.correct} / ${row.total} · ${Math.round(percent(row))} %`), dom.node('span', status));
       if (row.freeSettings) {
         const { topics, percent, minutes } = row.freeSettings;
@@ -244,7 +245,14 @@
   function renderOverview(container, groups, session, refresh) {
     const dom = trainer.dom;
     if (!groups.length) {
-      container.append(dom.node('p', 'Hier erscheinen deine abgeschlossenen Übungstests.', 'microcopy'));
+      const empty = dom.node('div', undefined, 'result-empty');
+      const copy = dom.node('div');
+      copy.append(dom.node('strong', 'Noch kein Test abgeschlossen'),
+        dom.node('p', 'Nach deinem ersten Test siehst du hier deine Punktzahl. Ab dem zweiten Versuch derselben Testreihe kannst du den Verlauf vergleichen.', 'microcopy'));
+      const link = dom.node('a', 'Übungstest auswählen ↑', 'action-link');
+      link.href = '#pruefungssimulationen';
+      empty.append(copy, link);
+      container.append(empty);
       return;
     }
 

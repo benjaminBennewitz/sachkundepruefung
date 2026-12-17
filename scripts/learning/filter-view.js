@@ -266,6 +266,8 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    * @returns {void} Kein Rückgabewert.
    */
   updateNavigation() {
+    if (!this.view.navButtons.size) return;
+    this.view.gridDirty = true;
     const positions = new Map(this.state.items.map((question, index) => [question.id, index + 1]));
     const renumber = !this.session.isExam && ['all', 'mg'].includes(this.session.mode);
 

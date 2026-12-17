@@ -106,7 +106,7 @@
    */
   function bindLayoutControls() {
     /* Das Release wird vor Geschichte, Grundlagen und allen weiteren Dialogen eingereiht. */
-    void ui.bindRelease(modal);
+    void ui.bindRelease(modal, { automatic: !document.body?.hasAttribute('data-manual-updates') });
     const learnersReady = ui.bindLearners?.(modal);
     ui.bindAccessibility(modal);
     bindAbout();

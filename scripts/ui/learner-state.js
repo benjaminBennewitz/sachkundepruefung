@@ -8,6 +8,8 @@
 'use strict';
 
 (() => {
+  const dogs = Object.freeze({ fuelli: 'Fülli', ice: 'Ice', maja: 'Maja', finn: 'Finn', bruno: 'Bruno' });
+  const dogId = value => typeof value === 'string' && Object.hasOwn(dogs, value) ? value : 'fuelli';
   const registryKey = 'lhundg-learners-v1';
   const activeKey = 'lhundg-learner-active-v1';
   const lastKey = 'lhundg-learner-last-v1';
@@ -27,7 +29,7 @@
             person.name.length > 32 || !Object.hasOwn(goals, person.goal)) return false;
         seen.add(person.id);
         return true;
-      }).slice(0, 13).map(({ id, name, goal, generation }) => ({ id, name, goal,
+      }).slice(0, 13).map(({ id, name, goal, generation, dog }) => ({ id, name, goal, dog: dogId(dog),
         generation: typeof generation === 'string' && /^[a-z0-9-]{8,60}$/.test(generation) ? generation : 'legacy' }));
       return people;
     } catch {
@@ -64,7 +66,7 @@
 
   /** @returns {object} Kopie des aktiven Personenprofils. */
   function current() {
-    return list().find(person => person.id === activeId) || list()[0] || { ...standard };
+    return list().find(person => person.id === activeId) || list()[0] || { ...standard, dog: 'fuelli' };
   }
 
   /**
@@ -87,7 +89,7 @@
    * @param {boolean} [inheritLegacy] Übernimmt ausdrücklich den bisherigen unbenannten Lernstand.
    * @returns {object} Gespeichertes Profil.
    */
-  function save(name, goal, id, inheritLegacy = false) {
+  function save(name, goal, id, inheritLegacy = false, dog) {
     const clean = String(name).trim().replace(/\s+/g, ' ');
     if (!clean || clean.length > 32) throw new Error('Bitte einen Namen mit 1 bis 32 Zeichen eingeben.');
     if (clean.toLocaleLowerCase('de') === 'standard') throw new Error('Bitte einen persönlichen Profilnamen wählen.');
@@ -100,7 +102,8 @@
     if (!id && people.length >= 12) throw new Error('Es sind höchstens zwölf lokale Profile möglich.');
     const identifier = id || ((!people.length || inheritLegacy) && !has('standard') ? 'standard' : `p-${crypto.randomUUID()}`);
     const generation = people.find(item => item.id === identifier)?.generation || crypto.randomUUID();
-    const person = { id: identifier, name: clean, goal, generation };
+    const previous = people.find(item => item.id === identifier);
+    const person = { id: identifier, name: clean, goal, generation, dog: dogId(dog ?? previous?.dog) };
     const updated = [...storedPeople().filter(item => item.id !== identifier), person];
     try {
       localStorage.setItem(registryKey, JSON.stringify({ version: 1, people: updated }));
@@ -140,7 +143,7 @@
       /^lhundg-meta-(all|mg|legacy203|rhein97|koeln|kammer197)-v2$/.test(base) ||
       /^lhundg-(?:answers-regional-[a-z0-9-]+-v1|meta-regional-[a-z0-9-]+-v2)$/.test(base) ||
       /^lhundg-exam-result-v1:[a-z0-9-]+$/.test(base) ||
-      ['lhundg-free-templates-v1', 'lhundg-free-last-v1', 'lhundg-overview-v1', 'lhundg-instant-feedback-v2', 'lhundg-foundations-dismissed-v1'].includes(base);
+      ['lhundg-companion-muted', 'lhundg-free-templates-v1', 'lhundg-free-last-v1', 'lhundg-overview-v1', 'lhundg-instant-feedback-v2', 'lhundg-foundations-dismissed-v1'].includes(base);
   }
 
   /** @param {string} id Person. @param {string} kind Speicherbereich. @returns {Array} Betroffene Schlüssel und Werte. */
@@ -215,5 +218,5 @@
     }
   });
 
-  window.LHUNDG_LEARNERS = Object.freeze({ list, current, key, save, select, goals, has, remove, legacyAvailable, chosen: () => selected });
+  window.LHUNDG_LEARNERS = Object.freeze({ list, current, key, save, select, goals, dogs, has, remove, legacyAvailable, chosen: () => selected });
 })();

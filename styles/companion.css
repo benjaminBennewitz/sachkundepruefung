@@ -1,0 +1,54 @@
+@media screen {
+  :root:root {--focus:var(--accent)}
+  .learner-form .custom-select {width:100%;min-width:0}
+  .learner-form #learnerGoal-trigger {width:100%;background:var(--surface);color:var(--text);border-radius:12px;min-height:48px}
+  .learner-form #learnerGoal-trigger:is(:hover,[aria-expanded=true]) {border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+  .companion {position:fixed;z-index:32;inset:auto 18px calc(var(--dock,0px) + 14px + env(safe-area-inset-bottom)) auto;display:flex;align-items:center}
+  body:not(.learning-page):has(.companion) .scroll-top {inset-inline-end:90px}
+  body .companion .companion-toggle {display:block;padding:3px;width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);box-shadow:0 4px 16px #09193226}
+  .companion .dog-face {display:block;width:100%;height:100%;border-radius:50%}
+
+  .companion button {pointer-events:auto}
+  .companion-toggle:hover {outline:3px solid var(--accent-bg)}
+  body .companion .companion-mute {width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;background:var(--surface);color:var(--text);border:1px solid var(--line);margin-right:6px;box-shadow:0 3px 14px #09193221}
+  .companion-mute:before {content:"";display:block;width:22px;height:22px;background:currentColor;margin:auto;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+  body .companion .companion-mute:is(:hover,[aria-pressed=true]) {background:var(--accent);color:var(--on-accent)}
+  .companion-message {position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(310px,calc(100vw - 40px));border-radius:18px 18px 4px 18px;padding:14px 18px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 5px 25px #0e213b29;font:550 .98rem/1.45 var(--body-font);pointer-events:none}
+  #dog-tour .tour-links {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  #dog-tour .tour-links:empty {display:none}
+  #dog-tour .tour-links button {font-size:.875rem;padding:8px 12px}
+  .companion [hidden],#dog-tour [hidden] {display:none}
+  .learning-page #trainer .workspace #questionStage {padding-bottom:86px}
+  html:has(#dog-tour[open]) {overflow:hidden;scroll-behavior:auto}
+  body #dog-tour {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;animation:none;transform:none}
+  #dog-tour::backdrop {background:transparent;backdrop-filter:none}
+  #dog-tour:before,#dog-tour:after {content:none}
+  .tour-spot {position:absolute;border-radius:14px;box-shadow:0 0 0 3px #ffd19c,0 0 0 200vmax rgb(4 13 34 / .76);pointer-events:none}
+  #dog-tour .tour-card {position:absolute;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px;width:min(370px,calc(100% - 24px));overflow:auto;overscroll-behavior:contain}
+  .tour-badge,.tour-actions {display:flex;gap:12px;align-items:center}
+  .tour-badge strong {font:650 .9rem var(--body-font);color:var(--accent)}
+  .tour-badge .dog-face {width:44px;flex-shrink:0}
+  #dog-tour h2 {font:500 1.65rem/1.1 var(--editorial-font);letter-spacing:-.04em;margin:16px 0 8px}
+  #dog-tour p {font:450 .98rem/1.48 var(--body-font);margin:0 0 18px}
+  #dog-tour button {padding:10px 18px;min-height:44px;border-radius:28px;border:0;background:var(--subtle);color:var(--text);text-decoration:none}
+  #dog-tour .tour-badge button {margin-left:auto;width:44px;font-size:1.55rem;padding:0}
+  #dog-tour .tour-actions button:last-child {margin-left:auto;background:var(--accent);color:var(--on-accent)}
+  #dog-tour button:hover,#dog-tour .tour-actions button:last-child:hover {background:var(--accent-hover);color:var(--on-accent)}
+}
+@media screen and (hover:hover) and (pointer:fine) and (min-width:761px) {
+  .companion:not(:hover,:focus-within) .companion-mute[aria-pressed=false] {opacity:0;pointer-events:none}
+}
+@media screen and (max-width:760px) {
+  body .companion .companion-toggle {width:48px;height:48px;padding:2px}
+  #dog-tour .tour-card {padding:14px}
+  #dog-tour h2 {margin-top:10px;font-size:1.45rem}
+  #dog-tour p {font-size:.92rem;margin-bottom:12px}
+}
+@media print {.companion,#dog-tour {display:none}}
+
+@media screen {
+  #trainer .companion-message {position:static;width:auto;max-width:none;grid-column:1/-1;background:var(--accent-bg);color:var(--text);border:0;box-shadow:none;border-radius:16px;margin:12px 0}
+  .companion:has(.companion-mute:not([hidden])):not(:hover,:focus-within) {pointer-events:none}
+  .companion .companion-toggle {pointer-events:auto}
+  #dog-tour .tour-card {scrollbar-width:thin}
+}

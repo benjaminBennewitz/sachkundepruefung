@@ -19,6 +19,8 @@ function bindSizeComparison(root) {
   const humanText = root.querySelector('[data-human-text]');
   const dogText = root.querySelector('[data-dog-text]');
   const result = root.querySelector('[data-size-result]');
+  const dogOutput = root.querySelector('[data-size-output]');
+  const humanOutput = root.querySelector('[data-human-output]');
   const floor = 248;
   const scale = 1.08;
 
@@ -26,6 +28,8 @@ function bindSizeComparison(root) {
   function render() {
     const h = Number(human.value);
     const d = Number(dog.value);
+    if (dogOutput) dogOutput.textContent = d + ' cm';
+    if (humanOutput) humanOutput.textContent = h + ' cm';
     const hy = floor - h * scale;
     const dy = floor - d * scale;
     human.setAttribute('aria-valuetext', `${h} cm`);
@@ -40,18 +44,28 @@ function bindSizeComparison(root) {
     result.textContent = `Mensch: ${h} cm · Hund: ${d} cm Widerristhöhe · Widerrist entspricht ${Math.round(d / h * 100)} % der Körpergröße`;
   }
 
-  for (const button of sexes) button.addEventListener('click', () => {
+  let preset = sexes[0];
+  function apply(button) {
+    preset = button;
     for (const item of sexes) item.setAttribute('aria-pressed', String(item === button));
     dog.value = button.dataset.sizeSex;
     render();
-  });
+  }
+  for (const button of sexes) button.addEventListener('click', () => apply(button));
+  // Nach dem Wechsel in den Größenvergleich wieder den Rassenwert zeigen.
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => {
+      if (!root.hidden) apply(preset);
+    }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
+    window.addEventListener('pageshow', () => apply(preset));
+  }
   human.addEventListener('input', render);
   dog.addEventListener('input', () => {
     for (const item of sexes) item.setAttribute('aria-pressed', 'false');
     render();
   });
   root.querySelector('[data-size-controls]').hidden = false;
-  render();
+  apply(preset);
 }
 
 for (const root of document.querySelectorAll('[data-atlas-size]')) bindSizeComparison(root);

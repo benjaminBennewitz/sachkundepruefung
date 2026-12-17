@@ -28,6 +28,9 @@
   document.getElementById('trainerLoading').hidden = true;
   delete root.dataset.loading;
   root.dataset.ready = '';
+  if (document.body.classList.contains('tv-mode') && !document.querySelector('dialog[open]')) {
+    root.querySelector('#questions input:enabled')?.focus({ preventScroll: true });
+  }
 
   /** Baut Lernstand, Werkzeuge und erste Frage vor der sichtbaren Freigabe auf. */
   function initializeTrainer() {

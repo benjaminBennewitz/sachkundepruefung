@@ -29,9 +29,10 @@ class Node {
 }
 
 /** @param {boolean} compact Ob mobile Bedienung aktiv ist. @returns {object} Echte Werkzeugbindung mit DOM-Ersatz. */
-function setup(compact = true) {
+function setup(compact = true, fold = false) {
   const viewport = { matches: compact, handlers: [], addEventListener(name, handler) { this.handlers.push(handler); } };
   const toggles = [new Node(), new Node()];
+  if (fold) for (const toggle of toggles) toggle.dataset.fold = "always";
   const bodies = [new Node(), new Node()];
   toggles.forEach((button, index) => button.setAttribute('aria-controls', 'panel' + index));
   const depot = new Node();
@@ -54,7 +55,7 @@ function setup(compact = true) {
     if (value.stickyHeader) sticky.append(value.stickyHeader);
     return new Promise(resolve => { close = resolve; });
   };
-  const document = { activeElement: null, getElementById: id => ids[id],
+  const document = { addEventListener() {}, activeElement: null, getElementById: id => ids[id],
     querySelector: () => ({ close() {} }),
     querySelectorAll: selector => selector === '[data-mobile-toggle]' ? toggles : triggers };
   vm.runInNewContext(readFileSync(resolve(__dirname, '../learning/workspace-tools.js'), 'utf8'), {
@@ -130,4 +131,15 @@ test('Das gemeinsame Schließen-Symbol ist dekoratives lokales CSS statt eines S
   assert.equal(icon.className, 'ui-close-icon');
   assert.equal(icon.textContent, '');
   assert.equal(icon.attributes['aria-hidden'], 'true');
+});
+
+test('Fokusansicht hält auf großen Bildschirmen jeweils nur ein Werkzeug offen', () => {
+  const p = setup(false, true);
+  assert(p.bodies.every(body => body.hidden));
+  p.toggles[0].handlers.click();
+  assert.equal(p.bodies[0].hidden, false);
+  p.toggles[1].handlers.click();
+  assert.equal(p.bodies[0].hidden, true);
+  assert.equal(p.bodies[1].hidden, false);
+  assert.equal(p.toggles[0].getAttribute('aria-expanded'), 'false');
 });

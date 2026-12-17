@@ -21,26 +21,31 @@
   <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=65">
+  <link rel="stylesheet" href="styles/tokens.css?v=66">
   <link rel="stylesheet" href="styles/interface.css?v=54">
   <link rel="stylesheet" href="styles/navigation.css?v=84">
   <link rel="stylesheet" href="styles/character.css?v=71">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=68">
-  <link rel="stylesheet" href="styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="styles/editorial-identity.css?v=70">
+  <link rel="stylesheet" href="styles/accessibility.css?v=60">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
   <link rel="stylesheet" href="styles/magazine.css?v=95">
 
+  <link rel="stylesheet" href="styles/studio.css?v=4">
+  <link rel="stylesheet" href="styles/lesebuch.css?v=1">
+  <link rel="stylesheet" href="styles/companion.css?v=2">
+  <script src="scripts/ui/learner-state.js?v=97" defer></script>
+  <script src="scripts/ui/companion.js?v=2" defer></script>
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
   <header class="site-header wrap" data-layout-src="templates/site-header.html?v=11">
     <a href="./">Startseite</a>
   </header>
-  <main id="inhalt" class="prose wrap magazine" tabindex="-1">
+  <main id="inhalt" class="lesebuch dokument prose wrap magazine" tabindex="-1">
     <!-- BLOCK START: Seitenauftakt -->
     <header class="page-masthead page-masthead--magazine">
       <div class="masthead-copy">
-        <p class="eyebrow">06 / Transparenz</p>
+        <p class="eyebrow">Transparenz</p>
         <h1>Datenschutz</h1>
         <p class="masthead-deck">Dein Lernen bleibt bei dir. Hier steht, was technisch passiert.</p>
       </div>
@@ -49,15 +54,25 @@
     </header>
     <!-- BLOCK END: Seitenauftakt -->
     <!-- BLOCK START: Magazinkapitel -->
+    <div class="doc-layout"><nav class="doc-index" aria-label="Inhaltsverzeichnis"><strong>Auf dieser Seite</strong>
+<a href="#abschnitt-1">Verantwortlicher</a>
+<a href="#abschnitt-2">Grundsatz und Rechtsgrundlagen</a>
+<a href="#abschnitt-3">Hosting und Serverbetrieb</a>
+<a href="#abschnitt-4">Server-Logs</a>
+<a href="#browserspeicher">Lokaler Lernfortschritt und Darstellung</a>
+<a href="#abschnitt-6">Direkte Kontaktaufnahme per E-Mail</a>
+<a href="#abschnitt-7">Externe Links und freiwillige Unterstützung</a>
+<a href="#abschnitt-8">Speicherdauer</a>
+<a href="#abschnitt-9">Deine Rechte</a></nav>
     <div class="magazine-body">
       <div class="editorial-chapter">
-        <h2>Verantwortlicher</h2>
+        <h2 id="abschnitt-1">Verantwortlicher</h2>
         <p>Benjamin Bennewitz<br>c/o<br>Linzer Straße 45<br>53604 Bad Honnef<br>Deutschland<br>E-Mail: <a
             href="mailto:kontakt@design-code-repeat.de">kontakt@design-code-repeat.de</a><br>Telefon: +49 162 9038166
         </p>
       </div>
       <div class="editorial-chapter">
-        <h2>Grundsatz und Rechtsgrundlagen</h2>
+        <h2 id="abschnitt-2">Grundsatz und Rechtsgrundlagen</h2>
         <p>Es werden keine Analyse-, Marketing- oder Trackingprofile erstellt. Personenbezogene Daten werden nur
           verarbeitet, soweit dies für den technischen Betrieb der Website, die Sicherheit oder die Bearbeitung einer
           von
@@ -71,7 +86,7 @@
           und Infrastruktur.</p>
       </div>
       <div class="editorial-chapter">
-        <h2>Hosting und Serverbetrieb</h2>
+        <h2 id="abschnitt-3">Hosting und Serverbetrieb</h2>
         <p>Die Website wird auf angemieteter Serverinfrastruktur der netcup GmbH, Emmy-Noether-Straße 10, 76131
           Karlsruhe,
           Deutschland, betrieben. Dabei können technisch erforderliche Verbindungsdaten verarbeitet werden. Der Server
@@ -82,7 +97,7 @@
         </p>
       </div>
       <div class="editorial-chapter">
-        <h2>Server-Logs</h2>
+        <h2 id="abschnitt-4">Server-Logs</h2>
         <p>Beim Aufruf der Website können technisch erforderliche Server-Logdaten verarbeitet werden, zum Beispiel
           IP-Adresse, Zeitpunkt des Abrufs, angefragte URL, User-Agent und technische Statusinformationen. Diese Daten
           dienen ausschließlich dem sicheren und stabilen Betrieb, der Missbrauchsabwehr sowie der Fehleranalyse. </p>
@@ -177,7 +192,7 @@
         </div>
       </div>
       <div class="editorial-chapter">
-        <h2>Direkte Kontaktaufnahme per E-Mail</h2>
+        <h2 id="abschnitt-6">Direkte Kontaktaufnahme per E-Mail</h2>
         <p>Wenn du direkt per E-Mail Kontakt aufnimmst, werden Absenderadresse, Nachrichteninhalt und die dabei
           technisch
           anfallenden Mail-Metadaten verarbeitet, soweit dies zur Bearbeitung und Beantwortung deiner Anfrage
@@ -185,7 +200,7 @@
           ist. Sensible Unterlagen sollten im Erstkontakt nicht unverschlüsselt versendet werden.</p>
       </div>
       <div class="editorial-chapter">
-        <h2>Externe Links und freiwillige Unterstützung</h2>
+        <h2 id="abschnitt-7">Externe Links und freiwillige Unterstützung</h2>
         <p>Behörden, Tierärztekammern und PayPal werden ausschließlich verlinkt. Es werden keine Inhalte, Schriftarten,
           Zahlungs-SDKs oder Tracking-Pixel dieser Anbieter automatisch geladen. Erst das Öffnen eines externen Links
           verbindet deinen Browser mit dem jeweiligen Anbieter.</p>
@@ -201,14 +216,14 @@
           zusätzlichen Lernfunktionen frei.</p>
       </div>
       <div class="editorial-chapter">
-        <h2>Speicherdauer</h2>
+        <h2 id="abschnitt-8">Speicherdauer</h2>
         <p>Personenbezogene Daten aus Kontaktanfragen werden nur so lange gespeichert, wie dies für die Bearbeitung,
           anschließende Kommunikation und gegebenenfalls bestehende gesetzliche Aufbewahrungspflichten erforderlich ist.
           Technische Logdaten werden nur im Rahmen der für Betrieb, Sicherheit und Fehleranalyse erforderlichen Fristen
           vorgehalten.</p>
       </div>
       <div class="editorial-chapter editorial-chapter--full editorial-chapter--split">
-        <h2>Deine Rechte</h2>
+        <h2 id="abschnitt-9">Deine Rechte</h2>
         <div class="chapter-body">
           <p>Du hast im Rahmen der gesetzlichen Voraussetzungen insbesondere Rechte auf Auskunft, Berichtigung,
             Löschung,
@@ -233,6 +248,7 @@
       </div>
     </div>
     <!-- BLOCK END: Magazinkapitel -->
+  </div>
   </main>
   <footer class="site-footer wrap" data-layout-src="templates/site-footer.html">
     <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
@@ -247,10 +263,10 @@
   <script src="scripts/ui/support.js?v=38" defer></script>
   <script src="scripts/ui/navigation.js?v=76" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
-  <script src="scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="scripts/ui/release.js?v=96" defer></script>
+  <script src="scripts/ui/accessibility-panel.js?v=59" defer></script>
+  <script src="scripts/ui/release.js?v=98" defer></script>
   <script src="scripts/ui/page-tools.js?v=78" defer></script>
-  <script src="scripts/ui/common.js?v=90" defer></script>
+  <script src="scripts/ui/common.js?v=91" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
 </body>
 

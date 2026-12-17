@@ -21,16 +21,21 @@
   <link rel="shortcut icon" href="../favicon.ico?v=2" type="image/x-icon">
   <script src="../scripts/ui/accessibility-state.js?v=56"></script>
   <script src="../scripts/ui/theme.js?v=38"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=65">
+  <link rel="stylesheet" href="../styles/tokens.css?v=66">
   <link rel="stylesheet" href="../styles/interface.css?v=54">
   <link rel="stylesheet" href="../styles/navigation.css?v=84">
   <link rel="stylesheet" href="../styles/character.css?v=71">
-  <link rel="stylesheet" href="../styles/editorial-identity.css?v=68">
-  <link rel="stylesheet" href="../styles/accessibility.css?v=59">
+  <link rel="stylesheet" href="../styles/editorial-identity.css?v=70">
+  <link rel="stylesheet" href="../styles/accessibility.css?v=60">
   <link rel="stylesheet" href="../styles/page-tools.css?v=80">
 
   <link rel="stylesheet" href="../styles/magazine.css?v=95">
   <link rel="stylesheet" href="../styles/atlas.css?v=6">
+  <link rel="stylesheet" href="../styles/studio.css?v=4">
+  <link rel="stylesheet" href="../styles/companion.css?v=2">
+  <script src="../scripts/ui/learner-state.js?v=97" defer></script>
+  <script src="../scripts/ui/companion.js?v=2" defer></script>
+  <link rel="stylesheet" href="../styles/atlas-studio.css?v=2">
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -41,7 +46,7 @@
     <!-- BLOCK START: Rasseprofil und Bildgalerie -->
     <article itemscope itemtype="https://schema.org/Article">
       <meta itemprop="dateModified" content="2026-12-15">
-      <a class="atlas-back" href="../hundeatlas.html">← Alle Rassen</a>
+      <div class="atlas-profile-tools"><a class="atlas-back" href="../hundeatlas.html">← Alle Rassen</a><button type="button" class="compare-open" data-compare="staffordshire-bullterrier" aria-haspopup="dialog" hidden>Rasse vergleichen</button></div>
       <header class="atlas-profile-hero">
         <div class="atlas-profile-heading"><p class="eyebrow">Hundeatlas / Rasseprofil</p><h1 itemprop="headline">Staffordshire Bullterrier</h1><p class="atlas-lead" itemprop="description">Kleiner, kräftiger Terrier mit kurzem Fell, breitem Kopf und beweglichem Körper.</p></div>
         <figure class="atlas-gallery" data-atlas-gallery>
@@ -130,9 +135,9 @@
           <path d="M22 248H422" stroke="currentColor" stroke-width="1.5"/>
         </svg><p class="microcopy">Maßstab in cm · Der markierte Punkt zeigt den Widerrist. Neutrale Silhouetten, keine Rassezeichnung.</p></div>
         <div class="atlas-size-controls" data-size-controls hidden>
-          <div class="atlas-segments" role="group" aria-label="Standardgröße auswählen"><button type="button" data-size-sex="38" aria-pressed="true">Rüde</button><button type="button" data-size-sex="38" aria-pressed="false">Hündin</button></div>
-          <label for="atlasHuman">Deine Körpergröße</label><input id="atlasHuman" type="range" min="140" max="210" value="175" step="1" data-human-height>
-          <label for="atlasDog">Widerristhöhe des Hundes</label><input id="atlasDog" type="range" min="13" max="110" value="38" step="1" data-dog-height>
+          <div class="atlas-segments" role="group" aria-label="Standardgröße auswählen"><button type="button" data-size-sex="38" aria-pressed="true">Rüde · 38 cm</button><button type="button" data-size-sex="38" aria-pressed="false">Hündin · 38 cm</button></div>
+          <label for="atlasHuman">Deine Körpergröße <output data-human-output for="atlasHuman">175 cm</output></label><input id="atlasHuman" type="range" min="140" max="210" value="175" step="1" data-human-height>
+          <label for="atlasDog">Widerristhöhe · Staffordshire Bullterrier <output data-size-output for="atlasDog">38 cm</output></label><input id="atlasDog" type="range" min="13" max="110" value="38" step="1" data-dog-height autocomplete="off">
           <p class="atlas-size-result" data-size-result aria-live="polite"></p><p class="microcopy">Voreinstellung: Mitte der FCI-Größenspanne. Freier Vergleich: 13–110 cm, unabhängig von der Rasse.</p>
         </div>
       </div>
@@ -173,12 +178,14 @@
   <script src="../scripts/ui/support.js?v=38" defer></script>
   <script src="../scripts/ui/navigation.js?v=76" defer></script>
   <script src="../scripts/ui/accessibility-speech.js?v=55" defer></script>
-  <script src="../scripts/ui/accessibility-panel.js?v=58" defer></script>
-  <script src="../scripts/ui/release.js?v=96" defer></script>
+  <script src="../scripts/ui/accessibility-panel.js?v=59" defer></script>
+  <script src="../scripts/ui/release.js?v=98" defer></script>
   <script src="../scripts/ui/page-tools.js?v=79" defer></script>
-  <script src="../scripts/ui/common.js?v=90" defer></script>
+  <script src="../scripts/ui/common.js?v=91" defer></script>
   <script src="../scripts/atlas/profile.js?v=1" defer></script>
-  <script src="../scripts/atlas/size.js?v=3" defer></script>
+  <script src="../scripts/atlas/size.js?v=4" defer></script>
+  <script src="../scripts/atlas/scales.js?v=1" defer></script>
+  <script src="../scripts/atlas/compare.js?v=1" defer></script>
 </body>
 
 </html>

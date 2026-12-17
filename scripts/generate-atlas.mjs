@@ -57,7 +57,7 @@ function sizeComparison(breed) {
   const maxDog = Math.max(110, male.maxCm ?? male.minCm, female.maxCm ?? female.minCm);
   const presetButtons = breed.sharedMeasurements
     ? `<button type="button" data-size-sex="${dog}" aria-pressed="true">Typische Größe</button>`
-    : `<button type="button" data-size-sex="${dog}" aria-pressed="true">Rüde</button><button type="button" data-size-sex="${referenceHeight(female)}" aria-pressed="false">Hündin</button>`;
+    : `<button type="button" data-size-sex="${dog}" aria-pressed="true">Rüde · ${dog} cm</button><button type="button" data-size-sex="${referenceHeight(female)}" aria-pressed="false">Hündin · ${referenceHeight(female)} cm</button>`;
   return `<section id="groesse" class="atlas-section guide-register-panel" data-atlasprofile-chapter aria-labelledby="atlasSizeTitle" data-atlas-size>
       <div class="atlas-section-intro"><p class="eyebrow">02 / Proportionen</p><h2 id="atlasSizeTitle">Größe im Vergleich</h2><p>Setze die Widerristhöhe ins Verhältnis zu deiner eigenen Körpergröße. Das neutrale Vergleichsmotiv zeigt Größenverhältnisse, keine Rassemerkmale.</p></div>
       <div class="atlas-size-grid">
@@ -78,8 +78,8 @@ function sizeComparison(breed) {
         </svg><p class="microcopy">Maßstab in cm · Der markierte Punkt zeigt den Widerrist. Neutrale Silhouetten, keine Rassezeichnung.</p></div>
         <div class="atlas-size-controls" data-size-controls hidden>
           <div class="atlas-segments" role="group" aria-label="Standardgröße auswählen">${presetButtons}</div>
-          <label for="atlasHuman">Deine Körpergröße</label><input id="atlasHuman" type="range" min="140" max="210" value="175" step="1" data-human-height>
-          <label for="atlasDog">Widerristhöhe des Hundes</label><input id="atlasDog" type="range" min="${minDog}" max="${maxDog}" value="${dog}" step="1" data-dog-height>
+          <label for="atlasHuman">Deine Körpergröße <output data-human-output for="atlasHuman">175 cm</output></label><input id="atlasHuman" type="range" min="140" max="210" value="175" step="1" data-human-height>
+          <label for="atlasDog">Widerristhöhe · ${escape(breed.name)} <output data-size-output for="atlasDog">${dog} cm</output></label><input id="atlasDog" type="range" min="${minDog}" max="${maxDog}" value="${dog}" step="1" data-dog-height autocomplete="off">
           <p class="atlas-size-result" data-size-result aria-live="polite"></p><p class="microcopy">Voreinstellung: ${minimumOnly ? 'angegebene Mindesthöhe' : exactOnly ? 'angegebener Richtwert' : `Mitte der ${breed.measurementNote ? 'angegebenen Orientierungsspanne' : 'FCI-Größenspanne'}`}. Freier Vergleich: ${minDog}–${maxDog} cm, unabhängig von der Rasse.</p>
         </div>
       </div>
@@ -141,7 +141,7 @@ function profile(breed) {
     <!-- BLOCK START: Rasseprofil und Bildgalerie -->
     <article itemscope itemtype="https://schema.org/Article">
       <meta itemprop="dateModified" content="${breed.reviewed}">
-      <a class="atlas-back" href="../hundeatlas.html">← Alle Rassen</a>
+      <div class="atlas-profile-tools"><a class="atlas-back" href="../hundeatlas.html">← Alle Rassen</a><button type="button" class="compare-open" data-compare="${escape(breed.slug)}" aria-haspopup="dialog" hidden>Rasse vergleichen</button></div>
       <header class="atlas-profile-hero">
         <div class="atlas-profile-heading"><p class="eyebrow">Hundeatlas / Rasseprofil</p><h1 itemprop="headline">${escape(breed.name)}</h1><p class="atlas-lead" itemprop="description">${escape(breed.intro)}</p></div>
         ${gallery(breed)}
@@ -171,11 +171,12 @@ function overview() {
   return `  <main id="inhalt" class="atlas wrap" tabindex="-1">
     <!-- BLOCK START: Atlasübersicht -->
     <header class="atlas-overview-hero">
-      <div class="atlas-overview-copy"><p class="eyebrow">Entdecken / Verstehen / Vergleichen</p><h1>Hundeatlas<span class="atlas-title-dot">.</span></h1><p class="atlas-lead">Hunderassen entdecken. Merkmale verstehen. Rassen miteinander vergleichen.</p><p>Ein eigenständiger Wissensbereich mit eigenen Rassebildern, Anatomie, Größenvergleich, Haltung und Gesundheit. Für alle, die Hunde besser kennenlernen möchten.</p></div>
-      <aside class="atlas-project-note"><h2>Vom Chihuahua bis zum Wolfshund.</h2><p>Entdecke ${profiles.length} Hunderassen: vom kleinen Begleithund über Hüte- und Jagdhunde bis zum großen Herdenschutzhund.</p><a class="atlas-note-link" href="hundeatlas/rottweiler.html">Rottweiler entdecken <span aria-hidden="true">→</span></a></aside>
+      <div class="atlas-overview-copy"><p class="eyebrow">${profiles.length} Rassen · Körperbau und Haltung</p><h1>Hundeatlas<span class="atlas-title-dot">.</span></h1><p class="atlas-lead">Vom Chihuahua bis zum Wolfshund. Entdecke Körperbau, Verhalten und Haltung jeder Rasse.</p><a class="atlas-explore" href="#atlasDirectoryTitle">Alle Rassen ansehen <span aria-hidden="true">↓</span></a></div>
+      <a class="atlas-cover" href="hundeatlas/rottweiler.html"><img src="assets/atlas/rottweiler-front.webp" width="1100" height="820" alt="Rottweiler von vorne, KI-generierte Illustration"><span>Rottweiler entdecken ↗</span></a>
     </header>
     <section class="atlas-directory" aria-labelledby="atlasDirectoryTitle"><div class="atlas-directory-top"><div><p class="eyebrow">Rassen entdecken</p><h2 id="atlasDirectoryTitle">Rasseprofile</h2><p class="microcopy atlas-directory-count" data-atlas-count aria-live="polite">${profiles.length} ${profiles.length === 1 ? 'Rasseprofil' : 'Rasseprofile'}</p></div><div data-atlas-search-tools hidden><label for="atlasSearch">Rassen suchen</label><input id="atlasSearch" type="search" placeholder="Name oder Synonym" data-atlas-search></div></div>
-      <div class="atlas-cards">${profiles.map(breed => `<article class="atlas-card" data-atlas-card="${escape([breed.name, ...breed.aliases].join(' '))}"><a class="atlas-card-link" href="${pageName(breed)}"><div class="atlas-card-image">${image(breed, breed.images.views[0], false, '420px')}</div><div class="atlas-card-content"><span class="eyebrow">${escape(breed.origin)} · ${breed.fci ? `FCI ${breed.fci.standard}` : escape(breed.registry)}</span><h3>${escape(breed.name)}</h3><p>${escape(breed.intro)}</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a></article>`).join('')}</div>
+      <button type="button" class="compare-open compare-directory" data-compare="" aria-haspopup="dialog" hidden>Rassen vergleichen</button>
+      <div class="atlas-cards">${profiles.map(breed => `<article class="atlas-card" data-atlas-card="${escape([breed.name, ...breed.aliases].join(' '))}"><a class="atlas-card-link" href="${pageName(breed)}"><div class="atlas-card-image">${image(breed, breed.images.views[0], false, '420px')}</div><div class="atlas-card-content"><span class="eyebrow">${escape(breed.origin)} · ${breed.fci ? `FCI ${breed.fci.standard}` : escape(breed.registry)}</span><h3>${escape(breed.name)}</h3><p>${escape(breed.intro)}</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="${escape(breed.slug)}" aria-label="${escape(breed.name)} vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>`).join('')}</div>
 
     </section>
     <!-- BLOCK END: Atlasübersicht -->
@@ -185,7 +186,7 @@ function overview() {
 /** Schreibt ausschließlich die Atlas-Seiten oder prüft sie auf Übereinstimmung mit den Quelldaten. */
 function writePage(page, title, description, content, scripts) {
   const root = page.includes('/') ? '../' : '';
-  const values = {ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=95">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 3 : 1}" defer></script>`).join('\n')};
+  const values = {ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=95">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 4 : 1}" defer></script>`).join('\n')};
   const html = shell.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]).trimEnd() + '\n';
   const path = resolve(projectRoot, page);
   if (checkOnly) {
@@ -195,6 +196,19 @@ function writePage(page, title, description, content, scripts) {
     writeFileSync(path, html.replace(/\n/g, '\r\n'));
   }
 }
+
+// Dieselben redaktionellen Werte wie auf den Detailseiten, ohne zusätzliche Netzabfragen.
+const scales = {
+  labels: ratingSchema.metrics.map(metric => metric.label),
+  dogs: profiles.map(breed => ({
+    slug: breed.slug, name: breed.name, aliases: breed.aliases,
+    values: ratingSchema.metrics.map(metric => breed.ratings?.values?.[metric.id]?.value ?? null)
+  }))
+};
+const scaleFile = resolve(projectRoot, 'scripts/atlas/scales.js');
+const scaleSource = '// Automatisch erstellt durch generate-atlas.mjs\nwindow.LHUNDG_SCALES = ' + JSON.stringify(scales) + ';\n';
+if (!checkOnly) writeFileSync(scaleFile, scaleSource);
+else if (readFileSync(scaleFile,'utf8').replace(/\r\n/g,'\n') !== scaleSource) throw new Error('Skalen veraltet.');
 
 writePage('hundeatlas.html', 'Hundeatlas', 'Interaktiver Hundeatlas: Hunderassen entdecken und vergleichen. Rasseprofile mit Anatomie, Größenvergleich, Gesundheit und Haltung.', overview(), ['overview']);
 for (const breed of profiles) writePage(pageName(breed), `${breed.name} – Hundeatlas`, `${breed.name} im Hundeatlas: Rassemerkmale, Größe, Gesundheit, Haltung und typische Eigenschaften.`, profile(breed), ['profile','size']);
