@@ -15,11 +15,21 @@ const vm = require('node:vm');
  * @returns {object} Storage-Ersatz mit Map, getItem und setItem.
  */
 function memoryStorage() {
-  const values = new Map();  // Pro Test ein unabhängiger Speicher; kein Zustand gelangt in einen anderen Test.
+  const values = new Map(); // Pro Test ein unabhängiger Speicher; kein Zustand gelangt in einen anderen Test.
 
-  return { values, get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
-    getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value),
-    removeItem: key => values.delete(key) };
+  return {
+    values,
+    /** Liefert die aktuelle Größe des simulierten Bestands. */ get length() {
+      return values.size;
+    },
+    /** Erzeugt den Speicherschlüssel für den simulierten Profilkontext. */ key: index =>
+      [...values.keys()][index] ?? null,
+    /** Liest aus dem isolierten Testbestand. */
+    getItem: key => values.get(key) ?? null,
+    /** Hält Schreibzugriffe im lokalen Testbestand. */ setItem: (key, value) => values.set(key, value),
+    /** Simuliert das gezielte Löschen eines Speicherschlüssels. */
+    removeItem: key => values.delete(key)
+  };
 }
 
 /**
@@ -28,16 +38,18 @@ function memoryStorage() {
  * @returns {object} Browser-Globals unter scope und aufgezeichnete Toasts unter messages.
  */
 function browserScope() {
-  const messages = [];  // Erfasst Warnungen, ohne die UI oder einen echten Browser vorauszusetzen.
+  const messages = []; // Erfasst Warnungen, ohne die UI oder einen echten Browser vorauszusetzen.
   // Minimale Browser-Globals; die eigentlichen Lernmodule werden erst danach geladen.
   const scope = {
     URL,
     URLSearchParams,
     location: { href: 'https://local.invalid/nrw/' },
-    history: { replaceState: () => {} },
+    history: { /** Simuliert die Aktualisierung des aktuellen Verlaufseintrags. */ replaceState: () => {} },
     localStorage: memoryStorage(),
     sessionStorage: memoryStorage(),
-    LHUNDG_UI: { toast: (...args) => messages.push(args) }
+    LHUNDG_UI: {
+      /** Fängt die Meldung ohne sichtbare Benutzeroberfläche ab. */ toast: (...args) => messages.push(args)
+    }
   };
 
   scope.window = scope;
@@ -52,8 +64,8 @@ function browserScope() {
  * @returns {object} Scope, VM-Kontext, Trainer-Klassen und aufgezeichnete Toasts.
  */
 function environment(files = ['data', 'essen', 'core', 'profiles', 'session', 'progress']) {
-  const { scope, messages } = browserScope();  // Dieselben Globals stehen allen Modulen dieses Tests zur Verfügung.
-  const context = vm.createContext(scope);     // Jede Umgebung besitzt ihre eigenen globalen Kataloge und Klassen.
+  const { scope, messages } = browserScope(); // Dieselben Globals stehen allen Modulen dieses Tests zur Verfügung.
+  const context = vm.createContext(scope); // Jede Umgebung besitzt ihre eigenen globalen Kataloge und Klassen.
 
   // Die tatsächlichen Dateien werden ausgeführt; der Test kopiert keine Fachlogik.
   for (const file of files) {

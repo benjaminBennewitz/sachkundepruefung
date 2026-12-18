@@ -140,6 +140,7 @@
     search.addEventListener('input', () => {
       clear.hidden = !search.value;
     });
+    /** Übernimmt Änderungen nativer Modelle in die eigenen Bedienelemente. */
     window.refreshCustomControls = () => {
       refreshControls();
       clear.hidden = !search.value;

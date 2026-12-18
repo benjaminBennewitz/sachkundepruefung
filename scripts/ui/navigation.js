@@ -7,6 +7,40 @@
  */
 'use strict';
 
+/** Verknüpft Menütaste und Dialog über die IDs der sichtbaren Beschriftungen. */
+function configureMenu(panel, toggle, overlay, topbar, title, close) {
+  panel.id = 'header-navigation-panel';
+  panel.className = 'header-navigation-panel';
+  toggle.type = 'button';
+  toggle.className = 'icon-button header-menu-toggle';
+  toggle.setAttribute('aria-controls', panel.id);
+  toggle.setAttribute('aria-haspopup', 'dialog');
+  overlay.className = 'mobile-navigation-overlay';
+  overlay.setAttribute('aria-labelledby', 'mobile-navigation-title');
+  topbar.className = 'mobile-navigation-topbar';
+  title.id = 'mobile-navigation-title';
+  title.textContent = 'Menü';
+  close.type = 'button';
+  close.className = 'mobile-navigation-close';
+  close.textContent = 'Schließen';
+  close.append(window.LHUNDG_UI_PARTS.closeIcon());
+  topbar.append(title, close);
+  overlay.append(topbar);
+}
+
+/** Beschriftet die mobilen Werkzeuggruppen ohne doppelte Ansagen. */
+function labelTools(actions, displayTools) {
+  const learningTools = actions.querySelector('.header-learning-tools');
+  for (const [group, label] of [[displayTools, 'Einstellungen'], [learningTools, 'Lernstand verwalten']]) {
+    if (!group) continue;
+    const groupTitle = document.createElement('span');
+    groupTitle.className = 'mobile-navigation-group-title';
+    groupTitle.textContent = label;
+    groupTitle.setAttribute('aria-hidden', 'true');
+    group.prepend(groupTitle);
+  }
+}
+
 /**
  * Initialisiert den Menüdialog, sobald der gemeinsame Kopfbereich verfügbar ist.
  * @returns {void} Kein Rückgabewert.
@@ -28,38 +62,13 @@ function bindHeaderNavigation() {
   const close = document.createElement('button');
   const projectHome = document.createComment('Position der Projekthinweise im Desktop-Header');
   project?.before(projectHome);
-  panel.id = 'header-navigation-panel';
-  panel.className = 'header-navigation-panel';
-  toggle.type = 'button';
-  toggle.className = 'icon-button header-menu-toggle';
-  toggle.setAttribute('aria-controls', panel.id);
-  toggle.setAttribute('aria-haspopup', 'dialog');
-  overlay.className = 'mobile-navigation-overlay';
-  overlay.setAttribute('aria-labelledby', 'mobile-navigation-title');
-  topbar.className = 'mobile-navigation-topbar';
-  title.id = 'mobile-navigation-title';
-  title.textContent = 'Menü';
-  close.type = 'button';
-  close.className = 'mobile-navigation-close';
-  close.textContent = 'Schließen';
-  close.append(window.LHUNDG_UI_PARTS.closeIcon());
-  topbar.append(title, close);
-  overlay.append(topbar);
+  configureMenu(panel, toggle, overlay, topbar, title, close);
   document.body.append(overlay);
   header.append(panel);
   header.insertBefore(toggle, actions);
   panel.append(navigation);
 
-  /* Die bereits benannten Werkzeuggruppen erhalten sichtbare mobile Überschriften. */
-  const learningTools = actions.querySelector('.header-learning-tools');
-  for (const [group, label] of [[displayTools, 'Einstellungen'], [learningTools, 'Lernstand verwalten']]) {
-    if (!group) continue;
-    const groupTitle = document.createElement('span');
-    groupTitle.className = 'mobile-navigation-group-title';
-    groupTitle.textContent = label;
-    groupTitle.setAttribute('aria-hidden', 'true');
-    group.prepend(groupTitle);
-  }
+  labelTools(actions, displayTools);
 
   /**
    * Öffnet das native Menü mit Fokusbegrenzung oder stellt Header und Scrollen wieder her.
@@ -111,10 +120,12 @@ function bindHeaderNavigation() {
 
   toggle.addEventListener('click', () => setExpanded(!overlay.open));
   close.addEventListener('click', () => setExpanded(false, true));
-  overlay.addEventListener('cancel', event => {
-    event.preventDefault();
-    setExpanded(false, true);
-  });
+  overlay.addEventListener('cancel',
+    /** Ersetzt das native Abbrechen durch das gemeinsame Schließen des Menüs. */
+    event => {
+      event.preventDefault();
+      setExpanded(false, true);
+    });
   overlay.addEventListener('close', () => {
     if (!overlay.open) setExpanded(false);
   });

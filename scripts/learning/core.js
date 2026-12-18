@@ -89,12 +89,14 @@
    */
   function uniqueQuestionGroups(pool) {
     const seen = new Set();
-    return pool.filter(question => {
-      const group = questionGroupId(question.id);
-      if (seen.has(group)) return false;
-      seen.add(group);
-      return true;
-    });
+    return pool.filter(
+      /** Behält je redaktioneller Gruppe nur einen Vertreter. */
+      question => {
+        const group = questionGroupId(question.id);
+        if (seen.has(group)) return false;
+        seen.add(group);
+        return true;
+      });
   }
 
   /**
@@ -251,10 +253,12 @@
   function shuffledForRun(items, key) {
     let seed = 2166136261;
     for (const character of key) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619);
-    return randomQuestions(items, items.length, limit => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return Math.floor(seed / 4294967296 * limit);
-    });
+    return randomQuestions(items, items.length,
+      /** Berechnet den nächsten reproduzierbaren Index unterhalb der Obergrenze. */
+      limit => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return Math.floor(seed / 4294967296 * limit);
+      });
   }
 
   const topicsBySourceCategory = new Map([

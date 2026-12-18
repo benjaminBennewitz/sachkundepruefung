@@ -194,15 +194,17 @@
     summary.append(ui.node('span', `${entry.date} · Version ${entry.version}`, 'release-entry-meta'),
       ui.node('strong', entry.title, 'release-entry-title'));
     body.append(ui.node('p', entry.message));
-    entry.features.forEach(([title, text], index) => {
-      const section = ui.node('section');
-      const number = ui.node('span', String(index + 1).padStart(2, '0'), 'release-number');
-      const copy = ui.node('div');
-      number.setAttribute('aria-hidden', 'true');
-      copy.append(ui.node('h3', title), ui.node('p', text));
-      section.append(number, copy);
-      body.append(section);
-    });
+    entry.features.forEach(
+      /** Erzeugt einen Abschnitt je Versionshinweis. */
+      ([title, text], index) => {
+        const section = ui.node('section');
+        const number = ui.node('span', String(index + 1).padStart(2, '0'), 'release-number');
+        const copy = ui.node('div');
+        number.setAttribute('aria-hidden', 'true');
+        copy.append(ui.node('h3', title), ui.node('p', text));
+        section.append(number, copy);
+        body.append(section);
+      });
     details.append(summary, body);
     return details;
   }
@@ -246,11 +248,13 @@
     }
 
     for (const link of document.querySelectorAll('[data-open-release]')) {
-      link.addEventListener('click', async event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        await openUpdate(link);
-      });
+      link.addEventListener('click',
+        /** Öffnet die Hinweise nur bei regulärer Aktivierung. */
+        async event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          await openUpdate(link);
+        });
     }
     /* Die Anmeldung erfolgt vor dem ersten await dieser Bindung und behält dadurch ihren Vorrang. */
     if (automatic && seenVersion() !== release.version) await openUpdate();

@@ -10,6 +10,7 @@
   const trainer = window.LHUNDG_TRAINER;
   const prefix = 'lhundg-exam-result-v1:';
   const { node } = trainer.dom;
+  /** Meldet fehlgeschlagene Änderungen am Testverlauf. */
   const reportError = () => window.LHUNDG_UI.toast('Testergebnisse konnten nicht gelöscht werden.', { type: 'warning' });
 
   /** Löscht ausschließlich bestätigte Ergebnisschlüssel des betroffenen Profils. */
@@ -63,6 +64,7 @@
     return actions;
   }
 
+  /** Erstellt die gemeinsamen Aktionen für die angezeigten Versuche. */
   function forAll(rows, session, refresh) {
     const discard = trainer.dom.button('Prüfungsverlauf löschen', 'secondary exam-history-delete',
       () => remove(rows, session, refresh, discard, true));

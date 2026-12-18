@@ -225,6 +225,7 @@ window.LHUNDG_TRAINER.Results = class Results {
       bar.append(segment);
     }
     const actions = this.dom.node('div', undefined, 'catalogue-end-actions');
+    /** Gibt der ersten Ergebnisaktion das höchste visuelle Gewicht. */
     const add = (label, action) => actions.append(this.dom.button(label, actions.children.length ? 'secondary' : 'primary', action));
     if (groups.open.length) add(`Offene Fragen beantworten (${groups.open.length})`, () => this.view.goTo(groups.open[0].id, { keepFilters: true }));
     if (groups.pending.length) add(`Antworten auswerten (${groups.pending.length})`, () => { this.markEvaluated(groups.pending); this.showCatalogueEnd(); });

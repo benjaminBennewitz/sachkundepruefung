@@ -5,6 +5,7 @@
  * @description Prüft autorisierte Quelldaten, dedupliziert Fragen und schreibt ein gemeinsames Datenmodul.
  * @author Benjamin Bennewitz [B²]
  */
+import { regionalModule } from './build-catalogues.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -63,6 +64,102 @@ function validSourceId(value) {
   return typeof value === 'string' && /^[A-Z0-9][A-Z0-9._-]{0,29}$/u.test(value);
 }
 
+/** Prüft die Freigabe und die erwartete Anzahl vor der ersten Übernahme. */
+function checkPack(pack, editions, result) {
+  assert(Object.hasOwn(editions, pack.id), `Unbekannter Katalog: ${pack.id}`);
+  assert(!Object.hasOwn(result.catalogues, pack.id), `Katalog doppelt: ${pack.id}`);
+  assert(typeof pack.permission === 'string' && Boolean(pack.permission.trim()), `Nutzungsgrundlage fehlt: ${pack.id}`);
+  assert(Array.isArray(pack.entries) && pack.entries.length, `Leerer Katalog: ${pack.id}`);
+  const edition = editions[pack.id];
+  const expected = edition.count ?? pack.expectedCount;
+  assert(Number.isInteger(expected) && expected > 0 && pack.entries.length === expected,
+    `Unvollständiger Katalog ${pack.id}: erwartet ${expected}, gefunden ${pack.entries.length}`);
+  return edition;
+}
+
+/** Prüft Antwortschlüssel, Bildquellen und Pflichtfelder einer neuen Frage. */
+function validateInput(entry, sourceId, originals) {
+  const input = entry.question;
+  const { type, prompt, category, options, answers, correct, requiresVisual, images,
+    mappingKeys, mappingChoices, mappingLabels, mappingTargets, note } = input;
+  const asset = /^assets\/questions\/regional\/[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpg|jpeg)$/iu;
+  assert(typeof prompt === 'string' && prompt.trim() && typeof category === 'string' && category.trim(),
+    `Fragetext oder Thema fehlt: ${sourceId}`);
+  assert(type === 'multi' || type === 'mapping', `Ungültiger Fragetyp: ${sourceId}`);
+  assert(Array.isArray(options) && options.every(value => /^[A-G]$/u.test(value)) &&
+    (type === 'mapping' || options.length), `Ungültige Antwortoptionen: ${sourceId}`);
+  assert(answers && options.every(value => Object.hasOwn(answers, value) && typeof answers[value] === 'string' && answers[value].trim()),
+    `Fehlender Antworttext: ${sourceId}`);
+  assert(Array.isArray(correct) && correct.length && new Set(correct).size === correct.length,
+    `Fehlender oder doppelter Lösungsschlüssel: ${sourceId}`);
+  assert(typeof requiresVisual === 'boolean' && Array.isArray(images) && images.every(path => asset.test(path) ||
+    originals.some(original => original.images?.includes(path))), `Ungültiger Bildpfad: ${sourceId}`);
+  assert(note === undefined || typeof note === 'string', `Ungültiger Quellenhinweis: ${sourceId}`);
+}
+
+/** Berechnet die dauerhafte Kennung unabhängig von der Position im Katalog. */
+function buildCandidate(entry, pack, edition, originals) {
+  const { sourceId, sourcePage } = entry;
+  const input = entry.question;
+  const { type, prompt, category, options, answers, correct, requiresVisual, images,
+    mappingKeys, mappingChoices, mappingLabels, mappingTargets, note } = input;
+  validateInput(entry, sourceId, originals);
+  const content = { type, prompt, options, answers, correct, requiresVisual, images,
+    mappingKeys, mappingChoices, mappingLabels, mappingTargets };
+  const key = signature(content);
+  const uid = `regional-q-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`;
+  const candidate = {
+    id: numericId(uid), uid, source: edition.title, sourceKey: `regional-${pack.id}`, sourceId, sourcePage,
+    type, prompt, category, options, answers, correct, requiresVisual, images,
+    mappingKeys, mappingChoices, mappingLabels, mappingTargets, note
+  };
+  // Auch Kandidaten, die auf eine vorhandene Frage verweisen sollen, müssen strukturell vollständig sein.
+  checkQuestions([candidate], {}, root);
+  return { candidate, key };
+}
+
+/** Verwendet bei identischem Inhalt die vorhandene ID und aktualisiert beide Indizes gemeinsam. */
+function registerCandidate(entry, pack, edition, state) {
+  const { originals, bySignature, byUid, ids, result } = state;
+  const { candidate, key } = buildCandidate(entry, pack, edition, originals);
+  let question = bySignature.get(key);
+  if (!question) {
+    question = candidate;
+    assert(!ids.has(question.id), `Kollidierende Fragen-ID: ${question.uid}`);
+    ids.add(question.id);
+    result.questions.push(question);
+    byUid.set(question.uid, question);
+    bySignature.set(key, question);
+  }
+  return question;
+}
+
+/** Prüft doppelte Quellnummern und doppelte Fragen getrennt je Katalog. */
+function compileEntries(pack, edition, state) {
+  const numbers = new Set();
+  const localIds = new Set();
+  const { byUid } = state;
+  return pack.entries.map(
+    /** Verknüpft eine Quellposition mit genau einer geprüften Frage. */
+    entry => {
+      const { sourceId, sourcePage } = entry;
+      assert(validSourceId(sourceId) && !numbers.has(sourceId), `Ungültige oder doppelte Originalnummer: ${pack.id}/${sourceId}`);
+      assert(sourcePage === undefined || (Number.isInteger(sourcePage) && sourcePage > 0), `Ungültige PDF-Seite: ${sourceId}`);
+      assert(Boolean(entry.ref) !== Boolean(entry.question), `Genau eine Referenz oder Frage nötig: ${sourceId}`);
+      numbers.add(sourceId);
+
+      let question = byUid.get(entry.ref);
+      if (entry.ref) {
+        assert(question, `Unbekannte Fragenreferenz: ${entry.ref}`);
+      } else {
+        question = registerCandidate(entry, pack, edition, state);
+      }
+      assert(!localIds.has(question.id), `Dieselbe Frage steht zweimal in einem Katalog: ${pack.id}/${sourceId}`);
+      localIds.add(question.id);
+      return { id: question.id, sourceId, sourcePage };
+    });
+}
+
 /**
  * Prüft einen vollständig erfassten Satz Kataloge und teilt identische Fragen über Referenzen.
  * @param {object[]} packs Autorisierte Kataloge; Originalnummern und Reihenfolge stammen aus der Vorlage.
@@ -84,70 +181,10 @@ export function compileCatalogues(packs, base = readCatalogueBase()) {
     if (!bySignature.has(key)) bySignature.set(key, question);
   }
 
+  const state = { originals, bySignature, byUid, ids, result };
   for (const pack of packs) {
-    assert(Object.hasOwn(editions, pack.id), `Unbekannter Katalog: ${pack.id}`);
-    assert(!Object.hasOwn(result.catalogues, pack.id), `Katalog doppelt: ${pack.id}`);
-    assert(typeof pack.permission === 'string' && Boolean(pack.permission.trim()), `Nutzungsgrundlage fehlt: ${pack.id}`);
-    assert(Array.isArray(pack.entries) && pack.entries.length, `Leerer Katalog: ${pack.id}`);
-    const edition = editions[pack.id];
-    const expected = edition.count ?? pack.expectedCount;
-    assert(Number.isInteger(expected) && expected > 0 && pack.entries.length === expected,
-      `Unvollständiger Katalog ${pack.id}: erwartet ${expected}, gefunden ${pack.entries.length}`);
-
-    const numbers = new Set();
-    const localIds = new Set();
-    result.catalogues[pack.id] = pack.entries.map(entry => {
-      const { sourceId, sourcePage } = entry;
-      assert(validSourceId(sourceId) && !numbers.has(sourceId), `Ungültige oder doppelte Originalnummer: ${pack.id}/${sourceId}`);
-      assert(sourcePage === undefined || (Number.isInteger(sourcePage) && sourcePage > 0), `Ungültige PDF-Seite: ${sourceId}`);
-      assert(Boolean(entry.ref) !== Boolean(entry.question), `Genau eine Referenz oder Frage nötig: ${sourceId}`);
-      numbers.add(sourceId);
-
-      let question = byUid.get(entry.ref);
-      if (entry.ref) {
-        assert(question, `Unbekannte Fragenreferenz: ${entry.ref}`);
-      } else {
-        const input = entry.question;
-        const { type, prompt, category, options, answers, correct, requiresVisual, images,
-          mappingKeys, mappingChoices, mappingLabels, mappingTargets, note } = input;
-        const asset = /^assets\/questions\/regional\/[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpg|jpeg)$/iu;
-        assert(typeof prompt === 'string' && prompt.trim() && typeof category === 'string' && category.trim(),
-          `Fragetext oder Thema fehlt: ${sourceId}`);
-        assert(type === 'multi' || type === 'mapping', `Ungültiger Fragetyp: ${sourceId}`);
-        assert(Array.isArray(options) && options.every(value => /^[A-G]$/u.test(value)) &&
-          (type === 'mapping' || options.length), `Ungültige Antwortoptionen: ${sourceId}`);
-        assert(answers && options.every(value => Object.hasOwn(answers, value) && typeof answers[value] === 'string' && answers[value].trim()),
-          `Fehlender Antworttext: ${sourceId}`);
-        assert(Array.isArray(correct) && correct.length && new Set(correct).size === correct.length,
-          `Fehlender oder doppelter Lösungsschlüssel: ${sourceId}`);
-        assert(typeof requiresVisual === 'boolean' && Array.isArray(images) && images.every(path => asset.test(path) ||
-          originals.some(original => original.images?.includes(path))), `Ungültiger Bildpfad: ${sourceId}`);
-        assert(note === undefined || typeof note === 'string', `Ungültiger Quellenhinweis: ${sourceId}`);
-        const content = { type, prompt, options, answers, correct, requiresVisual, images,
-          mappingKeys, mappingChoices, mappingLabels, mappingTargets };
-        const key = signature(content);
-        const uid = `regional-q-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`;
-        const candidate = {
-          id: numericId(uid), uid, source: edition.title, sourceKey: `regional-${pack.id}`, sourceId, sourcePage,
-          type, prompt, category, options, answers, correct, requiresVisual, images,
-          mappingKeys, mappingChoices, mappingLabels, mappingTargets, note
-        };
-        // Auch Kandidaten, die auf eine vorhandene Frage verweisen sollen, müssen strukturell vollständig sein.
-        checkQuestions([candidate], {}, root);
-        question = bySignature.get(key);
-        if (!question) {
-          question = candidate;
-          assert(!ids.has(question.id), `Kollidierende Fragen-ID: ${question.uid}`);
-          ids.add(question.id);
-          result.questions.push(question);
-          byUid.set(question.uid, question);
-          bySignature.set(key, question);
-        }
-      }
-      assert(!localIds.has(question.id), `Dieselbe Frage steht zweimal in einem Katalog: ${pack.id}/${sourceId}`);
-      localIds.add(question.id);
-      return { id: question.id, sourceId, sourcePage };
-    });
+    const edition = checkPack(pack, editions, result);
+    result.catalogues[pack.id] = compileEntries(pack, edition, state);
   }
   result.allQuestionIds = extendAllPool(base, result);
   return result;
@@ -194,16 +231,10 @@ function start(files) {
         checkQuestions([...readCatalogueBase().LHUNDG_QUESTIONS, ...result.questions, ...result.ownQuestions], {}, root);
       }
     }
-    const json = JSON.stringify(result, null, 2).replace(/[\u2028\u2029]/gu, value =>
-      value === '\u2028' ? '\\u2028' : '\\u2029');
-    const header = '/* scripts/learning/regional-packs.js */\n\n' +
-      '/**\n' +
-      ' * @file Regionale Lernkataloge.\n' +
-      ' * @description Enthält die deduplizierten Fragen und ihre Positionen in den Originalfassungen.\n' +
-      ' * @author Benjamin Bennewitz [B²]\n' +
-      ' */\n';
+    const source = resolve(root, 'docs/catalogues/regional-packs.json');
+    writeFileSync(source, JSON.stringify(result, null, 2) + '\n');
     const temp = `${target}.${process.pid}.tmp`;
-    writeFileSync(temp, `${header}window.LHUNDG_REGIONAL_PACKS = ${json};\n`.replace(/\n/gu, '\r\n'), { flag: 'wx' });
+    writeFileSync(temp, regionalModule(result).replace(/\n/gu, '\r\n'), { flag: 'wx' });
     renameSync(temp, target);
   }
   const total = Object.values(result.catalogues).reduce((sum, entries) => sum + entries.length, 0);

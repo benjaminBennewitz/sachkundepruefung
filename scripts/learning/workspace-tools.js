@@ -19,6 +19,7 @@
       const always = toggle.dataset.fold === 'always';
       let expanded = false;
       let closing;
+      /** Schließt die Arbeitsleiste und berücksichtigt die Fokusführung. */
       function close(immediate = false) {
         if (closing && !immediate) return;
         if (!immediate && expanded && content.animate && !document.body.classList.contains('tv-mode') &&
@@ -27,6 +28,7 @@
           closing = content.animate([{opacity:1,transform:'none'}, {opacity:0,transform:shift}], {
             duration:160, easing:'ease-in', fill:'forwards'
           });
+          /** Räumt den temporären Animationszustand nach dem letzten Bild auf. */
           closing.onfinish = () => close(true);
           return;
         }
@@ -52,30 +54,37 @@
           if (content.contains(document.activeElement)) toggle.focus({ preventScroll: true });
         }
       }
-      toggle.addEventListener('click', () => {
-        if (always && expanded) { close(); return; }
-        if (always && !expanded) {
-          closeActive?.();
-          closeActive = () => close(true);
-        }
-        expanded = !expanded;
-        refresh();
-      });
+      toggle.addEventListener('click',
+        /** Berücksichtigt dauerhaft sichtbare Werkzeuge bei der Umschaltung. */
+        () => {
+          if (always && expanded) { close(); return; }
+          if (always && !expanded) {
+            closeActive?.();
+            /** Schließt das bisher geöffnete Werkzeug vor einem Wechsel. */
+            closeActive = () => close(true);
+          }
+          expanded = !expanded;
+          refresh();
+        });
       if (always) {
         // Die Leiste bleibt beim Lernen offen, bis sie ausdrücklich geschlossen wird.
-        content.addEventListener('click', event => {
-          if (event.target.closest('.drawer-close')) {
-            close();
-            toggle.focus({ preventScroll: true });
-          }
-        });
-        document.addEventListener('keydown', event => {
-          if (expanded && !document.body.classList.contains('quiet-study') && event.key === 'Escape' && !event.defaultPrevented &&
-              !document.querySelector('dialog[open]') && !window.LHUNDG_UI_PARTS.activeSelect) {
-            close();
-            toggle.focus();
-          }
-        });
+        content.addEventListener('click',
+          /** Prüft, ob der Klick außerhalb des aktiven Werkzeugs liegt. */
+          event => {
+            if (event.target.closest('.drawer-close')) {
+              close();
+              toggle.focus({ preventScroll: true });
+            }
+          });
+        document.addEventListener('keydown',
+          /** Schließt nur das aktuell geöffnete Werkzeug. */
+          event => {
+            if (expanded && !document.body.classList.contains('quiet-study') && event.key === 'Escape' && !event.defaultPrevented &&
+                !document.querySelector('dialog[open]') && !window.LHUNDG_UI_PARTS.activeSelect) {
+              close();
+              toggle.focus();
+            }
+          });
 
       }
       compact.addEventListener('change', refresh);
@@ -88,6 +97,7 @@
   // Temporärer Lesemodus. Der Schalter bleibt zum Verlassen immer erreichbar.
   const quiet = document.getElementById('quietToggle');
   if (quiet) {
+    /** Koordiniert die Sichtbarkeit der Werkzeuge im Ruhemodus. */
     const setQuiet = active => {
       document.body.classList.toggle('quiet-study', active);
       quiet.setAttribute('aria-pressed', String(active));
@@ -96,10 +106,12 @@
       quiet.focus({ preventScroll: true });
     };
     quiet.addEventListener('click', () => setQuiet(quiet.getAttribute('aria-pressed') !== 'true'));
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && quiet.getAttribute('aria-pressed') === 'true' &&
-          !event.defaultPrevented && !document.querySelector('dialog[open]')) setQuiet(false);
-    });
+    document.addEventListener('keydown',
+      /** Behandelt Tastaturaktionen im Ruhemodus. */
+      event => {
+        if (event.key === 'Escape' && quiet.getAttribute('aria-pressed') === 'true' &&
+            !event.defaultPrevented && !document.querySelector('dialog[open]')) setQuiet(false);
+      });
   }
   const depot = document.getElementById('learningToolDepot');
   const modal = document.querySelector('.ui-modal');
@@ -111,6 +123,7 @@
 
   // Im Lernprofil ersetzen Unterseiten den Inhalt derselben Leiste.
   // Die Steuerelemente bleiben erhalten und behalten ihre Ereignisbindungen.
+  /** Verbindet ein Werkzeug mit seiner Seitenleiste und der Rückkehr zur Frage. */
   function bindDrawerTool(trigger, panel) {
     const name = trigger.dataset.learningTool;
     const content = document.getElementById('learning-' + name);
@@ -120,6 +133,7 @@
     back.className = 'drawer-back';
     back.textContent = '← Lernprofil';
     trigger.setAttribute('aria-controls', content.id);
+    /** Beendet die aktive Werkzeugansicht. */
     function leave() {
       window.LHUNDG_UI_PARTS.activeSelect?.close();
       depot.append(content);
@@ -130,21 +144,78 @@
       panel.scrollTop = 0;
     }
     back.addEventListener('click', leave);
-    trigger.addEventListener('click', () => {
-      panel.dataset.tool = name;
-      heading.textContent = name === 'tests' ? 'Testreihen' : 'Fragenübersicht';
-      content.querySelector('details').open = true;
-      panel.append(back, content);
-      panel.scrollTop = 0;
-      back.focus({ preventScroll: true });
-    });
-    panel.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && panel.dataset.tool === name && !event.defaultPrevented &&
-          !window.LHUNDG_UI_PARTS.activeSelect) {
-        event.preventDefault();
-        leave();
+    trigger.addEventListener('click',
+      /** Verschiebt den Werkzeuginhalt in die geöffnete Seitenleiste. */
+      () => {
+        panel.dataset.tool = name;
+        heading.textContent = name === 'tests' ? 'Testreihen' : 'Fragenübersicht';
+        content.querySelector('details').open = true;
+        panel.append(back, content);
+        panel.scrollTop = 0;
+        back.focus({ preventScroll: true });
+      });
+    panel.addEventListener('keydown',
+      /** Überlässt Escape zuerst einer geöffneten Auswahlliste. */
+      event => {
+        if (event.key === 'Escape' && panel.dataset.tool === name && !event.defaultPrevented &&
+            !window.LHUNDG_UI_PARTS.activeSelect) {
+          event.preventDefault();
+          leave();
+        }
+      });
+  }
+
+  /** Schließt offene Auswahllisten, bevor der Dialog den Fokus abgibt. */
+  function bindContinuation(content) {
+    let returnToQuestion = false;
+    /** Merkt sich, ob der Fokus nach der Aktion zur Frage zurückkehren soll. */
+    const continueAction = event => {
+      returnToQuestion = Boolean(event.target.closest('.nav-q, #intermediate, #evaluate'));
+      if (event.target.closest('.nav-q, #startExam, #intermediate, #evaluate, [data-free-random], [data-free-custom]')) {
+        window.LHUNDG_UI_PARTS.activeSelect?.close();
+        modal.close('continue');
       }
-    });
+    };
+    content.addEventListener('click', continueAction, true);
+    return {
+      /** Gibt den ausgeliehenen Inhalt ohne Dialoglistener zurück. */
+      release() {
+        content.removeEventListener('click', continueAction, true);
+        return returnToQuestion;
+      }
+    };
+  }
+
+  /** Gibt Legende und Inhalt auch bei abgebrochener Dialoganzeige zurück. */
+  function restoreTool(content, legend, details, returnToQuestion) {
+    if (legend) details.insertBefore(legend, content.querySelector('#questionNav'));
+    depot.append(content);
+    if (returnToQuestion) {
+
+      const target = document.querySelector('#result:not([hidden]), .question-prompt');
+      target?.focus({ preventScroll: true });
+    }
+  }
+
+  /** Hält gleichzeitige Aufrufe bis zur Rückgabe des Werkzeugs zurück. */
+  async function openTool(trigger) {
+    if (opening) return;
+    opening = true;
+    const name = trigger.dataset.learningTool;
+    const content = document.getElementById(`learning-${name}`);
+    const [title, message] = definitions[name];
+    const details = content.querySelector('details');
+    const legend = name === 'overview' ? content.querySelector('.nav-legend') : null;
+    if (details) details.open = true;
+    const continuation = bindContinuation(content);
+    try {
+      await window.LHUNDG_UI.modal({ title, message, content, returnFocus: trigger,
+        stickyHeader: legend, closeButton: true, actions: [] });
+    } finally {
+      window.LHUNDG_UI_PARTS.activeSelect?.close();
+      restoreTool(content, legend, details, continuation.release());
+      opening = false;
+    }
   }
 
   for (const trigger of document.querySelectorAll('[data-learning-tool]')) {
@@ -154,39 +225,6 @@
       continue;
     }
     trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.addEventListener('click', async () => {
-      if (opening) return;
-      opening = true;
-      const name = trigger.dataset.learningTool;
-      const content = document.getElementById(`learning-${name}`);
-      const [title, message] = definitions[name];
-      const details = content.querySelector('details');
-      const legend = name === 'overview' ? content.querySelector('.nav-legend') : null;
-      if (details) details.open = true;
-      let returnToQuestion = false;
-      const continueAction = event => {
-        returnToQuestion = Boolean(event.target.closest('.nav-q, #intermediate, #evaluate'));
-        if (event.target.closest('.nav-q, #startExam, #intermediate, #evaluate, [data-free-random], [data-free-custom]')) {
-          window.LHUNDG_UI_PARTS.activeSelect?.close();
-          modal.close('continue');
-        }
-      };
-      content.addEventListener('click', continueAction, true);
-      try {
-        await window.LHUNDG_UI.modal({ title, message, content, returnFocus: trigger,
-          stickyHeader: legend, closeButton: true, actions: [] });
-      } finally {
-        window.LHUNDG_UI_PARTS.activeSelect?.close();
-        content.removeEventListener('click', continueAction, true);
-        if (legend) details.insertBefore(legend, content.querySelector('#questionNav'));
-        depot.append(content);
-        if (returnToQuestion) {
-
-          const target = document.querySelector('#result:not([hidden]), .question-prompt');
-          target?.focus({ preventScroll: true });
-        }
-        opening = false;
-      }
-    });
+    trigger.addEventListener('click', () => openTool(trigger));
   }
 })();

@@ -19,25 +19,44 @@ function load(name, scope) {
 
 /** Minimales natives Detail mit Summary und auslösbaren Ereignissen. */
 function detail(group) {
-  const summary = { handlers: {}, addEventListener(name, handler) { this.handlers[name] = handler; },
+  const summary = { handlers: {},
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+    addEventListener(name, handler) { this.handlers[name] = handler; },
+    /** Bildet das Setzen eines DOM-Attributs im Test ab. */
     setAttribute() {}, textContent: 'Stadt und Herkunft' };
   return { summary, open: false, handlers: {},
+    /** Liest den Attributwert aus dem Testknoten. */
     getAttribute: name => name === 'name' ? group : null,
-    removeAttribute() {}, querySelector: () => summary,
+    /** Entfernt ein Attribut aus dem Testmodell. */
+    removeAttribute() {}, /** Löst den im Test benötigten Selektor ohne Browser auf. */ querySelector: () => summary,
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener(name, handler) { this.handlers[name] = handler; },
+    /** Ersetzt die Layoutmessung durch die Geometrie des Testfalls. */
     getBoundingClientRect() { return { height: this.open ? 160 : 40 }; },
-    classList: { add() {}, remove() {} } };
+    classList: {
+      /** Simuliert das Hinzufügen zum aktuellen Bestand. */
+      add() {},
+      /** Simuliert das Entfernen aus dem Testzustand. */
+      remove() {} } };
 }
 
 /** Nativer Summary-Klick mit unverändertem Linkverhalten. */
 function click() {
-  return { defaultPrevented: false, button: 0, target: { closest: () => null }, preventDefault() {} };
+  return { defaultPrevented: false, button: 0, target: {
+    /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */
+    closest: () => null },
+    /** Ersetzt die native Unterdrückung der Standardaktion. */
+    preventDefault() {} };
 }
 
 test('FAQ öffnet stets nur einen Eintrag derselben Gruppe; andere Details bleiben unabhängig', () => {
   const entries = [detail('faq'), detail('faq'), detail(null)];
   const window = {};
-  load('shared', { window, document: { querySelectorAll: () => entries }, matchMedia: () => ({ matches: true }) });
+  load('shared', { window, document: {
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => entries },
+    /** Liefert die für den Test gewählte Medienbedingung. */
+    matchMedia: () => ({ matches: true }) });
   window.LHUNDG_UI_PARTS.bindDetails();
   entries[0].summary.handlers.click(click());
   assert.equal(entries[0].open, true);
@@ -52,27 +71,49 @@ test('FAQ öffnet stets nur einen Eintrag derselben Gruppe; andere Details bleib
 function page({ learning = false } = {}) {
   const city = detail(null);
   const content = {};
+  /** Löst den im Test benötigten Selektor ohne Browser auf. */
   city.querySelector = selector => selector === '.city-content' ? content : city.summary;
+  /** Bildet das Anhängen an den Testknoten ab. */
   city.append = node => { city.restored = node; };
   const listeners = {};
   const controls = [];
   const placements = [];
   const calls = [];
-  const ui = { node: (tag, text) => ({ textContent: text, handlers: {}, setAttribute() {}, classList: { toggle() {} },
+  const ui = {
+    /** Erzeugt einen vereinfachten Knoten für die getestete Ansicht. */
+    node: (tag, text) => ({ textContent: text, handlers: {},
+    /** Bildet das Setzen eines DOM-Attributs im Test ab. */
+    setAttribute() {}, classList: {
+    /** Bildet den Zustandswechsel der getesteten Klasse ab. */
+    toggle() {} },
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener(name, handler) { this.handlers[name] = handler; } }) };
   const window = { LHUNDG_UI_PARTS: ui, scrollY: 0,
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener(name, handler) { listeners[name] = handler; },
+    /** Bildet den Positionswechsel ohne Browserfenster ab. */
     scrollTo(options) { calls.push(options); } };
-  const document = { querySelectorAll: () => [city],
+  const document = { /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */ querySelectorAll: () => [city],
+    /** Löst IDs gegen die Testelemente auf. */
     getElementById: id => learning && id === 'learningScrollTop' ?
-      { append(node) { controls.push(node); placements.push('learning'); } } : null,
-    body: { append(node) { controls.push(node); placements.push('body'); } },
-    querySelector: () => ({ focus() { calls.push('focus'); } }) };
-  load('page-tools', { window, document, matchMedia: () => ({ matches: true }) });
+      { /** Bildet das Anhängen an den Testknoten ab. */ append(node) { controls.push(node); placements.push('learning'); } } : null,
+    body: { /** Bildet das Anhängen an den Testknoten ab. */ append(node) { controls.push(node); placements.push('body'); } },
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: () => ({ /** Simuliert den Fokuswechsel ohne Browserfenster. */ focus() { calls.push('focus'); } }) };
+  load('page-tools', { window, document,
+    /** Liefert die für den Test gewählte Medienbedingung. */
+    matchMedia: () => ({ matches: true }) });
   let close;
   let dialog;
-  ui.bindPageTools({ open(options) { dialog = options; return new Promise(resolve => { close = resolve; }); } });
-  return { window, city, content, controls, placements, calls, listeners, close: () => close('close'), get dialog() { return dialog; } };
+  ui.bindPageTools({
+    /** Ersetzt den Dialogaufruf durch eine kontrollierte Testantwort. */
+    open(options) { dialog = options; return new Promise(/** Steuert den Abschluss des asynchronen Testschritts. */
+    resolve => { close = resolve; }); } });
+  return { window, city, content, controls, placements, calls, listeners,
+    /** Simuliert das Schließen ohne nativen Browserdialog. */
+    close: () => close('close'),
+    /** Erzeugt den Dialogersatz für den Testablauf. */
+    get dialog() { return dialog; } };
 }
 
 test('Ortsinhalt öffnet im gemeinsamen Dialog und kehrt in den geschlossenen Eintrag zurück', async () => {
@@ -119,25 +160,39 @@ function sourcePage(hash = '#rhein97') {
   const cards = ['rhein97', 'koeln'].map(id => {
     const classes = new Set();
     return { id, classes, calls: [], classList: {
-      add: name => classes.add(name), remove: name => classes.delete(name)
-    }, scrollIntoView(options) { this.calls.push(options); } };
+      /** Simuliert das Hinzufügen zum aktuellen Bestand. */
+      add: name => classes.add(name), /** Simuliert das Entfernen aus dem Testzustand. */ remove: name => classes.delete(name)
+    }, /** Ersetzt das native Scrollen zum Zielknoten. */ scrollIntoView(options) { this.calls.push(options); } };
   });
   const window = { location: { hash }, scrollY: 0, LHUNDG_UI_PARTS: {
-    node: () => ({ setAttribute() {}, addEventListener() {} })
-  }, addEventListener(name, handler) {
+    /** Erzeugt einen vereinfachten Knoten für die getestete Ansicht. */
+    node: () => ({
+      /** Bildet das Setzen eines DOM-Attributs im Test ab. */
+      setAttribute() {},
+      /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+      addEventListener() {} })
+  }, /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */ addEventListener(name, handler) {
     if (!handlers.has(name)) handlers.set(name, new Set());
     handlers.get(name).add(handler);
-  }, removeEventListener(name, handler) { handlers.get(name)?.delete(handler); },
+  }, /** Simuliert das Abmelden eines Ereignishandlers. */ removeEventListener(name, handler) { handlers.get(name)?.delete(handler); },
+  /** Ersetzt die echte Wartezeit durch die Zeitsteuerung des Tests. */
   setTimeout(handler) { timers.set(++nextTimer, handler); return nextTimer; },
+  /** Bildet den Abbruch eines geplanten Aufrufs ab. */
   clearTimeout(id) { timers.delete(id); } };
   const document = {
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
     querySelectorAll: selector => selector === '.source-card[id]' ? cards : [],
-    getElementById: () => null, body: { append() {} }
+    /** Löst IDs gegen die Testelemente auf. */
+    getElementById: () => null, body: { /** Bildet das Anhängen an den Testknoten ab. */ append() {} }
   };
-  load('page-tools', { window, document, matchMedia: () => ({ matches: false }) });
+  load('page-tools', { window, document,
+    /** Liefert die für den Test gewählte Medienbedingung. */
+    matchMedia: () => ({ matches: false }) });
   window.LHUNDG_UI_PARTS.bindPageTools({});
   return { window, cards,
+    /** Löst ein Ereignis mit den übergebenen Testdaten aus. */
     emit(name, event = {}) { for (const handler of [...handlers.get(name) || []]) handler(event); },
+    /** Wartet auf die noch ausstehenden asynchronen Testschritte. */
     settle() { const queued = [...timers.values()]; timers.clear(); queued.forEach(handler => handler()); }
   };
 }
@@ -184,40 +239,67 @@ function foundationsPage(hash = '', group = 'foundations') {
     group === 'guide' ? ['bewertung', 'lernstand', 'tastatur'] : group === 'sources' ?
     ['katalogquellen', 'regionale-kataloge', 'gesetze', 'pruefstellenauskuenfte', 'abbildungen'] :
     ['einzug', 'lernen-verstehen', 'begegnungen', 'unterwegs', 'gesundheit'];
+  /** Erzeugt ein Element für das nachgebildete Dokument. */
   const element = () => ({ attributes: {}, handlers: {},
+    /** Bildet das Setzen eines DOM-Attributs im Test ab. */
     setAttribute(name, value) { this.attributes[name] = value; },
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener(name, handler) { this.handlers[name] = handler; },
+    /** Simuliert den Fokuswechsel ohne Browserfenster. */
     focus() { this.focused = true; }
   });
   const tabs = chapters.map((id, index) => ({ ...element(), hash: `#${id}`,
+    /** Ersetzt die Layoutmessung durch die Geometrie des Testfalls. */
     getBoundingClientRect() { return { left: index * 150 - nav.scrollLeft, right: (index + 1) * 150 - nav.scrollLeft }; }
   }));
   const nestedTargets = group === 'sources' ? {
-    'regional-koeln-2019': { panelIndex: 1, scrollIntoView() { this.scrolled = true; } },
-    'auskunft-aachen': { panelIndex: 3, scrollIntoView() { this.scrolled = true; } }
+    'regional-koeln-2019': { panelIndex: 1,
+      /** Ersetzt das native Scrollen zum Zielknoten. */
+      scrollIntoView() { this.scrolled = true; } },
+    'auskunft-aachen': { panelIndex: 3, /** Ersetzt das native Scrollen zum Zielknoten. */ scrollIntoView() { this.scrolled = true; } }
   } : group === 'travel' ? {
-    'reise-nl': { panelIndex: 1, scrollIntoView() { this.scrolled = true; } }
+    'reise-nl': { panelIndex: 1, /** Ersetzt das native Scrollen zum Zielknoten. */ scrollIntoView() { this.scrolled = true; } }
   } : {};
   const panels = chapters.map((id, index) => ({ ...element(), id: `chapter-${id}`,
+    /** Prüft die Zugehörigkeit im vereinfachten Testmodell. */
     contains: target => target.panelIndex === index }));
-  const nav = { ...element(), querySelectorAll: () => tabs, scrollWidth: tabs.length * 150, clientWidth: 320, scrollLeft: 0,
+  const nav = { ...element(),
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => tabs, scrollWidth: tabs.length * 150, clientWidth: 320, scrollLeft: 0,
+    /** Ersetzt das native Scrollen zum Zielknoten. */
     scrollIntoView() { this.scrolled = true; },
+    /** Ersetzt die Layoutmessung durch die Geometrie des Testfalls. */
     getBoundingClientRect: () => ({ left: 0, right: 320 }) };
   const links = chapters.map(id => ({ ...element(), hash: `#${id}` }));
-  const content = { querySelectorAll: () => panels, classList: { add() {} } };
+  const content = {
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => panels, classList: {
+    /** Simuliert das Hinzufügen zum aktuellen Bestand. */
+    add() {} } };
   const window = {
     location: { hash }, scrollY: 0,
-    history: { pushState(_state, _title, next) { window.location.hash = next; } },
+    history: {
+      /** Simuliert einen zusätzlichen Eintrag im Seitenverlauf. */
+      pushState(_state, _title, next) { window.location.hash = next; } },
     LHUNDG_UI_PARTS: { node: element },
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener(name, handler) { listeners.set(name, handler); }
   };
   const document = {
+    /** Löst IDs gegen die Testelemente auf. */
     getElementById: id => ({ [`${group}Tabs`]: nav, [`${group}Chapters`]: content, ...nestedTargets })[id],
-    querySelectorAll: selector => (group === 'guide' && selector.includes('.masthead-quicklinks')) || (group === 'atlasProfile' && selector.includes('[data-chapter-link="atlasProfile"]')) ? links : [], body: { append() {} }
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: selector => (group === 'guide' && selector.includes('.masthead-quicklinks')) || (group === 'atlasProfile' && selector.includes('[data-chapter-link="atlasProfile"]')) ? links : [], body: {
+      /** Bildet das Anhängen an den Testknoten ab. */
+      append() {} }
   };
-  load('page-tools', { window, document, matchMedia: () => ({ matches: true }) });
+  load('page-tools', { window, document,
+    /** Liefert die für den Test gewählte Medienbedingung. */
+    matchMedia: () => ({ matches: true }) });
   window.LHUNDG_UI_PARTS.bindPageTools({});
-  return { window, tabs, panels, nav, links, nestedTargets, emit: name => listeners.get(name)?.() };
+  return { window, tabs, panels, nav, links, nestedTargets,
+    /** Löst ein Ereignis mit den übergebenen Testdaten aus. */
+    emit: name => listeners.get(name)?.() };
 }
 
 test('Grundlagen zeigen beim direkten Kapitelaufruf genau das passende Tabpanel', () => {
@@ -232,7 +314,7 @@ test('Grundlagen zeigen beim direkten Kapitelaufruf genau das passende Tabpanel'
 
 test('Kapitelwechsel per Pfeiltaste und URL-Historie aktualisieren Auswahl und Sichtbarkeit', () => {
   const p = foundationsPage();
-  const event = { key: 'ArrowRight', preventDefault() {} };
+  const event = { key: 'ArrowRight', /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} };
   p.tabs[0].handlers.keydown(event);
   assert.equal(p.window.location.hash, '#lernen-verstehen');
   assert.equal(p.tabs[1].focused, true);
@@ -247,7 +329,7 @@ test('Kapitelwechsel per Pfeiltaste und URL-Historie aktualisieren Auswahl und S
 test('Registerleiste hält den aktiven Reiter auch bei direktem Aufruf und Tastaturwechsel sichtbar', () => {
   const p = foundationsPage('#gesundheit');
   assert.equal(p.nav.scrollLeft, 430);
-  p.tabs[4].handlers.keydown({ key: 'Home', preventDefault() {} });
+  p.tabs[4].handlers.keydown({ key: 'Home', /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} });
   assert.equal(p.nav.scrollLeft, 0);
   assert.equal(p.tabs[0].attributes['aria-selected'], 'true');
 });
@@ -263,7 +345,7 @@ test('Gut zu wissen öffnet bei einem direkten Sprung das passende Register und 
 
 test('Sprunglinks außerhalb der Registerleiste öffnen das gewählte Hilfethema mit Fokus', () => {
   const p = foundationsPage('', 'guide');
-  p.links[2].handlers.click({ preventDefault() {} });
+  p.links[2].handlers.click({ /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} });
   assert.equal(p.window.location.hash, '#tastatur');
   assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, false]);
   assert.equal(p.tabs[2].focused, true);
@@ -277,7 +359,7 @@ test('Sprunglinks außerhalb der Registerleiste öffnen das gewählte Hilfethema
 test('Ein bereits aktiver Reiter aktualisiert das Fragment nach einem Sprung in einen anderen Abschnitt', () => {
   const p = foundationsPage('#bewertung', 'guide');
   p.window.location.hash = '#reise';
-  p.links[0].handlers.click({ preventDefault() {} });
+  p.links[0].handlers.click({ /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} });
   assert.equal(p.window.location.hash, '#bewertung');
   assert.equal(p.tabs[0].attributes['aria-selected'], 'true');
   assert.equal(p.nav.scrolled, true);
@@ -317,11 +399,11 @@ test('Atlasregister öffnet direkte Sprungziele und den Rechtslink aus dem Steck
   const p = foundationsPage('#groesse', 'atlasProfile');
   assert.equal(p.nav.attributes.role, 'tablist');
   assert.deepEqual(p.panels.map(panel => panel.hidden), [true, true, false, true, true, true, true]);
-  p.links[5].handlers.click({ preventDefault() {} });
+  p.links[5].handlers.click({ /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} });
   assert.equal(p.window.location.hash, '#recht');
   assert.equal(p.tabs[5].focused, true);
   assert.equal(p.panels[5].hidden, false);
-  p.tabs[5].handlers.keydown({ key: 'Home', preventDefault() {} });
+  p.tabs[5].handlers.keydown({ key: 'Home', /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} });
   assert.equal(p.panels[0].hidden, false);
   assert.equal(p.panels[5].hidden, true);
 });

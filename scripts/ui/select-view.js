@@ -168,10 +168,12 @@
       if (option.disabled) item.setAttribute('aria-disabled', 'true');
 
       item.addEventListener('pointerdown', event => event.preventDefault());
-      item.addEventListener('click', () => {
-        // Ein nachträglich gesperrter Eintrag darf beim Klick ebenfalls nicht übernommen werden.
-        if (!option.disabled) this.choose(index);
-      });
+      item.addEventListener('click',
+        /** Berücksichtigt nachträgliche Änderungen am nativen Auswahlmodell. */
+        () => {
+          // Ein nachträglich gesperrter Eintrag darf beim Klick ebenfalls nicht übernommen werden.
+          if (!option.disabled) this.choose(index);
+        });
     }
 
     /**

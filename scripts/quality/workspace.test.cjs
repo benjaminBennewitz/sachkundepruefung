@@ -30,13 +30,26 @@ function load(name, scope) {
 function preferences({ saved = null, blocked = false } = {}) {
   const values = new Map([['learning-progress', 'unverändert']]);
   if (saved !== null) values.set('lhundg-accessibility-v1', saved);
-  const motion = { matches: false, addEventListener(name, handler) { this.changed = handler; } };
+  const motion = {
+    matches: false,
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */ addEventListener(name, handler) {
+      this.changed = handler;
+    }
+  };
   const scope = {
     document: { documentElement: { dataset: {} } },
-    localStorage: { getItem: key => values.get(key) ?? null,
-      setItem(key, value) { if (blocked) throw new Error('gesperrt'); values.set(key, value); } },
+    localStorage: {
+      /** Liest aus dem isolierten Testbestand. */ getItem: key => values.get(key) ?? null,
+      /** Hält Schreibzugriffe im lokalen Testbestand. */
+      setItem(key, value) {
+        if (blocked) throw new Error('gesperrt');
+        values.set(key, value);
+      }
+    },
+    /** Liefert die für den Test gewählte Medienbedingung. */
     matchMedia: () => motion,
-    CustomEvent: class CustomEvent {}, dispatchEvent() {}
+    CustomEvent: class CustomEvent {},
+    /** Löst die nachgebildete Ereigniskette direkt aus. */ dispatchEvent() {}
   };
   scope.window = scope;
   load('accessibility-state', scope);
@@ -73,7 +86,15 @@ test('Entfernte Bewegungs- und Oberflächenoptionen werden auch aus alten Speich
 test('Alte Prüfungslinks behalten Modus, Fragenfolge und TV-Parameter', () => {
   let redirected;
   const href = 'https://hunde-sachkundetrainer.de/nrw/?mode=exam11&ids=4%2C9&tv=1#trainer';
-  load('learning-entry', { URL, location: { href, replace(value) { redirected = value; } } });
+  load('learning-entry', {
+    URL,
+    location: {
+      href,
+      /** Bildet den Austausch im simulierten Browserzustand ab. */ replace(value) {
+        redirected = value;
+      }
+    }
+  });
   const target = new URL(redirected);
   assert.equal(target.pathname, '/nrw/lernen.html');
   assert.equal(target.searchParams.get('ids'), '4,9');
@@ -83,9 +104,16 @@ test('Alte Prüfungslinks behalten Modus, Fragenfolge und TV-Parameter', () => {
 
 test('Startseite und persönliche Geschichte werden ohne Lernauftrag nicht weitergeleitet', () => {
   for (const suffix of ['', '#geschichte', '?utm_source=test']) {
-    load('learning-entry', { URL,
-      location: { href: `https://hunde-sachkundetrainer.de/nrw/${suffix}`,
-        replace() { assert.fail('Unerwartete Weiterleitung'); } } });
+    load('learning-entry', {
+      URL,
+      location: {
+        href: `https://hunde-sachkundetrainer.de/nrw/${suffix}`,
+        /** Bildet den Austausch im simulierten Browserzustand ab. */
+        replace() {
+          assert.fail('Unerwartete Weiterleitung');
+        }
+      }
+    });
   }
 });
 
@@ -102,26 +130,72 @@ function speechEnvironment() {
     { lang: 'en-US', localService: true, name: 'English' },
     { lang: 'de-DE', localService: true, name: 'Deutsch lokal' }
   ];
-  const text = (innerText, hidden = false) => ({ innerText, closest: () => hidden ? {} : null,
-    getClientRects: () => hidden ? [] : [{}], parentElement: { closest: () => null } });
-  const question = { querySelectorAll: selector => {
-    assert(!selector.includes('correct') && !selector.includes('feedback'));
-    return [text('Frage 1'), text('Wie handelt man?'), text('A: Ruhig bleiben'), text('B: Abstand halten'),
-      text('Versteckte Lösung', true)];
-  } };
+  /** Extrahiert den für den Vergleich relevanten Text. */
+  const text = (innerText, hidden = false) => ({
+    innerText,
+    /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */ closest: () => (hidden ? {} : null),
+    /** Simuliert die für den Fokus relevante Sichtbarkeit. */
+    getClientRects: () => (hidden ? [] : [{}]),
+    parentElement: { /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */ closest: () => null }
+  });
+  const question = {
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */ querySelectorAll: selector => {
+      assert(!selector.includes('correct') && !selector.includes('feedback'));
+      return [
+        text('Frage 1'),
+        text('Wie handelt man?'),
+        text('A: Ruhig bleiben'),
+        text('B: Abstand halten'),
+        text('Versteckte Lösung', true)
+      ];
+    }
+  };
   const scope = {
-    LHUNDG_ACCESS: {}, addEventListener() {},
-    document: { getElementById: () => ({}), querySelector: () => question },
+    LHUNDG_ACCESS: {},
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */ addEventListener() {},
+    document: {
+      /** Löst IDs gegen die Testelemente auf. */ getElementById: () => ({}),
+      /** Löst den im Test benötigten Selektor ohne Browser auf. */ querySelector: () => question
+    },
+    /** Liefert Stilwerte ohne Rendering-Engine. */
     getComputedStyle: () => ({ visibility: 'visible' }),
-    SpeechSynthesisUtterance: class SpeechSynthesisUtterance { constructor(value) { this.text = value; } },
-    speechSynthesis: { getVoices: () => voices, addEventListener() {},
-      speak(value) { spoken.push(value); }, cancel() { cancelled += 1; }, pause() {}, resume() {} },
-    MutationObserver: class MutationObserver { constructor(callback) { changedQuestion = callback; } observe() {} }
+    SpeechSynthesisUtterance: class SpeechSynthesisUtterance {
+      /** Initialisiert eine unabhängige Testinstanz. */ constructor(value) {
+        this.text = value;
+      }
+    },
+    speechSynthesis: {
+      /** Stellt die simulierten Systemstimmen bereit. */ getVoices: () => voices,
+      /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */ addEventListener() {},
+      /** Simuliert die Ausgabe ohne Audiogerät. */
+      speak(value) {
+        spoken.push(value);
+      },
+      /** Bildet den Abbruch der Sprachausgabe ab. */ cancel() {
+        cancelled += 1;
+      },
+      /** Simuliert eine Unterbrechung der Wiedergabe. */ pause() {},
+      /** Simuliert das Fortsetzen der Wiedergabe. */ resume() {}
+    },
+    MutationObserver: class MutationObserver {
+      /** Initialisiert eine unabhängige Testinstanz. */ constructor(callback) {
+        changedQuestion = callback;
+      }
+      /** Ersetzt die native Änderungsbeobachtung. */ observe() {}
+    }
   };
   scope.window = scope;
   load('accessibility-speech', scope);
-  return { speech: new scope.LHUNDG_ACCESS.Speech(() => {}), voices, spoken,
-    cancelled: () => cancelled, changeQuestion: () => changedQuestion() };
+  return {
+    speech: new scope.LHUNDG_ACCESS.Speech(
+      /** Erstellt eine Sprachausgabe für die simulierte Warteschlange. */ () => {}
+    ),
+    voices,
+    spoken,
+    /** Liefert den Abbruchzustand des Testfalls. */
+    cancelled: () => cancelled,
+    /** Simuliert den Wechsel der aktuellen Frage. */ changeQuestion: () => changedQuestion()
+  };
 }
 
 test('Vorlesen nutzt ausschließlich lokale deutsche Stimmen und keine verborgenen Lösungen', () => {
@@ -153,15 +227,35 @@ test('Lange Vorlesetexte werden vollständig in kurze Abschnitte aufgeteilt', ()
 });
 
 test('Select-Menüs verbleiben im geöffneten Dialog und übernehmen ihre Kontextfarbe', () => {
-  const scope = { LHUNDG_UI_PARTS: {}, document: { body: { append(menu) { menu.parentElement = this; } } } };
+  const scope = {
+    LHUNDG_UI_PARTS: {},
+    document: {
+      body: {
+        /** Bildet das Anhängen an den Testknoten ab. */ append(menu) {
+          menu.parentElement = this;
+        }
+      }
+    }
+  };
   scope.window = scope;
   load('select-view', scope);
-  const dialog = { append(menu) { menu.parentElement = this; } };
+  const dialog = {
+    /** Bildet das Anhängen an den Testknoten ab. */ append(menu) {
+      menu.parentElement = this;
+    }
+  };
   const menu = { parentElement: scope.document.body, dataset: {} };
-  const view = { menu, trigger: { closest: selector => selector.startsWith('dialog') ? dialog : {} } };
+  const view = {
+    menu,
+    trigger: {
+      /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */ closest: selector =>
+        selector.startsWith('dialog') ? dialog : {}
+    }
+  };
   scope.LHUNDG_UI_PARTS.SelectView.prototype.mountMenu.call(view);
   assert.equal(menu.parentElement, dialog);
   assert.equal(menu.dataset.palette, 'forest');
+  /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */
   view.trigger.closest = () => null;
   scope.LHUNDG_UI_PARTS.SelectView.prototype.mountMenu.call(view);
   assert.equal(menu.parentElement, scope.document.body);
@@ -183,19 +277,46 @@ test('Blau/Orange wird als aktive Statuspalette angewendet und beim nächsten La
 /** Prüft den neuen Schließen-Zugang mit der tatsächlichen gemeinsamen Modalimplementierung. */
 test('Optionaler Dialog-Schließen-Button ist beschriftet und schließt dieselbe native Instanz', () => {
   const ui = {
+    /** Erzeugt einen vereinfachten Knoten für die getestete Ansicht. */
     node(tag, text = '', className = '') {
-      return { tag, text, className, children: [], attributes: {}, handlers: {},
-        append(...items) { this.children.push(...items); },
-        setAttribute(name, value) { this.attributes[name] = value; },
-        addEventListener(name, handler) { this.handlers[name] = handler; } };
+      return {
+        tag,
+        text,
+        className,
+        children: [],
+        attributes: {},
+        handlers: {},
+        /** Bildet das Anhängen an den Testknoten ab. */
+        append(...items) {
+          this.children.push(...items);
+        },
+        /** Bildet das Setzen eines DOM-Attributs im Test ab. */
+        setAttribute(name, value) {
+          this.attributes[name] = value;
+        },
+        /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+        addEventListener(name, handler) {
+          this.handlers[name] = handler;
+        }
+      };
     }
   };
+  /** Ersetzt das grafische Schließsymbol im Testdialog. */
   ui.closeIcon = () => ui.node('span', '', 'ui-close-icon');
   load('modal', { window: { LHUNDG_UI_PARTS: ui } });
   const modal = Object.create(ui.Modal.prototype);
   let closed;
-  modal.dialog = { close(value) { closed = value; } };
-  const card = modal.buildCard({ title: 'Fragenübersicht', message: 'Frage wählen.', closeButton: true, actions: [] });
+  modal.dialog = {
+    /** Simuliert das Schließen ohne nativen Browserdialog. */ close(value) {
+      closed = value;
+    }
+  };
+  const card = modal.buildCard({
+    title: 'Fragenübersicht',
+    message: 'Frage wählen.',
+    closeButton: true,
+    actions: []
+  });
   const close = card.children[0].children.find(child => child.tag === 'button');
   assert.equal(close.attributes['aria-label'], 'Dialog schließen');
   assert.equal(close.type, 'button');
@@ -205,8 +326,14 @@ test('Optionaler Dialog-Schließen-Button ist beschriftet und schließt dieselbe
   const regular = modal.buildCard({ title: 'Hinweis', message: 'Weiterlernen.', actions: [] });
   assert.equal(regular.children[0].tag, 'h2');
   const legend = ui.node('div', '', 'nav-legend');
-  const sticky = modal.buildCard({ title: 'Fragenübersicht', message: 'Frage wählen.', closeButton: true,
-    stickyHeader: legend, content: ui.node('div', '', 'learning-tool-content'), actions: [] });
+  const sticky = modal.buildCard({
+    title: 'Fragenübersicht',
+    message: 'Frage wählen.',
+    closeButton: true,
+    stickyHeader: legend,
+    content: ui.node('div', '', 'learning-tool-content'),
+    actions: []
+  });
   assert.equal(sticky.children[0].className, 'ui-modal-sticky-header');
   assert.equal(sticky.children[0].children.at(-1), legend);
   assert.equal(sticky.children[1].className, 'learning-tool-content');
@@ -215,11 +342,15 @@ test('Optionaler Dialog-Schließen-Button ist beschriftet und schließt dieselbe
 /** Prüft die gemeinsame Sticky-Regel unabhängig von Bildtyp, ID und geöffneten Merkmalen. */
 test('Schaubilder verwenden eine zustandsunabhängige Fixierung und begrenzen lange Merkmallisten', () => {
   const css = readFileSync(resolve(__dirname, '../../styles/workspace.css'), 'utf8');
-  const stickyRules = [...css.matchAll(/([^{}]+)\{([^{}]*position:\s*sticky;[^{}]*)\}/g)]
-    .filter(([, selector]) => selector.includes('.question-images'));
+  const stickyRules = [...css.matchAll(/([^{}]+)\{([^{}]*position:\s*sticky;[^{}]*)\}/g)].filter(
+    ([, selector]) => selector.includes('.question-images')
+  );
   assert.equal(stickyRules.length, 1);
   assert.equal(stickyRules[0][1].trim(), '.learning-page .question-images');
   assert.match(stickyRules[0][2], /top:\s*var\(--image-sticky-top\)/);
-  assert.match(css, /\.question-images \.feature-panel:not\(\[inert\]\) \.feature-list\s*\{[^}]*max-block-size:[^}]*overflow-y:\s*auto;/);
+  assert.match(
+    css,
+    /\.question-images \.feature-panel:not\(\[inert\]\) \.feature-list\s*\{[^}]*max-block-size:[^}]*overflow-y:\s*auto;/
+  );
   assert.doesNotMatch(css, /#q-\d+[^{}]*\{/);
 });

@@ -23,14 +23,53 @@ window.LHUNDG_TRAINER.Keyboard = class Keyboard {
         this.moveInGrid(event, this.dom.get('questionNav'), [...this.view.navButtons.values()].filter(button => !button.hidden))
       );
     // Ergänzt bei vorhandenen Fehlern die Tastatursteuerung des Fehlerrasters.
-    this.dom.get('result').addEventListener('keydown', event => {
-      const grid = this.dom.get('result').querySelector('.error-number-grid');  // Fehlernavigation, die erst nach einer Auswertung vorhanden sein kann.
+    this.dom.get('result').addEventListener('keydown',
+      /** Begrenzt die Tastaturbewegung auf das Ergebnisraster. */
+      event => {
+        const grid = this.dom.get('result').querySelector('.error-number-grid');  // Fehlernavigation, die erst nach einer Auswertung vorhanden sein kann.
 
-      // Nur ein vorhandenes Fehlerraster kann eigene Rastertasten verarbeiten.
-      if (grid) this.moveInGrid(event, grid, [...grid.querySelectorAll('button')]);
-    });
+        // Nur ein vorhandenes Fehlerraster kann eigene Rastertasten verarbeiten.
+        if (grid) this.moveInGrid(event, grid, [...grid.querySelectorAll('button')]);
+      });
   }
 
+
+  /** Ignoriert gehaltene Tasten beim Fragenwechsel. */
+  jumpQuestion(event, key, horizontal) {
+    event.preventDefault();
+    // Gedrückthalten darf nicht mehrere Fragen überspringen oder einen Test abschließen.
+    if (event.repeat || !this.state.items.length) return;
+    if (horizontal) this.view.step(key === 'ArrowRight' ? 1 : -1);
+    else {
+      this.state.index = key === 'Home' ? 0 : this.state.items.length - 1;
+      this.view.render(true);
+      this.view.session.persist();
+    }
+  }
+
+  /**
+   * Begrenzt die Fernbedienung auf den aktiven Dialog oder Lernbereich.
+   * @param {KeyboardEvent} event Richtungsbefehl der Fernbedienung.
+   * @param {HTMLDialogElement|null} dialog Aktiver Dialog oder freie Lernansicht.
+   * @param {Element} target Aktuell fokussiertes Bedienelement.
+   * @param {string} key Richtungsangabe aus dem Tastenereignis.
+   */
+  moveFocus(event, dialog, target, key) {
+    const scope = dialog || this.dom.get('trainer').querySelector('.learning-layout');
+    if (!dialog && target !== document.body && target.id !== 'trainer' && !scope.contains(target)) return;
+    const direction = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
+    const interactive = 'input:not([type=hidden]),button:not(.nav-q),.nav-q[aria-current],.nav-q:first-child,a[href],summary,[role=combobox],select';
+    const controls = [...scope.querySelectorAll(interactive)].filter(el =>
+      !el.disabled && el.tabIndex >= 0 && !el.closest('[hidden],[inert]') && el.getClientRects().length);
+    if (!controls.length) return;
+    event.preventDefault();
+    const current = controls.indexOf(target);
+    const firstAnswer = controls.find(el => el.closest('.answer-option'));
+    const next = current < 0 ? (firstAnswer || controls[0]) :
+      controls[(current + direction + controls.length) % controls.length];
+    next.focus({ preventScroll: true });
+    (next.closest('.answer-option') || next).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  }
 
   /** Fernbedienung: Im Fragenbereich blättert die horizontale Achse.
    * In Werkzeugen und Dialogen bleiben die Tasten bei den lokalen Bedienelementen. */
@@ -60,32 +99,11 @@ window.LHUNDG_TRAINER.Keyboard = class Keyboard {
     }
     if (target.closest('#questionNav, .error-number-grid')) return;
     if (question && this.dom.get('result').hidden && (horizontal || key === 'Home' || key === 'End')) {
-      event.preventDefault();
-      // Gedrückthalten darf nicht mehrere Fragen überspringen oder einen Test abschließen.
-      if (event.repeat || !this.state.items.length) return;
-      if (horizontal) this.view.step(key === 'ArrowRight' ? 1 : -1);
-      else {
-        this.state.index = key === 'Home' ? 0 : this.state.items.length - 1;
-        this.view.render(true);
-        this.view.session.persist();
-      }
+      this.jumpQuestion(event, key, horizontal);
       return;
     }
     if (!vertical && !horizontal) return;
-    const scope = dialog || this.dom.get('trainer').querySelector('.learning-layout');
-    if (!dialog && target !== document.body && target.id !== 'trainer' && !scope.contains(target)) return;
-    const direction = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
-    const interactive = 'input:not([type=hidden]),button:not(.nav-q),.nav-q[aria-current],.nav-q:first-child,a[href],summary,[role=combobox],select';
-    const controls = [...scope.querySelectorAll(interactive)].filter(el =>
-      !el.disabled && el.tabIndex >= 0 && !el.closest('[hidden],[inert]') && el.getClientRects().length);
-    if (!controls.length) return;
-    event.preventDefault();
-    const current = controls.indexOf(target);
-    const firstAnswer = controls.find(el => el.closest('.answer-option'));
-    const next = current < 0 ? (firstAnswer || controls[0]) :
-      controls[(current + direction + controls.length) % controls.length];
-    next.focus({ preventScroll: true });
-    (next.closest('.answer-option') || next).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    this.moveFocus(event, dialog, target, key);
   }
 
   /**
@@ -131,4 +149,3 @@ window.LHUNDG_TRAINER.Keyboard = class Keyboard {
     return Object.hasOwn(moves, key) ? moves[key] : undefined;
   }
 };
-

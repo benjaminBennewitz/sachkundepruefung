@@ -221,6 +221,7 @@
         easing: 'cubic-bezier(.2,.65,.3,1)',
         fill: 'both'
       });
+      /** Räumt den temporären Animationszustand nach dem letzten Bild auf. */
       this.animation.onfinish = () => this.finish();
     }
 

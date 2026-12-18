@@ -56,10 +56,12 @@ function replaceBlock(html, name, fragment) {
  */
 function renderHeader(header, page) {
   const currentHref = page === 'index.html' ? './' : page;
-  const withCurrentPage = header.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/, navigation =>
-    navigation.replace(/<a href="([^"]+)">/g, (link, href) =>
-      href.split('#')[0] === currentHref ? `<a href="${href}" aria-current="page">` : link
-    )
+  const withCurrentPage = header.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/,
+    /** Beschränkt die Markierung auf Links im Navigationsbereich. */
+    navigation =>
+      navigation.replace(/<a href="([^"]+)">/g, (link, href) =>
+        href.split('#')[0] === currentHref ? `<a href="${href}" aria-current="page">` : link
+      )
   );
 
   if (page === 'index.html' || page === 'lernen.html') {
@@ -72,19 +74,21 @@ const header = readTemplate('site-header.html');
 const workspaceHeader = replaceBlock(header, 'Lernstandswerkzeuge', readTemplate('workspace-header-actions.html'));
 const footer = readTemplate('site-footer.html');
 const workspaceFooter = readTemplate('workspace-footer.html');
-const pages = readdirSync(projectRoot).filter(name => name.endsWith('.html')).map(name => {
-  const path = resolve(projectRoot, name);
-  const html = readFileSync(path, 'utf8');
-  const isWorkspace = name === 'lernen.html';
+const pages = readdirSync(projectRoot).filter(name => name.endsWith('.html')).map(
+  /** Ermittelt die notwendige Änderung je Zieldatei. */
+  name => {
+    const path = resolve(projectRoot, name);
+    const html = readFileSync(path, 'utf8');
+    const isWorkspace = name === 'lernen.html';
 
-  try {
-    const withHeader = replaceBlock(html, 'Vorlage Kopfbereich', renderHeader(isWorkspace ? workspaceHeader : header, name));
-    const updated = replaceBlock(withHeader, 'Vorlage Fußbereich', isWorkspace ? workspaceFooter : footer);
-    return { name, path, html, updated };
-  } catch (error) {
-    throw new Error(`${name}: ${error.message}`, { cause: error });
-  }
-});
+    try {
+      const withHeader = replaceBlock(html, 'Vorlage Kopfbereich', renderHeader(isWorkspace ? workspaceHeader : header, name));
+      const updated = replaceBlock(withHeader, 'Vorlage Fußbereich', isWorkspace ? workspaceFooter : footer);
+      return { name, path, html, updated };
+    } catch (error) {
+      throw new Error(`${name}: ${error.message}`, { cause: error });
+    }
+  });
 
 const changed = pages.filter(page => page.html !== page.updated);
 if (checkOnly && changed.length) {

@@ -16,7 +16,9 @@ const source = readFileSync(resolve(__dirname, '../ui/learner-state.js'), 'utf8'
 /** @param {object} env Testumgebung. @returns {object} Echtes Personenmodul. */
 function loadPeople(env) {
   let sequence = 0;
-  env.scope.crypto = { randomUUID: () => `00000000-0000-4000-8000-${String(++sequence).padStart(12, '0')}` };
+  env.scope.crypto = {
+    /** Ersetzt Zufallskennungen durch kontrollierte Testwerte. */
+    randomUUID: () => `00000000-0000-4000-8000-${String(++sequence).padStart(12, '0')}` };
   vm.runInContext(source, env.context);
   return env.scope.LHUNDG_LEARNERS;
 }
@@ -141,7 +143,9 @@ test('Ungültige Namen, doppelte Namen, fremde Lernziele und Schlüssel werden a
 
 test('Speichersperren verhindern keine Standardsitzung und erzeugen kein scheinbar gespeichertes Profil', () => {
   const env = setup();
+  /** Hält Schreibzugriffe im lokalen Testbestand. */
   env.scope.localStorage.setItem = () => { throw new Error('quota'); };
+  /** Hält Schreibzugriffe im lokalen Testbestand. */
   env.scope.sessionStorage.setItem = () => { throw new Error('blocked'); };
   assert.throws(() => env.people.save('Ben', 'para3'), /nicht gespeichert/);
   assert.equal(env.people.select('standard'), false);
@@ -179,13 +183,19 @@ test('Manipulierte Registry erzeugt weder fremde Schlüssel noch doppelte Person
 
 /** Kleiner DOM-Ersatz für die echten Profil- und Vergleichsmodule. */
 class Element {
+  /** Initialisiert eine unabhängige Testinstanz. */
   constructor(tag, text = '', className = '') {
     Object.assign(this, { tag, textContent: text, className, children: [], dataset: {}, handlers: {}, attributes: {} });
   }
+  /** Bildet das Anhängen an den Testknoten ab. */
   append(...children) { this.children.push(...children); }
+  /** Simuliert den vollständigen Austausch des Knoteninhalts. */
   replaceChildren(...children) { this.children = children; }
+  /** Bildet das Setzen eines DOM-Attributs im Test ab. */
   setAttribute(name, value) { this.attributes[name] = value; }
+  /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
   addEventListener(name, callback) { this.handlers[name] = callback; }
+  /** Simuliert den Fokuswechsel ohne Browserfenster. */
   focus() {}
 }
 
@@ -202,21 +212,35 @@ test('Erste Profilanlage beendet die Auswahl vor dem Start der eigentlichen Lern
   const env = setup();
   const trigger = new Element('button');
   const events = {};
-  env.scope.Event = class Event { constructor(type) { this.type = type; } };
+  env.scope.Event = class Event { /** Initialisiert eine unabhängige Testinstanz. */ constructor(type) { this.type = type; } };
+  /** Löst die nachgebildete Ereigniskette direkt aus. */
   env.scope.dispatchEvent = event => { events[event.type] = true; };
+  /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
   env.scope.addEventListener = () => {};
-  env.scope.document = { body: { classList: { contains: () => true } },
-    querySelectorAll: () => [], querySelector: () => trigger, createTextNode: text => new Element('text', text), addEventListener() {} };
-  const ui = env.scope.LHUNDG_UI_PARTS = { node: (tag, text, className) => new Element(tag, text, className) };
+  env.scope.document = { body: { classList: { /** Prüft die Zugehörigkeit im vereinfachten Testmodell. */ contains: () => true } },
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => [],
+      /** Löst den im Test benötigten Selektor ohne Browser auf. */
+      querySelector: () => trigger,
+      /** Erzeugt einen Textknoten ohne HTML-Auswertung. */
+      createTextNode: text => new Element('text', text),
+      /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+      addEventListener() {} };
+  const ui = env.scope.LHUNDG_UI_PARTS = {
+    /** Erzeugt einen vereinfachten Knoten für die getestete Ansicht. */
+    node: (tag, text, className) => new Element(tag, text, className) };
   vm.runInContext(readFileSync(resolve(__dirname, '../ui/learner-panel.js'), 'utf8'), env.context);
   let options, close;
-  const modal = { open(value) { options = value; return new Promise(resolve => { close = resolve; }); },
-    dialog: { close: value => close(value) } };
+  const modal = {
+    /** Ersetzt den Dialogaufruf durch eine kontrollierte Testantwort. */
+    open(value) { options = value; return new Promise(/** Steuert den Abschluss des asynchronen Testschritts. */
+    resolve => { close = resolve; }); },
+    dialog: { /** Simuliert das Schließen ohne nativen Browserdialog. */ close: value => close(value) } };
   const ready = ui.bindLearners(modal);
   const form = find(options.content, 'form');
   find(form, 'input').value = 'Ben';
   find(form, 'select').value = 'para3';
-  form.handlers.submit({ preventDefault() {} });
+  form.handlers.submit({ /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {} });
   await ready;
   assert.equal(env.people.current().name, 'Ben');
   assert.notEqual(session(env).learnerId, 'standard');
@@ -232,14 +256,24 @@ test('Profilvergleich zeigt echte katalogbezogene Zähler und unbekannte Werte o
   const values = {};
   const grid = new Element('div');
   const section = {};
+  /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */
   grid.closest = () => section;
   const card = { dataset: { catalogueMode: 'all', questionCount: '400' },
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
     querySelector: selector => selector === 'h3' ? { textContent: 'Alle Quellen' } :
-      { getAttribute: () => 'lernen.html?mode=all' } };
-  const root = { querySelector: selector => values[selector] ||= {} };
+      { /** Liest den Attributwert aus dem Testknoten. */ getAttribute: () => 'lernen.html?mode=all' } };
+  const root = { /** Löst den im Test benötigten Selektor ohne Browser auf. */ querySelector: selector => values[selector] ||= {} };
   const listeners = {};
-  Object.assign(env.scope, { document: { getElementById: id => id === 'learningOverview' ? root : null, querySelectorAll: () => [card],
-    querySelector: () => grid, createElement: tag => new Element(tag) },
+  Object.assign(env.scope, { document: {
+    /** Löst IDs gegen die Testelemente auf. */
+    getElementById: id => id === 'learningOverview' ? root : null,
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => [card],
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: () => grid,
+      /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
+      createElement: tag => new Element(tag) },
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener: (name, fn) => { listeners[name] = fn; } });
   vm.runInContext(readFileSync(resolve(__dirname, '../ui/learning-overview.js'), 'utf8'), env.context);
   assert.equal(section.hidden, false);
@@ -275,27 +309,43 @@ async function deleteThroughPanel(answers) {
   const calls = [];
   const confirms = [];
   const handlers = {};
-  env.scope.Event = class Event { constructor(type) { this.type = type; } };
+  env.scope.Event = class Event { /** Initialisiert eine unabhängige Testinstanz. */ constructor(type) { this.type = type; } };
+  /** Löst die nachgebildete Ereigniskette direkt aus. */
   env.scope.dispatchEvent = () => {};
+  /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
   env.scope.addEventListener = () => {};
+  /** Ersetzt die Seitennavigation ohne echten Seitenwechsel. */
   env.scope.location.assign = href => calls.push(href);
+  /** Ersetzt die native Bestätigung durch die vorgegebene Testentscheidung. */
   env.scope.LHUNDG_UI.confirm = async options => { confirms.push(options); return answers.shift(); };
-  env.scope.document = { body: { classList: { contains: () => true } },
-    querySelectorAll: () => [], querySelector: () => trigger,
+  env.scope.document = { body: { classList: { /** Prüft die Zugehörigkeit im vereinfachten Testmodell. */ contains: () => true } },
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => [], /** Löst den im Test benötigten Selektor ohne Browser auf. */ querySelector: () => trigger,
+    /** Erzeugt einen Textknoten ohne HTML-Auswertung. */
     createTextNode: text => new Element('text', text),
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener: (name, fn) => { handlers[name] = fn; } };
-  const ui = env.scope.LHUNDG_UI_PARTS = { node: (tag, text, className) => new Element(tag, text, className) };
+  const ui = env.scope.LHUNDG_UI_PARTS = {
+    /** Erzeugt einen vereinfachten Knoten für die getestete Ansicht. */
+    node: (tag, text, className) => new Element(tag, text, className) };
   vm.runInContext(readFileSync(resolve(__dirname, '../ui/learner-panel.js'), 'utf8'), env.context);
   let options, close;
-  const modal = { open(value) { options = value; return new Promise(resolve => { close = resolve; }); },
-    dialog: { close: value => close(value) } };
+  const modal = {
+    /** Ersetzt den Dialogaufruf durch eine kontrollierte Testantwort. */
+    open(value) { options = value; return new Promise(/** Steuert den Abschluss des asynchronen Testschritts. */
+    resolve => { close = resolve; }); },
+    dialog: { /** Simuliert das Schließen ohne nativen Browserdialog. */ close: value => close(value) } };
   await ui.bindLearners(modal);
-  handlers.click({ preventDefault() {}, target: { closest: selector => selector === '[data-open-learners]' ? trigger : null } });
+  handlers.click({
+    /** Ersetzt die native Unterdrückung der Standardaktion. */
+    preventDefault() {}, target: {
+    /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */
+    closest: selector => selector === '[data-open-learners]' ? trigger : null } });
   const row = options.content.children[0].children[0];
   const button = row.children.find(child => child.textContent === 'Löschen');
   assert.equal(button.attributes['aria-label'], 'Erste Person löschen');
   button.handlers.click();
-  await new Promise(resolve => setImmediate(resolve));
+  await new Promise(/** Steuert den Abschluss des asynchronen Testschritts. */ resolve => setImmediate(resolve));
   return { env, calls, confirms };
 }
 

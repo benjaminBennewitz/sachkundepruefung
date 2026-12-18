@@ -29,7 +29,7 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.keyboard.bind();               // Ergänzt TV-Tasten und die gesonderte Navigation in den Fragenrastern.
     this.view.initialize();             // Baut Filter, Fragenübersicht und die gespeicherte Lernposition auf.
     this.openRequestedQuestion();
-    if (this.examNavigation) this.examNavigation.onDiscard = () => this.timer?.stop(false);
+    if (this.examNavigation) /** Übergibt den bestätigten Abbruch an die Lernsteuerung. */ this.examNavigation.onDiscard = () => this.timer?.stop(false);
     this.timer?.start();
     this.session.rememberExam();
     this.session.showStorageWarning();  // Meldet beim Wiederherstellen bereits erkannte Speicherprobleme.
@@ -151,18 +151,22 @@ window.LHUNDG_TRAINER.Controller = class Controller {
     this.dom.get('startExam').addEventListener('click', () => this.startExam());                               // Startet die ausgewählte Testreihe und schützt einen laufenden Stand vor unbeabsichtigtem Neustart.
     this.dom.get('previous').addEventListener('click', () => this.view.step(-1));                              // Blättert zur vorherigen sichtbaren Fragenseite.
     /* Der letzte Testschritt verwendet dieselbe Auswertung und Abschlusswarnung wie die vorhandene Aktion. */
-    this.dom.get('next').addEventListener('click', () => {
-      if (this.view.filters.canCompleteExam()) this.results.evaluate(false);
-      else if (this.view.filters.canCompleteCatalogue()) this.results.showCatalogueEnd();
-      else this.view.step(1);
-    });
+    this.dom.get('next').addEventListener('click',
+      /** Prüft den aktuellen Ansichtsstatus vor der Aktion. */
+      () => {
+        if (this.view.filters.canCompleteExam()) this.results.evaluate(false);
+        else if (this.view.filters.canCompleteCatalogue()) this.results.showCatalogueEnd();
+        else this.view.step(1);
+      });
     this.dom.get('resume').addEventListener('click', () => this.view.resume());                                // Öffnet die nächste noch unvollständig beantwortete Frage.
     const tv = document.getElementById('tvToggle');
-    tv?.addEventListener('click', () => {
-      const current = this.session.state.view;
-      if (current !== 'tv') this.previousView = current;
-      this.view.changeView(current === 'tv' ? this.previousView || 'focus' : 'tv');
-    });
+    tv?.addEventListener('click',
+      /** Ermittelt die aktive Position erst zum Zeitpunkt der Aktion. */
+      () => {
+        const current = this.session.state.view;
+        if (current !== 'tv') this.previousView = current;
+        this.view.changeView(current === 'tv' ? this.previousView || 'focus' : 'tv');
+      });
     this.dom.get('viewSelect').addEventListener('change', event => this.view.changeView(event.target.value));  // Wechselt Fokus-, Listen- oder TV-Ansicht mit passender Position.
     this.dom.get('instantFeedback').addEventListener('click', () => this.view.toggleFeedback());               // Schaltet die manuelle Einzelprüfung im Lernmodus um.
   }
@@ -309,6 +313,7 @@ class ExamTimer {
     this.countdown = dom.get('examStartCountdown');
     this.digit = dom.get('examStartDigit');
     this.resultButton.addEventListener('click', () => this.results.show());
+    /** Beendet einen abgelaufenen Test über die reguläre Auswertung. */
     this.results.onTimedFinish = expired => this.stop(expired);
   }
 
@@ -334,7 +339,7 @@ class ExamTimer {
   }
 
   /** Die Prüfungsfrist beginnt erst mit dem Startsignal. */
-  countdownTick = () => {
+  countdownTick = /** Hält den Zeitabgleich für den laufenden Test erreichbar. */ () => {
     const remaining = this.countdownUntil - Date.now();
     const seconds = Math.ceil(remaining / 1000);
     this.digit.textContent = seconds > 0 ? String(seconds) : 'Start!';
@@ -360,7 +365,7 @@ class ExamTimer {
   }
 
   /** Leitet die Anzeige immer aus dem Endzeitpunkt ab, auch nach verzögerten Aufrufen. */
-  tick = () => {
+  tick = /** Prüft die verbleibende Zeit anhand des Endzeitpunkts. */ () => {
     clearTimeout(this.timeout);
     if (!this.lifecycle || this.session.state.finished) return;
 

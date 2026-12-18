@@ -23,7 +23,7 @@
       window.addEventListener('pagehide', () => this.stop());
       const questions = document.getElementById('questions');
       if (questions) {
-        this.observer = new MutationObserver(() => this.stop());
+        this.observer = new MutationObserver(/** Synchronisiert die Ansicht nach einer Änderung des zugrunde liegenden Elements. */ () => this.stop());
         this.observer.observe(questions, { childList: true, subtree: true });
       }
     }
@@ -75,6 +75,7 @@
       if (!chunks.length) return;
       this.active = true;
       const generation = this.generation;
+      /** Setzt die Sprachausgabe mit dem nächsten Abschnitt fort. */
       const next = () => {
         if (generation !== this.generation) return;
         const text = chunks.shift();
@@ -84,6 +85,7 @@
         utterance.lang = voice.lang;
         utterance.rate = .95;
         utterance.onend = next;
+        /** Beendet den Vorlesezustand auch bei fehlgeschlagener Sprachausgabe. */
         utterance.onerror = () => this.stop();
         this.engine.speak(utterance);
       };

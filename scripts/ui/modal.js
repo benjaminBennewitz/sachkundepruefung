@@ -71,17 +71,20 @@
     present(options) {
       const { signal } = options;
       if (signal?.aborted) return Promise.resolve('cancel');
-      return new Promise(resolve => {
+      return new Promise(/** Löst die Dialoganfrage erst nach der Rückgabe des Fokus auf. */ resolve => {
         const origin = options.returnFocus || document.activeElement;  // Fokusziel vor dem Öffnen dieser Entscheidung.
 
         this.dialog.replaceChildren(this.buildCard(options));
         this.dialog.returnValue = '';
+        /** Schließt den Dialog über denselben Rückweg wie einen Abbruch. */
         const abort = () => this.dialog.close('cancel');
         signal?.addEventListener('abort', abort, { once: true });
-        this.dialog.addEventListener('close', () => {
-          signal?.removeEventListener('abort', abort);
-          this.finish(origin, resolve);
-        }, { once: true });
+        this.dialog.addEventListener('close',
+          /** Trennt die Abbruchüberwachung beim Abschluss der Anfrage. */
+          () => {
+            signal?.removeEventListener('abort', abort);
+            this.finish(origin, resolve);
+          }, { once: true });
         document.documentElement.classList.add('modal-open');
         this.dialog.showModal();
         /* Längere Lesetexte beginnen oben, statt durch eine Aktion am Ende nach unten zu springen. */

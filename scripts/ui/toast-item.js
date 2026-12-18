@@ -68,18 +68,24 @@
      * @returns {void} Kein Rückgabewert.
      */
     bind() {
-      this.element.addEventListener('pointerenter', () => {
-        this.hovered = true;
-        this.pause();
-      });
-      this.element.addEventListener('pointerleave', () => {
-        this.hovered = false;
-        this.resume();
-      });
-      this.element.addEventListener('focusin', () => {
-        this.focused = true;
-        this.pause();
-      });
+      this.element.addEventListener('pointerenter',
+        /** Hält die Meldung während des Zeigerkontakts sichtbar. */
+        () => {
+          this.hovered = true;
+          this.pause();
+        });
+      this.element.addEventListener('pointerleave',
+        /** Setzt die Ablaufzeit nach Verlassen fort. */
+        () => {
+          this.hovered = false;
+          this.resume();
+        });
+      this.element.addEventListener('focusin',
+        /** Schützt die Meldung während der Tastaturbedienung. */
+        () => {
+          this.focused = true;
+          this.pause();
+        });
       this.element.addEventListener('focusout', event => this.onFocusOut(event));
     }
 

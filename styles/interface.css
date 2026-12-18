@@ -3815,8 +3815,6 @@ html:has(#trainer) {
 
 /* ==========================================================================
    10   Wiederverwendbare Modale, Toasts und ergänzende Seitenelemente
-   11   Auffindbare Sammlungen und gemeinsame Bewegungsregeln
-   12   Persönliche Entstehungsgeschichte
    AUTHOR: Benjamin Bennewitz [B²]
    ========================================================================== */
 
@@ -4027,7 +4025,6 @@ html.modal-open {
 
 /* ==========================================================================
    11   Auffindbare Sammlungen und gemeinsame Bewegungsregeln
-   12   Persönliche Entstehungsgeschichte
    ========================================================================== */
 
 /* Seitenanker und programmgesteuerte Bewegungen verwenden dieselbe native Scrollpräferenz. */

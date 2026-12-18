@@ -14,10 +14,12 @@ import vm from 'node:vm';
 import { projectRoot } from '../config.mjs';
 import fixtures from './learning-fixtures.cjs';
 
+/** Liest den für die Prüfung benötigten Projektstand. */
 const read = path => readFileSync(resolve(projectRoot, path), 'utf8');
 const profile = JSON.parse(read('docs/atlas/rottweiler.json'));
 const phase = JSON.parse(read('docs/atlas/phase-1.json'));
 
+/** Stellt den deduplizierten Fragenbestand für die Auswahl bereit. */
 function canonicalPool() {
   const { scope } = fixtures.environment(['data', 'essen', 'regional-packs', 'regional-catalogues']);
   const pack = scope.LHUNDG_REGIONAL_PACKS;
@@ -56,7 +58,9 @@ test('Die erzeugten Atlas-Seiten stimmen bytebereinigt mit den redaktionellen Qu
 /** Minimaler Ersatz für die vom Modul tatsächlich genutzten DOM-Schnittstellen. */
 function element(value = '') {
   return {value, attributes: {}, dataset: {}, listeners: {}, hidden: true, textContent: '',
+    /** Bildet das Setzen eines DOM-Attributs im Test ab. */
     setAttribute(name, val) { this.attributes[name] = String(val); },
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener(name, callback) { this.listeners[name] = callback; }};
 }
 
@@ -67,8 +71,12 @@ test('Größenvergleich synchronisiert Geschlecht, manuelle Werte und maßstabst
   human.value = '175'; dog.value = '65';
   const male = element(); male.dataset.sizeSex = '65';
   const female = element(); female.dataset.sizeSex = '60';
-  const root = {querySelector: key => nodes[key], querySelectorAll: () => [male,female]};
-  vm.runInNewContext(read('scripts/atlas/size.js'), {document: {querySelectorAll: () => [root]}});
+  const root = {/** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: key => nodes[key],
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => [male,female]};
+  vm.runInNewContext(read('scripts/atlas/size.js'), {document: {/** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => [root]}});
   assert.equal(nodes['[data-human-line]'].attributes.y1, String(248 - 175*1.08));
   female.listeners.click(); assert.equal(dog.value, '60');
   assert.equal(nodes['[data-dog-line]'].attributes.y1, String(248 - 60*1.08));
@@ -92,9 +100,14 @@ test('Galerie schaltet nur die aktive Perspektive frei und setzt Zoom beim Wechs
   const all = {'[data-atlas-view]': views, '[data-atlas-perspective]': buttons, '[data-atlas-feature]': [marker]};
   const one = {'[data-atlas-markers]': markers, '[data-atlas-zoom]': zoom, '[data-atlas-description]': description,
     '.atlas-gallery-viewport': viewport, '[data-atlas-tools]': tools};
-  const gallery = {querySelectorAll: key => all[key], querySelector: key => one[key],
-    classList: {toggle(name, active) { if (active) classes.add(name); else classes.delete(name); }}};
-  vm.runInNewContext(read('scripts/atlas/profile.js'), {document: {querySelectorAll: () => [gallery]}});
+  const gallery = {/** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: key => all[key],
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: key => one[key],
+    classList: {/** Bildet den Zustandswechsel der getesteten Klasse ab. */
+      toggle(name, active) { if (active) classes.add(name); else classes.delete(name); }}};
+  vm.runInNewContext(read('scripts/atlas/profile.js'), {document: {/** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => [gallery]}});
   assert.equal(views[0].hidden, false); assert.equal(views[1].hidden, true);
   markers.listeners.click(); assert(classes.has('atlas-markers-visible'));
   marker.listeners.click(); assert.equal(description.textContent, 'Testmerkmal');
@@ -104,9 +117,14 @@ test('Galerie schaltet nur die aktive Perspektive frei und setzt Zoom beim Wechs
 });
 
 test('Atlaskartensuche erkennt Synonyme und blendet ausschließlich nicht passende Karten aus', () => {
-  const tools = element(); const search = {...element(), closest: () => tools}; const count = element();
+  const tools = element(); const search = {...element(),
+    /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */
+    closest: () => tools}; const count = element();
   const cards = ['Rottweiler Metzgerhund','Mastín Español'].map(name => ({...element(), dataset: {atlasCard: name}, hidden: false}));
-  const document = {querySelector: key => key === '[data-atlas-search]' ? search : count, querySelectorAll: () => cards};
+  const document = {/** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: key => key === '[data-atlas-search]' ? search : count,
+    /** Beschränkt die Treffermenge auf den nachgebildeten DOM-Ausschnitt. */
+    querySelectorAll: () => cards};
   vm.runInNewContext(read('scripts/atlas/overview.js'), {document});
   search.value = 'mastin espanol'; search.listeners.input(); assert.equal(cards[0].hidden, true); assert.equal(cards[1].hidden, false);
   search.value = 'Metzgerhund'; search.listeners.input(); assert.equal(cards[0].hidden, false); assert.equal(cards[1].hidden, true);

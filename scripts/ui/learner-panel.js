@@ -8,6 +8,29 @@
 'use strict';
 
 (ui => {
+  /**
+   * Verknüpft die Porträts über ihre Kennungen mit der späteren Profilauswahl.
+   * @param {object} people Profilverwaltung mit der Liste verfügbarer Hunde.
+   * @returns {{picker: HTMLFieldSetElement, radios: Map}} Feld und Zugriff über die Hundekennung.
+   */
+  function dogPicker(people) {
+    const picker = ui.node('fieldset', '', 'dog-picker');
+    picker.append(ui.node('legend', 'Dein Companion'));
+    const radios = new Map();
+    for (const [id, caption] of Object.entries(people.dogs)) {
+      const label = ui.node('label');
+      const radio = ui.node('input');
+      Object.assign(radio, { type: 'radio', name: 'profileDog', value: id, checked: id === 'fuelli' });
+      const face = ui.node('span', '', 'dog-face');
+      face.dataset.currentDog = id;
+      face.setAttribute('aria-hidden', 'true');
+      label.append(radio, face, ui.node('span', caption, 'dog-name'));
+      picker.append(label);
+      radios.set(id, radio);
+    }
+    return { picker, radios };
+  }
+
   /** @param {object} modal Gemeinsame Modalsteuerung mit Release-Warteschlange. */
   ui.bindLearners = function bindLearners(modal) {
     const people = window.LHUNDG_LEARNERS;
@@ -126,20 +149,7 @@
       error.setAttribute('role', 'alert');
       const submit = ui.node('button', 'Profil anlegen und verwenden', 'primary');
       submit.type = 'submit';
-      const picker = ui.node('fieldset', '', 'dog-picker');
-      picker.append(ui.node('legend', 'Dein Companion'));
-      const radios = new Map();
-      for (const [id, caption] of Object.entries(people.dogs)) {
-        const label = ui.node('label');
-        const radio = ui.node('input');
-        Object.assign(radio, { type: 'radio', name: 'profileDog', value: id, checked: id === 'fuelli' });
-        const face = ui.node('span', '', 'dog-face');
-        face.dataset.currentDog = id;
-        face.setAttribute('aria-hidden', 'true');
-        label.append(radio, face, ui.node('span', caption, 'dog-name'));
-        picker.append(label);
-        radios.set(id, radio);
-      }
+      const { picker, radios } = dogPicker(people);
       form.append(title, nameLabel, name, picker, goalLabel, goal, inheritLabel, hint, error, submit);
       content.append(list, form);
       const goalControl = ui.CustomSelect ? new ui.CustomSelect(goal) : null;
@@ -151,62 +161,81 @@
       }
       let editing;
 
+      /** Übernimmt die Profildaten und sperrt die Lernstandübernahme beim Bearbeiten. */
+      function editPerson(person) {
+        editing = person.id;
+        inherit.checked = false;
+        inheritLabel.hidden = true;
+        name.value = person.name;
+        radios.get(person.dog || 'fuelli').checked = true;
+        goal.value = person.goal;
+        goalControl?.refresh();
+        title.textContent = 'Profil bearbeiten';
+        submit.textContent = 'Speichern und auswählen';
+        error.textContent = '';
+        name.focus();
+      }
+
+      /** Markiert das aktive Profil und zeigt dessen Lernziel. */
+      function profileButton(person) {
+        const choose = ui.node('button', '', 'secondary');
+        choose.type = 'button';
+        choose.dataset.personId = person.id;
+        choose.setAttribute('aria-pressed', String(person.id === people.current().id));
+        const detail = ui.node('span', people.goals[person.goal], 'microcopy');
+        const picture = ui.node('span', '', 'dog-face');
+        picture.dataset.currentDog = person.dog;
+        picture.setAttribute('aria-hidden', 'true');
+        choose.append(picture, document.createTextNode(person.name));
+        choose.append(detail);
+        return choose;
+      }
+
+      /** Ergänzt die Profilzeile um getrennte Aktionen zum Bearbeiten und Löschen. */
+      function appendPerson(person) {
+        const row = ui.node('div', '', 'learner-option');
+        const choose = profileButton(person);
+
+        const edit = ui.node('button', 'Bearbeiten', 'secondary');
+        edit.type = 'button';
+        edit.setAttribute('aria-label', `${person.name} bearbeiten`);
+        edit.addEventListener('click', () => editPerson(person));
+        const remove = ui.node('button', 'Löschen', 'danger-button');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', `${person.name} löschen`);
+        remove.addEventListener('click', () => modal.dialog.close(`delete:${person.id}`));
+        row.append(choose, edit, remove);
+        list.append(row);
+      }
+
       /** @returns {void} Zeigt alle Personen; Profilnamen werden ausschließlich als Text gesetzt. */
       function render() {
         list.replaceChildren();
         for (const person of people.list()) {
-          const row = ui.node('div', '', 'learner-option');
-          const choose = ui.node('button', '', 'secondary');
-          choose.type = 'button';
-          choose.dataset.personId = person.id;
-          choose.setAttribute('aria-pressed', String(person.id === people.current().id));
-          const detail = ui.node('span', people.goals[person.goal], 'microcopy');
-          const picture = ui.node('span', '', 'dog-face');
-          picture.dataset.currentDog = person.dog;
-          picture.setAttribute('aria-hidden', 'true');
-          choose.append(picture, document.createTextNode(person.name));
-          choose.append(detail);
-          const edit = ui.node('button', 'Bearbeiten', 'secondary');
-          edit.type = 'button';
-          edit.setAttribute('aria-label', `${person.name} bearbeiten`);
-          edit.addEventListener('click', () => {
-            editing = person.id;
-            inherit.checked = false;
-            inheritLabel.hidden = true;
-            name.value = person.name;
-            radios.get(person.dog || 'fuelli').checked = true;
-            goal.value = person.goal;
-            goalControl?.refresh();
-            title.textContent = 'Profil bearbeiten';
-            submit.textContent = 'Speichern und auswählen';
-            error.textContent = '';
-            name.focus();
-          });
-          const remove = ui.node('button', 'Löschen', 'danger-button');
-          remove.type = 'button';
-          remove.setAttribute('aria-label', `${person.name} löschen`);
-          remove.addEventListener('click', () => modal.dialog.close(`delete:${person.id}`));
-          row.append(choose, edit, remove);
-          list.append(row);
+          appendPerson(person);
         }
       }
       render();
       /* Die Wahl schließt zunächst diesen Dialog; Bestätigungen nutzen danach dieselbe Warteschlange. */
-      list.addEventListener('click', event => {
-        const button = event.target.closest('[data-person-id]');
-        if (button) modal.dialog.close(button.dataset.personId);
-      });
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        try {
-          window.dispatchEvent(new Event('lhundg:before-profile-change'));
-          const person = people.save(name.value, goal.value, editing, !editing && inherit.checked, [...radios.values()].find(radio => radio.checked)?.value);
-          if (!editing && window.CustomEvent) window.dispatchEvent(new CustomEvent('lhundg:new-companion', { detail: person.id }));
-          modal.dialog.close(`saved:${person.id}`);
-        } catch (failure) {
-          error.textContent = failure.message;
-        }
-      });
+      list.addEventListener('click',
+        /** Ermittelt die Profilkennung auch beim Klick auf das Porträt. */
+        event => {
+          const button = event.target.closest('[data-person-id]');
+          if (button) modal.dialog.close(button.dataset.personId);
+        });
+      form.addEventListener('submit',
+        /** Validiert die Eingaben vor dem lokalen Speichern. */
+        event => {
+          event.preventDefault();
+          try {
+            window.dispatchEvent(new Event('lhundg:before-profile-change'));
+            const person = people.save(name.value, goal.value, editing, !editing && inherit.checked, [...radios.values()].find(radio => radio.checked)?.value);
+            if (!editing && window.CustomEvent) window.dispatchEvent(new CustomEvent('lhundg:new-companion', { detail: person.id }));
+            modal.dialog.close(`saved:${person.id}`);
+          } catch (failure) {
+            error.textContent = failure.message;
+          }
+        });
       try {
         const result = await modal.open({ title: 'Wer lernt heute?',
           message: 'Jede Person hat eigene Lernstände und gemerkte Fragen. Alles bleibt in diesem Browser – ohne Konto und ohne Zugriffsschutz.',
@@ -224,12 +253,14 @@
       }
     }
 
-    document.addEventListener('click', event => {
-      const trigger = event.target.closest('[data-open-learners]');
-      if (trigger) { event.preventDefault(); void open(trigger); }
-      const select = event.target.closest('[data-select-learner]');
-      if (select) void activate(select.dataset.selectLearner);
-    });
+    document.addEventListener('click',
+      /** Ordnet den Aufruf dem auslösenden Profilelement zu. */
+      event => {
+        const trigger = event.target.closest('[data-open-learners]');
+        if (trigger) { event.preventDefault(); void open(trigger); }
+        const select = event.target.closest('[data-select-learner]');
+        if (select) void activate(select.dataset.selectLearner);
+      });
     window.addEventListener('pageshow', refresh);
     window.addEventListener('storage', refresh);
     refresh();
@@ -238,5 +269,3 @@
     return Promise.resolve();
   };
 })(window.LHUNDG_UI_PARTS);
-
-

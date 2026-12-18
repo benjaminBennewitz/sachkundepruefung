@@ -1,92 +1,285 @@
-@view-transition {navigation:auto}
+/*###############################
+###
+###     motion.css
+###     Hunde-Sachkundetrainer NRW
+###     BASED ON: HTML5, CSS3, JavaScript
+###     AUTHOR: Benjamin Bennewitz
+###
+###
+###       ██████╗  ▀█
+###       ██╔══██╗ █▄
+###       ██████╦╝
+###       ██╔══██╗
+###       ██████╦╝
+###       ╚═════╝
+###
+#################################*/
+
+/* ===========================================================================
+   INHALTSVERZEICHNIS
+   00   Seitenwechsel und stabile Platzhalter
+   01   Übergänge bei der Bedienung
+   02   Reduzierte Bewegung
+   ========================================================================== */
+
+/* ===========================================================================
+   00   Seitenwechsel und stabile Platzhalter
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
 /* Gleiche Stellflächen vor und nach der Initialisierung. */
-@media screen and (scripting:enabled) {
-  #inhalt .atlas-directory-top [data-atlas-search-tools][hidden] {display:block!important;visibility:hidden}
-  #inhalt .compare-open[hidden] {display:inline-block!important;visibility:hidden}
-  #inhalt .atlas-gallery-tools[hidden] {display:flex!important;visibility:hidden}
-  @media (max-width:800px) {
-    body .site-header.wrap {padding-block:12px;min-block-size:69px}
-    .site-header.wrap[data-embedded]>.header-menu-toggle {display:grid;grid-column:2;grid-row:1;width:44px;height:44px;font-size:1.4rem}
+@media screen and (scripting: enabled) {
+  #inhalt .atlas-directory-top [data-atlas-search-tools][hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+  #inhalt .compare-open[hidden] {
+    display: inline-block !important;
+    visibility: hidden;
+  }
+  #inhalt .atlas-gallery-tools[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+  @media (max-width: 800px) {
+    body .site-header.wrap {
+      padding-block: 12px;
+      min-block-size: 69px;
+    }
+    .site-header.wrap[data-embedded] > .header-menu-toggle {
+      display: grid;
+      grid-column: 2;
+      grid-row: 1;
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+    }
   }
 }
 @media screen {
-  body .site-header.wrap[data-embedded][data-layout-src] {min-block-size:0}
+  body .site-header.wrap[data-embedded][data-layout-src] {
+    min-block-size: 0;
+  }
 }
-@media screen and (prefers-reduced-motion:no-preference) {
 
+/* ===========================================================================
+   01   Übergänge bei der Bedienung
+   ========================================================================== */
+
+@media screen and (prefers-reduced-motion: no-preference) {
   /* Nur der alte Inhalt blendet aus. Die aktuelle Navigation bleibt fest. */
-  .site-header {view-transition-name:site-navigation}
-  ::view-transition-group(root) {animation-duration:300ms}
-  ::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+  .site-header {
+    view-transition-name: site-navigation;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 300ms;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
   ::view-transition-old(root) {
-    animation:page-departure 260ms ease-out both;
-    mix-blend-mode:normal;z-index:1
+    animation: page-departure 260ms ease-out both;
+    mix-blend-mode: normal;
+    z-index: 1;
   }
-  ::view-transition-group(site-navigation) {animation:none;z-index:2}
-  ::view-transition-old(site-navigation) {display:none}
-  ::view-transition-new(site-navigation) {animation:none;mix-blend-mode:normal}
-  @keyframes page-departure {from {opacity:1} to {opacity:0}}
+  ::view-transition-group(site-navigation) {
+    animation: none;
+    z-index: 2;
+  }
+  ::view-transition-old(site-navigation) {
+    display: none;
+  }
+  ::view-transition-new(site-navigation) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  @keyframes page-departure {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
   html:has(.tv-mode)::view-transition-group(root),
-  html:has(.tv-mode)::view-transition-old(root) {animation-duration:0s}
-  body:not(.tv-mode) {
-    --soft-ease:cubic-bezier(.2,.72,.24,1);
-    --interaction:background-color 160ms ease,color 150ms ease,border-color 160ms ease,box-shadow 180ms ease,translate 190ms var(--soft-ease),scale 180ms var(--soft-ease);
+  html:has(.tv-mode)::view-transition-old(root) {
+    animation-duration: 0s;
   }
-  body:not(.tv-mode) :where(main,dialog,.companion,.site-footer) :is(button:not(.scroll-top),a,summary,.answer-option,.catalogue-card,.source-card,.dog-face,.layout-switch label span,.learner-option,.select-option),
-  body:not(.tv-mode) :is(.site-header,.mobile-navigation-overlay) :is(.header-nav a[href],.icon-button),
-  body:not(.tv-mode) .site-header .header-nav a[href]:is(:hover,:focus-visible),
-
-
+  body:not(.tv-mode) {
+    --soft-ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+    --interaction:
+      background-color 160ms ease, color 150ms ease, border-color 160ms ease, box-shadow 180ms ease,
+      translate 190ms var(--soft-ease), scale 180ms var(--soft-ease);
+  }
+  body:not(.tv-mode)
+    :where(main, dialog, .companion, .site-footer)
+    :is(
+      button:not(.scroll-top),
+      a,
+      summary,
+      .answer-option,
+      .catalogue-card,
+      .source-card,
+      .dog-face,
+      .layout-switch label span,
+      .learner-option,
+      .select-option
+    ),
+  body:not(.tv-mode) :is(.site-header, .mobile-navigation-overlay) :is(.header-nav a[href], .icon-button),
+  body:not(.tv-mode) .site-header .header-nav a[href]:is(:hover, :focus-visible),
   body:not(.tv-mode) #trainer .question-card .question-check,
   body:not(.tv-mode) #atlas-compare button {
-    transition:var(--interaction)
+    transition: var(--interaction);
   }
-  body:not(.tv-mode) :is(.action-arrow,.free-test-arrow,.source-jumps a span,.test-shortcuts a:after,.atlas-card-cta,.atlas-card-cta span,.read-start span,.atlas-cover span,.dog-picker .dog-face,.answer-letter,.compare-change img,.compare-list img) {
-    transition:var(--interaction),transform 210ms var(--soft-ease)
+  body:not(.tv-mode)
+    :is(
+      .action-arrow,
+      .free-test-arrow,
+      .source-jumps a span,
+      .test-shortcuts a:after,
+      .atlas-card-cta,
+      .atlas-card-cta span,
+      .read-start span,
+      .atlas-cover span,
+      .dog-picker .dog-face,
+      .answer-letter,
+      .compare-change img,
+      .compare-list img
+    ) {
+    transition:
+      var(--interaction),
+      transform 210ms var(--soft-ease);
   }
-  #inhalt :is(.atlas-card-image,.atlas-cover) img {transition:transform 320ms var(--soft-ease)}
+  #inhalt :is(.atlas-card-image, .atlas-cover) img {
+    transition: transform 320ms var(--soft-ease);
+  }
   /* Gleiche Ein- und Ausblendzeit auch bei den spezifischen Reset- und Theme-Regeln. */
-  body:not(.tv-mode) :is(.site-header,.mobile-navigation-overlay) .icon-button:is(:hover,:focus-visible) {
-    transition:var(--interaction)!important
+  body:not(.tv-mode) :is(.site-header, .mobile-navigation-overlay) .icon-button:is(:hover, :focus-visible) {
+    transition: var(--interaction) !important;
   }
   /* Auch bei Navigation ohne Snapshot sichtbar. Die Lernansicht startet erst, wenn sie bereit ist. */
-  body:not(.learning-page)>main,
-  .learning-page:not(.tv-mode) #trainer[data-ready]>.learning-layout {
-    animation:page-arrival 380ms cubic-bezier(.22,.7,.25,1) backwards
+  body:not(.learning-page) > main,
+  .learning-page:not(.tv-mode) #trainer[data-ready] > .learning-layout {
+    animation: page-arrival 380ms cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
   }
-  .learning-page #trainer[data-loading=""] .trainer-loading {animation-delay:400ms}
+  .learning-page #trainer[data-loading=''] .trainer-loading {
+    animation-delay: 400ms;
+  }
   @keyframes page-arrival {
-    from {opacity:.25;translate:0 18px}
-    to {opacity:1;translate:0 0}
+    from {
+      opacity: 0.25;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
-  #inhalt .atlas-image-frame:not([hidden]) {animation:atlas-perspective .18s ease-out}
-  @keyframes atlas-perspective {from {opacity:.78} to {opacity:1}}
-  #atlas-compare[open] {animation:compare-open .19s ease-out}
-  #atlas-compare[open]::backdrop {animation:compare-shade .17s ease-out}
-  @keyframes compare-open {from {opacity:.5;translate:0 6px} to {opacity:1;translate:0 0}}
-  @keyframes compare-shade {from {opacity:0} to {opacity:1}}
-  @media (hover:hover) and (pointer:fine) {
-    #inhalt .atlas-card-link:hover .atlas-card-image img {transform:scale(1.035)}
-    #inhalt .atlas-cover:hover img {transform:scale(1.028)}
-    #inhalt .atlas-card-link:hover .atlas-card-cta span {translate:3px 0}
+  #inhalt .atlas-image-frame:not([hidden]) {
+    animation: atlas-perspective 0.18s ease-out;
+  }
+  @keyframes atlas-perspective {
+    from {
+      opacity: 0.78;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  #atlas-compare[open] {
+    animation: compare-open 0.19s ease-out;
+  }
+  #atlas-compare[open]::backdrop {
+    animation: compare-shade 0.17s ease-out;
+  }
+  @keyframes compare-open {
+    from {
+      opacity: 0.5;
+      translate: 0 6px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes compare-shade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #inhalt .atlas-card-link:hover .atlas-card-image img {
+      transform: scale(1.035);
+    }
+    #inhalt .atlas-cover:hover img {
+      transform: scale(1.028);
+    }
+    #inhalt .atlas-card-link:hover .atlas-card-cta span {
+      translate: 3px 0;
+    }
 
-    #inhalt :is(.atlas-explore,.read-start):hover span {translate:0 3px}
-    #inhalt .atlas-cover:hover span {translate:0 -3px}
-    #atlas-compare :is(.compare-change,.compare-list button):hover img {translate:0 -2px;scale:1.04}
-    #atlas-compare :is(.compare-change,.compare-list button,.compare-add):hover {translate:0 -2px}
-    #atlas-compare .compare-promote:hover {background:var(--accent-bg)}
-    #atlas-compare :is(.compare-close,.compare-remove):hover {scale:1.06}
-    #inhalt :is(.atlas-back,.compare-open,.atlas-explore,.read-start):hover,
-    body:not(.tv-mode) :is(.companion-toggle,.hero-links .button,.free-test-option,.dog-picker label .dog-face):hover {translate:0 -2px}
-    #inhalt .atlas-marker:hover {scale:1.08;transform-origin:0 0}
-    #inhalt .atlas-card .compare-card:hover {background:var(--accent-bg);color:var(--accent)}
-    #inhalt .source-card:has(a:hover) {border-color:var(--accent)}
-    body:not(.tv-mode) :is(.atlas-actions,.atlas-segments) button:not([aria-pressed=true]):hover {background:var(--accent-bg);color:var(--accent)}
-    body:not(.tv-mode) :is(.companion,.atlas,.ui-modal,#atlas-compare) button:enabled:active {scale:.98}
+    #inhalt :is(.atlas-explore, .read-start):hover span {
+      translate: 0 3px;
+    }
+    #inhalt .atlas-cover:hover span {
+      translate: 0 -3px;
+    }
+    #atlas-compare :is(.compare-change, .compare-list button):hover img {
+      translate: 0 -2px;
+      scale: 1.04;
+    }
+    #atlas-compare :is(.compare-change, .compare-list button, .compare-add):hover {
+      translate: 0 -2px;
+    }
+    #atlas-compare .compare-promote:hover {
+      background: var(--accent-bg);
+    }
+    #atlas-compare :is(.compare-close, .compare-remove):hover {
+      scale: 1.06;
+    }
+    #inhalt :is(.atlas-back, .compare-open, .atlas-explore, .read-start):hover,
+    body:not(.tv-mode)
+      :is(.companion-toggle, .hero-links .button, .free-test-option, .dog-picker label .dog-face):hover {
+      translate: 0 -2px;
+    }
+    #inhalt .atlas-marker:hover {
+      scale: 1.08;
+      transform-origin: 0 0;
+    }
+    #inhalt .atlas-card .compare-card:hover {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    #inhalt .source-card:has(a:hover) {
+      border-color: var(--accent);
+    }
+    body:not(.tv-mode) :is(.atlas-actions, .atlas-segments) button:not([aria-pressed='true']):hover {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    body:not(.tv-mode) :is(.companion, .atlas, .ui-modal, #atlas-compare) button:enabled:active {
+      scale: 0.98;
+    }
   }
 }
-@media (prefers-reduced-motion:reduce) {
 
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
-  #inhalt .atlas-card-link:hover img {transform:none}
+/* ===========================================================================
+   02   Reduzierte Bewegung
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  #inhalt .atlas-card-link:hover img {
+    transform: none;
+  }
 }

@@ -16,6 +16,7 @@
   ui.bindAccessibility = modal => {
     let content;
     let opening = false;
+    /** Gleicht die sichtbaren Schalter mit den gespeicherten Einstellungen ab. */
     const update = () => {
       if (!content) return;
       const state = access.get();
@@ -96,19 +97,21 @@
     }
 
     for (const trigger of document.querySelectorAll('[data-open-accessibility]')) {
-      trigger.addEventListener('click', async () => {
-        if (opening) return;
-        opening = true;
-        try {
-          content = build();
-          update();
-          await modal.open({ title: 'Barrierefreiheit', message: 'Text, Kontrast und Vorlesen anpassen.',
-            content, closeButton: true, returnFocus: trigger, actions: [{ label: 'Fertig', value: 'close', primary: true }] });
-        } finally {
-          opening = false;
-          content = null;
-        }
-      });
+      trigger.addEventListener('click',
+        /** Verhindert konkurrierende Einstellungsdialoge. */
+        async () => {
+          if (opening) return;
+          opening = true;
+          try {
+            content = build();
+            update();
+            await modal.open({ title: 'Barrierefreiheit', message: 'Text, Kontrast und Vorlesen anpassen.',
+              content, closeButton: true, returnFocus: trigger, actions: [{ label: 'Fertig', value: 'close', primary: true }] });
+          } finally {
+            opening = false;
+            content = null;
+          }
+        });
     }
   };
 })(window.LHUNDG_UI_PARTS, window.LHUNDG_ACCESS);

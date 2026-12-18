@@ -233,10 +233,12 @@
       .map(({ title, exam }) => [exam.mode, { title, examCount: exam.examCount }]);
     const profiles = { ...trainer.profiles, ...Object.fromEntries(regional) };
     const person = window.LHUNDG_LEARNERS?.current();
+    /** Ordnet den Lernstand dem ausgewählten lokalen Profil zu. */
     const storageKey = base => window.LHUNDG_LEARNERS?.key(base, person?.id) || base;
     container.replaceChildren();
     const session = { profiles, storageKey };
     const rows = readHistory(session);
+    /** Liest die Übersicht nach einer Änderung des gespeicherten Lernstands erneut ein. */
     const refresh = () => showOverview(container);
     renderOverview(container, groupAttempts(rows, profiles), session, refresh);
     if (rows.length && trainer.ExamHistoryActions) container.append(trainer.ExamHistoryActions.forAll(rows, session, refresh));
@@ -272,23 +274,26 @@
     const more = dom.node('details');
     const extra = dom.node('ul', undefined, 'exam-overview-tests');
     more.append(dom.node('summary', 'Weitere Testreihen anzeigen'), extra);
-    const choices = groups.map((group, index) => {
-      const count = group.attempts.length;
-      const item = dom.node('li');
-      const button = dom.node('button', undefined, 'exam-overview-choice');
-      button.type = 'button';
-      button.setAttribute('aria-controls', panel.id);
-      button.append(
-        dom.node('strong', group.title),
-        dom.node('span', `${count} ${count === 1 ? 'Versuch' : 'Versuche'} · zuletzt ${Math.round(percent(group.attempts.at(-1)))} %`),
-        ...(group.sample ? [dom.node('span', 'Beispielverlauf', 'exam-overview-example')] : [])
-      );
-      button.addEventListener('click', () => select(group, button));
-      item.append(button);
-      (index < 5 ? list : extra).append(item);
-      return button;
-    });
+    const choices = groups.map(
+      /** Erzeugt eine Auswahl pro Gruppe mit deren aktuellem Bearbeitungsstand. */
+      (group, index) => {
+        const count = group.attempts.length;
+        const item = dom.node('li');
+        const button = dom.node('button', undefined, 'exam-overview-choice');
+        button.type = 'button';
+        button.setAttribute('aria-controls', panel.id);
+        button.append(
+          dom.node('strong', group.title),
+          dom.node('span', `${count} ${count === 1 ? 'Versuch' : 'Versuche'} · zuletzt ${Math.round(percent(group.attempts.at(-1)))} %`),
+          ...(group.sample ? [dom.node('span', 'Beispielverlauf', 'exam-overview-example')] : [])
+        );
+        button.addEventListener('click', () => select(group, button));
+        item.append(button);
+        (index < 5 ? list : extra).append(item);
+        return button;
+      });
 
+    /** Markiert die aktive Gruppe und zeigt ihre Detailwerte. */
     function select(group, button) {
       for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
       panel.replaceChildren();
@@ -339,6 +344,7 @@
   });
   const overview = typeof document === 'undefined' ? null : document.getElementById('overviewExamHistory');
   if (overview) {
+    /** Liest die Übersicht nach einer Änderung des gespeicherten Lernstands erneut ein. */
     const refresh = () => showOverview(overview);
     for (const event of ['pageshow', 'lhundg:profile-change', 'lhundg:profile-deleted', 'storage']) {
       window.addEventListener(event, refresh);

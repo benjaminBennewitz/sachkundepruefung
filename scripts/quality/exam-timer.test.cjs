@@ -14,7 +14,16 @@ const { environment, session } = require('./learning-fixtures.cjs');
 
 /** @returns {object} Echte Lernmodule mit Uhr, Terminwarteschlange und schlanken DOM-Ersatzobjekten. */
 function fixture() {
-  const env = environment(['data', 'essen', 'core', 'profiles', 'session', 'results', 'controller', 'exam-navigation']);
+  const env = environment([
+    'data',
+    'essen',
+    'core',
+    'profiles',
+    'session',
+    'results',
+    'controller',
+    'exam-navigation'
+  ]);
   let now = 60_000;
   let next = 0;
   let url;
@@ -25,60 +34,106 @@ function fixture() {
   const scores = [];
 
   Object.assign(env.scope, {
-    Date: { now: () => now },
+    Date: { /** Entkoppelt die Testzeit von der Systemuhr. */ now: () => now },
     AbortController,
     document,
     addEventListener: events.addEventListener.bind(events),
     removeEventListener: events.removeEventListener.bind(events),
+    /** Ersetzt die echte Wartezeit durch die Zeitsteuerung des Tests. */
     setTimeout: callback => {
       const id = ++next;
       activeTasks.set(id, callback);
       return id;
     },
+    /** Bildet den Abbruch eines geplanten Aufrufs ab. */
     clearTimeout: id => activeTasks.delete(id),
-    history: { replaceState: (state, title, target) => {
-      url = new URL(target);
-      env.scope.location.href = url.href;
-    } }
+    history: {
+      /** Simuliert die Aktualisierung des aktuellen Verlaufseintrags. */ replaceState: (
+        state,
+        title,
+        target
+      ) => {
+        url = new URL(target);
+        env.scope.location.href = url.href;
+      }
+    }
   });
-  const dom = { get(id) {
-    if (!nodes.has(id)) nodes.set(id, {
-      hidden: true, addEventListener() {},
-      showModal() { this.open = true; }, close() { this.open = false; },
-      toggleAttribute(name, value) { this[name] = value; }
-    });
-    return nodes.get(id);
-  } };
+  const dom = {
+    /** Liefert den für das Szenario hinterlegten Wert. */ get(id) {
+      if (!nodes.has(id))
+        nodes.set(id, {
+          hidden: true,
+          /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */ addEventListener() {},
+          /** Simuliert den Übergang in den modalen Zustand. */
+          showModal() {
+            this.open = true;
+          },
+          /** Simuliert das Schließen ohne nativen Browserdialog. */ close() {
+            this.open = false;
+          },
+          /** Bildet boolesche DOM-Attribute im Test ab. */
+          toggleAttribute(name, value) {
+            this[name] = value;
+          }
+        });
+      return nodes.get(id);
+    }
+  };
   env.trainer.dom = dom;
   const Timer = vm.runInContext('ExamTimer', env.context);
   env.trainer.profiles.timedTest = { ...env.trainer.profiles.exam34, durationMinutes: 45 };
   const confirmation = { signal: null, settle: null };
-  env.scope.LHUNDG_UI.confirm = ({ signal }) => new Promise(resolve => {
-    confirmation.signal = signal;
-    confirmation.settle = resolve;
-    signal?.addEventListener('abort', () => resolve(false), { once: true });
-  });
+  /** Ersetzt die native Bestätigung durch die vorgegebene Testentscheidung. */
+  env.scope.LHUNDG_UI.confirm = ({ signal }) =>
+    new Promise(
+      /** Steuert den Abschluss des asynchronen Testschritts. */ resolve => {
+        confirmation.signal = signal;
+        confirmation.settle = resolve;
+        signal?.addEventListener('abort', () => resolve(false), { once: true });
+      }
+    );
 
+  /** Erstellt eine unabhängige Umgebung für den jeweiligen Testfall. */
   function setup(query = '?mode=timedTest') {
     env.scope.location.href = new URL(query, env.scope.location.href).href;
     const current = session(env, query);
-    const results = new env.trainer.Results(current, { render() {} });
+    const results = new env.trainer.Results(current, {
+      /** Ersetzt die Darstellung durch eine im Test beobachtbare Aktion. */ render() {}
+    });
+    /** Ersetzt die Darstellung durch eine im Test beobachtbare Aktion. */
     results.render = score => scores.push(score);
-    results.show = () => { dom.get('result').hidden = false; };
+    /** Simuliert das Einblenden der getesteten Ansicht. */
+    results.show = () => {
+      dom.get('result').hidden = false;
+    };
     return { current, results, clock: new Timer(current, results, dom) };
   }
 
   return {
-    setup, env, dom, scores, confirmation,
-    url: () => url, now: () => now, advance: amount => { now += amount; },
+    setup,
+    env,
+    dom,
+    scores,
+    confirmation,
+    /** Löst die Zieladresse im simulierten Seitenkontext auf. */
+    url: () => url,
+    /** Entkoppelt die Testzeit von der Systemuhr. */ now: () => now,
+    /** Lässt die simulierte Zeit ohne reale Wartezeit verstreichen. */ advance: amount => {
+      now += amount;
+    },
+    /** Ermittelt noch ausstehende Aktionen der Testuhr. */
     pending: () => activeTasks.size,
+    /** Führt den nächsten Zeitschritt kontrolliert aus. */
     tick() {
       const tasks = activeTasks;
       activeTasks = new Map();
       for (const callback of tasks.values()) callback();
     },
+    /** Simuliert das Ausblenden der Ansicht. */
     hide: () => events.dispatchEvent(new Event('pagehide')),
+    /** Simuliert das Einblenden der getesteten Ansicht. */
     show: () => events.dispatchEvent(new Event('pageshow')),
+    /** Simuliert den Sichtbarkeitswechsel des Dokuments. */
     visibility: () => document.dispatchEvent(new Event('visibilitychange'))
   };
 }
@@ -163,7 +218,9 @@ test('Verzögerte Updates im Hintergrund werten einmal aus und behalten Antworte
   assert.match(f.dom.get('examClockNotice').textContent, /abgelaufen/);
 
   const restored = f.setup(f.url().search);
-  restored.current.persist = () => assert.fail('Ein abgeschlossener Versuch darf nicht erneut gesichert werden.');
+  /** Ersetzt den dauerhaften Schreibzugriff für diese Sitzung. */
+  restored.current.persist = () =>
+    assert.fail('Ein abgeschlossener Versuch darf nicht erneut gesichert werden.');
   restored.clock.start();
   restored.clock.start();
   assert.equal(restored.current.state.timedOut, true);
@@ -214,7 +271,6 @@ test('Manueller Abschluss stoppt die Uhr; eine neue Kennung startet selbst bei g
   assert.equal(f.dom.get('examClockValue').textContent, '45:00');
 });
 
-
 test('Expliziter Testabbruch fragt nach und stoppt die Uhr ohne Bewertung oder Lernstandverlust', async () => {
   const f = fixture();
   const item = f.setup();
@@ -225,9 +281,13 @@ test('Expliziter Testabbruch fragt nach und stoppt die Uhr ohne Bewertung oder L
   current.state.answers.set(current.questions[0].id, new Set(current.questions[0].correct));
   current.persist();
   const navigation = new f.env.trainer.ExamNavigation(current);
+  /** Bildet das Verwerfen im Test der Prüfungssteuerung ab. */
   navigation.onDiscard = () => item.clock.stop(false);
   let destination;
-  f.env.scope.location.replace = url => { destination = new URL(url); };
+  /** Bildet den Austausch im simulierten Browserzustand ab. */
+  f.env.scope.location.replace = url => {
+    destination = new URL(url);
+  };
   f.env.scope.localStorage.setItem('test-learning', 'unverändert');
   const keys = navigation.keys();
 
@@ -245,7 +305,8 @@ test('Expliziter Testabbruch fragt nach und stoppt die Uhr ohne Bewertung oder L
   assert.equal(navigation.active, false);
   assert.equal(destination.pathname, '/nrw/index.html');
   assert.equal(destination.hash, '#pruefungssimulationen');
-  for (const key of [keys.answers, keys.meta, keys.current]) assert.equal(f.env.scope.sessionStorage.getItem(key), null);
+  for (const key of [keys.answers, keys.meta, keys.current])
+    assert.equal(f.env.scope.sessionStorage.getItem(key), null);
   assert.equal(f.env.scope.localStorage.getItem('test-learning'), 'unverändert');
   assert.equal(f.pending(), 0);
   f.advance(60 * 60_000);
@@ -260,6 +321,7 @@ test('Ein bereits durch Zeitablauf abgeschlossener Versuch wird nicht nachträgl
   f.advance(3000);
   f.tick();
   const navigation = new f.env.trainer.ExamNavigation(item.current);
+  /** Bildet den Austausch im simulierten Browserzustand ab. */
   f.env.scope.location.replace = () => assert.fail('Ein abgeschlossenes Ergebnis muss sichtbar bleiben.');
   const pending = navigation.abort();
   f.advance(45 * 60_000);

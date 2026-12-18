@@ -17,10 +17,12 @@ if (search) {
   const cards = [...document.querySelectorAll('[data-atlas-card]')];
   const result = document.querySelector('[data-atlas-count]');
   search.closest('[data-atlas-search-tools]').hidden = false;
-  search.addEventListener('input', () => {
-    const query = normalize(search.value);
-    for (const card of cards) card.hidden = !normalize(card.dataset.atlasCard).includes(query);
-    const count = cards.filter(card => !card.hidden).length;
-    result.textContent = `${count} ${count === 1 ? 'Rasseprofil' : 'Rasseprofile'}`;
-  });
+  search.addEventListener('input',
+    /** Filtert die Karten anhand der normalisierten Suchanfrage. */
+    () => {
+      const query = normalize(search.value);
+      for (const card of cards) card.hidden = !normalize(card.dataset.atlasCard).includes(query);
+      const count = cards.filter(card => !card.hidden).length;
+      result.textContent = `${count} ${count === 1 ? 'Rasseprofil' : 'Rasseprofile'}`;
+    });
 }

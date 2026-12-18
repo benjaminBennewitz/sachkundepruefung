@@ -112,10 +112,12 @@
    * @returns {object} Profilparameter für die bestehende Prüfungssteuerung.
    */
   function definition(slug, { title, source, draw, description, ...rules }) {
-    const sections = draw?.map((drawCount, index) => {
-      const { id, label } = subjects[index];
-      return { id, label, drawCount };
-    });
+    const sections = draw?.map(
+      /** Überträgt die Vorgaben des Prüfungsabschnitts. */
+      (drawCount, index) => {
+        const { id, label } = subjects[index];
+        return { id, label, drawCount };
+      });
     const examCount = draw ? draw.reduce((sum, count) => sum + count, 0) : rules.examCount;
     const passCount = rules.passCount ?? (draw ? Math.ceil(examCount * totalRate) : examCount - rules.maxWrong);
     return {
@@ -157,11 +159,72 @@
    */
   function learningQuestions(questions, ids) {
     const seen = new Set();
-    return ids.map(id => questions.get(id)).filter(question => {
-      if (!question?.reworded || seen.has(question.prompt)) return false;
-      seen.add(question.prompt);
-      return true;
-    });
+    return ids.map(id => questions.get(id)).filter(
+      /** Erlaubt nur passende Aufgaben aus dem Lernbestand. */
+      question => {
+        if (!question?.reworded || seen.has(question.prompt)) return false;
+        seen.add(question.prompt);
+        return true;
+      });
+  }
+
+  /** Wählt Abschnittsfragen oder den regionalen Lernbestand gemäß Prüfungsprofil. */
+  function selectExamQuestions(slug, profile, sections, questions) {
+    return sections
+      ? sections.flatMap(
+        /** Ergänzt je Abschnitt die regionalen Zusatzfragen. */
+        (section, index) => {
+          const extraIds = slug === 'oberhausen'
+            ? oberhausenExtraIds[index] : (orientationExtraIds[section.id] || []);
+          const ids = [...subjects[index].ids, ...extraIds];
+          return ids.map(
+            /** Markiert unzulässige Aufgaben für die Prüfung des gesamten Satzes. */
+            id => {
+              const question = questions.get(id);
+              if (!question?.reworded && !question?.example) return null;
+              if (question.type !== 'multi' || question.options.length !== 4 || question.correct.length !== 1) return null;
+              return { ...question, examSection: section.id, singleChoice: true };
+            });
+        })
+      : slug === 'solingen'
+        ? learningQuestions(questions, window.LHUNDG_REGIONAL_PACKS.allQuestionIds)
+        : slug === 'siegen-wittgenstein'
+          ? learningQuestions(questions, window.LHUNDG_REGIONAL_PACKS.learningQuestionIds)
+            .filter(question => question.type === 'multi')
+          : catalogueQuestions(slug, profile.source);
+  }
+
+  /** Bündelt die vorgeschriebenen Aufgabentypen je Prüfungsort als Fragen-IDs. */
+  function requiredGroups(slug, selected) {
+    if (slug === 'solingen') {
+      /* Die Orientierung enthält auch bei Zufallsauswahl die bekannten Aufgabenarten. */
+      return [
+        /** Zuordnungsaufgaben müssen vertreten sein. */
+        question => question.type === 'mapping',
+        /** Bildfragen bleiben eine eigene Auswahlgruppe. */
+        question => question.type === 'multi' && question.requiresVisual,
+        /** Mehrfachlösungen ohne Bild werden gesondert gezogen. */
+        question => question.type === 'multi' && question.correct.length > 1 && !question.requiresVisual,
+        /** Deckt rechtliche Pflichten ab. */
+        question => question.topics.includes('Recht'),
+        /** Sichert den Gesundheitsanteil. */
+        question => question.topics.includes('Gesundheit'),
+        /** Berücksichtigt Erziehungsfragen. */
+        question => question.topics.includes('Erziehung'),
+        /** Sichert Aufgaben zu Haltung und Pflege. */
+        question => question.topics.includes('Haltung und Pflege')
+      ].map(matches => selected.filter(matches).map(question => question.id));
+    }
+    if (slug === 'siegen-wittgenstein') {
+      /* Die Übung enthält Schaubilder und Aufgaben mit mehreren richtigen Antworten. */
+      return [
+        /** Mindestens eine visuelle Aufgabe ist vorgesehen. */
+        question => question.requiresVisual,
+        /** Die Mehrfachlösung darf keine Bildfrage sein. */
+        question => !question.requiresVisual && question.correct.length > 1
+      ].map(matches => selected.filter(matches).map(question => question.id));
+    }
+    return [];
   }
 
   /**
@@ -179,50 +242,13 @@
       const profile = definition(slug, edition);
       const pool = `exam-${slug}`;
       const sections = profile.exam.sections;
-      const selected = sections
-        ? sections.flatMap((section, index) => {
-          const extraIds = slug === 'oberhausen'
-            ? oberhausenExtraIds[index] : (orientationExtraIds[section.id] || []);
-          const ids = [...subjects[index].ids, ...extraIds];
-          return ids.map(id => {
-            const question = questions.get(id);
-            if (!question?.reworded && !question?.example) return null;
-            if (question.type !== 'multi' || question.options.length !== 4 || question.correct.length !== 1) return null;
-            return { ...question, examSection: section.id, singleChoice: true };
-          });
-        })
-        : slug === 'solingen'
-          ? learningQuestions(questions, window.LHUNDG_REGIONAL_PACKS.allQuestionIds)
-          : slug === 'siegen-wittgenstein'
-            ? learningQuestions(questions, window.LHUNDG_REGIONAL_PACKS.learningQuestionIds)
-              .filter(question => question.type === 'multi')
-            : catalogueQuestions(slug, profile.source);
+      const selected = selectExamQuestions(slug, profile, sections, questions);
       if (selected.some(question => !question) || new Set(selected.map(question => question.id)).size !== selected.length ||
           sections?.some(section => selected.filter(question => question.examSection === section.id).length < section.drawCount)) continue;
 
-      if (slug === 'solingen') {
-        /* Die Orientierung enthält auch bei Zufallsauswahl die bekannten Aufgabenarten. */
-        const groups = [
-          question => question.type === 'mapping',
-          question => question.type === 'multi' && question.requiresVisual,
-          question => question.type === 'multi' && question.correct.length > 1 && !question.requiresVisual,
-          question => question.topics.includes('Recht'),
-          question => question.topics.includes('Gesundheit'),
-          question => question.topics.includes('Erziehung'),
-          question => question.topics.includes('Haltung und Pflege')
-        ].map(matches => selected.filter(matches).map(question => question.id));
-        if (groups.some(group => !group.length)) continue;
-        profile.exam.requiredQuestionGroups = groups;
-      }
-      if (slug === 'siegen-wittgenstein') {
-        /* Die Übung enthält Schaubilder und Aufgaben mit mehreren richtigen Antworten. */
-        const groups = [
-          question => question.requiresVisual,
-          question => !question.requiresVisual && question.correct.length > 1
-        ].map(matches => selected.filter(matches).map(question => question.id));
-        if (groups.some(group => !group.length)) continue;
-        profile.exam.requiredQuestionGroups = groups;
-      }
+      const groups = requiredGroups(slug, selected);
+      if (groups.some(group => !group.length)) continue;
+      if (groups.length) profile.exam.requiredQuestionGroups = groups;
       window.LHUNDG_DATA[pool] = selected;
       const learning = window.LHUNDG_TRAINER.profiles[profile.source];
       registerExam(profile, pool, selected.length, learning?.catalogueEntries ? {

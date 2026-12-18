@@ -15,6 +15,7 @@ export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..'
 
 /** Liefert öffentliche HTML-Seiten, ohne Vorlagen und redaktionelle Quelldateien einzubeziehen. */
 export function listPublicPages(root = projectRoot) {
+  /** Ermittelt die für die Auslieferung relevanten HTML-Seiten. */
   const htmlFiles = directory => readdirSync(directory, { withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name.endsWith('.html')).map(entry => entry.name);
   const atlas = resolve(root, 'hundeatlas');

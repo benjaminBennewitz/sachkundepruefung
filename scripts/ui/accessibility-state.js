@@ -68,7 +68,7 @@
   }
 
   window.LHUNDG_ACCESS = {
-    normalize, defaults, get: () => ({ ...preferences }), set, reset: () => set(defaults)
+    normalize, defaults, /** Stellt den aktuellen Stand der Bedienhilfen bereit. */ get: () => ({ ...preferences }), set, /** Stellt die Voreinstellungen der Bedienhilfen wieder her. */ reset: () => set(defaults)
   };
   apply();
 })();

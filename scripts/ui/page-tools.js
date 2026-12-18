@@ -16,6 +16,7 @@
     const cards = new Map(Array.from(document.querySelectorAll('.source-card[id]'))
       .filter(card => card.id).map(card => [card.id, card]));
     if (!cards.size) return;
+    /** Erlaubt ein gefahrloses Aufräumen vor der ersten Hervorhebung. */
     let dispose = () => {};
 
     /** @returns {void} Synchronisiert Ziel, sichtbare Position und einmalige Abschlussereignisse. */
@@ -120,22 +121,26 @@
       animations.forEach(animation => animation.cancel());
       animations = [];
       active = index;
-      tabs.forEach((tab, position) => {
-        const selected = position === index;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[position].hidden = !selected;
-      });
+      tabs.forEach(
+        /** Gleicht die sichtbaren Kapitel mit dem gewählten Register ab. */
+        (tab, position) => {
+          const selected = position === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[position].hidden = !selected;
+        });
       revealActiveTab();
       if (updateHash && window.location.hash !== tabs[index].hash) {
         window.history.pushState(null, '', tabs[index].hash);
       }
       if (previous !== -1 && !motion.matches && panels[index].animate) {
         const distance = index > previous ? 14 : -14;
-        animations = Array.from(panels[index].children, child => child.animate([
-          { opacity: .65, transform: `translateX(${distance}px)` },
-          { opacity: 1, transform: 'translateX(0)' }
-        ], { duration: 260, easing: 'ease-out' }));
+        animations = Array.from(panels[index].children,
+          /** Blendet die Elemente des neuen Kapitels ein. */
+          child => child.animate([
+            { opacity: .65, transform: `translateX(${distance}px)` },
+            { opacity: 1, transform: 'translateX(0)' }
+          ], { duration: 260, easing: 'ease-out' }));
       }
     }
 
@@ -152,26 +157,32 @@
     }
 
     window.addEventListener('resize', revealActiveTab);
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        select(index, true);
+    tabs.forEach(
+      /** Bindet Maus und Tastatur an denselben Registerindex. */
+      (tab, index) => {
+        tab.addEventListener('click',
+          /** Belässt modifizierte Linkklicks beim Browser. */
+          event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            select(index, true);
+          });
+        tab.addEventListener('keydown',
+          /** Ermittelt das nächste Register aus der Navigationstaste. */
+          event => {
+            const next = { ArrowRight: (index + 1) % tabs.length,
+              ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+              Home: 0, End: tabs.length - 1 }[event.key];
+            if (next !== undefined) {
+              event.preventDefault();
+              select(next, true);
+              tabs[next].focus({ preventScroll: true });
+            } else if (event.key === ' ') {
+              event.preventDefault();
+              select(index, true);
+            }
+          });
       });
-      tab.addEventListener('keydown', event => {
-        const next = { ArrowRight: (index + 1) % tabs.length,
-          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-          Home: 0, End: tabs.length - 1 }[event.key];
-        if (next !== undefined) {
-          event.preventDefault();
-          select(next, true);
-          tabs[next].focus({ preventScroll: true });
-        } else if (event.key === ' ') {
-          event.preventDefault();
-          select(index, true);
-        }
-      });
-    });
     /** @returns {void} Positioniert die Registerleiste bei einem Sprung von außerhalb. */
     const scrollToRegister = () => navigation.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (externalLinks) {
@@ -179,13 +190,15 @@
       for (const link of links) {
         const index = tabs.findIndex(tab => tab.hash === link.hash);
         if (index < 0) continue;
-        link.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          select(index, true);
-          tabs[index].focus({ preventScroll: true });
-          scrollToRegister();
-        });
+        link.addEventListener('click',
+          /** Unterscheidet direkte Kapitelsprünge von modifizierten Klicks. */
+          event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            select(index, true);
+            tabs[index].focus({ preventScroll: true });
+            scrollToRegister();
+          });
       }
     }
     /** @param {number} index Aktives Register. @returns {void} Stellt auch tiefe Sprungziele wieder her. */
@@ -193,6 +206,7 @@
       if (tabs[index].hash === window.location.hash) scrollToRegister();
       else fragmentTarget()?.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
+    /** Synchronisiert das aktive Kapitel bei Änderungen des URL-Fragments. */
     const syncHash = () => {
       const index = indexFromHash();
       if (index >= 0 || !window.location.hash) {
@@ -222,12 +236,14 @@
     const select = ui.node('select');
     select.id = 'examComparisonChoice';
     label.htmlFor = select.id;
-    rows.forEach((row, index) => {
-      const heading = row.querySelector('th');
-      const option = ui.node('option', heading.firstChild.textContent.trim());
-      option.value = String(index);
-      select.append(option);
-    });
+    rows.forEach(
+      /** Liest die Überschrift des zu vergleichenden Abschnitts. */
+      (row, index) => {
+        const heading = row.querySelector('th');
+        const option = ui.node('option', heading.firstChild.textContent.trim());
+        option.value = String(index);
+        select.append(option);
+      });
     const all = ui.node('option', 'Alle Testreihen anzeigen');
     all.value = 'all';
     select.append(all);
@@ -267,7 +283,7 @@
     const selector = 'main:not(.trainer) .editorial-spread:not([data-foundations-chapter]), main:not(.trainer) .catalogue-card, ' +
       'main:not(.trainer) .learning-story, main:not(.trainer) .legal-reading-steps > li, ' +
       'main:not(.trainer) .permit-steps > li';
-    const observer = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver(/** Erfasst sichtbar werdende Abschnitte für die einmalige Einblendung. */ entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
@@ -277,6 +293,73 @@
     for (const element of document.querySelectorAll(selector)) {
       if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
     }
+  }
+
+  /** Gibt ausgeliehene Stadtinformationen auch nach Dialogabbruch an das Details-Element zurück. */
+  function bindCityDialogs(modal) {
+    let opening = false;
+    for (const details of document.querySelectorAll('[data-city-dialog]')) {
+      const summary = details.querySelector(':scope > summary');
+      const content = details.querySelector('.city-content');
+      summary.setAttribute('aria-haspopup', 'dialog');
+      summary.addEventListener('click',
+        /** Gibt den Stadtinhalt auch bei abgebrochener Anzeige zurück. */
+        async event => {
+          if (event.target.closest('a, button, input, select')) return;
+          event.preventDefault();
+          if (opening) return;
+          opening = true;
+          details.open = false;
+          try {
+            await modal.open({
+              title: summary.textContent.trim(),
+              message: 'Örtliche Angaben und ihre Herkunft. Für deinen Termin ist die zuständige Prüfstelle maßgeblich.',
+              content, returnFocus: summary, closeButton: true, actions: []
+            });
+          } finally {
+            details.append(content);
+            details.open = false;
+            opening = false;
+          }
+        });
+    }
+  }
+
+  /** Platziert die Rücksprungtaste im Lernbereich oder direkt auf der Seite. */
+  function bindScrollTop() {
+    const learningSlot = document.getElementById?.('learningScrollTop');
+    const button = ui.node('button', '↑', 'scroll-top');
+    button.type = 'button';
+    button.hidden = true;
+    button.setAttribute('aria-label', 'Zum Seitenanfang');
+    button.title = 'Zum Seitenanfang';
+    (learningSlot || document.body).append(button);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    /** Verbirgt die Rücksprungtaste erst nach dem Ausblenden. */
+    const finishExit = event => {
+      if (!visible && event.animationName === 'scroll-ball-roll-out') button.hidden = true;
+    };
+    button.addEventListener('animationend', finishExit);
+    button.addEventListener('animationcancel', finishExit);
+    /** Zeigt die Rücksprungtaste erst nach ausreichender Scrollstrecke. */
+    const update = () => {
+      const show = window.scrollY >= 400;
+      if (visible === show) return;
+      visible = show;
+      button.disabled = !show;
+      button.hidden = !show && motion.matches;
+      button.classList.toggle('scroll-top--leaving', !show && !motion.matches);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('pageshow', update);
+    button.addEventListener('click',
+      /** Berücksichtigt die Bewegungspräferenz beim Rücksprung. */
+      () => {
+        window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
+        document.querySelector('.site-header .brand')?.focus({ preventScroll: true });
+      });
+    update();
   }
 
   /**
@@ -295,59 +378,7 @@
     bindExamComparison();
     bindSourceTarget();
     bindEditorialReveals();
-    let opening = false;
-    for (const details of document.querySelectorAll('[data-city-dialog]')) {
-      const summary = details.querySelector(':scope > summary');
-      const content = details.querySelector('.city-content');
-      summary.setAttribute('aria-haspopup', 'dialog');
-      summary.addEventListener('click', async event => {
-        if (event.target.closest('a, button, input, select')) return;
-        event.preventDefault();
-        if (opening) return;
-        opening = true;
-        details.open = false;
-        try {
-          await modal.open({
-            title: summary.textContent.trim(),
-            message: 'Örtliche Angaben und ihre Herkunft. Für deinen Termin ist die zuständige Prüfstelle maßgeblich.',
-            content, returnFocus: summary, closeButton: true, actions: []
-          });
-        } finally {
-          details.append(content);
-          details.open = false;
-          opening = false;
-        }
-      });
-    }
-
-    const learningSlot = document.getElementById?.('learningScrollTop');
-    const button = ui.node('button', '↑', 'scroll-top');
-    button.type = 'button';
-    button.hidden = true;
-    button.setAttribute('aria-label', 'Zum Seitenanfang');
-    button.title = 'Zum Seitenanfang';
-    (learningSlot || document.body).append(button);
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
-    const finishExit = event => {
-      if (!visible && event.animationName === 'scroll-ball-roll-out') button.hidden = true;
-    };
-    button.addEventListener('animationend', finishExit);
-    button.addEventListener('animationcancel', finishExit);
-    const update = () => {
-      const show = window.scrollY >= 400;
-      if (visible === show) return;
-      visible = show;
-      button.disabled = !show;
-      button.hidden = !show && motion.matches;
-      button.classList.toggle('scroll-top--leaving', !show && !motion.matches);
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('pageshow', update);
-    button.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
-      document.querySelector('.site-header .brand')?.focus({ preventScroll: true });
-    });
-    update();
+    bindCityDialogs(modal);
+    bindScrollTop();
   };
 })(window.LHUNDG_UI_PARTS);

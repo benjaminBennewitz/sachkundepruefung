@@ -18,6 +18,7 @@ const vm = require('node:vm');
 function setup() {
   let document;
   class Node {
+    /** Initialisiert eine unabhängige Testinstanz. */
     constructor(tag, className = '') {
       this.tag = tag;
       this.className = className;
@@ -27,24 +28,44 @@ function setup() {
       this.hidden = false;
       const classes = new Set();
       this.classList = {
-        toggle: (name, active) => active ? classes.add(name) : classes.delete(name),
+        /** Bildet den Zustandswechsel der getesteten Klasse ab. */
+        toggle: (name, active) => (active ? classes.add(name) : classes.delete(name)),
+        /** Prüft die Zugehörigkeit im vereinfachten Testmodell. */
         contains: name => classes.has(name)
       };
     }
-    append(...nodes) { for (const node of nodes) this.insertBefore(node, null); }
+    /** Bildet das Anhängen an den Testknoten ab. */
+    append(...nodes) {
+      for (const node of nodes) this.insertBefore(node, null);
+    }
+    /** Bildet die Reihenfolge der Geschwisterknoten ab. */
     insertBefore(node, sibling) {
       if (node.parent) node.parent.children.splice(node.parent.children.indexOf(node), 1);
       const index = sibling ? this.children.indexOf(sibling) : this.children.length;
       this.children.splice(index, 0, node);
       node.parent = this;
     }
-    prepend(node) { this.insertBefore(node, this.children[0]); }
-    before(node) { this.parent.insertBefore(node, this); }
-    after(node) { this.parent.insertBefore(node, this.parent.children[this.parent.children.indexOf(this) + 1]); }
-    matches(selector) {
-      return selector === this.tag || selector === '.' + this.className ||
-        (selector === '[data-open-support]' && this.support);
+    /** Simuliert das Einfügen vor dem ersten Kind. */
+    prepend(node) {
+      this.insertBefore(node, this.children[0]);
     }
+    /** Simuliert das Einfügen vor dem Bezugsknoten. */
+    before(node) {
+      this.parent.insertBefore(node, this);
+    }
+    /** Simuliert das Einfügen nach dem Bezugsknoten. */
+    after(node) {
+      this.parent.insertBefore(node, this.parent.children[this.parent.children.indexOf(this) + 1]);
+    }
+    /** Wertet die im Szenario benötigten Selektoren aus. */
+    matches(selector) {
+      return (
+        selector === this.tag ||
+        selector === '.' + this.className ||
+        (selector === '[data-open-support]' && this.support)
+      );
+    }
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
     querySelector(selector) {
       for (const child of this.children) {
         if (child.matches(selector)) return child;
@@ -53,14 +74,38 @@ function setup() {
       }
       return null;
     }
-    closest(selector) { return this.matches(selector) ? this : this.parent?.closest(selector); }
-    contains(node) { return Boolean(node && (node === this || this.children.some(child => child.contains(node)))); }
-    setAttribute(name, value) { this.attributes[name] = value; }
-    getAttribute(name) { return this.attributes[name]; }
-    addEventListener(name, handler) { this.listeners[name] = handler; }
-    focus() { document.activeElement = this; }
-    showModal() { this.open = true; }
-    close() { this.open = false; }
+    /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */
+    closest(selector) {
+      return this.matches(selector) ? this : this.parent?.closest(selector);
+    }
+    /** Prüft die Zugehörigkeit im vereinfachten Testmodell. */
+    contains(node) {
+      return Boolean(node && (node === this || this.children.some(child => child.contains(node))));
+    }
+    /** Bildet das Setzen eines DOM-Attributs im Test ab. */
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+    /** Liest den Attributwert aus dem Testknoten. */
+    getAttribute(name) {
+      return this.attributes[name];
+    }
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+    addEventListener(name, handler) {
+      this.listeners[name] = handler;
+    }
+    /** Simuliert den Fokuswechsel ohne Browserfenster. */
+    focus() {
+      document.activeElement = this;
+    }
+    /** Simuliert den Übergang in den modalen Zustand. */
+    showModal() {
+      this.open = true;
+    }
+    /** Simuliert das Schließen ohne nativen Browserdialog. */
+    close() {
+      this.open = false;
+    }
   }
   const header = new Node('header', 'site-header');
   const brand = new Node('div', 'header-brand-group');
@@ -81,20 +126,53 @@ function setup() {
   brand.append(project);
   header.append(brand, navigation, actions);
   document = {
-    activeElement: null, listeners: {}, body: new Node('body'), documentElement: new Node('html'),
+    activeElement: null,
+    listeners: {},
+    body: new Node('body'),
+    documentElement: new Node('html'),
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
     querySelector: () => header,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: tag => new Node(tag),
+    /** Erstellt eine Positionsmarke für spätere DOM-Verschiebungen. */
     createComment: () => new Node('comment'),
-    addEventListener(name, handler) { this.listeners[name] = handler; }
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+    addEventListener(name, handler) {
+      this.listeners[name] = handler;
+    }
   };
-  const viewport = { matches: true, addEventListener(name, handler) { this.change = handler; } };
-  const scope = { document, window: { matchMedia: () => viewport } };
+  const viewport = {
+    matches: true,
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */ addEventListener(name, handler) {
+      this.change = handler;
+    }
+  };
+  const scope = {
+    document,
+    window: { /** Liefert die für den Test gewählte Medienbedingung. */ matchMedia: () => viewport }
+  };
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/shared.js'), 'utf8'), scope);
   vm.runInNewContext(readFileSync(resolve(__dirname, '../ui/navigation.js'), 'utf8'), scope);
-  return { header, brand, project, navigation, tools, support, theme, accessibility, display, learningTools, actions, document, viewport,
-    panel: header.querySelector('.header-navigation-panel'), toggle: header.querySelector('.icon-button header-menu-toggle'),
+  return {
+    header,
+    brand,
+    project,
+    navigation,
+    tools,
+    support,
+    theme,
+    accessibility,
+    display,
+    learningTools,
+    actions,
+    document,
+    viewport,
+    panel: header.querySelector('.header-navigation-panel'),
+    toggle: header.querySelector('.icon-button header-menu-toggle'),
     overlay: document.body.querySelector('.mobile-navigation-overlay'),
-    close: document.body.querySelector('.mobile-navigation-close'), Node };
+    close: document.body.querySelector('.mobile-navigation-close'),
+    Node
+  };
 }
 
 test('Mobil öffnet die Originalnavigation als nativen Dialog mit eigenem Schließen-Button', () => {
@@ -123,7 +201,11 @@ test('Escape hebt die Scrollsperre auf und gibt den Fokus zum Burger zurück', (
   const ui = setup();
   ui.toggle.listeners.click();
   let prevented = false;
-  ui.overlay.listeners.cancel({ preventDefault() { prevented = true; } });
+  ui.overlay.listeners.cancel({
+    /** Ersetzt die native Unterdrückung der Standardaktion. */ preventDefault() {
+      prevented = true;
+    }
+  });
   assert.equal(prevented, true);
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.panel.hidden, true);
@@ -139,7 +221,12 @@ test('Schließen-Taste und Seitennavigation schließen den Dialog ohne Werkzeugk
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.document.activeElement, ui.toggle);
   ui.toggle.listeners.click();
-  ui.panel.listeners.click({ target: { closest: selector => selector === 'a[href]' } });
+  ui.panel.listeners.click({
+    target: {
+      /** Liefert den im Test relevanten Vorfahren des Ereignisziels. */ closest: selector =>
+        selector === 'a[href]'
+    }
+  });
   assert.equal(ui.overlay.open, false);
   assert.equal(ui.toggle.getAttribute('aria-expanded'), 'false');
   assert.equal(ui.theme.parent, ui.display);

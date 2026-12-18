@@ -6,34 +6,42 @@
  * @author Benjamin Bennewitz [B²]
  */
 window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
+  /** Verknüpft die Sitzung mit dem Verlassensschutz für laufende Prüfungen. */
   constructor(session) {
     this.session = session;
     this.leaving = null;
   }
 
+  /** Beschränkt die Rückfrage auf noch nicht abgeschlossene Prüfungen. */
   get active() {
     return this.session.isExam && !this.session.state.finished && !this.abandoned;
   }
 
+  /** Fängt Navigation und Seitenwechsel während der Prüfung ab. */
   bind() {
-    document.addEventListener('click', event => {
-      if (!this.active || event.defaultPrevented || event.button !== 0 ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target.closest?.('a[href]');
-      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-      const url = new URL(link.href, location.href);
-      if (!['http:', 'https:'].includes(url.protocol) || this.route(url) === this.route(location.href)) return;
-      event.preventDefault();
-      /* Der Abbruchdialog verwendet dieselbe Warteschlange wie ein geöffnetes Lernwerkzeug. */
-      link.closest('dialog.ui-modal[open]')?.close();
-      void this.move(url);
-    });
+    document.addEventListener('click',
+      /** Fängt nur prüfungsrelevante Linkwechsel ab. */
+      event => {
+        if (!this.active || event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest?.('a[href]');
+        if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+        const url = new URL(link.href, location.href);
+        if (!['http:', 'https:'].includes(url.protocol) || this.route(url) === this.route(location.href)) return;
+        event.preventDefault();
+        /* Der Abbruchdialog verwendet dieselbe Warteschlange wie ein geöffnetes Lernwerkzeug. */
+        link.closest('dialog.ui-modal[open]')?.close();
+        void this.move(url);
+      });
 
-    window.navigation?.addEventListener('navigate', event => {
-      if (event.destination.sameDocument || event.downloadRequest !== null) return;
-      this.leaving = event.navigationType !== 'reload';
-      event.signal.addEventListener('abort', () => { this.leaving = null; }, { once: true });
-    });
+    window.navigation?.addEventListener('navigate',
+      /** Lässt Downloads und Sprünge im selben Dokument durch. */
+      event => {
+        if (event.destination.sameDocument || event.downloadRequest !== null) return;
+        this.leaving = event.navigationType !== 'reload';
+        event.signal.addEventListener('abort', () => { this.leaving = null; }, { once: true });
+      });
+    /** Fordert bei unbestätigtem Verlassen die native Browserwarnung an. */
     this.beforeUnload = event => {
       if (this.active && this.leaving !== false) {
         event.preventDefault();
@@ -41,19 +49,23 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
       }
     };
     window.addEventListener('beforeunload', this.beforeUnload);
-    window.addEventListener('pagehide', () => {
-      if (!this.active || this.leaving === false) return;
-      if (this.leaving) this.discard();
-      else this.storeNotice(this.keys());
-    });
-    window.addEventListener('pageshow', event => {
-      this.leaving = null;
-      if (event.persisted && (this.abandoned || (this.active && !this.session.readMeta().examStarted &&
-          this.session.examStarted))) {
-        this.abandoned = true;
-        location.reload();
-      }
-    });
+    window.addEventListener('pagehide',
+      /** Prüft den Verlassensschutz vor dem Wechsel. */
+      () => {
+        if (!this.active || this.leaving === false) return;
+        if (this.leaving) this.discard();
+        else this.storeNotice(this.keys());
+      });
+    window.addEventListener('pageshow',
+      /** Löscht die einmalige Freigabe beim Wiederanzeigen. */
+      event => {
+        this.leaving = null;
+        if (event.persisted && (this.abandoned || (this.active && !this.session.readMeta().examStarted &&
+            this.session.examStarted))) {
+          this.abandoned = true;
+          location.reload();
+        }
+      });
   }
 
   /** Warnt auch bei einem laufenden Versuch ohne bisherige Antworten. */
@@ -74,6 +86,7 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
     }
   }
 
+  /** Wechselt erst nach Zustimmung zum angeforderten Ziel. */
   async move(url, confirmLabel) {
     if (!(await this.approve(confirmLabel))) return false;
     if (this.discard()) location.replace(url);
@@ -88,6 +101,7 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
     return true;
   }
 
+  /** Verwirft die laufende Prüfung erst nach Bestätigung. */
   discard() {
     if (!this.active) return false;
     this.abandoned = true;
@@ -105,6 +119,7 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
     return true;
   }
 
+  /** Behandelt Tastaturbefehle für die Prüfungsnavigation. */
   keys() {
     const { session } = this;
     return {
@@ -125,6 +140,7 @@ window.LHUNDG_TRAINER.ExamNavigation = class ExamNavigation {
     } catch { /* Ohne Sitzungsspeicher ist die Meldung über einen Seitenwechsel hinweg nicht verfügbar. */ }
   }
 
+  /** Ignoriert Anker beim Vergleich zweier Seitenadressen. */
   route(href) {
     const url = new URL(href);
     url.hash = '';

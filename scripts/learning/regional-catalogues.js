@@ -213,13 +213,17 @@
    */
   function buildUnifiedQuestions(byId) {
     const { learningQuestionIds, learningOverrides = {}, catalogues = {} } = window.LHUNDG_REGIONAL_PACKS;
+    /** Fasst redaktionell bestätigte Varianten unter der gemeinsamen ID zusammen. */
     const groupId = id => window.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
-    const canonical = new Map(learningQuestionIds.map(id => {
-      const original = byId.get(id);
-      if (!original) throw new Error(`Fehlende zentrale Lernfrage: ${id}`);
-      const { examSection, singleChoice, referenceOnly, ...question } = original;
-      return [id, { ...question, ...learningOverrides[id], topics: [], sourceReferences: [], answerAliases: {} }];
-    }));
+    const canonical = new Map(learningQuestionIds.map(
+      /** Übernimmt den Ursprung der Frage in den gemeinsamen Bestand. */
+      id => {
+        const original = byId.get(id);
+        if (!original) throw new Error(`Fehlende zentrale Lernfrage: ${id}`);
+        const { examSection, singleChoice, referenceOnly, ...question } = original;
+        return [id, { ...question, ...learningOverrides[id], topics: [], sourceReferences: [], answerAliases: {} }];
+      }));
+    /** Bewahrt die Herkunft eines Eintrags beim Zusammenführen der Kataloge. */
     const addReference = (question, sourceKey, sourceId, sourcePage) => {
       const target = canonical.get(groupId(question.id));
       if (!target) throw new Error(`Unzugeordnete Quellenfrage: ${question.id}`);
@@ -250,6 +254,7 @@
    * @param {Map<number, object>} canonical Gemeinsame Lernfragen.
    */
   function unifyPools(canonical) {
+    /** Fasst redaktionell bestätigte Varianten unter der gemeinsamen ID zusammen. */
     const groupId = id => window.LHUNDG_QUESTION_GROUPS?.[id] ?? id;
     window.LHUNDG_CANONICAL_QUESTIONS = canonical;
     const examPools = new Set(Object.values(window.LHUNDG_TRAINER.profiles)
@@ -258,19 +263,21 @@
     for (const [key, pool] of Object.entries(window.LHUNDG_DATA)) {
       if (key === 'allPool') continue;
       const seen = new Set();
-      window.LHUNDG_DATA[key] = pool.flatMap(question => {
-        const id = groupId(question.id);
-        const testGroup = examPools.has(key) ? (examVariants[id] ?? id) : id;
-        if (seen.has(testGroup)) return [];
-        seen.add(testGroup);
-        const target = canonical.get(id);
-        if (!target) throw new Error(`Fehlende Lernreferenz: ${id}`);
-        if (question.singleChoice && (target.correct.length !== 1 || target.options.length !== 4)) {
-          throw new Error(`Ungeeignete Single-Choice-Lernreferenz: ${id}`);
-        }
-        return [question.examSection ? { ...target, examSection: question.examSection,
-          ...(question.singleChoice ? { singleChoice: true } : {}) } : target];
-      });
+      window.LHUNDG_DATA[key] = pool.flatMap(
+        /** Löst Varianten vor dem Zusammenführen auf. */
+        question => {
+          const id = groupId(question.id);
+          const testGroup = examPools.has(key) ? (examVariants[id] ?? id) : id;
+          if (seen.has(testGroup)) return [];
+          seen.add(testGroup);
+          const target = canonical.get(id);
+          if (!target) throw new Error(`Fehlende Lernreferenz: ${id}`);
+          if (question.singleChoice && (target.correct.length !== 1 || target.options.length !== 4)) {
+            throw new Error(`Ungeeignete Single-Choice-Lernreferenz: ${id}`);
+          }
+          return [question.examSection ? { ...target, examSection: question.examSection,
+            ...(question.singleChoice ? { singleChoice: true } : {}) } : target];
+        });
     }
     window.LHUNDG_DATA.allPool = [...canonical.values()];
     const entryMaps = new Map();
@@ -278,10 +285,14 @@
       if (config.requiredQuestionGroups) {
         const pool = window.LHUNDG_DATA[config.pool];
         const byGroup = new Map(pool.map(question => [examVariants[question.id] ?? question.id, question.id]));
-        config.requiredQuestionGroups = config.requiredQuestionGroups.map(group => [...new Set(group.map(id => {
-          const central = groupId(id);
-          return byGroup.get(examVariants[central] ?? central) ?? central;
-        }))]);
+        config.requiredQuestionGroups = config.requiredQuestionGroups.map(
+          /** Entfernt mehrfache Verweise innerhalb einer Gruppe. */
+          group => [...new Set(group.map(
+            /** Bestimmt die zugehörige zentrale Frage. */
+            id => {
+              const central = groupId(id);
+              return byGroup.get(examVariants[central] ?? central) ?? central;
+            }))]);
       }
       if (config.catalogueEntries) {
         const original = config.catalogueEntries;

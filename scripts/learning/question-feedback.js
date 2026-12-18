@@ -45,6 +45,59 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     }
   }
 
+  /** Reserviert das passende Seitenverhältnis für beide Bildausschnitte. */
+  sizeViews(figure, source, wide) {
+    if (source.includes('#')) {
+      figure.classList.add('feature-figure--views');
+      for (const [path, suffix] of [[source, 'compact'], [wide, 'wide']]) {
+        if (!path) continue;
+        const [width, height] = window.LHUNDG_IMAGE_SIZES[path];
+        figure.style.setProperty(`--view-${suffix}-width`, `${width}px`);
+        figure.style.setProperty(`--view-${suffix}-ratio`, String(width / height));
+      }
+    }
+  }
+
+  /** Ordnet jeder Bildvariante die zugehörigen Markierungen zu. */
+  appendViews(source, wide, image, plate, figure, markers) {
+    const overlays = [[source, 'feature-overlay']];
+    if (wide) {
+      const picture = this.dom.node('picture');
+      const alternative = this.dom.node('source');
+      alternative.media = '(min-width: 1000px)';
+      alternative.srcset = `${wide}?v=28`;
+      [alternative.width, alternative.height] = window.LHUNDG_IMAGE_SIZES[wide];
+      picture.append(alternative, image);
+      plate.append(picture);
+      figure.classList.add('feature-figure--wide');
+      overlays.push([wide, 'feature-overlay feature-overlay--wide']);
+    } else plate.append(image);
+    for (const [path, className] of overlays) {
+      const result = this.createOverlay(window.LHUNDG_IMAGE_FEATURES[path], className, window.LHUNDG_IMAGE_SIZES[path]);
+      plate.append(result.overlay);
+      markers.push(...result.markers);
+    }
+  }
+
+  /** Sperrt die Merkmalsanzeige während einer laufenden Prüfung. */
+  bindFeatures(panel, overlayId, toggle, markers) {
+    panel.id = `feature-panel-${overlayId}`;
+    panel.setAttribute('inert', '');
+    toggle.type = 'button';
+    toggle.hidden = this.session.isExam && !this.state.finished;
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click',
+      /** Schaltet Beschreibung und Markierungen gemeinsam um. */
+      () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.textContent = open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.toggleAttribute('inert', !open);
+        if (open) this.drawMarkers(markers);
+      });
+  }
+
   /** Ergänzt beschriftete Markierungen in Bildkoordinaten, die mit der Abbildung skalieren. */
   annotateImage(source, image, zoom) {
     const features = window.LHUNDG_IMAGE_FEATURES?.[source];
@@ -63,48 +116,12 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     list.tabIndex = 0;
     list.setAttribute('aria-label', 'Merkmalsbeschreibungen');
     const wide = window.LHUNDG_IMAGE_WIDE?.[source];
-    if (source.includes('#')) {
-      figure.classList.add('feature-figure--views');
-      for (const [path, suffix] of [[source, 'compact'], [wide, 'wide']]) {
-        if (!path) continue;
-        const [width, height] = window.LHUNDG_IMAGE_SIZES[path];
-        figure.style.setProperty(`--view-${suffix}-width`, `${width}px`);
-        figure.style.setProperty(`--view-${suffix}-ratio`, String(width / height));
-      }
-    }
+    this.sizeViews(figure, source, wide);
     const overlayId = QuestionFeedback.nextOverlayId++;
     const markers = [];
-    const overlays = [[source, 'feature-overlay']];
-    if (wide) {
-      const picture = this.dom.node('picture');
-      const alternative = this.dom.node('source');
-      alternative.media = '(min-width: 1000px)';
-      alternative.srcset = `${wide}?v=28`;
-      [alternative.width, alternative.height] = window.LHUNDG_IMAGE_SIZES[wide];
-      picture.append(alternative, image);
-      plate.append(picture);
-      figure.classList.add('feature-figure--wide');
-      overlays.push([wide, 'feature-overlay feature-overlay--wide']);
-    } else plate.append(image);
-    for (const [path, className] of overlays) {
-      const result = this.createOverlay(window.LHUNDG_IMAGE_FEATURES[path], className, window.LHUNDG_IMAGE_SIZES[path]);
-      plate.append(result.overlay);
-      markers.push(...result.markers);
-    }
+    this.appendViews(source, wide, image, plate, figure, markers);
     for (const feature of features) list.append(this.dom.node('li', feature[4]));
-    panel.id = `feature-panel-${overlayId}`;
-    panel.setAttribute('inert', '');
-    toggle.type = 'button';
-    toggle.hidden = this.session.isExam && !this.state.finished;
-    toggle.setAttribute('aria-controls', panel.id);
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.textContent = open ? 'Merkmale ausblenden' : 'Merkmale anzeigen';
-      toggle.setAttribute('aria-expanded', String(open));
-      panel.toggleAttribute('inert', !open);
-      if (open) this.drawMarkers(markers);
-    });
+    this.bindFeatures(panel, overlayId, toggle, markers);
     const actions = this.dom.node('div', undefined, 'image-actions');
     actions.append(toggle);
     if (zoom) actions.append(zoom);
@@ -112,6 +129,37 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     panel.append(list);
     figure.append(frame, panel);
     return figure;
+  }
+
+  /** Erzeugt pro Region eine eindeutige Maske für die Konturanimation. */
+  createMask(ns, overlayId, regionIndex, definitions) {
+    const mask = document.createElementNS(ns, 'mask');
+    const reveal = document.createElementNS(ns, 'ellipse');
+    const maskId = `feature-mask-${overlayId}-${regionIndex}`;
+    mask.id = maskId;
+    mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    Object.entries({ x: 0, y: 0, width: 100, height: 100 })
+      .forEach(([name, value]) => mask.setAttribute(name, value));
+    mask.append(reveal);
+    definitions.append(mask);
+    return { maskId, reveal };
+  }
+
+  /** Hält die sichtbare Kontur bei jeder Vergrößerung gleich breit. */
+  styleRegion(outline, ellipse, reveal, x, y, rx, ry, maskId, marker) {
+    for (const shape of [outline, ellipse, reveal]) {
+      Object.entries({ cx: x, cy: y, rx, ry })
+        .forEach(([name, value]) => shape.setAttribute(name, value));
+    }
+    /* Nur die skalierende Maske erhält Striche; die sichtbaren Konturen bleiben durchgehend. */
+    reveal.setAttribute('class', 'feature-reveal');
+    reveal.setAttribute('pathLength', '100');
+    for (const shape of [outline, ellipse]) {
+      shape.setAttribute('vector-effect', 'non-scaling-stroke');
+      shape.setAttribute('mask', `url(#${maskId})`);
+      marker.append(shape);
+    }
+    outline.setAttribute('class', 'feature-outline');
   }
 
   /** Erzeugt ein eigenes Overlay je Bildformat mit kollisionsfreien Masken-IDs. */
@@ -129,40 +177,22 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
     /* Mehrere Teilmarkierungen können zur gleichen nummerierten Beschreibung gehören. */
     const regions = features.flatMap(([x, y, rx, ry, , extra = []], index) =>
       [[x, y, rx, ry, index, true], ...extra.map(region => [...region, index, false])]);
-    regions.forEach(([x, y, rx, ry, index, primary], regionIndex) => {
-      const marker = document.createElementNS(ns, 'g');
-      const ellipse = document.createElementNS(ns, 'ellipse');
-      const outline = document.createElementNS(ns, 'ellipse');
-      const mask = document.createElementNS(ns, 'mask');
-      const reveal = document.createElementNS(ns, 'ellipse');
-      const maskId = `feature-mask-${overlayId}-${regionIndex}`;
-      mask.id = maskId;
-      mask.setAttribute('maskUnits', 'userSpaceOnUse');
-      Object.entries({ x: 0, y: 0, width: 100, height: 100 })
-        .forEach(([name, value]) => mask.setAttribute(name, value));
-      mask.append(reveal);
-      definitions.append(mask);
+    regions.forEach(
+      /** Bindet die Region an ihre Maske und die Nummer der Beschreibung. */
+      ([x, y, rx, ry, index, primary], regionIndex) => {
+        const marker = document.createElementNS(ns, 'g');
+        const ellipse = document.createElementNS(ns, 'ellipse');
+        const outline = document.createElementNS(ns, 'ellipse');
+        const { maskId, reveal } = this.createMask(ns, overlayId, regionIndex, definitions);
 
-      for (const shape of [outline, ellipse, reveal]) {
-        Object.entries({ cx: x, cy: y, rx, ry })
-          .forEach(([name, value]) => shape.setAttribute(name, value));
-      }
-      /* Nur die skalierende Maske erhält Striche; die sichtbaren Konturen bleiben durchgehend. */
-      reveal.setAttribute('class', 'feature-reveal');
-      reveal.setAttribute('pathLength', '100');
-      for (const shape of [outline, ellipse]) {
-        shape.setAttribute('vector-effect', 'non-scaling-stroke');
-        shape.setAttribute('mask', `url(#${maskId})`);
-        marker.append(shape);
-      }
-      outline.setAttribute('class', 'feature-outline');
-      const number = document.createElementNS(ns, 'text');
-      number.setAttribute('transform', `translate(${Math.max(4, x - rx)} ${Math.max(8, y - ry + 1)}) scale(${height / width} 1)`);
-      number.textContent = primary ? String(index + 1) : '';
-      markers.push([reveal, number, index]);
-      marker.append(number);
-      overlay.append(marker);
-    });
+        this.styleRegion(outline, ellipse, reveal, x, y, rx, ry, maskId, marker);
+        const number = document.createElementNS(ns, 'text');
+        number.setAttribute('transform', `translate(${Math.max(4, x - rx)} ${Math.max(8, y - ry + 1)}) scale(${height / width} 1)`);
+        number.textContent = primary ? String(index + 1) : '';
+        markers.push([reveal, number, index]);
+        marker.append(number);
+        overlay.append(marker);
+      });
     return { overlay, markers };
   }
 
@@ -170,16 +200,18 @@ window.LHUNDG_TRAINER.QuestionFeedback = class QuestionFeedback {
   drawMarkers(markers) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const duration = 360;
-    markers.forEach(([marker, number, index]) => {
-      [...marker.getAnimations(), ...number.getAnimations()].forEach(animation => animation.cancel());
-      marker.animate(
-        [{ strokeDasharray: '100 100', strokeDashoffset: '100' },
-          { strokeDasharray: '100 100', strokeDashoffset: '0' }],
-        { duration, delay: index * duration, easing: 'ease-out', fill: 'backwards' }
-      );
-      number.animate([{ opacity: 0 }, { opacity: 1 }],
-        { duration: 150, delay: (index + 1) * duration, fill: 'backwards' });
-    });
+    markers.forEach(
+      /** Ersetzt laufende Animationen, damit erneutes Öffnen von vorn beginnt. */
+      ([marker, number, index]) => {
+        [...marker.getAnimations(), ...number.getAnimations()].forEach(animation => animation.cancel());
+        marker.animate(
+          [{ strokeDasharray: '100 100', strokeDashoffset: '100' },
+            { strokeDasharray: '100 100', strokeDashoffset: '0' }],
+          { duration, delay: index * duration, easing: 'ease-out', fill: 'backwards' }
+        );
+        number.animate([{ opacity: 0 }, { opacity: 1 }],
+          { duration: 150, delay: (index + 1) * duration, fill: 'backwards' });
+      });
   }
 
   /**

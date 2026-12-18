@@ -48,11 +48,13 @@
     }
 
     window.addEventListener('lhundg:before-profile-change', () => session.persist());
-    window.addEventListener('lhundg:profile-deleted', event => {
-      if (session.namedLearner && event.detail.id === session.learnerId) {
-        location.replace(new URL('lernen.html#trainer', location.href).href);
-      }
-    });
+    window.addEventListener('lhundg:profile-deleted',
+      /** Berücksichtigt den Sitzungszustand beim erneuten Anzeigen. */
+      event => {
+        if (session.namedLearner && event.detail.id === session.learnerId) {
+          location.replace(new URL('lernen.html#trainer', location.href).href);
+        }
+      });
     trainer.bindFoundations(session);
     controller.start();  // Startet den Trainer erst, nachdem Zustand und Anzeige miteinander verbunden sind.
   }

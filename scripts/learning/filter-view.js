@@ -65,17 +65,19 @@ window.LHUNDG_TRAINER.FilterView = class FilterView {
    */
   scheduleSearch() {
     clearTimeout(this.searchTimer);
-    this.searchTimer = setTimeout(() => {
-      this.state.search = this.dom.get('search').value.trim().toLocaleLowerCase('de');
-      const id = this.core.parseQuestionId(this.state.search);
-      if (!this.session.isExam && id !== null && this.session.questions.some(question => question.id === id)) {
-        this.view.review?.stop();
-        this.state.category = this.state.status = 'all';
-        this.dom.get('categoryFilter').value = this.dom.get('statusFilter').value = 'all';
-        this.syncTopicUrl();
-      }
-      this.apply();  // Die bestehende Einzelfragenansicht erhält ausdrücklich benannte Treffer-Navigation.
-    }, 140);
+    this.searchTimer = setTimeout(
+      /** Wendet den Suchtext erst nach der Eingabepause an. */
+      () => {
+        this.state.search = this.dom.get('search').value.trim().toLocaleLowerCase('de');
+        const id = this.core.parseQuestionId(this.state.search);
+        if (!this.session.isExam && id !== null && this.session.questions.some(question => question.id === id)) {
+          this.view.review?.stop();
+          this.state.category = this.state.status = 'all';
+          this.dom.get('categoryFilter').value = this.dom.get('statusFilter').value = 'all';
+          this.syncTopicUrl();
+        }
+        this.apply();  // Die bestehende Einzelfragenansicht erhält ausdrücklich benannte Treffer-Navigation.
+      }, 140);
   }
 
   /**

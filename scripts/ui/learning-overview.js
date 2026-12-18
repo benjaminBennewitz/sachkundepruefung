@@ -30,16 +30,20 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const search = document.getElementById('examSearch');
     const status = document.getElementById('examMatches');
+    /** Vereinheitlicht Suchbegriffe und Synonyme für den Abgleich ohne Akzente. */
     const normalize = value => value.toLocaleLowerCase('de-DE').normalize('NFD')
       .replace(/\p{M}/gu, '').replace(/ß/g, 'ss').replace(/([aou])e/g, '$1');
-    const entries = links.map(link => ({
-      link, text: normalize([link.querySelector('strong'), link.querySelector('.test-certificate')]
-        .map(part => part?.textContent || '').join(' '))
-    }));
+    const entries = links.map(
+      /** Bereitet die Suchbegriffe einmal je Link auf. */
+      link => ({
+        link, text: normalize([link.querySelector('strong'), link.querySelector('.test-certificate')]
+          .map(part => part?.textContent || '').join(' '))
+      }));
     let previewCount = 0;
     let lastQuery;
 
 
+    /** Filtert die Prüfungsprofile und aktualisiert die Zahl sichtbarer Treffer. */
     const showPreviewRow = () => {
       const rowSize = Number(getComputedStyle(grid).getPropertyValue('--simulation-columns')) * 2;
       const query = normalize(search?.value.trim() || '');
@@ -67,22 +71,25 @@
         target.focus({ preventScroll: true });
       }
     };
+    /** Hält den Schalter nach einem Layoutwechsel im sichtbaren Bereich. */
     const keepToggleVisible = () => {
       if (document.activeElement === toggle && more.inert) toggle.scrollIntoView({ block: 'nearest' });
     };
 
-    toggle.addEventListener('click', () => {
-      const expand = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(expand));
-      more.inert = !expand;
-      more.toggleAttribute('data-open', expand);
-      label.textContent = expand ? 'Weniger anzeigen' : 'Weitere Testreihen anzeigen';
-      if (expand) extra.firstElementChild?.focus({ preventScroll: true });
-      else {
-        toggle.focus({ preventScroll: true });
-        if (motion.matches) keepToggleVisible();
-      }
-    });
+    toggle.addEventListener('click',
+      /** Erweitert die Vorschau unter Beibehaltung der aktuellen Filter. */
+      () => {
+        const expand = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(expand));
+        more.inert = !expand;
+        more.toggleAttribute('data-open', expand);
+        label.textContent = expand ? 'Weniger anzeigen' : 'Weitere Testreihen anzeigen';
+        if (expand) extra.firstElementChild?.focus({ preventScroll: true });
+        else {
+          toggle.focus({ preventScroll: true });
+          if (motion.matches) keepToggleVisible();
+        }
+      });
     more.addEventListener('transitionend', event => {
       if (event.target === more && event.propertyName === 'grid-template-rows') keepToggleVisible();
     });
@@ -122,7 +129,9 @@
 
   /** Liest Antworten und Prüfsignaturen für die tatsächlich genutzten Kataloge. */
   function readProgress() {
+    /** Ordnet den Lernstand dem ausgewählten lokalen Profil zu. */
     const storageKey = base => window.LHUNDG_LEARNERS?.key(base) || base;
+    /** Liest den gespeicherten Wert im Namensraum des aktiven Profils. */
     const read = base => JSON.parse(localStorage.getItem(storageKey(base)));
     const profiles = window.LHUNDG_TRAINER?.profiles || {};
     const saved = [];
@@ -143,7 +152,8 @@
 
   /** Lädt dieselben Katalogdaten und Regeln wie der Trainer erst bei vorhandenen Lernständen. */
   function loadQuestionScripts() {
-    const loadScript = url => new Promise((resolve, reject) => {
+    /** Lädt die für die Übersicht benötigte Abhängigkeit bei Bedarf. */
+    const loadScript = url => new Promise(/** Meldet Ladefehler an die aufrufende Übersicht. */ (resolve, reject) => {
         const script = document.createElement('script');
         script.src = url;
         script.addEventListener('load', resolve, { once: true });

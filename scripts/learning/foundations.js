@@ -81,11 +81,13 @@ window.LHUNDG_TRAINER.bindFoundations = session => {
     }
   }
 
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    void welcome(false);
-  });
+  link.addEventListener('click',
+    /** Erhält die Browserfunktion für modifizierte Klicks. */
+    event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      void welcome(false);
+    });
   const automatic = !session.isExam && session.state.view !== 'tv' && !session.params.has('action');
   if (automatic && session.read('localStorage', key, false) !== true) void welcome(true);
 };

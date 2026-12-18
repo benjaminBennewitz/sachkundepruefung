@@ -16,15 +16,20 @@ const source = readFileSync(resolve(__dirname, '../ui/learner-state.js'), 'utf8'
 /** @param {object} env Browserkontext. @returns {object} Echte Profilverwaltung. */
 function load(env) {
   let sequence = 0;
-  env.scope.crypto = { randomUUID: () => `00000000-0000-4000-8000-${String(++sequence).padStart(12, '0')}` };
+  env.scope.crypto = {
+    /** Ersetzt Zufallskennungen durch kontrollierte Testwerte. */ randomUUID: () =>
+      `00000000-0000-4000-8000-${String(++sequence).padStart(12, '0')}`
+  };
   vm.runInContext(source, env.context);
   return env.scope.LHUNDG_LEARNERS;
 }
 
 test('Keine automatische Standardperson; das erste benannte Profil erhält vorhandene Antworten', () => {
   const env = environment();
-  save(env.scope.localStorage, 'lhundg-learners-v1', { version: 1,
-    people: [{ id: 'standard', name: 'Standard', goal: 'open' }] });
+  save(env.scope.localStorage, 'lhundg-learners-v1', {
+    version: 1,
+    people: [{ id: 'standard', name: 'Standard', goal: 'open' }]
+  });
   save(env.scope.localStorage, 'lhundg-answers-all-v1', { 1: ['A'] });
   const people = load(env);
   assert.deepEqual(plain(people.list()), []);
@@ -39,10 +44,13 @@ test('Keine automatische Standardperson; das erste benannte Profil erhält vorha
 
 test('Ein alter unbenannter Stand bleibt bei bestehenden Personen ausdrücklich übernehmbar', () => {
   const env = environment();
-  save(env.scope.localStorage, 'lhundg-learners-v1', { version: 1, people: [
-    { id: 'standard', name: 'Standard', goal: 'open' },
-    { id: 'p-existing-person', name: 'Ben', goal: 'para3' }
-  ] });
+  save(env.scope.localStorage, 'lhundg-learners-v1', {
+    version: 1,
+    people: [
+      { id: 'standard', name: 'Standard', goal: 'open' },
+      { id: 'p-existing-person', name: 'Ben', goal: 'para3' }
+    ]
+  });
   save(env.scope.localStorage, 'lhundg-answers-all-v1', { 1: ['A'] });
   const people = load(env);
   assert.equal(people.list().length, 1);
@@ -117,7 +125,10 @@ test('Ein Löschfehler stellt die vorherigen Daten wieder her und meldet keinen 
   current.persist();
   save(env.scope.sessionStorage, 'lhundg-exam34-v1:1-2', { 1: ['A'] });
   const before = [...env.scope.localStorage.values.entries()].sort();
-  env.scope.sessionStorage.removeItem = () => { throw new Error('blocked'); };
+  /** Simuliert das gezielte Löschen eines Speicherschlüssels. */
+  env.scope.sessionStorage.removeItem = () => {
+    throw new Error('blocked');
+  };
   assert.throws(() => people.remove('standard'), /nicht vollständig gelöscht/);
   assert.deepEqual([...env.scope.localStorage.values.entries()].sort(), before);
   assert.equal(people.current().name, 'Ben');
@@ -133,8 +144,17 @@ test('Andere Tabs entfernen ihre Teststände und schreiben gelöschte Personen n
   other.scope.localStorage = first.scope.localStorage;
   const events = {};
   const deleted = [];
-  other.scope.addEventListener = (name, fn) => { events[name] = fn; };
-  other.scope.CustomEvent = class CustomEvent { constructor(type, values) { this.type = type; this.detail = values.detail; } };
+  /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
+  other.scope.addEventListener = (name, fn) => {
+    events[name] = fn;
+  };
+  other.scope.CustomEvent = class CustomEvent {
+    /** Initialisiert eine unabhängige Testinstanz. */ constructor(type, values) {
+      this.type = type;
+      this.detail = values.detail;
+    }
+  };
+  /** Löst die nachgebildete Ereigniskette direkt aus. */
   other.scope.dispatchEvent = event => deleted.push(event.detail.id);
   const otherPeople = load(other);
   const stale = session(other);

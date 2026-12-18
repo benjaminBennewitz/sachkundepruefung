@@ -83,13 +83,15 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
   /** @param {SachkundeQuestion} question Bildfrage. @returns {HTMLElement} Responsiver Bildbereich. */
   createImages(question) {
     const images = this.dom.node('div', undefined, 'question-images');                                      // Gemeinsamer Bereich für alle nötigen Teilabbildungen dieser Frage.
-    question.images.forEach((source, index) => {
-      const zoom = this.dom.button('⤢', 'image-zoom', () => this.zoomImage(question, source, index, zoom));
-      zoom.title = 'Schaubild vergrößern';
-      zoom.setAttribute('aria-haspopup', 'dialog');
-      zoom.setAttribute('aria-label', `Abbildung ${index + 1} vergrößern`);
-      images.append(this.feedback.annotateImage(source, this.createImage(question, source, index), zoom));
-    });
+    question.images.forEach(
+      /** Verknüpft die Abbildung mit der zugehörigen Vergrößerung. */
+      (source, index) => {
+        const zoom = this.dom.button('⤢', 'image-zoom', () => this.zoomImage(question, source, index, zoom));
+        zoom.title = 'Schaubild vergrößern';
+        zoom.setAttribute('aria-haspopup', 'dialog');
+        zoom.setAttribute('aria-label', `Abbildung ${index + 1} vergrößern`);
+        images.append(this.feedback.annotateImage(source, this.createImage(question, source, index), zoom));
+      });
     return images;
   }
 
@@ -100,12 +102,14 @@ window.LHUNDG_TRAINER.QuestionView = class QuestionView {
     image.loading = 'eager';
     const figure = this.feedback.annotateImage(source, image);
     const scroll = this.dom.node('div', undefined, 'image-zoom-scroll');
-    const detail = this.dom.button('Details vergrößern', 'secondary image-detail-zoom', () => {
-      const enlarged = scroll.classList.toggle('is-enlarged');
-      detail.setAttribute('aria-pressed', String(enlarged));
-      detail.textContent = enlarged ? 'An Fenster anpassen' : 'Details vergrößern';
-      if (!enlarged) scroll.scrollLeft = 0;
-    });
+    const detail = this.dom.button('Details vergrößern', 'secondary image-detail-zoom',
+      /** Öffnet die vergrößerte Fassung der gewählten Abbildung. */
+      () => {
+        const enlarged = scroll.classList.toggle('is-enlarged');
+        detail.setAttribute('aria-pressed', String(enlarged));
+        detail.textContent = enlarged ? 'An Fenster anpassen' : 'Details vergrößern';
+        if (!enlarged) scroll.scrollLeft = 0;
+      });
     detail.setAttribute('aria-pressed', 'false');
     scroll.tabIndex = 0;
     scroll.setAttribute('role', 'region');

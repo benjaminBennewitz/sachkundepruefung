@@ -19,7 +19,9 @@ const checkOnly = process.argv.includes('--check');
 
 /** @param {*} value Datenwert. @returns {string} HTML-sicherer Text. */
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+/** Leitet den Dateinamen der Detailseite aus der stabilen Rassenkennung ab. */
 const pageName = breed => `hundeatlas/${breed.slug}.html`;
+/** Verknüpft Rassenkennung und Perspektive mit der lokalen Bilddatei. */
 const imagePath = (breed, view, small = false) => `assets/atlas/${breed.slug}-${view}${small ? '-small' : ''}.webp`;
 
 /** Erzeugt eine responsive lokale Darstellung mit festem Bildformat. */
@@ -33,7 +35,9 @@ function gallery(breed) {
   return `<figure class="atlas-gallery" data-atlas-gallery>
       <div class="atlas-gallery-label"><span class="eyebrow">Rasse im Detail</span><span>KI-Bild · Entwurf</span></div>
       <div class="atlas-gallery-viewport" tabindex="0" aria-label="Rassebild, bei Vergrößerung horizontal scrollbar">
-        ${breed.images.views.map(view => `<div class="atlas-image-frame" data-atlas-view="${view.id}"${view.id === 'side' ? '' : ' hidden'}>
+        ${breed.images.views.map(
+          /** Erzeugt den Bildbereich für eine Perspektive. */
+          view => `<div class="atlas-image-frame" data-atlas-view="${view.id}"${view.id === 'side' ? '' : ' hidden'}>
           ${image(breed, view, view.id === 'side', '700px', '../')}
           ${view.markers.map(([name, text, x, y], i) => `<button type="button" class="atlas-marker" data-atlas-feature="${escape(text)}" data-x="${x}" data-y="${y}" aria-label="${escape(name)}">${i + 1}</button>`).join('\n          ')}
         </div>`).join('\n        ')}
@@ -50,6 +54,7 @@ function gallery(breed) {
 /** Erstellt eine gemeinsame maßstabstreue SVG-Bühne, unabhängig vom konkreten Rassebild. */
 function sizeComparison(breed) {
   const {male, female} = breed.measurements;
+  /** Nutzt bei einer Spanne deren gerundete Mitte als Ausgangshöhe. */
   const referenceHeight = sex => Math.round(sex.maxCm == null ? sex.minCm : (sex.minCm + sex.maxCm) / 2);
   const minimumOnly = male.maxCm == null && female.maxCm == null;
   const exactOnly = male.maxCm === male.minCm && female.maxCm === female.minCm;
@@ -97,15 +102,17 @@ function ratings(breed) {
       <div class="atlas-section-intro"><p class="eyebrow">Vergleichsprofil</p><h2 id="atlasRatingsTitle">Eigenschaften auf einen Blick</h2></div>
       <div class="atlas-ratings-panel">
         <div class="atlas-rating-legend"><span>1 · Sehr gering</span><span>3 · Mittel</span><span>5 · Sehr hoch</span></div>
-        <div class="atlas-rating-grid">${ratingSchema.metrics.map(metric => {
-          const entry = values[metric.id];
-          const value = entry?.value ?? null;
-          const label = value === null ? 'Nicht erfasst' : ratingSchema.levels[value - 1];
-          return `<div class="atlas-rating" data-rating="${escape(metric.id)}">
+        <div class="atlas-rating-grid">${ratingSchema.metrics.map(
+          /** Verknüpft den Eintrag mit den Daten des Porträts. */
+          metric => {
+            const entry = values[metric.id];
+            const value = entry?.value ?? null;
+            const label = value === null ? 'Nicht erfasst' : ratingSchema.levels[value - 1];
+            return `<div class="atlas-rating" data-rating="${escape(metric.id)}">
             <div class="atlas-rating-heading"><h3>${escape(metric.label)}</h3><span class="atlas-rating-value">${value === null ? label : `${value}/5 · ${label}`}</span></div>
             <div class="atlas-rating-track" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<span${value !== null && i < value ? ' class="is-filled"' : ''}></span>`).join('')}</div>
           </div>`;
-        }).join('')}</div>
+          }).join('')}</div>
         <p class="microcopy atlas-rating-note">Redaktionelle Orientierung – individuelle Hunde können davon abweichen.</p>
       </div>
     </section>`;
@@ -126,9 +133,13 @@ function everyday(breed) {
 /** Erstellt das vollständige statische, auch ohne JavaScript lesbare Rasseprofil. */
 function profile(breed) {
   const {male, female} = breed.measurements;
+  /** Formatiert Einzelwert und Spannweite mit gemeinsamer Einheit. */
   const formatRange = values => values.map(value => String(value).replace('.', ',')).join('–');
+  /** Formatiert das Gewicht für das Rasseporträt. */
   const weight = sex => sex.weightKgMin != null ? `mind. ${formatRange([sex.weightKgMin])} kg` : sex.weightKgRange ? `ca. ${formatRange(sex.weightKgRange)} kg` : sex.weightKgApprox == null ? 'Kein festes Standardgewicht' : `ca. ${formatRange([sex.weightKgApprox])} kg`;
+  /** Formatiert die Widerristhöhe für das Rasseporträt. */
   const height = sex => sex.maxCm == null ? `ab ${formatRange([sex.minCm])} cm` : `${formatRange(sex.minCm === sex.maxCm ? [sex.minCm] : [sex.minCm, sex.maxCm])} cm`;
+  /** Fasst die Maße für die Geschlechter zur Anzeige zusammen. */
   const formatMeasurements = sex => breed.typicalWeightKgRange ? height(sex) : `${height(sex)} · ${weight(sex)}`;
   const classification = breed.fci
     ? [['FCI-Gruppe', `${breed.fci.group} · ${breed.fci.section}`], ['Standard', `Nr. ${breed.fci.standard} · ${breed.fci.recognition}`]]
@@ -201,10 +212,12 @@ function writePage(page, title, description, content, scripts) {
 // Dieselben redaktionellen Werte wie auf den Detailseiten, ohne zusätzliche Netzabfragen.
 const scales = {
   labels: ratingSchema.metrics.map(metric => metric.label),
-  dogs: profiles.map(breed => ({
-    slug: breed.slug, name: breed.name, aliases: breed.aliases,
-    values: ratingSchema.metrics.map(metric => breed.ratings?.values?.[metric.id]?.value ?? null)
-  }))
+  dogs: profiles.map(
+    /** Beschränkt die Vergleichsdaten auf die öffentlichen Skalen. */
+    breed => ({
+      slug: breed.slug, name: breed.name, aliases: breed.aliases,
+      values: ratingSchema.metrics.map(metric => breed.ratings?.values?.[metric.id]?.value ?? null)
+    }))
 };
 const scaleFile = resolve(projectRoot, 'scripts/atlas/scales.js');
 const scaleSource = '// Automatisch erstellt durch generate-atlas.mjs\nwindow.LHUNDG_SCALES = ' + JSON.stringify(scales) + ';\n';

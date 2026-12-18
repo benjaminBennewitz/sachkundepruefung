@@ -45,6 +45,7 @@ function bindSizeComparison(root) {
   }
 
   let preset = sexes[0];
+  /** Setzt die voreingestellte Widerristhöhe und markiert die gewählte Variante. */
   function apply(button) {
     preset = button;
     for (const item of sexes) item.setAttribute('aria-pressed', String(item === button));
@@ -54,16 +55,18 @@ function bindSizeComparison(root) {
   for (const button of sexes) button.addEventListener('click', () => apply(button));
   // Nach dem Wechsel in den Größenvergleich wieder den Rassenwert zeigen.
   if (typeof MutationObserver !== 'undefined') {
-    new MutationObserver(() => {
+    new MutationObserver(/** Synchronisiert die Ansicht nach einer Änderung des zugrunde liegenden Elements. */ () => {
       if (!root.hidden) apply(preset);
     }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
     window.addEventListener('pageshow', () => apply(preset));
   }
   human.addEventListener('input', render);
-  dog.addEventListener('input', () => {
-    for (const item of sexes) item.setAttribute('aria-pressed', 'false');
-    render();
-  });
+  dog.addEventListener('input',
+    /** Löst die feste Größenvorgabe bei manueller Eingabe. */
+    () => {
+      for (const item of sexes) item.setAttribute('aria-pressed', 'false');
+      render();
+    });
   root.querySelector('[data-size-controls]').hidden = false;
   apply(preset);
 }

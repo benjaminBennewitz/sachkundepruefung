@@ -33,12 +33,14 @@ function bindGallery(gallery) {
     if (showMarkers) description.textContent = 'Wähle eine nummerierte Markierung, um das Merkmal zu lesen.';
   }
 
-  for (const button of buttons) button.addEventListener('click', () => {
-    current = button.dataset.atlasPerspective;
-    zoomed = false;
-    viewport.scrollLeft = 0;
-    update();
-  });
+  for (const button of buttons) button.addEventListener('click',
+    /** Setzt Vergrößerung und Bildausschnitt beim Perspektivwechsel zurück. */
+    () => {
+      current = button.dataset.atlasPerspective;
+      zoomed = false;
+      viewport.scrollLeft = 0;
+      update();
+    });
   markers.addEventListener('click', () => { showMarkers = !showMarkers; update(); });
   zoom.addEventListener('click', () => { zoomed = !zoomed; update(); });
   for (const marker of gallery.querySelectorAll('[data-atlas-feature]')) {

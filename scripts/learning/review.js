@@ -78,8 +78,8 @@ window.LHUNDG_TRAINER.Review = class Review {
     this.active = true;
     /* Die vorhandene Kartenkomponente erhält nur einen flüchtigen Antwortstand. */
     const state = { ...this.session.state, answers: new Map(), checked: new Map(), instant: this.session.state.instant, status: 'all' };
-    this.practice = Object.assign(Object.create(this.session), { state, isExam: false, persist: () => this.commit() });
-    this.cards = new window.LHUNDG_TRAINER.QuestionView(this.practice, () => {
+    this.practice = Object.assign(Object.create(this.session), { state, isExam: false, /** Verbindet die Wiederholung mit der Speicherung des Lernstands. */ persist: () => this.commit() });
+    this.cards = new window.LHUNDG_TRAINER.QuestionView(this.practice, /** Leitet Aktionen der Fragenansicht an die zugehörige Sitzung weiter. */ () => {
       this.view.updateOverview();
       this.update();
     });
@@ -119,6 +119,7 @@ window.LHUNDG_TRAINER.Review = class Review {
   /** Setzt innerhalb der festen Runde bei der nächsten noch nicht erneut geprüften Frage fort. */
   resume() {
     const state = this.session.state;
+    /** Erkennt noch ungeprüfte Fragen der Wiederholung. */
     const remaining = question => !this.practice.state.checked.has(question.id);
     const next = this.questions.find((question, index) => index >= state.index && remaining(question)) ||
       this.questions.find(remaining) || this.questions[state.index];

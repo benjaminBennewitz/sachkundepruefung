@@ -13,9 +13,13 @@
   const templateKey = 'lhundg-free-templates-v1';
   const lastKey = 'lhundg-free-last-v1';
   const configPrefix = 'lhundg-freeexam-config-v1:';
+  /** Trennt lokale Testdaten nach Lernprofil und berücksichtigt ältere Installationen. */
   const key = base => window.LHUNDG_LEARNERS?.key(base) || base;
+  /** Erzeugt auch ohne randomUUID eine lokale Vorlagenkennung. */
   const identifier = () => window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  /** Prüft externe Kennungen vor der Übernahme in die Vorlagenliste. */
   const validId = id => typeof id === 'string' && /^[a-z0-9-]{8,80}$/u.test(id);
+  /** Liefert eine unabhängige Ausgangskonfiguration für einen neuen Test. */
   const defaults = () => ({ kind: 'custom', name: 'Eigener Übungstest', topics: [...topics], count: 35, percent: 75, minutes: null });
 
   /** Prüft gespeicherte Einstellungen ohne Abhängigkeit vom geladenen Fragenbestand. */
@@ -42,13 +46,15 @@
   /** Bildet die Vereinigungsmenge der ausgewählten Themen ohne doppelte Fragengruppen. */
   function pool(selected, questions = window.LHUNDG_DATA.allPool) {
     const seen = new Set();
-    return questions.filter(question => {
-      if (!window.LHUNDG_CORE.learningTopics(question).some(topic => selected.includes(topic))) return false;
-      const id = group(question.id);
-      if (seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    });
+    return questions.filter(
+      /** Beschränkt die Auswahl auf geeignete Aufgaben des Fragenbestands. */
+      question => {
+        if (!window.LHUNDG_CORE.learningTopics(question).some(topic => selected.includes(topic))) return false;
+        const id = group(question.id);
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
   }
 
   /** Die zufällige Dauer richtet sich nach der gezogenen Anzahl (90 Sekunden pro Frage). */
@@ -57,6 +63,7 @@
     return { kind: 'random', name: 'Zufallstest', topics: [...topics], count, percent: 75, minutes: count * 1.5 };
   }
 
+  /** Übersetzt Formulareinstellungen in das Prüfungsprofil der Sitzung. */
   function profile(settings) {
     return { title: settings.name, pool: 'allPool', key: null, examCount: settings.count,
       passCount: Math.ceil(settings.count * settings.percent / 100), durationMinutes: settings.minutes,
@@ -65,6 +72,7 @@
       description: 'Freier Übungstest mit eigenen Bedingungen. Keine regionale oder amtliche Prüfung.' };
   }
 
+  /** Verwendet bei fehlenden oder beschädigten Speicherdaten den vorgegebenen Ersatzwert. */
   function read(storage, base, fallback) {
     try { return JSON.parse(storage.getItem(key(base))) ?? fallback; } catch { return fallback; }
   }
@@ -90,7 +98,9 @@
     return config && pool(config.topics).length >= config.count ? config : null;
   }
 
+  /** Liest die zuletzt verwendeten Einstellungen des aktiven Profils. */
   function last() { return validate(read(localStorage, lastKey, null)) || defaults(); }
+  /** Merkt sich die Konfiguration unabhängig von persönlichen Vorlagen. */
   function remember(config) { localStorage.setItem(key(lastKey), JSON.stringify(config)); }
 
   /** Validiert die gesamte Vorlagensicherung; alte Sicherungen benötigen dieses Feld nicht. */
@@ -100,16 +110,21 @@
     return rows.map(row => ({ id: row.id, config: validate(row.config) }));
   }
 
+  /** Lädt die gespeicherten Vorlagen für das aktive Profil. */
   function templates(session) {
     try { return validateTemplates(session ? session.read('localStorage', templateKey, []) : read(localStorage, templateKey, [])); } catch { return []; }
   }
+  /** Ersetzt die Vorlagenliste im profilspezifischen Speicher. */
   function writeTemplates(rows) { localStorage.setItem(key(templateKey), JSON.stringify(validateTemplates(rows))); }
+  /** Aktualisiert eine vorhandene Vorlage oder vergibt eine neue ID. */
   function saveTemplate(config, id = identifier()) {
     const rows = templates().filter(row => row.id !== id);
     writeTemplates([...rows, { id, config }]);
     return id;
   }
+  /** Entfernt nur die Vorlage mit der gewählten Kennung. */
   function deleteTemplate(id) { writeTemplates(templates().filter(row => row.id !== id)); }
+  /** Führt importierte und lokale Vorlagen über ihre Kennungen zusammen. */
   function mergeTemplates(rows, session) {
     const existing = templates(session);
     const known = new Set(existing.map(row => row.id));
@@ -120,6 +135,7 @@
 
   /** Liefert die Laufzeitfragen auch auf der Startseite ohne vorzeitiges Laden des Pools. */
   let loadedPool;
+  /** Verwendet den bereits geladenen Fragenbestand vor einem erneuten Laden. */
   async function loadPool() {
     if (window.LHUNDG_CANONICAL_QUESTIONS) return window.LHUNDG_DATA.allPool;
     if (loadedPool) return loadedPool;

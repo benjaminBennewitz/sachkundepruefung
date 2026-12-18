@@ -25,7 +25,9 @@ function control() {
     disabled: false,
     attributes,
     events,
+    /** Bildet das Setzen eines DOM-Attributs im Test ab. */
     setAttribute: (name, value) => attributes.set(name, value),
+    /** Ersetzt die Browserregistrierung für die geprüfte Ereignisquelle. */
     addEventListener: (name, handler) => events.set(name, handler)
   };
 }
@@ -41,7 +43,9 @@ function environment(unified = false) {
   const env = fixtures.environment(files);
   if (unified) {
     env.scope.document = {
-      getElementById: name => name === 'testSelect' ? { append() {} } : null,
+      /** Löst IDs gegen die Testelemente auf. */
+      getElementById: name => name === 'testSelect' ? { /** Bildet das Anhängen an den Testknoten ab. */ append() {} } : null,
+      /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
       createElement: () => ({})
     };
     const { readFileSync } = require('node:fs');
@@ -55,6 +59,7 @@ function environment(unified = false) {
   const calls = [];                       // Erfasst Rendering, Fokusanforderung und Ansichtssynchronisierung.
 
   env.trainer.dom = {
+    /** Liefert den für das Szenario hinterlegten Wert. */
     get: id => {
       // Jedes verwendete Control erhält genau einen wieder auffindbaren Ersatz.
       if (!controls.has(id)) controls.set(id, control());
@@ -79,10 +84,15 @@ function viewStub(session, calls) {
 
   return {
     navButtons,
+    /** Legt die Anzahl sichtbarer Einträge für den Test fest. */
     pageSize: () => (session.state.view === 'list' ? 8 : 1),
+    /** Ersetzt die Darstellung durch eine im Test beobachtbare Aktion. */
     render: focus => calls.push({ render: true, focus }),
+    /** Bildet den URL-Abgleich ohne Browsernavigation ab. */
     syncViewUrl: () => calls.push({ view: session.state.view }),
+    /** Simuliert den Sprung zur gewählten Frage. */
     goTo: id => calls.push({ goTo: id }),
+    /** Bildet den Wechsel der Lernansicht ab. */
     changeView: view => calls.push({ changeView: view })
   };
 }
@@ -249,7 +259,7 @@ test('Fragen-ID-Suche ist exakt, löst Aliasse auf und öffnet den ganzen Lernpo
   session.state.status = 'bookmarked';
   get('search').value = 'ID 2007';
   filters.scheduleSearch();
-  await new Promise(resolve => setTimeout(resolve, 200));
+  await new Promise(/** Steuert den Abschluss des asynchronen Testschritts. */ resolve => setTimeout(resolve, 200));
   assert.equal(session.state.category, 'all');
   assert.equal(session.state.status, 'all');
   assert.deepEqual(Array.from(session.state.items, item => item.id), [2007]);

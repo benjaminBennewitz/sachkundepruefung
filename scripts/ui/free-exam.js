@@ -12,6 +12,7 @@
   const free = trainer.FreeExam;
   const { node } = trainer.dom;
   const button = trainer.dom.button.bind(trainer.dom);
+  /** Zeigt einen Hinweis aus der Testkonfiguration im gemeinsamen Dialog. */
   const notify = error => window.LHUNDG_UI.toast(error.message, { type: 'warning' });
 
   /** Startet einen neuen Versuch über dieselbe Navigation wie regionale Tests. */
@@ -32,7 +33,9 @@
     return true;
   }
 
+  /** Beendet die aktuelle Konfigurationsansicht. */
   function close(value) { document.querySelector('dialog.ui-modal[open]').close(value); }
+  /** Verbindet eine Dialogaktion mit ihrer Beschriftung. */
   function action(text, handler, primary = false) { return button(text, primary ? 'primary' : 'secondary', handler); }
 
   /** Visuell eigene Checkboxen mit nativer Semantik und Tastaturbedienung. */
@@ -57,6 +60,7 @@
     Object.assign(input, { id, type: 'range', min, max, step, value });
     label.htmlFor = id;
     output.htmlFor = id;
+    /** Zeigt den aktuellen Reglerwert mit Einheit an. */
     const update = () => { output.textContent = `${input.value}${suffix}`; };
     input.addEventListener('input', () => { update(); change(Number(input.value)); });
     header.append(label, output);
@@ -65,6 +69,7 @@
     return { root, input, update };
   }
 
+  /** Ordnet die eingestellte Bestehensgrenze einer lesbaren Stufe zu. */
   function difficulty(percent) {
     if (percent < 65) return 'Einsteiger';
     if (percent < 75) return 'Leicht';
@@ -93,6 +98,62 @@
     controls.all.indeterminate = config.topics.length > 0 && config.topics.length < free.topics.length;
   }
 
+  /** Verwendet bei leerer Eingabe den Standardnamen. */
+  function appendName(topicsColumn, config, update) {
+    const nameLabel = node('label', 'Testname');
+    const name = node('input');
+    Object.assign(name, { type: 'text', id: 'freeTestName', maxLength: 60, value: config.name, placeholder: 'Eigener Übungstest' });
+    nameLabel.htmlFor = name.id;
+    name.addEventListener('input', () => { config.name = name.value.trim() || 'Eigener Übungstest'; update(); });
+    topicsColumn.append(nameLabel, name);
+  }
+
+  /** Synchronisiert Einzelauswahl und Sammelschalter. */
+  function appendTopics(topicsColumn, config, controls, update) {
+    const field = node('fieldset', undefined, 'free-topics');
+    field.append(node('legend', 'Themengebiete'));
+    const all = checkbox('Alle Themen auswählen', config.topics.length === free.topics.length,
+      /** Gleicht alle Themen mit dem Sammelschalter ab. */
+      checked => {
+        config.topics = checked ? [...free.topics] : [];
+        for (const [topic, input] of topicInputs) input.checked = config.topics.includes(topic);
+        update();
+      });
+    controls.all = all.querySelector('input');
+    const grid = node('div', undefined, 'free-topic-grid');
+    const topicInputs = new Map();
+    for (const topic of free.topics) {
+      const label = checkbox(topic, config.topics.includes(topic),
+        /** Erhält die Reihenfolge der Themen beim Einzelauswählen. */
+        checked => {
+          config.topics = free.topics.filter(t => t === topic ? checked : config.topics.includes(t));
+          update();
+        });
+      topicInputs.set(topic, label.querySelector('input'));
+      grid.append(label);
+    }
+    field.append(all, grid);
+    controls.available = node('p', '', 'microcopy');
+    field.append(controls.available);
+    topicsColumn.append(field);
+  }
+
+  /** Koppelt Dauer und Bestehensgrenze an die Vorschau. */
+  function appendLimits(settingsColumn, config, controls, update) {
+    controls.count = range('freeQuestionCount', 'Fragenanzahl', 5, 100, 1, config.count, '', value => { config.count = value; update(); });
+    const percent = range('freePassRate', 'Schwierigkeit / Bestehensgrenze', 50, 100, 5, config.percent, ' %', value => { config.percent = value; update(); });
+    settingsColumn.append(controls.count.root, percent.root, node('p', 'Die Schwierigkeit bestimmt die Bestehensgrenze, nicht die Auswahl der Fragen.', 'microcopy'));
+    const duration = range('freeDuration', 'Prüfungsdauer', 5, 150, 5, config.minutes ?? 45, ' Min.', value => { config.minutes = value; update(); });
+    duration.root.hidden = config.minutes === null;
+    settingsColumn.append(checkbox('Countdown aktivieren', config.minutes !== null,
+      /** Verwendet ohne Countdown keine Zeitgrenze. */
+      checked => {
+        config.minutes = checked ? Number(duration.input.value) : null;
+        duration.root.hidden = !checked;
+        update();
+      }, true), duration.root);
+  }
+
   /** Erstellt das Formular; Einstellungen sind erst bei einer ausdrücklichen Aktion dauerhaft. */
   function buildForm(initial, templateId, choose) {
     const config = free.validate(initial) || free.defaults();
@@ -103,45 +164,11 @@
     fields.append(topicsColumn, settingsColumn);
     form.append(fields);
     const controls = {};
+    /** Berechnet Verfügbarkeit und Startfreigabe nach Eingaben neu. */
     const update = () => updateForm(config, controls);
-    const nameLabel = node('label', 'Testname');
-    const name = node('input');
-    Object.assign(name, { type: 'text', id: 'freeTestName', maxLength: 60, value: config.name, placeholder: 'Eigener Übungstest' });
-    nameLabel.htmlFor = name.id;
-    name.addEventListener('input', () => { config.name = name.value.trim() || 'Eigener Übungstest'; update(); });
-    topicsColumn.append(nameLabel, name);
-    const field = node('fieldset', undefined, 'free-topics');
-    field.append(node('legend', 'Themengebiete'));
-    const all = checkbox('Alle Themen auswählen', config.topics.length === free.topics.length, checked => {
-      config.topics = checked ? [...free.topics] : [];
-      for (const [topic, input] of topicInputs) input.checked = config.topics.includes(topic);
-      update();
-    });
-    controls.all = all.querySelector('input');
-    const grid = node('div', undefined, 'free-topic-grid');
-    const topicInputs = new Map();
-    for (const topic of free.topics) {
-      const label = checkbox(topic, config.topics.includes(topic), checked => {
-        config.topics = free.topics.filter(t => t === topic ? checked : config.topics.includes(t));
-        update();
-      });
-      topicInputs.set(topic, label.querySelector('input'));
-      grid.append(label);
-    }
-    field.append(all, grid);
-    controls.available = node('p', '', 'microcopy');
-    field.append(controls.available);
-    topicsColumn.append(field);
-    controls.count = range('freeQuestionCount', 'Fragenanzahl', 5, 100, 1, config.count, '', value => { config.count = value; update(); });
-    const percent = range('freePassRate', 'Schwierigkeit / Bestehensgrenze', 50, 100, 5, config.percent, ' %', value => { config.percent = value; update(); });
-    settingsColumn.append(controls.count.root, percent.root, node('p', 'Die Schwierigkeit bestimmt die Bestehensgrenze, nicht die Auswahl der Fragen.', 'microcopy'));
-    const duration = range('freeDuration', 'Prüfungsdauer', 5, 150, 5, config.minutes ?? 45, ' Min.', value => { config.minutes = value; update(); });
-    duration.root.hidden = config.minutes === null;
-    settingsColumn.append(checkbox('Countdown aktivieren', config.minutes !== null, checked => {
-      config.minutes = checked ? Number(duration.input.value) : null;
-      duration.root.hidden = !checked;
-      update();
-    }, true), duration.root);
+    appendName(topicsColumn, config, update);
+    appendTopics(topicsColumn, config, controls, update);
+    appendLimits(settingsColumn, config, controls, update);
     let saveOnStart = Boolean(templateId);
     form.append(checkbox('Als persönliche Testvorlage speichern', saveOnStart, checked => { saveOnStart = checked; }));
     controls.summary = node('p', '', 'free-test-summary');
@@ -182,14 +209,17 @@
     const tabs = node('div', undefined, 'free-test-tabs');
     const panel = node('div');
     let decision;
+    /** Übergibt die Auswahl an den aufrufenden Dialog. */
     const choose = value => { decision = value; close('apply'); };
     const initial = free.topics.includes(topic) ? { ...free.defaults(), topics: [topic], name: `Übungstest ${topic}` } :
       topic === null ? free.last() : free.defaults();
+    /** Lädt die gewählte Vorlage in den Konfigurator. */
     const edit = (config = initial, id = undefined) => {
       newTab.setAttribute('aria-pressed', 'true');
       savedTab.setAttribute('aria-pressed', 'false');
       panel.replaceChildren(buildForm(config, id, choose));
     };
+    /** Wechselt von der Neuanlage zur Liste persönlicher Vorlagen. */
     const show = () => {
       newTab.setAttribute('aria-pressed', 'false');
       savedTab.setAttribute('aria-pressed', 'true');
@@ -221,6 +251,7 @@
     await launch(config);
   }
 
+  /** Zeigt die Regeln der Zufallsauswahl vor dem Start. */
   function randomOverview(config) {
     const overview = node('dl', undefined, 'random-overview');
     for (const [label, value] of [
@@ -235,6 +266,7 @@
     return overview;
   }
 
+  /** Bereitet eine neue Zufallsauswahl für den Teststart vor. */
   async function random(origin) {
     origin = origin.closest('#learning-tests') ? document.querySelector('[data-learning-tool="tests"]') : origin;
     await window.LHUNDG_LEARNERS_READY;
@@ -250,6 +282,8 @@
 
   document.querySelectorAll('[data-free-random]').forEach(control => control.addEventListener('click', () => random(control).catch(notify)));
   document.querySelectorAll('[data-free-custom]').forEach(control => control.addEventListener('click', () => openConfigurator(control).catch(notify)));
+  /** Öffnet den Konfigurator aus dem Lernbereich. */
   trainer.openFreeExamConfigurator = (origin, topic) => openConfigurator(origin, false, topic).catch(notify);
+  /** Übergibt die bestätigten Einstellungen an den Teststart. */
   trainer.launchFreeExam = config => launch(config).catch(notify);
 })();

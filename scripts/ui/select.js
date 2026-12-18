@@ -33,7 +33,7 @@
       this.trigger.addEventListener('click', () => (this.menu.hidden ? this.open() : this.close()));
       this.trigger.addEventListener('keydown', event => this.keyboard.onKey(event));
       this.select.addEventListener('change', () => this.refresh());
-      new MutationObserver(() => this.refresh()).observe(this.select, {
+      new MutationObserver(/** Synchronisiert die Ansicht nach einer Änderung des zugrunde liegenden Elements. */ () => this.refresh()).observe(this.select, {
         childList: true,
         subtree: true,
         attributes: true,

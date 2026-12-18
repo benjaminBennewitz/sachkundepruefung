@@ -9,6 +9,7 @@
 
 (() => {
   const dogs = Object.freeze({ fuelli: 'Fülli', ice: 'Ice', maja: 'Maja', finn: 'Finn', bruno: 'Bruno' });
+  /** Begrenzt die Auswahl auf lokal verfügbare Begleiter. */
   const dogId = value => typeof value === 'string' && Object.hasOwn(dogs, value) ? value : 'fuelli';
   const registryKey = 'lhundg-learners-v1';
   const activeKey = 'lhundg-learner-active-v1';
@@ -23,13 +24,15 @@
       const data = JSON.parse(localStorage.getItem(registryKey));
       if (data?.version !== 1 || !Array.isArray(data.people)) return [];
       const seen = new Set();
-      const people = data.people.filter(person => {
-        if (!person || typeof person.id !== 'string' || !/^(standard|p-[a-z0-9-]{8,60})$/.test(person.id) ||
-            seen.has(person.id) || typeof person.name !== 'string' || !person.name.trim() ||
-            person.name.length > 32 || !Object.hasOwn(goals, person.goal)) return false;
-        seen.add(person.id);
-        return true;
-      }).slice(0, 13).map(({ id, name, goal, generation, dog }) => ({ id, name, goal, dog: dogId(dog),
+      const people = data.people.filter(
+        /** Verwirft ungültige Einträge vor der Profilwahl. */
+        person => {
+          if (!person || typeof person.id !== 'string' || !/^(standard|p-[a-z0-9-]{8,60})$/.test(person.id) ||
+              seen.has(person.id) || typeof person.name !== 'string' || !person.name.trim() ||
+              person.name.length > 32 || !Object.hasOwn(goals, person.goal)) return false;
+          seen.add(person.id);
+          return true;
+        }).slice(0, 13).map(({ id, name, goal, generation, dog }) => ({ id, name, goal, dog: dogId(dog),
         generation: typeof generation === 'string' && /^[a-z0-9-]{8,60}$/.test(generation) ? generation : 'legacy' }));
       return people;
     } catch {
@@ -202,21 +205,23 @@
   }
 
   /* Andere Tabs entfernen ihre eigenen Teststände und dürfen gelöschte Profile nicht wieder beschreiben. */
-  window.addEventListener?.('storage', event => {
-    if (event.key !== registryKey && event.key !== null) return;
-    const fresh = new Map(list().map(person => [person.id, person.generation]));
-    const deleted = [...knownProfiles].filter(([id, generation]) => fresh.get(id) !== generation).map(([id]) => id);
-    knownProfiles = fresh;
-    if (activeNamed && deleted.includes(activeId)) {
-      activeId = list()[0]?.id || 'standard';
-      activeNamed = has(activeId);
-      try { sessionStorage.setItem(activeKey, activeId); } catch { /* Auswahl bleibt im Arbeitsspeicher. */ }
-    }
-    for (const id of deleted) {
-      try { for (const [base] of records(id, 'sessionStorage')) sessionStorage.removeItem(base); } catch { /* Session verhindert neue Schreibzugriffe. */ }
-      window.dispatchEvent(new CustomEvent('lhundg:profile-deleted', { detail: { id } }));
-    }
-  });
+  window.addEventListener?.('storage',
+    /** Reagiert ausschließlich auf relevante Speicheränderungen anderer Tabs. */
+    event => {
+      if (event.key !== registryKey && event.key !== null) return;
+      const fresh = new Map(list().map(person => [person.id, person.generation]));
+      const deleted = [...knownProfiles].filter(([id, generation]) => fresh.get(id) !== generation).map(([id]) => id);
+      knownProfiles = fresh;
+      if (activeNamed && deleted.includes(activeId)) {
+        activeId = list()[0]?.id || 'standard';
+        activeNamed = has(activeId);
+        try { sessionStorage.setItem(activeKey, activeId); } catch { /* Auswahl bleibt im Arbeitsspeicher. */ }
+      }
+      for (const id of deleted) {
+        try { for (const [base] of records(id, 'sessionStorage')) sessionStorage.removeItem(base); } catch { /* Session verhindert neue Schreibzugriffe. */ }
+        window.dispatchEvent(new CustomEvent('lhundg:profile-deleted', { detail: { id } }));
+      }
+    });
 
-  window.LHUNDG_LEARNERS = Object.freeze({ list, current, key, save, select, goals, dogs, has, remove, legacyAvailable, chosen: () => selected });
+  window.LHUNDG_LEARNERS = Object.freeze({ list, current, key, save, select, goals, dogs, has, remove, legacyAvailable, /** Gibt die aktuelle Profilauswahl ohne erneuten Speicherzugriff zurück. */ chosen: () => selected });
 })();

@@ -25,7 +25,9 @@ const base = {
   LHUNDG_REGIONAL_EDITIONS: { erste: { title: 'Erste', count: 2 }, zweite: { title: 'Zweite', count: 2 } },
   LHUNDG_QUESTIONS: [original]
 };
+/** Erstellt ein regionales Testpaket. */
 const pack = (id, entries) => ({ id, permission: 'Interne Testfreigabe', entries });
+/** Liefert die Katalogbeschreibung für den Vergleich. */
 const descriptor = (sourceId, question) => ({ sourceId, sourcePage: 1, question });
 
 test('Identische Inhalte teilen eine ID; Optionen, Wortlaut und Lösung bleiben eigenständig', () => {
@@ -85,9 +87,15 @@ test('Echte Laufzeit registriert eine vollständige Ausgabe als interne Quelle',
   const compiled = compileCatalogues([{
     id: 'koeln-2019', permission: 'Interne Testfreigabe', entries
   }], actual);
-  const select = { items: [], append(value) { this.items.push(value); }, querySelector: () => null };
+  const select = { items: [],
+    /** Bildet das Anhängen an den Testknoten ab. */
+    append(value) { this.items.push(value); },
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: () => null };
   env.scope.document = {
+    /** Löst IDs gegen die Testelemente auf. */
     getElementById: name => name === 'testSelect' ? select : null,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: () => ({})
   };
   env.scope.LHUNDG_REGIONAL_PACKS = compiled;
@@ -152,6 +160,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   assert.equal(allQuestionIds.length, 747);
   assert.equal(new Set(allQuestionIds).size, allQuestionIds.length);
   const groups = fixtures.environment(['data']).scope.LHUNDG_QUESTION_GROUPS;
+  /** Ordnet Varianten der gemeinsamen Fragenkennung zu. */
   const canonicalId = id => groups[id] ?? id;
   const known = new Map(baseIds.map(id => [signature(byId.get(id)), id]));
   for (const id of added) {
@@ -182,6 +191,7 @@ test('Installierte Kataloge enthalten gültige Referenzen, Originalreihenfolgen 
   const actualKeys = Object.fromEntries(catalogues['rhein-berg'].map(({ id, sourceId }) =>
     [sourceId, byId.get(id).correct]));
   assert.deepEqual(actualKeys, rbkKeys);
+  /** Löst Referenzen im lokalen Testbestand auf. */
   const lookup = (slug, sourceId) => byId.get(catalogues[slug].find(entry => entry.sourceId === sourceId).id);
   assert.deepEqual(lookup('koeln-2019', 'A1').correct, ['A', 'B', 'C']);
   assert.deepEqual(lookup('bonn-historisch', 'A2').correct, ['A:1', 'B:6', 'C:3', 'D:4', 'E:2', 'F:5']);
@@ -197,6 +207,7 @@ test('Die Aufgabe zur Rutenhaltung teilt ein Schaubild und erscheint im Gesamtpo
   vm.runInNewContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-packs.js'), 'utf8'), scope);
   const { questions, catalogues, allQuestionIds } = fixtures.plain(scope.window.LHUNDG_REGIONAL_PACKS);
   const byId = new Map(questions.map(question => [question.id, question]));
+  /** Löst Referenzen im lokalen Testbestand auf. */
   const lookup = (slug, sourceId) => byId.get(catalogues[slug].find(entry => entry.sourceId === sourceId).id);
   const koeln = lookup('koeln-2019', 'A5');
   for (const slug of ['rhein-sieg', 'rhein-berg']) {
@@ -213,7 +224,11 @@ test('Rheinisch-Bergischer Kreis verwendet die bestehende Prüfungswertung und S
   const before = fixtures.plain(env.trainer.profiles);
   const examOptions = [];
   env.scope.document = {
-    getElementById: name => ({ testSelect: { append: option => examOptions.push(option) } })[name] ?? null,
+    /** Löst IDs gegen die Testelemente auf. */
+    getElementById: name => ({ testSelect: {
+      /** Bildet das Anhängen an den Testknoten ab. */
+      append: option => examOptions.push(option) } })[name] ?? null,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
@@ -259,9 +274,11 @@ test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () 
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
   const examOptions = [];
   env.scope.document = {
+    /** Löst IDs gegen die Testelemente auf. */
     getElementById: name => ({
-      testSelect: { append: option => examOptions.push(option) }
+      testSelect: { /** Bildet das Anhängen an den Testknoten ab. */ append: option => examOptions.push(option) }
     })[name] ?? null,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
@@ -301,9 +318,11 @@ test('Aachen teilt den Lernpool und besteht ab 35 exakt gelösten Aufgaben', () 
 test('Minden-Lübbecke verwendet 50 verschiedene Aufgaben ohne Zeitlimit und besteht ab 35 exakt gelösten Aufgaben', () => {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session', 'results']);
   env.scope.document = {
+    /** Löst IDs gegen die Testelemente auf. */
     getElementById: name => ({
-      testSelect: { append() {} }
+      testSelect: { /** Bildet das Anhängen an den Testknoten ab. */ append() {} }
     })[name] ?? null,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);
@@ -344,9 +363,15 @@ test('Minden-Lübbecke verwendet 50 verschiedene Aufgaben ohne Zeitlimit und bes
 
 test('Kammer und Recklinghausen verwenden ihre redaktionellen Fragen, Quellen und Testbedingungen', () => {
   const env = fixtures.environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'session']);
-  const select = { append() {}, querySelector: () => null };
+  const select = {
+    /** Bildet das Anhängen an den Testknoten ab. */
+    append() {},
+    /** Löst den im Test benötigten Selektor ohne Browser auf. */
+    querySelector: () => null };
   env.scope.document = {
+    /** Löst IDs gegen die Testelemente auf. */
     getElementById: name => name === 'testSelect' ? select : null,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: () => ({})
   };
   vm.runInContext(readFileSync(resolve(projectRoot, 'scripts/learning/regional-catalogues.js'), 'utf8'), env.context);

@@ -73,11 +73,13 @@
    */
   ui.bindStory = modal => {
     for (const link of document.querySelectorAll('[data-open-story]')) {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        showStory(modal, link);
-      });
+      link.addEventListener('click',
+        /** Erhält modifizierte Linkklicks für die Browsernavigation. */
+        event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          showStory(modal, link);
+        });
     }
 
     if (window.location.hash === '#geschichte') showStory(modal, null);

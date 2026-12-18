@@ -15,7 +15,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.filters = new window.LHUNDG_TRAINER.FilterView(session, this);                                // Gemeinsame Such- und Merkliste ohne zweiten Lernzustand.
     this.review = new window.LHUNDG_TRAINER.Review(session, this);
     this.navButtons = new Map();                                                                       // Bereits erzeugte Fragenbuttons nach stabiler Frage-ID.
-    this.cards = new window.LHUNDG_TRAINER.QuestionView(session, refilter => this.refresh(refilter));  // Erzeugt Karten und meldet Änderungen zur Synchronisierung an die Lernansicht.
+    this.cards = new window.LHUNDG_TRAINER.QuestionView(session, /** Leitet Aktionen der Fragenansicht an die zugehörige Sitzung weiter. */ refilter => this.refresh(refilter));  // Erzeugt Karten und meldet Änderungen zur Synchronisierung an die Lernansicht.
   }
 
   /** Baut einmalig die zum Katalog gehörenden Filter und Fragenverweise auf. */
@@ -24,12 +24,14 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.populateCategories();            // Baut die Themenauswahl aus dem tatsächlich geladenen Katalog auf.
     this.dom.get('categoryFilter').value = this.state.category;
     // Das Raster wird ausschließlich beim Öffnen benötigt.
-    document.querySelector('[data-learning-tool="overview"]')?.addEventListener('click', () => {
-      if (!this.navButtons.size) this.createNavigation();
-      this.gridDirty = true;
-      this.filters.updateNavigation();
-      this.syncQuestionGrid();
-    }, true);
+    document.querySelector('[data-learning-tool="overview"]')?.addEventListener('click',
+      /** Berücksichtigt das aktuell verfügbare Navigationsziel. */
+      () => {
+        if (!this.navButtons.size) this.createNavigation();
+        this.gridDirty = true;
+        this.filters.updateNavigation();
+        this.syncQuestionGrid();
+      }, true);
     this.applyFilters({ reset: false });  // Stellt die gespeicherte Lernposition dar, ohne wieder am Anfang zu beginnen.
   }
 
@@ -38,7 +40,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     const header = document.querySelector('.site-header');  // Kopfbereich, dessen Höhe den sichtbaren Lernraum beeinflusst.
 
     // Beobachter für die Headerhöhe; seine Callback-Werte steuern die CSS-Layoutvariable.
-    this.headerObserver = new ResizeObserver(([entry]) => {
+    this.headerObserver = new ResizeObserver(/** Reagiert auf geänderte Abmessungen auch ohne Größenänderung des Fensters. */ ([entry]) => {
       const box = entry.borderBoxSize?.[0] ?? entry.borderBoxSize;                    // Unterstützt die Array- und Objektvariante der ResizeObserver-Angabe.
       const height = `${box?.blockSize ?? header.getBoundingClientRect().height}px`;  // Gemeldete Höhe mit Layout-Messung als Fallback für ältere Browser.
       const style = document.documentElement.style;                                   // Inline-Variablen am Wurzelelement für die gemeinsame Layoutberechnung.
@@ -69,11 +71,13 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
   createNavigation() {
     this.gridById = new Map(this.session.questions.map(question => [question.id, question]));
     const fragment = document.createDocumentFragment();                                                     // Sammelt die Fragenbuttons vor dem gemeinsamen Einfügen ins DOM.
-    this.session.questions.forEach((question, index) => {
-      const button = this.dom.button(String(index + 1), 'nav-q', () => this.goTo(question.id, { keepFilters: true }));
-      this.navButtons.set(question.id, button);
-      fragment.append(button);
-    });
+    this.session.questions.forEach(
+      /** Verknüpft eine Fragenposition mit ihrer Navigationstaste. */
+      (question, index) => {
+        const button = this.dom.button(String(index + 1), 'nav-q', () => this.goTo(question.id, { keepFilters: true }));
+        this.navButtons.set(question.id, button);
+        fragment.append(button);
+      });
     this.dom.get('questionNav').append(fragment);
   }
 
@@ -101,6 +105,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.updateProgress();           // Aktualisiert die Anzahl vollständig beantworteter Fragen unabhängig von ihrer Richtigkeit.
   }
 
+  /** Gleicht die sichtbaren Fragennummern mit der aktuellen Lernposition ab. */
   syncQuestionGrid() {
     // IDs der aktuell angezeigten Fragen für aria-current im Fragenraster.
     const visible = new Set(
@@ -343,6 +348,7 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     if (this.review?.active) return this.review.resume();
     const questions = this.session.questions;                                                       // Ungefilterte Reihenfolge des aktiven Lernbereichs.
     const current = this.state.items[this.state.index];                                             // Aktuelle Frage als Ausgangspunkt der Suche.
+    /** Erkennt auch unvollständig beantwortete Zuordnungsfragen. */
     const isOpen = question => !this.core.complete(question, this.state.answers.get(question.id));  // Prüft Antwortvollständigkeit, unabhängig von Richtigkeit und Bewertung.
     // Sucht ab der aktuellen Position, dann vom Anfang; ohne offene Frage bleibt die aktuelle.
     const next =
@@ -398,4 +404,3 @@ window.LHUNDG_TRAINER.LearningView = class LearningView {
     this.render();                // Baut die aktuelle Darstellung aus dem bereits bestehenden Lernzustand auf.
   }
 };
-

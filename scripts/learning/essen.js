@@ -29,12 +29,14 @@
    * @returns {EssenQuestion[]} Eigene Auswahl bestehender Fragen mit Abschnittszuordnung.
    */
   function selectQuestions(ids, section) {
-    return ids.map(id => {
-      const question = LHUNDG_DATA.legacy203.find(item => item.id === id);  // Originalfrage aus Rhein-Erft 203; übernommen wird anschließend nur eine Kopie.
-      // Eine fehlende Originalfrage bricht den Aufbau ab, statt still einen unvollständigen Test zu erzeugen.
-      if (!question) throw new Error(`Fehlende Essen-Beispielfrage: ${id}`);
-      return { ...question, examSection: section };
-    });
+    return ids.map(
+      /** Ordnet das Beispiel der passenden Originalaufgabe zu. */
+      id => {
+        const question = LHUNDG_DATA.legacy203.find(item => item.id === id);  // Originalfrage aus Rhein-Erft 203; übernommen wird anschließend nur eine Kopie.
+        // Eine fehlende Originalfrage bricht den Aufbau ab, statt still einen unvollständigen Test zu erzeugen.
+        if (!question) throw new Error(`Fehlende Essen-Beispielfrage: ${id}`);
+        return { ...question, examSection: section };
+      });
   }
 
   // Stellt die gemeinsamen Abschnittsnamen für Profilbeschreibung, Fragenkarten und Teilwertung bereit.

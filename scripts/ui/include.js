@@ -145,6 +145,7 @@
   }
 
   // Bei reduzierter Bewegung und im TV-Modus auch den Snapshot-Übergang überspringen.
+  /** Berücksichtigt die aktuelle Bewegungseinstellung beim Seitenwechsel. */
   function checkMotion(event) {
     if (event.viewTransition && (matchMedia('(prefers-reduced-motion: reduce)').matches ||
         document.body.classList.contains('tv-mode'))) event.viewTransition.skipTransition();

@@ -12,37 +12,69 @@ const { resolve } = require('node:path');
 const vm = require('node:vm');
 const { environment, plain } = require('./learning-fixtures.cjs');
 
+/** Erstellt eine unabhängige Umgebung für den jeweiligen Testfall. */
 function setup() {
-  const env = environment(['data', 'essen', 'sources', 'core', 'profiles', 'regional-packs', 'regional-exams',
-    'free-exam', 'session', 'progress', 'insights', 'results', 'exam-navigation']);
+  const env = environment([
+    'data',
+    'essen',
+    'sources',
+    'core',
+    'profiles',
+    'regional-packs',
+    'regional-exams',
+    'free-exam',
+    'session',
+    'progress',
+    'insights',
+    'results',
+    'exam-navigation'
+  ]);
   env.scope.document = {
-    getElementById: name => name === 'testSelect' ? { append() {} } : null,
+    /** Löst IDs gegen die Testelemente auf. */
+    getElementById: name =>
+      name === 'testSelect' ? { /** Bildet das Anhängen an den Testknoten ab. */ append() {} } : null,
+    /** Ersetzt die native Elementerzeugung durch einen Testknoten. */
     createElement: () => ({})
   };
-  vm.runInContext(readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'), env.context);
+  vm.runInContext(
+    readFileSync(resolve(__dirname, '../learning/regional-catalogues.js'), 'utf8'),
+    env.context
+  );
   delete env.scope.document;
   env.scope.location.href = 'https://local.invalid/nrw/index.html';
-  env.scope.history.replaceState = (_, __, url) => { env.scope.location.href = url.href; };
+  /** Simuliert die Aktualisierung des aktuellen Verlaufseintrags. */
+  env.scope.history.replaceState = (_, __, url) => {
+    env.scope.location.href = url.href;
+  };
   return { ...env, free: env.trainer.FreeExam };
 }
+/** Ersetzt den Start der getesteten Sitzung. */
 function start(env, config) {
   const url = env.free.createUrl(config);
   env.scope.location.href = url.href;
   return new env.trainer.Session(url.searchParams);
 }
-function ids(session) { return Array.from(session.questions, question => question.id); }
+/** Reduziert den Vergleich auf stabile Kennungen. */
+function ids(session) {
+  return Array.from(session.questions, question => question.id);
+}
 
 test('Themen werden als Vereinigungsmenge ohne Quellen- und Aufgabenvarianten angeboten', () => {
   const { free, scope } = setup();
   const all = scope.LHUNDG_DATA.allPool;
   assert.equal(all.length, 531);
   const selected = free.pool(['Verhalten', 'Erziehung']);
-  assert(selected.every(q => scope.LHUNDG_CORE.learningTopics(q).some(t => ['Verhalten', 'Erziehung'].includes(t))));
+  assert(
+    selected.every(q => scope.LHUNDG_CORE.learningTopics(q).some(t => ['Verhalten', 'Erziehung'].includes(t)))
+  );
   assert.equal(new Set(selected.map(q => free.group(q.id))).size, selected.length);
   assert.equal(free.group(2543630663), free.group(2008));
   assert.equal(free.pool(['Schaubilder']).length, 14);
   assert.equal(free.pool([]).length, 0);
-  assert.throws(() => free.createUrl({ ...free.defaults(), topics: ['Schaubilder'], count: 15 }), /Nicht genügend/);
+  assert.throws(
+    () => free.createUrl({ ...free.defaults(), topics: ['Schaubilder'], count: 15 }),
+    /Nicht genügend/
+  );
 });
 
 test('Individueller Test besitzt stabile Bedingungen, eigene Kennung und keinen Timer ohne Wunsch', () => {
@@ -93,7 +125,7 @@ test('Zufallstests ziehen 30 bis 50 Fragen, 90 Sekunden je Frage und mindestens 
     assert.equal(config.minutes, config.count * 1.5);
     const session = start(env, config);
     assert.equal(session.questions.length, config.count);
-    assert.equal(session.config.passCount, Math.ceil(config.count * .75));
+    assert.equal(session.config.passCount, Math.ceil(config.count * 0.75));
     assert(session.questions.some(q => q.requiresVisual && q.images?.length));
     assert.equal(new Set(ids(session).map(env.free.group)).size, config.count);
   }
@@ -102,11 +134,21 @@ test('Zufallstests ziehen 30 bis 50 Fragen, 90 Sekunden je Frage und mindestens 
 test('Ungültige Einstellungen und fremde Versuche werden nicht als freier Test geöffnet', () => {
   const env = setup();
   const { free, scope } = env;
-  for (const invalid of [{ count: 101 }, { percent: 74 }, { minutes: 0 }, { topics: ['Unbekannt'] }, { name: '' }]) {
+  for (const invalid of [
+    { count: 101 },
+    { percent: 74 },
+    { minutes: 0 },
+    { topics: ['Unbekannt'] },
+    { name: '' }
+  ]) {
     assert.equal(free.validate({ ...free.defaults(), ...invalid }), null);
   }
   let person = 'erste';
-  scope.LHUNDG_LEARNERS = { current: () => ({ id: person }), key: (base, id = person) => `${id}:${base}` };
+  scope.LHUNDG_LEARNERS = {
+    /** Gibt das im Szenario aktive Profil zurück. */ current: () => ({ id: person }),
+    /** Erzeugt den Speicherschlüssel für den simulierten Profilkontext. */ key: (base, id = person) =>
+      `${id}:${base}`
+  };
   const url = free.createUrl(free.defaults());
   person = 'zweite';
   scope.location.href = url.href;
@@ -125,24 +167,38 @@ test('Persönliche Vorlagen können bearbeitet, getrennt gelöscht und mit Siche
   trainer.ExamHistory.record(exam, { correct: 8, total: 10 });
   const rows = trainer.ExamHistory.read(exam);
   assert.equal(rows.length, 2);
-  assert.deepEqual(Array.from(rows, r => r.passed), [false, true]);
+  assert.deepEqual(
+    Array.from(rows, r => r.passed),
+    [false, true]
+  );
   assert.equal(rows[0].freeSettings.name, 'Vorlage');
-  const backup = { format: 'lhundg-learning', version: 1, catalogues: {}, examHistory: plain(rows), freeTemplates: plain(free.templates()) };
+  const backup = {
+    format: 'lhundg-learning',
+    version: 1,
+    catalogues: {},
+    examHistory: plain(rows),
+    freeTemplates: plain(free.templates())
+  };
   free.deleteTemplate(id);
   assert.equal(free.templates().length, 0);
   assert.equal(trainer.ExamHistory.read(exam).length, 2);
   const progress = new trainer.Progress(exam, {});
-  const imported = await progress.readFile({ size: 1024, text: async () => JSON.stringify(backup) });
+  const imported = await progress.readFile({
+    size: 1024,
+    /** Extrahiert den für den Vergleich relevanten Text. */ text: async () => JSON.stringify(backup)
+  });
   free.mergeTemplates(imported.freeTemplates, exam);
   assert.equal(free.templates()[0].config.name, 'Umbenannt');
   trainer.ExamHistory.merge(exam, imported.examHistory);
   assert.equal(trainer.ExamHistory.read(exam).length, 2);
-  assert.throws(() => trainer.ExamHistory.validate([{ ...rows[0], passed: true }], exam.profiles), /ungültige/);
+  assert.throws(
+    () => trainer.ExamHistory.validate([{ ...rows[0], passed: true }], exam.profiles),
+    /ungültige/
+  );
   scope.localStorage.removeItem(exam.storageKey('lhundg-exam-result-v1:' + rows[0].id));
   assert.equal(trainer.ExamHistory.read(exam).length, 1);
   assert.equal(free.templates().length, 1);
 });
-
 
 test('Freie Tests ohne Timer lassen sich verwerfen, ohne Vorlagen und frühere Ergebnisse zu löschen', async () => {
   const env = setup();
@@ -155,8 +211,11 @@ test('Freie Tests ohne Timer lassen sich verwerfen, ohne Vorlagen und frühere E
   env.trainer.ExamHistory.record(current, { correct: 7, total: 10 });
   const before = plain(env.trainer.ExamHistory.read(current));
   const navigation = new env.trainer.ExamNavigation(current);
+  /** Simuliert das Abmelden eines Ereignishandlers. */
   env.scope.removeEventListener = () => {};
+  /** Ersetzt die native Bestätigung durch die vorgegebene Testentscheidung. */
   env.scope.LHUNDG_UI.confirm = async () => true;
+  /** Bildet den Austausch im simulierten Browserzustand ab. */
   env.scope.location.replace = () => {};
   assert.equal(await navigation.abort(), true);
   assert.equal(env.scope.sessionStorage.getItem(navigation.keys().answers), null);
