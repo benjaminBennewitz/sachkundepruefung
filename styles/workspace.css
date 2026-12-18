@@ -772,6 +772,7 @@ screen and (max-height: 719px) {
 }
 
 @media (max-width: 600px) {
+
   .error-collection,
   .error-choices {
     grid-template-columns: minmax(0, 1fr);
@@ -1141,7 +1142,8 @@ screen and (max-height: 719px) {
   }
 }
 
-@media screen and (max-width: 999px), screen and (max-height: 719px) {
+@media screen and (max-width: 999px),
+screen and (max-height: 719px) {
   .question-card {
     --image-sticky-top: var(--header-height, 73px);
   }
@@ -1309,6 +1311,7 @@ screen and (max-height: 719px) {
 }
 
 @media (min-width: 1000px) {
+
   .feature-figure:not(.feature-figure--wide) .feature-toggle::after,
   .feature-figure:not(.feature-figure--wide) .feature-toggle[aria-expanded=true]::after {
     transform: translateX(-25%) rotate(-45deg);
@@ -1631,7 +1634,7 @@ screen and (max-height: 719px) {
     animation: trainer-spin 750ms linear infinite;
   }
 
-  .trainer[data-ready] > .learning-layout {
+  .trainer[data-ready]>.learning-layout {
     animation: trainer-reveal 180ms ease-out both;
   }
 }
@@ -1659,7 +1662,7 @@ screen and (max-height: 719px) {
   background: var(--ok);
 }
 
-.learning-page .question-explanation > summary:hover {
+.learning-page .question-explanation>summary:hover {
   background: var(--accent-bg);
 }
 
@@ -1695,8 +1698,15 @@ screen and (max-height: 719px) {
 }
 
 @keyframes explanation-reveal {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (scripting: none) {
@@ -1710,11 +1720,15 @@ screen and (max-height: 719px) {
 }
 
 @keyframes trainer-spin {
-  to { transform: rotate(1turn); }
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @keyframes trainer-reveal {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 /* ===========================================================================
@@ -1857,7 +1871,7 @@ screen and (max-height: 719px) {
   background: var(--surface);
 }
 
-.learning-page .catalogue-end-progress > span {
+.learning-page .catalogue-end-progress>span {
   flex: var(--segment-weight) 1 0;
 }
 
@@ -1897,7 +1911,7 @@ screen and (max-height: 719px) {
 }
 
 @media screen and (max-width: 600px) {
-  .learning-page .catalogue-end-actions > * {
+  .learning-page .catalogue-end-actions>* {
     flex: 1 1 100%;
   }
 }

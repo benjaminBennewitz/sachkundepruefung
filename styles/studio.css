@@ -35,21 +35,25 @@
     --rule: 1px solid var(--line);
     --section: clamp(36px, 5vw, 82px);
   }
+
   .site-header.wrap {
     background: var(--bg);
     border-radius: 0;
     box-shadow: none;
     border-bottom: var(--rule);
   }
+
   .site-header .header-nav a {
     border-radius: 0;
     background: transparent;
     border-color: transparent;
   }
+
   .site-header .header-nav a[aria-current='page'] {
     color: var(--accent);
     box-shadow: inset 0 -3px var(--accent);
   }
+
   :is(.site-header, .mobile-navigation-overlay) .header-nav a[href]:is(:hover, :focus-visible) {
     background: var(--accent);
     color: var(--on-accent);
@@ -57,39 +61,45 @@
     border-radius: 8px;
     transition: none;
   }
+
   :is(.site-header, .mobile-navigation-overlay) .header-nav a[href][aria-current]:is(:hover, :focus-visible) {
     text-decoration: none;
     box-shadow: inset 0 -3px currentColor;
   }
+
   .site-header .header-nav a[href]:is(:hover, :focus-visible) * {
     color: inherit;
   }
+
   .site-header .header-nav a[aria-current='page']:after {
     content: none;
   }
+
   .site-header .icon-button {
     border-color: transparent;
     background: transparent;
   }
-  :is(.site-header, .mobile-navigation-overlay)
-    .icon-button:not([data-header-reset], #reset):is(:hover, :focus-visible) {
+
+  :is(.site-header, .mobile-navigation-overlay) .icon-button:not([data-header-reset], #reset):is(:hover, :focus-visible) {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
     transition: none;
   }
+
   :is(.site-header, .mobile-navigation-overlay) .icon-button:is(:hover, :focus-visible) svg {
     color: inherit;
     opacity: 1;
     transition: none;
   }
-  :is(.site-header, .mobile-navigation-overlay)
-    .icon-button:is([data-header-reset], #reset):is(:hover, :focus-visible) {
+
+  :is(.site-header, .mobile-navigation-overlay) .icon-button:is([data-header-reset], #reset):is(:hover, :focus-visible) {
     background: var(--bad-bg);
     color: var(--bad);
     border-color: var(--bad);
     transition: none;
   }
+
   main .eyebrow,
   .plate small,
   .panel-kicker {
@@ -97,27 +107,33 @@
     letter-spacing: 0.115em;
     text-transform: uppercase;
   }
+
   main :is(button, .button, .free-test-option),
   body dialog {
     border-radius: var(--action-radius);
   }
+
   body dialog {
     border: var(--rule);
     box-shadow: 0 24px 80px #0e1a3526;
   }
+
   body dialog h2 {
     font: 500 clamp(1.6rem, 3vw, 2.4rem)/1.13 var(--editorial-font);
     letter-spacing: -0.04em;
   }
+
   body dialog::backdrop {
     background: #0b173866;
     backdrop-filter: blur(3px);
   }
+
   .site-footer.wrap {
     border-top: 2px solid var(--accent);
     border-radius: 0;
   }
 }
+
 /* Arbeitsbereich: Fortschritt, Frage und Navigation */
 
 /* ===========================================================================
@@ -125,26 +141,30 @@
    ========================================================================== */
 
 @media screen {
-  .learning-page .learning-layout > .sidebar {
+  .learning-page .learning-layout>.sidebar {
     background: var(--subtle);
     border: 0;
     border-radius: 4px;
     box-shadow: none;
   }
+
   .learning-page .sidebar :is(.side-panel, .sidebar-progress, .sidebar-catalog, .learning-insights) {
     border: 0;
     background: transparent;
     box-shadow: none;
     border-radius: 0;
   }
+
   .learning-page .sidebar .learning-kpis {
     border-block: var(--rule);
     padding-block: 12px;
   }
+
   .learning-page .sidebar .secondary:not(:hover) {
     border-color: var(--line);
     background: var(--surface);
   }
+
   .learning-page .workspace .workspace-toolbar {
     padding: 0 0 16px;
     border: 0;
@@ -153,27 +173,33 @@
     box-shadow: none;
     border-radius: 0;
   }
+
   .learning-page .workspace-toolbar .workspace-mode-title {
     font: 530 1.55rem/1.1 var(--editorial-font);
     letter-spacing: -0.04em;
   }
+
   .learning-page .workspace-toolbar select {
     border: 1px solid var(--control-line);
     background: var(--surface);
     border-radius: 6px;
   }
-  .learning-page .workspace-toolbar .search-control > input {
+
+  .learning-page .workspace-toolbar .search-control>input {
     border: 0;
     background: transparent;
   }
+
   .learning-page .workspace .question-card {
     border-radius: 5px;
     box-shadow: none;
     padding: clamp(16px, 2.2vw, 36px);
   }
+
   .learning-page .question-card:not(.correct, .wrong) {
     border: var(--rule);
   }
+
   .learning-page .question-card .question-number {
     background: none;
     color: var(--accent);
@@ -181,32 +207,39 @@
     letter-spacing: 0.07em;
     padding-inline: 0;
   }
+
   .learning-page:not(.tv-mode) .question-card .question-prompt {
     font: 570 clamp(1.3rem, 2vw, 1.9rem)/1.25 var(--body-font);
     letter-spacing: -0.037em;
     max-width: 49ch;
   }
+
   .learning-page .question-card .answer-grid {
     gap: 10px;
   }
+
   .learning-page .answer-grid .answer-option {
     border-radius: 6px;
     line-height: 1.5;
     padding: 16px;
   }
+
   .learning-page .answer-option:has(input:enabled:not(:checked)):not(:hover) {
     background: var(--answer-bg);
     border-color: var(--line);
   }
+
   .learning-page .answer-option:has(input:checked:enabled) {
     box-shadow: inset 4px 0 var(--accent);
     background: var(--accent-bg);
     border-color: var(--accent);
   }
+
   .learning-page .answer-option .answer-letter {
     font-weight: 700;
     color: var(--accent);
   }
+
   .learning-page .workspace .workspace-footer {
     padding: 12px 0 0;
     background: var(--bg);
@@ -215,6 +248,7 @@
     box-shadow: none;
     border-radius: 0;
   }
+
   /* Redaktionelle Seiten und Nachschlagewerk */
   main.prose .page-masthead,
   main .atlas-overview-hero {
@@ -226,9 +260,11 @@
     padding: var(--section) 0;
     align-items: center;
   }
+
   main.prose .page-masthead :is(h1, .masthead-deck, .eyebrow) {
     color: var(--text);
   }
+
   main.prose .page-masthead h1,
   main.atlas :is(.atlas-profile-heading, .atlas-overview-copy) h1 {
     font: 620 clamp(2.5rem, 6.6vw, 7.2rem)/1.01 var(--body-font);
@@ -236,16 +272,19 @@
     overflow-wrap: anywhere;
     hyphens: auto;
   }
+
   main.prose .page-masthead .masthead-deck {
     font: italic 440 clamp(1.4rem, 2.4vw, 2.35rem)/1.22 var(--editorial-font);
     letter-spacing: -0.035em;
     color: var(--accent);
     max-width: 32ch;
   }
+
   main.prose :is(.masthead-image, .masthead-image img, .editorial-photo-frame, .editorial-photo-frame img) {
     border-radius: 4px;
     box-shadow: none;
   }
+
   main.prose .knowledge-nav {
     border: 0;
     border-top: 2px solid var(--accent);
@@ -254,33 +293,41 @@
     box-shadow: none;
     padding: 16px 0;
   }
+
   main.prose .knowledge-nav a {
     border-radius: 3px;
   }
+
   main.prose .magazine-body :is(.editorial-chapter, .editorial-spread) {
     box-shadow: none;
     border-radius: 0;
   }
+
   main.prose .magazine-body h2,
   main.atlas .atlas-section h2 {
     font: 500 clamp(1.8rem, 3.2vw, 3.6rem)/1.1 var(--editorial-font);
     letter-spacing: -0.045em;
   }
+
   main.prose .chapter-copy p,
-  main.prose .editorial-chapter > p {
+  main.prose .editorial-chapter>p {
     line-height: 1.72;
     max-width: 68ch;
   }
+
   main.atlas .atlas-directory {
     border: 0;
   }
+
   main.atlas .atlas-directory-top {
     padding-bottom: 20px;
     border-bottom: 2px solid var(--accent);
   }
+
   main.atlas .atlas-cards {
     gap: 36px 22px;
   }
+
   main.atlas .atlas-card {
     background: none;
     box-shadow: none;
@@ -288,46 +335,56 @@
     border: 0;
     border-bottom: var(--rule);
   }
+
   main.atlas .atlas-card-image {
     background: #f4f2e9;
     border-radius: 4px;
     overflow: hidden;
   }
+
   main.atlas .atlas-card-image img {
     mix-blend-mode: multiply;
   }
+
   main.atlas .atlas-card .atlas-card-content {
     padding: 20px 0;
   }
+
   main.atlas .atlas-card-content h3 {
     font: 520 2rem/1.05 var(--editorial-font);
     letter-spacing: -0.045em;
   }
+
   main.atlas .atlas-card-content p {
     margin: 0 0 18px;
     font-size: 0.95rem;
     line-height: 1.55;
   }
+
   main.atlas .atlas-card-cta {
     margin-top: auto;
     color: var(--accent);
   }
+
   main.atlas .atlas-gallery,
   main.atlas .atlas-facts,
   main.atlas .atlas-rating {
     border-radius: 4px;
     box-shadow: none;
   }
+
   main.atlas .atlas-gallery-viewport {
     border-radius: 0;
     margin-inline: 0;
   }
+
   main.atlas .atlas-facts {
     border: 0;
     border-top: 2px solid var(--accent);
     background: transparent;
     padding-inline: 0;
   }
+
   main.atlas .atlas-profile-heading {
     padding-bottom: 24px;
     border-bottom: var(--rule);
@@ -343,60 +400,73 @@
     grid-template-columns: clamp(232px, 19vw, 300px) minmax(0, 1fr);
     gap: clamp(20px, 2.3vw, 40px);
   }
+
   .learning-page .workspace .question-stage {
     scrollbar-width: thin;
   }
+
   .learning-page .workspace .workspace-toolbar {
     display: grid;
     grid-template-columns: 1fr;
     gap: 8px;
   }
 }
+
 @media screen and (min-width: 1001px) and (max-width: 1550px) {
   .site-header .header-project {
     display: none;
   }
+
   .site-header .header-nav {
     gap: 2px;
   }
+
   .site-header .header-nav a {
     padding-inline: 8px;
     font-size: 0.85rem;
   }
 }
+
 @media screen and (min-width: 980px) {
   main.prose .page-masthead:has(.masthead-image) {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 5vw;
   }
+
   main.prose .masthead-image {
     aspect-ratio: 1.45;
     overflow: hidden;
   }
+
   main.prose .masthead-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+
   main.atlas .atlas-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
 @media screen and (max-width: 700px) {
   .learning-page .question-card .answer-grid {
     grid-template-columns: 1fr;
   }
+
   .learning-page .answer-grid .answer-option {
     padding: 12px;
   }
+
   main.prose .page-masthead h1,
   main.atlas :is(.atlas-profile-heading, .atlas-overview-copy) h1 {
     font-size: clamp(2rem, 10vw, 4rem);
   }
 }
+
 @media (forced-colors: active) {
-  .plate input:checked + span {
+  .plate input:checked+span {
     border-bottom: 3px solid Highlight;
   }
 }
@@ -413,18 +483,23 @@
   border-radius: 50%;
   background: url('../assets/public/profilhunde.png') 0 0/300% 200% no-repeat;
 }
+
 .dog-face[data-current-dog='ice'] {
   background-position: 50% 0;
 }
+
 .dog-face[data-current-dog='maja'] {
   background-position: 100% 0;
 }
+
 .dog-face[data-current-dog='finn'] {
   background-position: 0 100%;
 }
+
 .dog-face[data-current-dog='bruno'] {
   background-position: 50% 100%;
 }
+
 .learner-form .dog-picker {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -434,10 +509,12 @@
   min-width: 0;
   border: 0;
 }
+
 .dog-picker legend {
   font-weight: 680;
   padding: 0;
 }
+
 .learner-form .dog-picker label {
   position: relative;
   display: grid;
@@ -446,6 +523,7 @@
   cursor: pointer;
   min-width: 0;
 }
+
 .learner-form .dog-picker input {
   position: absolute;
   inset: 0;
@@ -455,43 +533,53 @@
   cursor: pointer;
   opacity: 0;
 }
+
 .dog-picker .dog-face {
   max-width: 76px;
   box-shadow: 0 0 0 1px var(--line);
 }
+
 .dog-picker .dog-name {
   font: 550 0.84rem var(--body-font);
   color: var(--muted);
 }
+
 .dog-picker label:hover .dog-face {
   outline: 2px solid var(--control-line);
   outline-offset: 2px;
 }
-.dog-picker input:checked + .dog-face {
+
+.dog-picker input:checked+.dog-face {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
-.dog-picker input:checked ~ .dog-name {
+
+.dog-picker input:checked~.dog-name {
   color: var(--accent);
   font-weight: 750;
 }
-.dog-picker input:focus-visible + .dog-face {
+
+.dog-picker input:focus-visible+.dog-face {
   outline: 3px dashed var(--focus);
   outline-offset: 3px;
 }
+
 .learner-option .dog-face {
   float: left;
   width: 42px;
   margin-right: 12px;
 }
+
 .learner-option button[data-person-id] {
   display: block;
 }
+
 @media (max-width: 420px) {
   .learner-form .dog-picker {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
+
   .dog-picker .dog-face {
     max-width: 56px;
   }
@@ -505,36 +593,45 @@
   .ui-modal:has(.learner-panel) {
     border-radius: 22px;
   }
+
   .ui-modal:has(.learner-panel) #uiModalTitle {
     font: 530 clamp(1.7rem, 3vw, 2.4rem)/1.12 var(--editorial-font);
     letter-spacing: -0.04em;
   }
+
   .learner-form .primary {
     border-radius: 28px;
     min-height: 48px;
   }
+
   .learner-form .dog-picker legend {
     font-size: 0.875rem;
   }
+
   .learner-form .dog-picker {
     background: var(--subtle);
     border-radius: 16px;
     padding: 18px 14px 14px;
   }
+
   .learner-form .dog-picker legend {
     float: left;
     grid-column: 1/-1;
   }
+
   .learner-form .dog-picker label {
     margin-top: 5px;
   }
-  .learner-form .dog-picker input:checked ~ .dog-name {
+
+  .learner-form .dog-picker input:checked~.dog-name {
     text-decoration: none;
   }
-  .learner-form .dog-picker input:checked ~ .dog-name::before {
+
+  .learner-form .dog-picker input:checked~.dog-name::before {
     content: '✓ ';
     font-weight: 750;
   }
+
   .learner-options:empty {
     display: none;
   }
@@ -542,11 +639,12 @@
 
 /* Ausgelöste Aktionen bleiben von Textlinks unterscheidbar. */
 @media screen {
+
   :is(button, [role='button'], .button, .icon-button, .file-label, .text-button, .action-link),
-  :is(button, [role='button'], .button, .icon-button, .file-label, .text-button, .action-link)
-    :is(span, strong, small) {
+  :is(button, [role='button'], .button, .icon-button, .file-label, .text-button, .action-link) :is(span, strong, small) {
     text-decoration: none !important;
   }
+
   :is(.text-button, .file-label):enabled:hover {
     color: var(--accent-hover);
     background: var(--accent-bg);

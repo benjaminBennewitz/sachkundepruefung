@@ -18,7 +18,7 @@ const ratingSchema = JSON.parse(readFileSync(resolve(directory, 'ratings.json'),
 const checkOnly = process.argv.includes('--check');
 
 /** @param {*} value Datenwert. @returns {string} HTML-sicherer Text. */
-const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 /** Leitet den Dateinamen der Detailseite aus der stabilen Rassenkennung ab. */
 const pageName = breed => `hundeatlas/${breed.slug}.html`;
 /** Verknüpft Rassenkennung und Perspektive mit der lokalen Bilddatei. */
@@ -36,8 +36,8 @@ function gallery(breed) {
       <div class="atlas-gallery-label"><span class="eyebrow">Rasse im Detail</span><span>KI-Bild · Entwurf</span></div>
       <div class="atlas-gallery-viewport" tabindex="0" aria-label="Rassebild, bei Vergrößerung horizontal scrollbar">
         ${breed.images.views.map(
-          /** Erzeugt den Bildbereich für eine Perspektive. */
-          view => `<div class="atlas-image-frame" data-atlas-view="${view.id}"${view.id === 'side' ? '' : ' hidden'}>
+    /** Erzeugt den Bildbereich für eine Perspektive. */
+    view => `<div class="atlas-image-frame" data-atlas-view="${view.id}"${view.id === 'side' ? '' : ' hidden'}>
           ${image(breed, view, view.id === 'side', '700px', '../')}
           ${view.markers.map(([name, text, x, y], i) => `<button type="button" class="atlas-marker" data-atlas-feature="${escape(text)}" data-x="${x}" data-y="${y}" aria-label="${escape(name)}">${i + 1}</button>`).join('\n          ')}
         </div>`).join('\n        ')}
@@ -53,7 +53,7 @@ function gallery(breed) {
 
 /** Erstellt eine gemeinsame maßstabstreue SVG-Bühne, unabhängig vom konkreten Rassebild. */
 function sizeComparison(breed) {
-  const {male, female} = breed.measurements;
+  const { male, female } = breed.measurements;
   /** Nutzt bei einer Spanne deren gerundete Mitte als Ausgangshöhe. */
   const referenceHeight = sex => Math.round(sex.maxCm == null ? sex.minCm : (sex.minCm + sex.maxCm) / 2);
   const minimumOnly = male.maxCm == null && female.maxCm == null;
@@ -69,17 +69,17 @@ function sizeComparison(breed) {
       <div class="atlas-size-grid">
         <div class="atlas-size-stage"><svg viewBox="0 0 440 270" role="img" aria-label="Maßstabsgetreuer Größenvergleich" aria-describedby="sizeSvgDesc">
           <desc id="sizeSvgDesc">Neutrale Silhouetten eines Menschen und eines Hundes auf derselben Bodenlinie. Die Hundehöhe wird bis zum Widerrist gemessen.</desc>
-          <g class="atlas-scale-grid" fill="none" stroke="currentColor" stroke-dasharray="3 5">${[40,80,120,160,200].map(h => `<path d="M22 ${248-h*1.08}H422"/>`).join('')}</g>
-          <g fill="currentColor" class="atlas-scale-labels" font-size="9">${[40,80,120,160,200].map(h => `<text x="3" y="${245-h*1.08}">${h}</text>`).join('')}</g>
-          <g class="atlas-human-shape" data-human-shape transform="translate(108 248) scale(${175*1.08/180})">
+          <g class="atlas-scale-grid" fill="none" stroke="currentColor" stroke-dasharray="3 5">${[40, 80, 120, 160, 200].map(h => `<path d="M22 ${248 - h * 1.08}H422"/>`).join('')}</g>
+          <g fill="currentColor" class="atlas-scale-labels" font-size="9">${[40, 80, 120, 160, 200].map(h => `<text x="3" y="${245 - h * 1.08}">${h}</text>`).join('')}</g>
+          <g class="atlas-human-shape" data-human-shape transform="translate(108 248) scale(${175 * 1.08 / 180})">
             <image href="../assets/atlas/size-human.webp?v=5" x="-28.397" y="-180" width="56.794" height="180"/>
           </g>
-          <g class="atlas-dog-shape" data-dog-shape transform="translate(205 248) scale(${dog*1.08/100})">
+          <g class="atlas-dog-shape" data-dog-shape transform="translate(205 248) scale(${dog * 1.08 / 100})">
             <image href="../assets/atlas/size-dog.webp?v=5" x="0" y="-127.41" width="168.072" height="127.41"/>
             <circle cx="60.843" cy="-100" r="3.5" class="atlas-withers"/>
           </g>
-          <g class="atlas-measure-lines" fill="none" stroke="currentColor" stroke-width="1.5"><line data-human-line x1="60" x2="155" y1="59" y2="59"/><line data-dog-line x1="${205+60.843*dog*1.08/100}" x2="424" y1="${248-dog*1.08}" y2="${248-dog*1.08}"/></g>
-          <g fill="currentColor" class="atlas-measure-labels" font-size="12" font-weight="650"><text data-human-text x="60" y="53">175 cm</text><text data-dog-text x="424" text-anchor="end" y="${242-dog*1.08}">${dog} cm</text><text x="3" y="263" font-size="10">cm</text></g>
+          <g class="atlas-measure-lines" fill="none" stroke="currentColor" stroke-width="1.5"><line data-human-line x1="60" x2="155" y1="59" y2="59"/><line data-dog-line x1="${205 + 60.843 * dog * 1.08 / 100}" x2="424" y1="${248 - dog * 1.08}" y2="${248 - dog * 1.08}"/></g>
+          <g fill="currentColor" class="atlas-measure-labels" font-size="12" font-weight="650"><text data-human-text x="60" y="53">175 cm</text><text data-dog-text x="424" text-anchor="end" y="${242 - dog * 1.08}">${dog} cm</text><text x="3" y="263" font-size="10">cm</text></g>
           <path d="M22 248H422" stroke="currentColor" stroke-width="1.5"/>
         </svg><p class="microcopy">Maßstab in cm · Der markierte Punkt zeigt den Widerrist. Neutrale Silhouetten, keine Rassezeichnung.</p></div>
         <div class="atlas-size-controls" data-size-controls hidden>
@@ -103,16 +103,16 @@ function ratings(breed) {
       <div class="atlas-ratings-panel">
         <div class="atlas-rating-legend"><span>1 · Sehr gering</span><span>3 · Mittel</span><span>5 · Sehr hoch</span></div>
         <div class="atlas-rating-grid">${ratingSchema.metrics.map(
-          /** Verknüpft den Eintrag mit den Daten des Porträts. */
-          metric => {
-            const entry = values[metric.id];
-            const value = entry?.value ?? null;
-            const label = value === null ? 'Nicht erfasst' : ratingSchema.levels[value - 1];
-            return `<div class="atlas-rating" data-rating="${escape(metric.id)}">
+    /** Verknüpft den Eintrag mit den Daten des Porträts. */
+    metric => {
+      const entry = values[metric.id];
+      const value = entry?.value ?? null;
+      const label = value === null ? 'Nicht erfasst' : ratingSchema.levels[value - 1];
+      return `<div class="atlas-rating" data-rating="${escape(metric.id)}">
             <div class="atlas-rating-heading"><h3>${escape(metric.label)}</h3><span class="atlas-rating-value">${value === null ? label : `${value}/5 · ${label}`}</span></div>
-            <div class="atlas-rating-track" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<span${value !== null && i < value ? ' class="is-filled"' : ''}></span>`).join('')}</div>
+            <div class="atlas-rating-track" aria-hidden="true">${Array.from({ length: 5 }, (_, i) => `<span${value !== null && i < value ? ' class="is-filled"' : ''}></span>`).join('')}</div>
           </div>`;
-          }).join('')}</div>
+    }).join('')}</div>
         <p class="microcopy atlas-rating-note">Redaktionelle Orientierung – individuelle Hunde können davon abweichen.</p>
       </div>
     </section>`;
@@ -132,7 +132,7 @@ function everyday(breed) {
 
 /** Erstellt das vollständige statische, auch ohne JavaScript lesbare Rasseprofil. */
 function profile(breed) {
-  const {male, female} = breed.measurements;
+  const { male, female } = breed.measurements;
   /** Formatiert Einzelwert und Spannweite mit gemeinsamer Einheit. */
   const formatRange = values => values.map(value => String(value).replace('.', ',')).join('–');
   /** Formatiert das Gewicht für das Rasseporträt. */
@@ -144,7 +144,7 @@ function profile(breed) {
   const classification = breed.fci
     ? [['FCI-Gruppe', `${breed.fci.group} · ${breed.fci.section}`], ['Standard', `Nr. ${breed.fci.standard} · ${breed.fci.recognition}`]]
     : [['FCI-Anerkennung', 'Nicht anerkannt'], ['Standard', breed.registry]];
-  const legalTag = {'3': '§ 3 · Gefährliche Hunde nach Gesetz', '10': '§ 10 · Hunde bestimmter Rassen', '11': '§ 11 · Große Hunde (20/40-Regel)'}[breed.law.class] ?? 'Allgemeine Pflichten';
+  const legalTag = { '3': '§ 3 · Gefährliche Hunde nach Gesetz', '10': '§ 10 · Hunde bestimmter Rassen', '11': '§ 11 · Große Hunde (20/40-Regel)' }[breed.law.class] ?? 'Allgemeine Pflichten';
   const dimensions = breed.sharedMeasurements
     ? [['Typische Maße', formatMeasurements(male)]]
     : [['Rüde', formatMeasurements(male)], ['Hündin', formatMeasurements(female)]];
@@ -157,7 +157,7 @@ function profile(breed) {
       <header class="atlas-profile-hero">
         <div class="atlas-profile-heading"><p class="eyebrow">Hundeatlas / Rasseprofil</p><h1 itemprop="headline">${escape(breed.name)}</h1><p class="atlas-lead" itemprop="description">${escape(breed.intro)}</p></div>
         ${gallery(breed)}
-        <div class="atlas-facts"><p class="eyebrow">Auf einen Blick</p><dl>${facts.map(([key,value]) => `<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><p class="microcopy">${escape(breed.measurementNote ?? 'Standardmaße, keine individuellen Messwerte.')}</p><div class="atlas-facts-law"><h3>Haltung in NRW</h3><p>${escape(breed.law.summary)}</p><a href="#recht" data-chapter-link="atlasProfile">Auflagen ansehen <span aria-hidden="true">→</span></a></div></div>
+        <div class="atlas-facts"><p class="eyebrow">Auf einen Blick</p><dl>${facts.map(([key, value]) => `<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><p class="microcopy">${escape(breed.measurementNote ?? 'Standardmaße, keine individuellen Messwerte.')}</p><div class="atlas-facts-law"><h3>Haltung in NRW</h3><p>${escape(breed.law.summary)}</p><a href="#recht" data-chapter-link="atlasProfile">Auflagen ansehen <span aria-hidden="true">→</span></a></div></div>
       </header>
       <!-- BLOCK END: Rasseprofil und Bildgalerie -->
       <div class="atlas-profile-register guide-register">
@@ -170,7 +170,7 @@ function profile(breed) {
       <section id="haltung" class="atlas-section guide-register-panel" data-atlasprofile-chapter><div class="atlas-section-intro"><p class="eyebrow">03 / Zusammenleben</p><h2>Wesen und Haltung</h2><p>Herkunft, Lernen, Gesundheit und individuelle Erfahrungen beeinflussen das Verhalten.</p></div><div class="atlas-details">${details(breed.care)}</div>${everyday(breed)}</section>
       <section id="gesundheit" class="atlas-section guide-register-panel" data-atlasprofile-chapter><div class="atlas-section-intro"><p class="eyebrow">04 / Gesundheit</p><h2>Gesundheit im Blick</h2><p>Rassetypische Risiken sind keine Diagnose und keine vollständige Liste möglicher Erkrankungen.</p></div><div class="atlas-details">${details(breed.health)}</div></section>
       <section id="recht" class="atlas-section atlas-law guide-register-panel" data-atlasprofile-chapter><div class="atlas-section-intro"><p class="eyebrow">05 / NRW</p><h2>Haltung &amp; Recht in NRW</h2><span class="atlas-legal-tag">${escape(legalTag)}</span></div><div class="atlas-details">${details(breed.law.items)}</div><p class="microcopy">Rechtsstand: ${breed.reviewed}. Die Angaben gelten für Nordrhein-Westfalen. In anderen Regionen können andere Vorschriften gelten. Keine Rechtsberatung; verbindliche Auskünfte erteilt die zuständige Behörde.</p></section>
-      <section id="sachkunde" class="atlas-section guide-register-panel" data-atlasprofile-chapter><div class="atlas-section-intro"><p class="eyebrow">06 / Wissen anwenden</p><h2>Im Trainer vertiefen</h2><p>Diese Fragen aus dem aktiven Lernpool greifen passende Themen zu Rassen, Haltung, Gesundheit oder Recht auf.</p></div><div class="atlas-question-links">${breed.questions.map(([id,label]) => `<a class="action-link" href="../lernen.html?mode=all&amp;frage=${id}#trainer"><span><small>Frage ${id}</small><strong>${escape(label)}</strong></span><span class="action-arrow" aria-hidden="true">→</span></a>`).join('')}</div></section>
+      <section id="sachkunde" class="atlas-section guide-register-panel" data-atlasprofile-chapter><div class="atlas-section-intro"><p class="eyebrow">06 / Wissen anwenden</p><h2>Im Trainer vertiefen</h2><p>Diese Fragen aus dem aktiven Lernpool greifen passende Themen zu Rassen, Haltung, Gesundheit oder Recht auf.</p></div><div class="atlas-question-links">${breed.questions.map(([id, label]) => `<a class="action-link" href="../lernen.html?mode=all&amp;frage=${id}#trainer"><span><small>Frage ${id}</small><strong>${escape(label)}</strong></span><span class="action-arrow" aria-hidden="true">→</span></a>`).join('')}</div></section>
       </div>
       <!-- BLOCK END: Wissensbereiche -->
       </div>
@@ -198,7 +198,7 @@ function overview() {
 /** Schreibt ausschließlich die Atlas-Seiten oder prüft sie auf Übereinstimmung mit den Quelldaten. */
 function writePage(page, title, description, content, scripts) {
   const root = page.includes('/') ? '../' : '';
-  const values = {ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=95">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 4 : 1}" defer></script>`).join('\n')};
+  const values = { ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=95">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 4 : 1}" defer></script>`).join('\n') };
   const html = renderLayout(shell.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]).trimEnd() + '\n', page);
   const path = resolve(projectRoot, page);
   if (checkOnly) {
@@ -222,10 +222,10 @@ const scales = {
 const scaleFile = resolve(projectRoot, 'scripts/atlas/scales.js');
 const scaleSource = '// Automatisch erstellt durch generate-atlas.mjs\nwindow.LHUNDG_SCALES = ' + JSON.stringify(scales) + ';\n';
 if (!checkOnly) writeFileSync(scaleFile, scaleSource);
-else if (readFileSync(scaleFile,'utf8').replace(/\r\n/g,'\n') !== scaleSource) throw new Error('Skalen veraltet.');
+else if (readFileSync(scaleFile, 'utf8').replace(/\r\n/g, '\n') !== scaleSource) throw new Error('Skalen veraltet.');
 
 writePage('hundeatlas.html', 'Hundeatlas', 'Interaktiver Hundeatlas: Hunderassen entdecken und vergleichen. Rasseprofile mit Anatomie, Größenvergleich, Gesundheit und Haltung.', overview(), ['overview']);
-for (const breed of profiles) writePage(pageName(breed), `${breed.name} – Hundeatlas`, `${breed.name} im Hundeatlas: Rassemerkmale, Größe, Gesundheit, Haltung und typische Eigenschaften.`, profile(breed), ['profile','size']);
+for (const breed of profiles) writePage(pageName(breed), `${breed.name} – Hundeatlas`, `${breed.name} im Hundeatlas: Rassemerkmale, Größe, Gesundheit, Haltung und typische Eigenschaften.`, profile(breed), ['profile', 'size']);
 if (checkOnly) {
   const legacy = readdirSync(projectRoot).filter(name => /^hundeatlas-[a-z0-9-]+\.html$/.test(name));
   if (legacy.length) throw new Error(`Veraltete Atlas-Seiten im Root: ${legacy.join(', ')}.`);

@@ -23,7 +23,7 @@
       window.addEventListener('pagehide', () => this.stop());
       const questions = document.getElementById('questions');
       if (questions) {
-        this.observer = new MutationObserver(/** Synchronisiert die Ansicht nach einer Änderung des zugrunde liegenden Elements. */ () => this.stop());
+        this.observer = new MutationObserver(/** Synchronisiert die Ansicht nach einer Änderung des zugrunde liegenden Elements. */() => this.stop());
         this.observer.observe(questions, { childList: true, subtree: true });
       }
     }

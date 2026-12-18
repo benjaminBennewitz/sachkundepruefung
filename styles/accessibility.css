@@ -264,33 +264,161 @@
     color: var(--bad);
   }
 }
+
 /* Einstellungen für Text, Wahrnehmung und Vorlesen */
 @media screen {
-  body dialog.ui-modal:has(.accessibility-content) {width:min(710px,calc(100% - 24px));max-height:92dvh;border:1px solid var(--line);border-radius:26px;background:var(--surface);color:var(--text);overflow:auto}
-  body .ui-modal:has(.accessibility-content) .ui-modal-inner {border:0;padding:clamp(16px,3vw,30px);gap:14px}
-  .ui-modal:has(.accessibility-content) #uiModalTitle {font:500 clamp(1.6rem,3.3vw,2.45rem)/1.12 var(--editorial-font);letter-spacing:-.04em;margin:0;overflow-wrap:anywhere;hyphens:auto;outline:none}
-  .ui-modal:has(.accessibility-content) #uiModalMessage {color:var(--muted);margin:0}
-  .ui-modal:has(.accessibility-content) .ui-modal-close {border-radius:50%;border:0;background:var(--subtle);color:var(--text)}
-  .ui-modal .accessibility-content {display:grid;gap:16px;margin:0}
-  .ui-modal .accessibility-preferences {display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-  .ui-modal .accessibility-preferences>fieldset:first-child {grid-column:auto}
-  .ui-modal .accessibility-preferences>fieldset:last-child {grid-column:1/-1}
-  .ui-modal .accessibility-group {margin:0;min-width:0;padding:0;border:0}
-  .ui-modal .accessibility-group legend {font:650 .98rem/1.35 var(--body-font);letter-spacing:-.01em;padding:0;margin:0 0 8px;color:var(--text)}
-  .ui-modal .accessibility-choices {padding:4px;gap:4px;background:var(--subtle);border-radius:20px;display:flex;flex-wrap:wrap}
-  .ui-modal .accessibility-choices button.secondary {flex:1 1 auto;padding:10px 12px;border:0;background:transparent;color:var(--text);border-radius:17px;box-shadow:none;text-decoration:none;min-height:44px}
-  .ui-modal .accessibility-choices button.secondary:enabled:hover {background:var(--surface);color:var(--accent)}
-  .ui-modal .accessibility-choices button.secondary[aria-pressed=true] {background:var(--accent);color:var(--on-accent);font-weight:700}
-  .ui-modal .accessibility-choices button.secondary[aria-pressed=true]:hover {background:var(--accent-hover);color:var(--on-accent)}
-  .ui-modal .accessibility-group .microcopy {margin:6px 0 0;color:var(--muted)}
-  .ui-modal .accessibility-status-preview {margin:12px 0 0}
-  .ui-modal .accessibility-status-preview span {border-radius:12px;padding:6px 12px}
-  .ui-modal .accessibility-footer {align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:6px}
-  .ui-modal .accessibility-footer p {margin:0}
-  .ui-modal .accessibility-footer button {color:var(--accent);min-height:44px;text-decoration:none}
-  .ui-modal:has(.accessibility-content) .dialog-actions .primary {min-height:48px;border-radius:28px}
+  body dialog.ui-modal:has(.accessibility-content) {
+    width: min(710px, calc(100% - 24px));
+    max-height: 92dvh;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--surface);
+    color: var(--text);
+    overflow: auto
+  }
+
+  body .ui-modal:has(.accessibility-content) .ui-modal-inner {
+    border: 0;
+    padding: clamp(16px, 3vw, 30px);
+    gap: 14px
+  }
+
+  .ui-modal:has(.accessibility-content) #uiModalTitle {
+    font: 500 clamp(1.6rem, 3.3vw, 2.45rem)/1.12 var(--editorial-font);
+    letter-spacing: -.04em;
+    margin: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    outline: none
+  }
+
+  .ui-modal:has(.accessibility-content) #uiModalMessage {
+    color: var(--muted);
+    margin: 0
+  }
+
+  .ui-modal:has(.accessibility-content) .ui-modal-close {
+    border-radius: 50%;
+    border: 0;
+    background: var(--subtle);
+    color: var(--text)
+  }
+
+  .ui-modal .accessibility-content {
+    display: grid;
+    gap: 16px;
+    margin: 0
+  }
+
+  .ui-modal .accessibility-preferences {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px
+  }
+
+  .ui-modal .accessibility-preferences>fieldset:first-child {
+    grid-column: auto
+  }
+
+  .ui-modal .accessibility-preferences>fieldset:last-child {
+    grid-column: 1/-1
+  }
+
+  .ui-modal .accessibility-group {
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0
+  }
+
+  .ui-modal .accessibility-group legend {
+    font: 650 .98rem/1.35 var(--body-font);
+    letter-spacing: -.01em;
+    padding: 0;
+    margin: 0 0 8px;
+    color: var(--text)
+  }
+
+  .ui-modal .accessibility-choices {
+    padding: 4px;
+    gap: 4px;
+    background: var(--subtle);
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap
+  }
+
+  .ui-modal .accessibility-choices button.secondary {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    border-radius: 17px;
+    box-shadow: none;
+    text-decoration: none;
+    min-height: 44px
+  }
+
+  .ui-modal .accessibility-choices button.secondary:enabled:hover {
+    background: var(--surface);
+    color: var(--accent)
+  }
+
+  .ui-modal .accessibility-choices button.secondary[aria-pressed=true] {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700
+  }
+
+  .ui-modal .accessibility-choices button.secondary[aria-pressed=true]:hover {
+    background: var(--accent-hover);
+    color: var(--on-accent)
+  }
+
+  .ui-modal .accessibility-group .microcopy {
+    margin: 6px 0 0;
+    color: var(--muted)
+  }
+
+  .ui-modal .accessibility-status-preview {
+    margin: 12px 0 0
+  }
+
+  .ui-modal .accessibility-status-preview span {
+    border-radius: 12px;
+    padding: 6px 12px
+  }
+
+  .ui-modal .accessibility-footer {
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    gap: 6px
+  }
+
+  .ui-modal .accessibility-footer p {
+    margin: 0
+  }
+
+  .ui-modal .accessibility-footer button {
+    color: var(--accent);
+    min-height: 44px;
+    text-decoration: none
+  }
+
+  .ui-modal:has(.accessibility-content) .dialog-actions .primary {
+    min-height: 48px;
+    border-radius: 28px
+  }
+
   @media (max-width:580px) {
-    .ui-modal .accessibility-preferences {grid-template-columns:minmax(0,1fr)}
-    .ui-modal .accessibility-choices button.secondary {padding:9px 7px}
+    .ui-modal .accessibility-preferences {
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    .ui-modal .accessibility-choices button.secondary {
+      padding: 9px 7px
+    }
   }
 }

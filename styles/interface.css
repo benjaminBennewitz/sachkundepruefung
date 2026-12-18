@@ -4257,6 +4257,7 @@ html,
    ========================================================================== */
 
 @media screen {
+
   .release-content,
   .release-entry-content {
     display: grid;

@@ -245,6 +245,7 @@
       display: none;
    }
 }
+
 /* ===========================================================================
    04   Freie Übungstests und Testkonfigurator
    ========================================================================== */
@@ -300,7 +301,7 @@
    cursor: pointer;
 }
 
-.free-test-option > svg {
+.free-test-option>svg {
    color: var(--accent);
 }
 
@@ -341,6 +342,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
    .free-test-option,
    .free-test-arrow {
       transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms ease;
@@ -357,7 +359,7 @@
    gap: 8px;
 }
 
-.free-test-tabs > * {
+.free-test-tabs>* {
    flex: 1 1 10rem;
 }
 
@@ -383,7 +385,7 @@
    font-weight: 650;
 }
 
-.free-test-column > input[type="text"] {
+.free-test-column>input[type="text"] {
    width: 100%;
    appearance: none;
    font: inherit;
@@ -554,7 +556,7 @@
 }
 
 @media (max-width: 480px) {
-   .free-test-tabs > * {
+   .free-test-tabs>* {
       flex-basis: 100%;
    }
 
@@ -568,7 +570,7 @@
    width: min(860px, calc(100% - 32px));
 }
 
-.ui-modal:has(.free-test-configurator) .ui-modal-inner > .dialog-actions:empty {
+.ui-modal:has(.free-test-configurator) .ui-modal-inner>.dialog-actions:empty {
    display: none;
 }
 

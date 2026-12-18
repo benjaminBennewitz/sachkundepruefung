@@ -34,6 +34,7 @@
     --apricot: #ffd19c;
     padding-top: clamp(16px, 2.4vw, 36px);
   }
+
   #inhalt.lesebuch .page-masthead {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -49,6 +50,7 @@
     overflow: hidden;
     isolation: isolate;
   }
+
   #inhalt .masthead-copy {
     min-width: 0;
     max-width: none;
@@ -56,16 +58,19 @@
     justify-items: start;
     gap: 18px;
   }
-  #inhalt .masthead-copy > * {
+
+  #inhalt .masthead-copy>* {
     margin: 0;
     color: inherit;
   }
+
   #inhalt .masthead-copy .eyebrow {
     display: flex;
     align-items: center;
     gap: 12px;
     letter-spacing: 0.13em;
   }
+
   #inhalt .masthead-copy .eyebrow:before {
     content: '';
     width: 32px;
@@ -73,6 +78,7 @@
     background: currentColor;
     border-radius: 3px;
   }
+
   #inhalt .masthead-copy h1 {
     font: 500 clamp(3rem, 6.6vw, 7.2rem)/1.02 var(--editorial-font);
     letter-spacing: -0.055em;
@@ -80,11 +86,13 @@
     max-width: none;
     text-wrap: balance;
   }
+
   #inhalt .masthead-copy .masthead-deck {
     font: 480 clamp(1rem, 1.45vw, 1.36rem)/1.45 var(--body-font);
     letter-spacing: -0.02em;
     max-width: 42ch;
   }
+
   #inhalt .masthead-copy .read-start {
     display: inline-flex;
     align-items: center;
@@ -99,13 +107,16 @@
     background: var(--apricot);
     color: var(--ink);
   }
+
   #inhalt .read-start span {
     font-size: 1.2em;
   }
+
   #inhalt .masthead-copy .read-start:hover {
     background: white;
     color: var(--ink);
   }
+
   #inhalt.lesebuch .masthead-image {
     margin: 0;
     width: 100%;
@@ -114,22 +125,27 @@
     overflow: hidden;
     position: relative;
   }
+
   #inhalt .masthead-image img {
     height: 100%;
     width: 100%;
     object-fit: cover;
     border-radius: 0;
   }
+
   #inhalt.magazine--foundations .page-masthead {
     padding-bottom: 0;
   }
+
   #inhalt.magazine--foundations .masthead-copy {
     padding-bottom: 4vw;
   }
+
   #inhalt.magazine--foundations .masthead-image {
     align-self: end;
     border-radius: 52% 52% 0 0/72% 72% 0 0;
   }
+
   #inhalt.magazine--foundations .page-masthead:after {
     content: '';
     position: absolute;
@@ -141,16 +157,19 @@
     background: var(--apricot);
     z-index: -1;
   }
+
   #inhalt.magazine--guide .page-masthead {
     background: var(--apricot);
     color: var(--ink);
   }
+
   #inhalt .masthead-quicklinks {
     border: 0;
     counter-reset: quick;
     display: grid;
     gap: 7px;
   }
+
   #inhalt .masthead-quicklinks a {
     counter-increment: quick;
     display: grid;
@@ -164,34 +183,43 @@
     border-radius: 14px;
     text-decoration: none;
   }
+
   #inhalt .masthead-quicklinks a:before {
     content: counter(quick, decimal-leading-zero);
     font: italic 500 1.2rem var(--editorial-font);
   }
+
   #inhalt .masthead-quicklinks a:hover {
     background: var(--ink);
     color: white;
   }
+
   #inhalt .masthead-quicklinks a span {
     color: inherit;
   }
+
   #inhalt:is(.magazine--law, .magazine--sources) .page-masthead {
     grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
   }
+
   #inhalt:is(.magazine--law, .magazine--sources) h1 {
     font-size: clamp(2rem, 4.7vw, 5.25rem);
   }
+
   #inhalt.magazine--law .page-masthead {
     background: var(--paper);
     color: var(--ink);
   }
+
   #inhalt.magazine--law .read-start {
     background: var(--ink);
     color: white;
   }
+
   #inhalt.magazine--law .read-start:hover {
     background: #294d9e;
   }
+
   #inhalt .masthead-law-mark,
   #inhalt .masthead-source-icon {
     display: grid;
@@ -208,29 +236,35 @@
     border-radius: 50%;
     transform: rotate(7deg);
   }
+
   #inhalt .masthead-law-symbol {
     font: 500 clamp(4rem, 8vw, 9rem)/1 var(--editorial-font);
     color: inherit;
   }
+
   #inhalt .masthead-law-mark span {
     margin: 0;
     color: inherit;
   }
+
   #inhalt .masthead-source-icon {
     transform: rotate(-10deg);
     color: var(--ink);
   }
+
   #inhalt .masthead-source-icon svg {
     width: 57%;
     height: auto;
     color: inherit;
   }
+
   #inhalt.lesebuch .editorial-intro {
     padding: 0;
     margin: clamp(30px, 4vw, 60px) 0;
     gap: 4vw;
     align-items: start;
   }
+
   #inhalt .editorial-intro .legal-disclaimer {
     background: var(--subtle);
     color: var(--text);
@@ -238,10 +272,12 @@
     border-radius: 18px;
     padding: 24px;
   }
+
   #inhalt .legal-disclaimer strong {
     color: var(--accent);
     letter-spacing: 0.04em;
   }
+
   #inhalt .magazine-body h2,
   #inhalt .chapter-copy h2,
   #inhalt .source-register-panel h2 {
@@ -249,15 +285,18 @@
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
+
   #inhalt .magazine-body .guide-feature,
   #inhalt .editorial-photo-frame,
   #inhalt .editorial-photo-frame img {
     border-radius: 20px;
     border: 0;
   }
+
   #inhalt .source-cards {
     gap: 18px;
   }
+
   #inhalt .source-card {
     padding: clamp(18px, 2vw, 32px);
     border: 1px solid var(--line);
@@ -265,19 +304,23 @@
     background: var(--surface);
     box-shadow: none;
   }
+
   #inhalt .source-card h3 {
     font: 680 1.32rem/1.25 var(--body-font);
     letter-spacing: -0.035em;
     color: var(--text);
   }
+
   #inhalt .source-card .action-link {
     color: var(--accent);
     text-decoration: none;
     font-weight: 650;
   }
+
   #inhalt .source-card .action-link:hover {
     color: var(--accent-hover);
   }
+
   #inhalt .chapter-navigation[role='tablist'] {
     background: var(--subtle);
     padding: 6px;
@@ -285,6 +328,7 @@
     border: 0;
     border-radius: 20px;
   }
+
   #inhalt .chapter-navigation a[role='tab'] {
     border: 0;
     box-shadow: none;
@@ -294,26 +338,32 @@
     background: transparent;
     min-height: 46px;
   }
+
   #inhalt .chapter-navigation a[role='tab']:hover {
     background: var(--surface);
   }
+
   #inhalt .chapter-navigation a[role='tab'][aria-selected='true'] {
     background: var(--accent);
     color: var(--on-accent);
   }
+
   #inhalt.dokument .page-masthead {
     background: var(--accent-bg);
     color: var(--text);
     grid-template-columns: 1fr 30%;
     padding: clamp(24px, 3vw, 48px);
   }
+
   #inhalt.dokument .masthead-image {
     border-radius: 130px;
     aspect-ratio: 2;
   }
+
   #inhalt.dokument h1 {
     font-size: clamp(2.4rem, 5.3vw, 6rem);
   }
+
   #inhalt .doc-layout {
     display: grid;
     grid-template-columns: minmax(210px, 25%) minmax(0, 72ch);
@@ -322,28 +372,33 @@
     gap: 7vw;
     margin-top: 4vw;
   }
+
   #inhalt .doc-layout .magazine-body {
     display: block;
     min-width: 0;
     margin: 0;
     padding: 0;
   }
+
   #inhalt .doc-layout .editorial-chapter {
     display: block;
     padding: 32px 0;
     border-top: var(--rule);
     margin: 0;
   }
+
   #inhalt .doc-layout .editorial-chapter:first-child {
     padding-top: 0;
     border: 0;
   }
+
   #inhalt .doc-layout h2 {
     margin-bottom: 20px;
     scroll-margin-top: 120px;
   }
+
   #inhalt .doc-index,
-  #inhalt .editorial-layout > .chapter-navigation {
+  #inhalt .editorial-layout>.chapter-navigation {
     position: sticky;
     top: calc(var(--header-height, 80px) + 24px);
     max-height: calc(100dvh - 140px);
@@ -354,14 +409,16 @@
     gap: 3px;
     padding: 0 6px;
   }
+
   #inhalt .doc-index strong,
-  #inhalt .editorial-layout > .chapter-navigation > p {
+  #inhalt .editorial-layout>.chapter-navigation>p {
     font: 650 0.75rem/1.5 var(--body-font);
     text-transform: uppercase;
     letter-spacing: 0.09em;
     color: var(--muted);
     margin: 0 0 10px 12px;
   }
+
   #inhalt :is(.doc-index, .editorial-layout > .chapter-navigation) a {
     display: flex;
     align-items: center;
@@ -372,6 +429,7 @@
     font: 570 0.94rem/1.35 var(--body-font);
     color: var(--text);
   }
+
   #inhalt :is(.doc-index, .editorial-layout > .chapter-navigation) a:is(:hover, [aria-current]) {
     background: var(--accent-bg);
     color: var(--accent);
@@ -386,22 +444,28 @@
   #inhalt .masthead-law-caption {
     display: none;
   }
+
   #inhalt .masthead-copy h1 {
     font-size: 5.8vw;
   }
+
   #inhalt .doc-layout {
     gap: 4vw;
   }
-  #inhalt .editorial-layout > .chapter-navigation {
+
+  #inhalt .editorial-layout>.chapter-navigation {
     position: static;
     max-height: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #inhalt .editorial-layout > .chapter-navigation p {
+
+  #inhalt .editorial-layout>.chapter-navigation p {
     grid-column: 1/-1;
   }
 }
+
 @media screen and (max-width: 760px) {
+
   #inhalt.lesebuch .page-masthead,
   #inhalt:is(.magazine--law, .magazine--sources, .dokument) .page-masthead {
     grid-template-columns: minmax(0, 1fr);
@@ -409,67 +473,83 @@
     gap: 24px;
     border-radius: 22px;
   }
+
   #inhalt .masthead-copy {
     gap: 12px;
   }
+
   #inhalt .masthead-copy h1,
   #inhalt.dokument h1 {
     font-size: clamp(1.95rem, 9vw, 3rem);
   }
+
   #inhalt:is(.magazine--law, .magazine--sources) h1 {
     font-size: clamp(1.55rem, 7.35vw, 3rem);
     hyphens: auto;
   }
+
   #inhalt.magazine--foundations .page-masthead {
     padding-bottom: 0;
   }
+
   #inhalt.magazine--foundations .page-masthead:after {
     top: auto;
     bottom: 15%;
     right: 8%;
   }
+
   #inhalt.magazine--foundations .masthead-copy {
     padding: 0;
   }
+
   #inhalt .masthead-quicklinks a {
     padding: 12px;
     gap: 10px;
     font-size: 0.92rem;
   }
+
   #inhalt .masthead-law-mark,
   #inhalt .masthead-source-icon {
     display: none;
   }
+
   #inhalt .doc-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     margin-top: 30px;
   }
+
   #inhalt .doc-index {
     position: static;
     max-height: none;
   }
+
   #inhalt .editorial-intro {
     grid-template-columns: 1fr;
   }
-  #inhalt .editorial-layout > .chapter-navigation {
+
+  #inhalt .editorial-layout>.chapter-navigation {
     grid-template-columns: 1fr;
   }
+
   #inhalt .masthead-copy .read-start {
     font-size: 0.875rem;
     padding: 10px 14px;
     gap: 8px;
   }
 }
+
 @media screen and (max-width: 760px) {
   #inhalt:is(.magazine--law, .magazine--sources) h1 {
     hyphens: manual;
     text-wrap: wrap;
     font-size: clamp(1.4rem, 7.25vw, 3rem);
   }
+
   #inhalt:is(.magazine--law, .magazine--sources) h1 wbr {
     display: block;
   }
+
   #inhalt.magazine--foundations .page-masthead:after {
     right: 10%;
     bottom: 28vw;
@@ -484,75 +564,93 @@
   #inhalt .editorial-intro {
     row-gap: 16px;
   }
+
   #inhalt .table-scroll {
     border-radius: 16px;
   }
+
   #inhalt .comparison-table thead th {
     background: var(--ink);
     color: white;
     padding-block: 18px;
   }
+
   #inhalt .comparison-table tbody th {
     color: var(--accent);
     font-weight: 680;
   }
+
   #inhalt .comparison-table td {
     line-height: 1.55;
   }
-  #inhalt .permit-steps > li {
+
+  #inhalt .permit-steps>li {
     border-radius: 18px;
   }
-  #inhalt .editorial-layout > .chapter-navigation a[aria-current='false']:not(:hover) {
+
+  #inhalt .editorial-layout>.chapter-navigation a[aria-current='false']:not(:hover) {
     background: transparent;
     color: var(--text);
   }
 }
+
 @media screen {
   #inhalt.magazine--law .masthead-copy a.read-start:is(:link, :visited, :hover, :focus-visible, :active) {
     color: white;
     background: #172e62;
   }
+
   #inhalt.magazine--law .masthead-copy a.read-start:is(:hover, :focus-visible) {
     background: #294d9e;
     color: white;
   }
+
   #inhalt.magazine--foundations .page-masthead {
     padding: 0;
     gap: 0;
     grid-template-columns: 1fr 1.15fr;
   }
+
   #inhalt.magazine--foundations .masthead-copy {
     padding: clamp(25px, 4vw, 70px);
   }
+
   #inhalt.magazine--foundations .masthead-copy h1 {
     font-size: clamp(2rem, 5.7vw, 6.8rem);
   }
+
   #inhalt.magazine--foundations .page-masthead:after {
     content: none;
   }
+
   #inhalt.magazine--foundations .masthead-image {
     align-self: center;
     aspect-ratio: auto;
     border-radius: 0;
   }
+
   #inhalt.magazine--foundations .masthead-image img {
     display: block;
     width: 100%;
     height: auto;
     object-fit: contain;
   }
+
   #inhalt.magazine--sources .page-masthead {
     background: var(--accent-bg);
     color: var(--text);
     grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   }
+
   #inhalt.magazine--sources .masthead-copy h1 {
     font-size: clamp(2rem, 4.9vw, 5.8rem);
   }
+
   #inhalt .source-jumps {
     display: grid;
     align-self: center;
   }
+
   #inhalt .source-jumps a {
     display: flex;
     align-items: center;
@@ -565,33 +663,41 @@
     font: 600 1rem/1.35 var(--body-font);
     text-decoration: none;
   }
+
   #inhalt .source-jumps span {
     color: var(--accent);
     font-size: 1.35rem;
   }
+
   #inhalt .source-jumps a:hover {
     color: var(--accent);
     border-color: currentColor;
   }
+
   #inhalt .source-jumps a:hover span {
     transform: translate(2px, 2px);
   }
 }
+
 @media screen and (max-width: 760px) {
   #inhalt:is(.magazine--sources, .magazine--foundations) .page-masthead {
     grid-template-columns: minmax(0, 1fr);
   }
+
   #inhalt.magazine--sources .masthead-copy h1 {
     font-size: 7.3vw;
   }
+
   #inhalt.magazine--foundations .masthead-copy h1 {
     font-size: 9vw;
   }
 }
+
 @media screen {
   #inhalt.magazine--foundations .masthead-image {
     max-height: none;
   }
+
   #inhalt.magazine--foundations .masthead-image img {
     position: static;
   }

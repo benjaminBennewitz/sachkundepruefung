@@ -104,8 +104,10 @@ function buildCandidate(entry, pack, edition, originals) {
   const { type, prompt, category, options, answers, correct, requiresVisual, images,
     mappingKeys, mappingChoices, mappingLabels, mappingTargets, note } = input;
   validateInput(entry, sourceId, originals);
-  const content = { type, prompt, options, answers, correct, requiresVisual, images,
-    mappingKeys, mappingChoices, mappingLabels, mappingTargets };
+  const content = {
+    type, prompt, options, answers, correct, requiresVisual, images,
+    mappingKeys, mappingChoices, mappingLabels, mappingTargets
+  };
   const key = signature(content);
   const uid = `regional-q-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`;
   const candidate = {

@@ -30,10 +30,12 @@
   :root:root {
     --focus: var(--accent);
   }
+
   .learner-form .custom-select {
     width: 100%;
     min-width: 0;
   }
+
   .learner-form #learnerGoal-trigger {
     width: 100%;
     background: var(--surface);
@@ -41,11 +43,13 @@
     border-radius: 12px;
     min-height: 48px;
   }
+
   .learner-form #learnerGoal-trigger:is(:hover, [aria-expanded='true']) {
     border-color: var(--accent);
     background: var(--accent-bg);
     color: var(--accent);
   }
+
   .companion {
     position: fixed;
     z-index: 32;
@@ -53,9 +57,11 @@
     display: flex;
     align-items: center;
   }
+
   body:not(.learning-page):has(.companion) .scroll-top {
     inset-inline-end: 90px;
   }
+
   body .companion .companion-toggle {
     display: block;
     padding: 3px;
@@ -66,6 +72,7 @@
     background: var(--surface);
     box-shadow: 0 4px 16px #09193226;
   }
+
   .companion .dog-face {
     display: block;
     width: 100%;
@@ -76,9 +83,11 @@
   .companion button {
     pointer-events: auto;
   }
+
   .companion-toggle:hover {
     outline: 3px solid var(--accent-bg);
   }
+
   body .companion .companion-mute {
     width: 44px;
     height: 44px;
@@ -91,7 +100,8 @@
     margin-right: 6px;
     box-shadow: 0 3px 14px #09193221;
   }
-  body .companion > button:is(.companion-mute, .companion-toggle):not([hidden]) {
+
+  body .companion>button:is(.companion-mute, .companion-toggle):not([hidden]) {
     display: grid;
     place-items: center;
     align-self: center;
@@ -103,6 +113,7 @@
     transform: none;
     translate: none;
   }
+
   body .companion .companion-mute svg {
     display: block;
     width: 23px;
@@ -111,14 +122,17 @@
     fill: none;
     opacity: 1;
   }
+
   body .companion .companion-toggle .dog-face {
     margin: 0;
     display: block;
   }
+
   body .companion .companion-mute:is(:hover, [aria-pressed='true']) {
     background: var(--accent);
     color: var(--on-accent);
   }
+
   .companion-message {
     position: absolute;
     right: 0;
@@ -134,30 +148,37 @@
     font: 550 0.98rem/1.45 var(--body-font);
     pointer-events: none;
   }
+
   #dog-tour .tour-links {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 12px;
   }
+
   #dog-tour .tour-links:empty {
     display: none;
   }
+
   #dog-tour .tour-links button {
     font-size: 0.875rem;
     padding: 8px 12px;
   }
+
   .companion [hidden],
   #dog-tour [hidden] {
     display: none;
   }
+
   .learning-page #trainer .workspace #questionStage {
     padding-bottom: 86px;
   }
+
   html:has(#dog-tour[open]) {
     overflow: hidden;
     scroll-behavior: auto;
   }
+
   body #dog-tour {
     position: fixed;
     inset: 0;
@@ -175,14 +196,17 @@
     animation: none;
     transform: none;
   }
+
   #dog-tour::backdrop {
     background: transparent;
     backdrop-filter: none;
   }
+
   #dog-tour:before,
   #dog-tour:after {
     content: none;
   }
+
   .tour-spot {
     position: absolute;
     border-radius: 14px;
@@ -191,6 +215,7 @@
       0 0 0 200vmax rgb(4 13 34 / 0.76);
     pointer-events: none;
   }
+
   #dog-tour .tour-card {
     position: absolute;
     background: var(--surface);
@@ -202,29 +227,35 @@
     overflow: auto;
     overscroll-behavior: contain;
   }
+
   .tour-badge,
   .tour-actions {
     display: flex;
     gap: 12px;
     align-items: center;
   }
+
   .tour-badge strong {
     font: 650 0.9rem var(--body-font);
     color: var(--accent);
   }
+
   .tour-badge .dog-face {
     width: 44px;
     flex-shrink: 0;
   }
+
   #dog-tour h2 {
     font: 500 1.65rem/1.1 var(--editorial-font);
     letter-spacing: -0.04em;
     margin: 16px 0 8px;
   }
+
   #dog-tour p {
     font: 450 0.98rem/1.48 var(--body-font);
     margin: 0 0 18px;
   }
+
   #dog-tour button {
     padding: 10px 18px;
     min-height: 44px;
@@ -234,17 +265,20 @@
     color: var(--text);
     text-decoration: none;
   }
+
   #dog-tour .tour-badge button {
     margin-left: auto;
     width: 44px;
     font-size: 1.55rem;
     padding: 0;
   }
+
   #dog-tour .tour-actions button:last-child {
     margin-left: auto;
     background: var(--accent);
     color: var(--on-accent);
   }
+
   #dog-tour button:hover,
   #dog-tour .tour-actions button:last-child:hover {
     background: var(--accent-hover);
@@ -262,7 +296,9 @@
     pointer-events: none;
   }
 }
+
 @media screen and (max-width: 760px) {
+
   body .companion .companion-toggle,
   body .companion .companion-mute {
     width: 48px;
@@ -270,19 +306,24 @@
     min-height: 48px;
     padding: 2px;
   }
+
   #dog-tour .tour-card {
     padding: 14px;
   }
+
   #dog-tour h2 {
     margin-top: 10px;
     font-size: 1.45rem;
   }
+
   #dog-tour p {
     font-size: 0.92rem;
     margin-bottom: 12px;
   }
 }
+
 @media print {
+
   .companion,
   #dog-tour {
     display: none;
@@ -306,12 +347,15 @@
     border-radius: 16px;
     margin: 12px 0;
   }
+
   .companion:has(.companion-mute:not([hidden])):not(:hover, :focus-within) {
     pointer-events: none;
   }
+
   .companion .companion-toggle {
     pointer-events: auto;
   }
+
   #dog-tour .tour-card {
     scrollbar-width: thin;
   }

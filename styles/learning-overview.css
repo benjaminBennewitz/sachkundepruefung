@@ -134,14 +134,45 @@
   }
 
   /* Die Themenzeilen stehen im Startseitenmodul. */
-  .catalogue-icon {background:var(--accent-bg);color:var(--accent)}
-  .catalogue-count,.catalogue-card>p:not(.catalogue-count) {color:var(--muted)}
-  .catalogue-card>p:not(.catalogue-count) {font-size:.92rem;line-height:1.55}
-  .catalogue-card>a {display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:.9rem;font-weight:650;text-decoration:none}
-  .catalogue-card[data-catalogue-mode=all] :is(.catalogue-icon,a),
-  .catalogue-card:is(:hover,:focus-within) .catalogue-icon {background:var(--accent);color:var(--on-accent)}
-  .catalogue-card[data-catalogue-mode=all]>a {padding:10px 14px;border-radius:var(--action-radius)}
-  .catalogue-card[data-catalogue-mode=all]>a:hover {background:var(--accent-hover)}
+  .catalogue-icon {
+    background: var(--accent-bg);
+    color: var(--accent)
+  }
+
+  .catalogue-count,
+  .catalogue-card>p:not(.catalogue-count) {
+    color: var(--muted)
+  }
+
+  .catalogue-card>p:not(.catalogue-count) {
+    font-size: .92rem;
+    line-height: 1.55
+  }
+
+  .catalogue-card>a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: none
+  }
+
+  .catalogue-card[data-catalogue-mode=all] :is(.catalogue-icon, a),
+  .catalogue-card:is(:hover, :focus-within) .catalogue-icon {
+    background: var(--accent);
+    color: var(--on-accent)
+  }
+
+  .catalogue-card[data-catalogue-mode=all]>a {
+    padding: 10px 14px;
+    border-radius: var(--action-radius)
+  }
+
+  .catalogue-card[data-catalogue-mode=all]>a:hover {
+    background: var(--accent-hover)
+  }
 
   .test-launcher {
     margin-top: 40px;
@@ -198,7 +229,7 @@
     font-size: .85rem;
   }
 
-  .test-launcher-intro > a {
+  .test-launcher-intro>a {
     color: var(--accent);
     font-size: .83rem;
   }
@@ -363,6 +394,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+
     .catalogue-card,
     .catalogue-card .catalogue-icon,
     .catalogue-card>a,
@@ -730,7 +762,7 @@
   margin-block: 14px;
 }
 
-.exam-overview-stats > div {
+.exam-overview-stats>div {
   padding: 8px;
   border-radius: var(--radius-sm);
   background: var(--bg);
@@ -754,7 +786,7 @@
   padding-inline-start: 1.6em;
 }
 
-.exam-overview-panel .exam-history-list li + li {
+.exam-overview-panel .exam-history-list li+li {
   border-block-start: 1px solid var(--line);
 }
 
