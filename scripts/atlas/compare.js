@@ -125,9 +125,9 @@
     reveal();
   }
   /** Erklärt die Vorzeichen nur im direkten Vergleich. */
-  function showLegend(full, reference) {
-    if (!full && chosen.length > 1) {
-      const legend = el(body, 'div', '', 'compare-key');
+  function showLegend(tools, reference) {
+    if (chosen.length > 1) {
+      const legend = el(tools, 'div', '', 'compare-key');
       el(legend, 'strong', 'Verglichen mit ' + reference.name);
       el(legend, 'span', '+ höher', 'delta up');
       el(legend, 'span', '− niedriger', 'delta down');
@@ -184,10 +184,11 @@
     };
   }
 
-  /** Öffnet die Auswahl für den ersten freien Platz. */
-  function addSlot(slots) {
-    const add = el(slots, 'button', '', 'compare-add');
-    el(add, 'span', '+');
+  /** Öffnet die Auswahl ohne eine leere Vergleichsspalte zu belegen. */
+  function addBreedButton(tools) {
+    const add = el(tools, 'button', '', 'compare-add');
+    const plus = el(add, 'span', '+');
+    plus.setAttribute('aria-hidden', 'true');
     el(add, 'strong', 'Rasse hinzufügen');
     /** Öffnet die Suche an der ersten freien Position. */
     add.onclick = () => picker(chosen.length);
@@ -266,13 +267,14 @@
       ? 'Welche Rasse soll ' + find(suggestion).name + ' ersetzen?'
       : '1 = sehr gering · 5 = sehr hoch. Individuelle Hunde können abweichen.';
     el(body, 'p', intro, 'compare-info');
-    showLegend(full, reference);
+    if (!full) {
+      const tools = el(body, 'div', '', 'compare-tools');
+      showLegend(tools, reference);
+      if (chosen.length < 3) addBreedButton(tools);
+    }
     const slots = el(body, 'div', '', 'compare-columns compare-slots');
     for (const [i, slug] of chosen.entries()) {
       renderSlot(slots, slug, i, full, suggestion);
-    }
-    if (chosen.length < 3) {
-      addSlot(slots);
     }
     renderScales(reference);
     dialog.scrollTop = 0;
