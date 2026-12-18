@@ -198,7 +198,7 @@ function overview() {
 /** Schreibt ausschließlich die Atlas-Seiten oder prüft sie auf Übereinstimmung mit den Quelldaten. */
 function writePage(page, title, description, content, scripts) {
   const root = page.includes('/') ? '../' : '';
-  const values = { ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=95">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 4 : 1}" defer></script>`).join('\n') };
+  const values = { ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=96">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 4 : 1}" defer></script>`).join('\n') };
   const html = renderLayout(shell.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]).trimEnd() + '\n', page);
   const path = resolve(projectRoot, page);
   if (checkOnly) {

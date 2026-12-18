@@ -754,17 +754,10 @@ screen and (max-height: 719px) {
 }
 
 @media screen and (max-width: 720px) {
-  #trainer .study-tools {
-    gap: 4px;
-    padding-block: 8px;
-  }
 
   #trainer .study-tools :is(.workspace-panel-toggle:not([hidden]), .quiet-toggle) {
     flex-direction: column;
-    font-size: 0.68rem;
     gap: 4px;
-    padding: 4px 6px;
-    min-width: 44px;
   }
 
   #trainer .study-tools .workspace-panel-toggle .dog-face {
@@ -775,15 +768,10 @@ screen and (max-height: 719px) {
 
   #trainer .study-tools .session-progress {
     margin-right: 6px;
-    gap: 5px;
   }
 
   #trainer #progressPercent {
     display: none;
-  }
-
-  #trainer .progress-meta .answer-count {
-    font-size: 0.73rem;
   }
 
   #trainer .study-tools .workspace-toolbar:has(#clearFilters:not([hidden])) #filterToggleSummary {

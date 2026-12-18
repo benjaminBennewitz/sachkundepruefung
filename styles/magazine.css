@@ -694,7 +694,6 @@
     display: none;
   }
 
-
   .masthead-image,
   .masthead-source-icon,
   .editorial-photo,
@@ -985,7 +984,6 @@
   }
 
   .magazine--law .editorial-interlude img {
-    max-height: 220px;
     object-position: center 45%;
   }
 
@@ -1192,7 +1190,6 @@
   }
 }
 
-
 /* ===========================================================================
    05   Gemeinsame redaktionelle Register
    ========================================================================== */
@@ -1218,7 +1215,6 @@
   }
 
   :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a {
-    flex: 1 0 140px;
     justify-content: center;
     min-height: 52px;
     padding: 12px 10px;
@@ -1382,7 +1378,6 @@
     display: block !important;
   }
 }
-
 
 /* ===========================================================================
    06   Responsive Vergleichstabellen und Quellenregister
@@ -1549,7 +1544,6 @@
   :is(.magazine, .atlas) :is(#foundationsTabs, #guideTabs, .law-register-tabs, #sourcesTabs, #travelTabs, #atlasProfileTabs)[role="tablist"] a {
     flex: 1 1 0;
     min-width: 0;
-    overflow-wrap: normal;
     overflow-wrap: break-word;
     hyphens: auto;
   }

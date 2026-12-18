@@ -332,7 +332,6 @@
     padding: 10px 12px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: var(--surface);
   }
 
   .workspace-mode-title {
@@ -418,10 +417,6 @@
     min-height: 50px;
     font-size: .9375rem;
     line-height: 1.55;
-  }
-
-  .learning-page .question-images img {
-    max-height: 160px;
   }
 
   .workspace-footer {
@@ -784,7 +779,6 @@ screen and (max-height: 719px) {
   }
 }
 
-
 /* ===========================================================================
    06   Visuelle Rangordnung von Informationen und Aktionen
    ========================================================================== */
@@ -1069,7 +1063,6 @@ screen and (max-height: 719px) {
   }
 }
 
-
 /* ===========================================================================
    07   Zuordnungsbilder und ergänzendes Wissen
    ========================================================================== */
@@ -1159,7 +1152,6 @@ screen and (max-height: 719px) {
     max-height: min(30dvh, 120px);
   }
 }
-
 
 /* ===========================================================================
    08   Merkmale an Aufgabenbildern
@@ -1521,7 +1513,6 @@ screen and (max-height: 719px) {
   }
 }
 
-
 /* ===========================================================================
    09   Antwortstatus und Prüfaktion
    ========================================================================== */
@@ -1623,7 +1614,6 @@ screen and (max-height: 719px) {
     display: none;
   }
 }
-
 
 @media (prefers-reduced-motion: no-preference) {
   .trainer[data-loading=""] .trainer-loading {

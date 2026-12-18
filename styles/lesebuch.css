@@ -141,13 +141,7 @@
     padding-bottom: 4vw;
   }
 
-  #inhalt.magazine--foundations .masthead-image {
-    align-self: end;
-    border-radius: 52% 52% 0 0/72% 72% 0 0;
-  }
-
   #inhalt.magazine--foundations .page-masthead:after {
-    content: '';
     position: absolute;
     top: 11%;
     right: 34%;
@@ -483,19 +477,12 @@
     font-size: clamp(1.95rem, 9vw, 3rem);
   }
 
-  #inhalt:is(.magazine--law, .magazine--sources) h1 {
-    font-size: clamp(1.55rem, 7.35vw, 3rem);
-    hyphens: auto;
-  }
-
   #inhalt.magazine--foundations .page-masthead {
     padding-bottom: 0;
   }
 
   #inhalt.magazine--foundations .page-masthead:after {
     top: auto;
-    bottom: 15%;
-    right: 8%;
   }
 
   #inhalt.magazine--foundations .masthead-copy {

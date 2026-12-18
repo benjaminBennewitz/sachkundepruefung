@@ -24,10 +24,9 @@
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css?v=66">
-  <link rel="stylesheet" href="styles/interface.css?v=54">
+  <link rel="stylesheet" href="styles/interface.css?v=55">
   <link rel="stylesheet" href="styles/navigation.css?v=84">
-  <link rel="stylesheet" href="styles/character.css?v=71">
-  <link rel="stylesheet" href="styles/editorial-identity.css?v=70">
+  <link rel="stylesheet" href="styles/character.css?v=72">
   <link rel="stylesheet" href="styles/accessibility.css?v=60">
   <link rel="stylesheet" href="styles/page-tools.css?v=80">
 
@@ -37,612 +36,113 @@
   <link rel="stylesheet" href="styles/companion.css?v=3">
   <script src="scripts/ui/learner-state.js?v=97" defer></script>
   <script src="scripts/ui/companion.js?v=3" defer></script>
-  <link rel="stylesheet" href="styles/atlas-studio.css?v=2">
+  <link rel="stylesheet" href="styles/atlas-studio.css?v=3">
   <link rel="stylesheet" href="styles/motion.css?v=3">
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
   <header class="site-header wrap" data-layout-src="templates/site-header.html?v=11" data-embedded>
-    <!-- BLOCK START: Marke und Projekthinweise -->
-    <div class="header-brand-group">
-      <a class="brand" href="./" aria-label="Hunde-Sachkundetrainer NRW – Startseite">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="44" height="44" viewBox="0 0 160 160" fill="none" focusable="false" aria-hidden="true">
-            <path class="brand-monogram" fill="currentColor"
-              d="M0 26C0 11 11 0 24 0S48 11 48 26V50C67 42 94 42 112 50V26C112 11 123 0 136 0S160 11 160 26V137C160 151 150 160 137 160C125 160 118 150 114 140L109 129C107 125 104 123 100 122C94 120 94 113 99 110C102 107 109 107 115 107C127 107 134 99 135 84C135 79 133 77 128 77L105 75C101 63 94 56 84 55C73 54 64 58 57 66C44 81 39 100 39 119L39 137C39 151 30 160 20 160C8 160 0 150 0 137Z" />
-            <path class="brand-accent" fill="currentColor" d="M44 160C52 148 64 139 77 139C91 139 103 148 111 160Z" />
-            <path fill="currentColor" d="M77 81C76 77 79 73 84 73S92 77 91 81C89 80 87 78 84 78S79 80 77 81Z" />
-          </svg>
-        </span>
-        <span class="brand-name">Hundesachkunde<span class="brand-sub">NRW · LERNTRAINER</span></span>
-      </a>
-      <div class="header-project">
-        <p>Wissen für Mensch &amp; Hund.</p>
-        <a href="impressum.html#haftung" data-open-about aria-haspopup="dialog">Über diese Lernhilfe</a>
-      </div>
+  <!-- BLOCK START: Marke und Projekthinweise -->
+  <div class="header-brand-group">
+    <a class="brand" href="./" aria-label="Hunde-Sachkundetrainer NRW – Startseite">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 160 160" fill="none" focusable="false" aria-hidden="true">
+          <path class="brand-monogram" fill="currentColor"
+            d="M0 26C0 11 11 0 24 0S48 11 48 26V50C67 42 94 42 112 50V26C112 11 123 0 136 0S160 11 160 26V137C160 151 150 160 137 160C125 160 118 150 114 140L109 129C107 125 104 123 100 122C94 120 94 113 99 110C102 107 109 107 115 107C127 107 134 99 135 84C135 79 133 77 128 77L105 75C101 63 94 56 84 55C73 54 64 58 57 66C44 81 39 100 39 119L39 137C39 151 30 160 20 160C8 160 0 150 0 137Z" />
+          <path class="brand-accent" fill="currentColor" d="M44 160C52 148 64 139 77 139C91 139 103 148 111 160Z" />
+          <path fill="currentColor" d="M77 81C76 77 79 73 84 73S92 77 91 81C89 80 87 78 84 78S79 80 77 81Z" />
+        </svg>
+      </span>
+      <span class="brand-name">Hundesachkunde<span class="brand-sub">NRW · LERNTRAINER</span></span>
+    </a>
+    <div class="header-project">
+      <p>Wissen für Mensch &amp; Hund.</p>
+      <a href="impressum.html#haftung" data-open-about aria-haspopup="dialog">Über diese Lernhilfe</a>
     </div>
-    <!-- BLOCK END: Marke und Projekthinweise -->
-    <nav class="header-nav" aria-label="Hauptnavigation">
-      <a href="./">Startseite</a>
-      <a href="lernen.html#trainer">Lernen</a>
-      <a href="grundlagen.html">Grundlagen</a>
-      <a href="gut-zu-wissen.html">Gut zu wissen</a>
-      <a href="hundewissen.html">Haltung &amp; Recht</a>
-      <a href="hundeatlas.html" aria-current="page">Hundeatlas</a>
-      <a href="quellen.html">Quellen</a>
-    </nav>
-    <button type="button" class="icon-button header-menu-toggle" aria-label="Menü öffnen" aria-haspopup="dialog"
-      aria-expanded="false">☰</button>
-    <div class="header-tools header-actions">
-      <div class="header-utilities"><button class="icon-button" type="button" aria-label="Über PayPal unterstützen"
-          data-open-support><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path
-              d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />
-          </svg><span class="tool-tip" aria-hidden="true">Über PayPal unterstützen</span></button></div>
-      <div class="header-learning-tools" role="group" aria-label="Lernstandswerkzeuge">
-        <!-- BLOCK START: Lernstandswerkzeuge -->
-        <a class="icon-button" aria-label="Lernstand laden – im Trainer" href="lernen.html?action=import"><svg class=""
-            width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 16V4m-4 4 4-4 4 4M5 16v5h14v-5" />
-          </svg><span class="tool-tip" aria-hidden="true">Lernstand laden</span></a><a class="icon-button"
-          aria-label="Lernstand sichern – im Trainer" href="lernen.html?action=export"><svg class="" width="20"
-            height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" />
-          </svg><span class="tool-tip" aria-hidden="true">Lernstand sichern</span></a><a class="icon-button"
-          aria-label="Lernbereich zurücksetzen" aria-haspopup="dialog" href="lernen.html?action=reset"
-          data-header-reset><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
-          </svg><span class="tool-tip" aria-hidden="true">Lernbereich zurücksetzen</span></a>
-        <!-- BLOCK END: Lernstandswerkzeuge -->
-      </div>
-      <div class="header-display-tools" role="group" aria-label="Darstellung">
-        <button class="icon-button" type="button" aria-label="Farbschema wechseln" id="themeToggle"
-          data-display-setting><svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
-          </svg><svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
-          </svg><span class="tool-tip" aria-hidden="true">Farbschema wechseln</span></button><button class="icon-button"
-          type="button" data-display-setting data-open-accessibility aria-label="Barrierefreiheit einstellen"
-          aria-haspopup="dialog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="4" r="2" />
-            <path d="M4 8h16m-8 0v6m0 0-4 7m4-7 4 7M8 8l1 6m7-6-1 6" />
-          </svg><span class="tool-tip" aria-hidden="true">Barrierefreiheit</span></button>
-      </div>
-    </div>
-  </header>
+  </div>
+  <!-- BLOCK END: Marke und Projekthinweise -->
+  <nav class="header-nav" aria-label="Hauptnavigation">
+    <a href="./">Startseite</a>
+    <a href="lernen.html#trainer">Lernen</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="gut-zu-wissen.html">Gut zu wissen</a>
+    <a href="hundewissen.html">Haltung &amp; Recht</a>
+    <a href="hundeatlas.html" aria-current="page">Hundeatlas</a>
+    <a href="quellen.html">Quellen</a>
+  </nav>
+  <button type="button" class="icon-button header-menu-toggle" aria-label="Menü öffnen" aria-haspopup="dialog" aria-expanded="false">☰</button><div class="header-tools header-actions"><div class="header-utilities"><button class="icon-button" type="button" aria-label="Über PayPal unterstützen" data-open-support><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Über PayPal unterstützen</span></button></div><div class="header-learning-tools" role="group" aria-label="Lernstandswerkzeuge">
+      <!-- BLOCK START: Lernstandswerkzeuge -->
+      <a class="icon-button" aria-label="Lernstand laden – im Trainer" href="lernen.html?action=import"><svg
+          class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m-4 4 4-4 4 4M5 16v5h14v-5" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernstand laden</span></a><a class="icon-button"
+        aria-label="Lernstand sichern – im Trainer" href="lernen.html?action=export"><svg class="" width="20"
+          height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernstand sichern</span></a><a class="icon-button"
+        aria-label="Lernbereich zurücksetzen" aria-haspopup="dialog" href="lernen.html?action=reset" data-header-reset><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernbereich zurücksetzen</span></a>
+      <!-- BLOCK END: Lernstandswerkzeuge -->
+    </div><div class="header-display-tools" role="group" aria-label="Darstellung">
+      <button class="icon-button" type="button" aria-label="Farbschema wechseln" id="themeToggle" data-display-setting><svg class="theme-sun"
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+        </svg><svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Farbschema wechseln</span></button><button class="icon-button"
+        type="button" data-display-setting data-open-accessibility aria-label="Barrierefreiheit einstellen" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="4" r="2" />
+          <path d="M4 8h16m-8 0v6m0 0-4 7m4-7 4 7M8 8l1 6m7-6-1 6" />
+        </svg><span class="tool-tip" aria-hidden="true">Barrierefreiheit</span></button>
+    </div></div>
+</header>
   <main id="inhalt" class="atlas wrap" tabindex="-1">
     <!-- BLOCK START: Atlasübersicht -->
     <header class="atlas-overview-hero">
-      <div class="atlas-overview-copy">
-        <p class="eyebrow">35 Rassen · Körperbau und Haltung</p>
-        <h1>Hundeatlas<span class="atlas-title-dot">.</span></h1>
-        <p class="atlas-lead">Vom Chihuahua bis zum Wolfshund. Entdecke Körperbau, Verhalten und Haltung jeder Rasse.
-        </p><a class="atlas-explore" href="#atlasDirectoryTitle">Alle Rassen ansehen <span
-            aria-hidden="true">↓</span></a>
-      </div>
-      <a class="atlas-cover" href="hundeatlas/rottweiler.html"><img src="assets/atlas/rottweiler-front.webp"
-          width="1100" height="820" alt="Rottweiler von vorne, KI-generierte Illustration"><span>Rottweiler entdecken
-          ↗</span></a>
+      <div class="atlas-overview-copy"><p class="eyebrow">35 Rassen · Körperbau und Haltung</p><h1>Hundeatlas<span class="atlas-title-dot">.</span></h1><p class="atlas-lead">Vom Chihuahua bis zum Wolfshund. Entdecke Körperbau, Verhalten und Haltung jeder Rasse.</p><a class="atlas-explore" href="#atlasDirectoryTitle">Alle Rassen ansehen <span aria-hidden="true">↓</span></a></div>
+      <a class="atlas-cover" href="hundeatlas/rottweiler.html"><img src="assets/atlas/rottweiler-front.webp" width="1100" height="820" alt="Rottweiler von vorne, KI-generierte Illustration"><span>Rottweiler entdecken ↗</span></a>
     </header>
-    <section class="atlas-directory" aria-labelledby="atlasDirectoryTitle">
-      <div class="atlas-directory-top">
-        <div>
-          <p class="eyebrow">Rassen entdecken</p>
-          <h2 id="atlasDirectoryTitle">Rasseprofile</h2>
-          <p class="microcopy atlas-directory-count" data-atlas-count aria-live="polite">35 Rasseprofile</p>
-        </div>
-        <div data-atlas-search-tools hidden><label for="atlasSearch">Rassen suchen</label><input id="atlasSearch"
-            type="search" placeholder="Name oder Synonym" data-atlas-search></div>
-      </div>
-      <button type="button" class="compare-open compare-directory" data-compare="" aria-haspopup="dialog" hidden>Rassen
-        vergleichen</button>
-      <div class="atlas-cards">
-        <article class="atlas-card" data-atlas-card="Alano Español Alano Spanischer Alano Spanish Alano"><a
-            class="atlas-card-link" href="hundeatlas/alano.html">
-            <div class="atlas-card-image"><img src="assets/atlas/alano-side.webp"
-                srcset="assets/atlas/alano-side-small.webp 550w, assets/atlas/alano-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Alano Español – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Spanien · RSCE 406</span>
-              <h3>Alano Español</h3>
-              <p>Athletischer spanischer Molosser mit kräftigem Kopf, gestromtem Kurzhaar und ausgeprägter
-                Beweglichkeit.</p><span class="atlas-card-cta">Rasseprofil ansehen <span
-                  aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="alano"
-            aria-label="Alano Español vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="American Bulldog Amerikanische Bulldogge AB"><a
-            class="atlas-card-link" href="hundeatlas/american-bulldog.html">
-            <div class="atlas-card-image"><img src="assets/atlas/american-bulldog-side.webp"
-                srcset="assets/atlas/american-bulldog-side-small.webp 550w, assets/atlas/american-bulldog-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="American Bulldog – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">USA · UKC</span>
-              <h3>American Bulldog</h3>
-              <p>Großer, kräftiger Hund mit breiter Brust, kurzem Fell und unterschiedlichen Körperbautypen.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="american-bulldog"
-            aria-label="American Bulldog vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card"
-          data-atlas-card="American Pit Bull Terrier Pitbull Terrier Pittbull Terrier American Pitbull Terrier APBT"><a
-            class="atlas-card-link" href="hundeatlas/american-pit-bull-terrier.html">
-            <div class="atlas-card-image"><img src="assets/atlas/american-pit-bull-terrier-side.webp"
-                srcset="assets/atlas/american-pit-bull-terrier-side-small.webp 550w, assets/atlas/american-pit-bull-terrier-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="American Pit Bull Terrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async">
-            </div>
-            <div class="atlas-card-content"><span class="eyebrow">USA · UKC</span>
-              <h3>American Pit Bull Terrier</h3>
-              <p>Athletischer, mittelgroßer Terrier mit kurzem Fell, kräftigen Muskeln und beweglichem Körper.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="american-pit-bull-terrier"
-            aria-label="American Pit Bull Terrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button>
-        </article>
-        <article class="atlas-card" data-atlas-card="American Staffordshire Terrier Amstaff Am Staff"><a
-            class="atlas-card-link" href="hundeatlas/american-staffordshire-terrier.html">
-            <div class="atlas-card-image"><img src="assets/atlas/american-staffordshire-terrier-side.webp"
-                srcset="assets/atlas/american-staffordshire-terrier-side-small.webp 550w, assets/atlas/american-staffordshire-terrier-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="American Staffordshire Terrier – Seite, KI-generierte Illustration" loading="lazy"
-                decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">USA · FCI 286</span>
-              <h3>American Staffordshire Terrier</h3>
-              <p>Kompakter, muskulöser Terrier mit kurzem Fell, breitem Kopf und beweglichem Körperbau.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="american-staffordshire-terrier"
-            aria-label="American Staffordshire Terrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button>
-        </article>
-        <article class="atlas-card" data-atlas-card="Beagle English Beagle"><a class="atlas-card-link"
-            href="hundeatlas/beagle.html">
-            <div class="atlas-card-image"><img src="assets/atlas/beagle-side.webp"
-                srcset="assets/atlas/beagle-side-small.webp 550w, assets/atlas/beagle-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Beagle – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 161</span>
-              <h3>Beagle</h3>
-              <p>Kompakter, ausdauernder Laufhund mit Hängeohren, kurzem Fell und weißer Rutenspitze.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="beagle"
-            aria-label="Beagle vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Bordeauxdogge Dogue de Bordeaux French Mastiff"><a
-            class="atlas-card-link" href="hundeatlas/bordeauxdogge.html">
-            <div class="atlas-card-image"><img src="assets/atlas/bordeauxdogge-side.webp"
-                srcset="assets/atlas/bordeauxdogge-side-small.webp 550w, assets/atlas/bordeauxdogge-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Bordeauxdogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Frankreich · FCI 116</span>
-              <h3>Bordeauxdogge</h3>
-              <p>Schwerer französischer Molosser mit breitem Kopf und falbfarbenem Kurzhaar.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="bordeauxdogge"
-            aria-label="Bordeauxdogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Border Collie Border Border Collie Sheepdog"><a
-            class="atlas-card-link" href="hundeatlas/border-collie.html">
-            <div class="atlas-card-image"><img src="assets/atlas/border-collie-side.webp"
-                srcset="assets/atlas/border-collie-side-small.webp 550w, assets/atlas/border-collie-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Border Collie – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 297</span>
-              <h3>Border Collie</h3>
-              <p>Agiler, ausdauernder Hütehund mit aufmerksamer Haltung und ausgeprägter Arbeitsorientierung.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="border-collie"
-            aria-label="Border Collie vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Bullmastiff Bull Mastiff"><a class="atlas-card-link"
-            href="hundeatlas/bullmastiff.html">
-            <div class="atlas-card-image"><img src="assets/atlas/bullmastiff-side.webp"
-                srcset="assets/atlas/bullmastiff-side-small.webp 550w, assets/atlas/bullmastiff-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Bullmastiff – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 157</span>
-              <h3>Bullmastiff</h3>
-              <p>Großer, kräftiger Hund mit breitem Kopf, kurzem Fell und charakteristischer dunkler Maske.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="bullmastiff"
-            aria-label="Bullmastiff vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card"
-          data-atlas-card="Bullterrier Bull Terrier English Bull Terrier Englischer Bullterrier"><a
-            class="atlas-card-link" href="hundeatlas/bullterrier.html">
-            <div class="atlas-card-image"><img src="assets/atlas/bullterrier-side.webp"
-                srcset="assets/atlas/bullterrier-side-small.webp 550w, assets/atlas/bullterrier-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Bullterrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 11</span>
-              <h3>Bullterrier</h3>
-              <p>Kräftiger Terrier mit unverwechselbarem eiförmigem Kopf, aufrechten Ohren und kurzem Fell.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="bullterrier"
-            aria-label="Bullterrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Cane Corso Italiano Cane Corso Italienischer Corso-Hund"><a
-            class="atlas-card-link" href="hundeatlas/cane-corso-italiano.html">
-            <div class="atlas-card-image"><img src="assets/atlas/cane-corso-italiano-side.webp"
-                srcset="assets/atlas/cane-corso-italiano-side-small.webp 550w, assets/atlas/cane-corso-italiano-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Cane Corso Italiano – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Italien · FCI 343</span>
-              <h3>Cane Corso Italiano</h3>
-              <p>Athletischer italienischer Molosser mit breitem Kopf, kräftigem Körper und kurzem Haar.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="cane-corso-italiano"
-            aria-label="Cane Corso Italiano vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Cavalier King Charles Spaniel Cavalier Cavalier King Charles"><a
-            class="atlas-card-link" href="hundeatlas/cavalier-king-charles-spaniel.html">
-            <div class="atlas-card-image"><img src="assets/atlas/cavalier-king-charles-spaniel-side.webp"
-                srcset="assets/atlas/cavalier-king-charles-spaniel-side-small.webp 550w, assets/atlas/cavalier-king-charles-spaniel-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Cavalier King Charles Spaniel – Seite, KI-generierte Illustration" loading="lazy" decoding="async">
-            </div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 136</span>
-              <h3>Cavalier King Charles Spaniel</h3>
-              <p>Kleiner, harmonischer Gesellschaftsspaniel mit langen befederten Ohren.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="cavalier-king-charles-spaniel"
-            aria-label="Cavalier King Charles Spaniel vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button>
-        </article>
-        <article class="atlas-card" data-atlas-card="Chihuahua Chihuahueño Chiwawa"><a class="atlas-card-link"
-            href="hundeatlas/chihuahua.html">
-            <div class="atlas-card-image"><img src="assets/atlas/chihuahua-side.webp"
-                srcset="assets/atlas/chihuahua-side-small.webp 550w, assets/atlas/chihuahua-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Chihuahua – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Mexiko · FCI 218</span>
-              <h3>Chihuahua</h3>
-              <p>Sehr kleiner, kompakter Begleithund mit charakteristischen großen Stehohren.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="chihuahua"
-            aria-label="Chihuahua vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Dackel Teckel Dachshund Kurzhaardackel"><a class="atlas-card-link"
-            href="hundeatlas/dackel.html">
-            <div class="atlas-card-image"><img src="assets/atlas/dackel-side.webp"
-                srcset="assets/atlas/dackel-side-small.webp 550w, assets/atlas/dackel-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Dackel – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 148</span>
-              <h3>Dackel</h3>
-              <p>Niederläufiger Jagdhund mit langem Körper, kräftigem Fang und Hängeohren.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="dackel"
-            aria-label="Dackel vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Deutsche Dogge Great Dane German Mastiff"><a
-            class="atlas-card-link" href="hundeatlas/deutsche-dogge.html">
-            <div class="atlas-card-image"><img src="assets/atlas/deutsche-dogge-side.webp"
-                srcset="assets/atlas/deutsche-dogge-side-small.webp 550w, assets/atlas/deutsche-dogge-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Deutsche Dogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 235</span>
-              <h3>Deutsche Dogge</h3>
-              <p>Sehr großer, hochbeiniger und kräftiger Molosser mit langem Kopf.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="deutsche-dogge"
-            aria-label="Deutsche Dogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Deutscher Schäferhund Schäferhund German Shepherd Dog DSH"><a
-            class="atlas-card-link" href="hundeatlas/deutscher-schaferhund.html">
-            <div class="atlas-card-image"><img src="assets/atlas/deutscher-schaferhund-side.webp"
-                srcset="assets/atlas/deutscher-schaferhund-side-small.webp 550w, assets/atlas/deutscher-schaferhund-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Deutscher Schäferhund – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 166</span>
-              <h3>Deutscher Schäferhund</h3>
-              <p>Athletischer, vielseitiger Arbeitshund mit aufrechten Ohren und dichtem Stockhaar.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="deutscher-schaferhund"
-            aria-label="Deutscher Schäferhund vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Dobermann Doberman Doberman Pinscher"><a class="atlas-card-link"
-            href="hundeatlas/dobermann.html">
-            <div class="atlas-card-image"><img src="assets/atlas/dobermann-side.webp"
-                srcset="assets/atlas/dobermann-side-small.webp 550w, assets/atlas/dobermann-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Dobermann – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 143</span>
-              <h3>Dobermann</h3>
-              <p>Eleganter, kräftiger und beweglicher Hund mit kurzem Fell und lohfarbenen Abzeichen.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="dobermann"
-            aria-label="Dobermann vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Dogo Argentino Argentinische Dogge"><a class="atlas-card-link"
-            href="hundeatlas/dogo-argentino.html">
-            <div class="atlas-card-image"><img src="assets/atlas/dogo-argentino-side.webp"
-                srcset="assets/atlas/dogo-argentino-side-small.webp 550w, assets/atlas/dogo-argentino-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Dogo Argentino – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Argentinien · FCI 292</span>
-              <h3>Dogo Argentino</h3>
-              <p>Athletischer, großrahmiger Hund mit weißem Kurzhaar, kräftigem Kopf und muskulösem Körper.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="dogo-argentino"
-            aria-label="Dogo Argentino vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Englische Bulldogge Bulldog English Bulldog Englischer Bulldog"><a
-            class="atlas-card-link" href="hundeatlas/englische-bulldogge.html">
-            <div class="atlas-card-image"><img src="assets/atlas/englische-bulldogge-side.webp"
-                srcset="assets/atlas/englische-bulldogge-side-small.webp 550w, assets/atlas/englische-bulldogge-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Englische Bulldogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 149</span>
-              <h3>Englische Bulldogge</h3>
-              <p>Kompakter, breiter Hund mit kräftigem Körper, kurzem Fang und natürlicher Kurzrute.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="englische-bulldogge"
-            aria-label="Englische Bulldogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Fila Brasileiro Brasilianischer Mastiff Brazilian Mastiff"><a
-            class="atlas-card-link" href="hundeatlas/fila-brasileiro.html">
-            <div class="atlas-card-image"><img src="assets/atlas/fila-brasileiro-side.webp"
-                srcset="assets/atlas/fila-brasileiro-side-small.webp 550w, assets/atlas/fila-brasileiro-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Fila Brasileiro – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Brasilien · FCI 225</span>
-              <h3>Fila Brasileiro</h3>
-              <p>Großer brasilianischer Molosser mit locker sitzender Haut, langem kräftigen Fang und beweglichem
-                Körper.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="fila-brasileiro"
-            aria-label="Fila Brasileiro vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card"
-          data-atlas-card="Französische Bulldogge French Bulldog Bouledogue Français Frenchie"><a
-            class="atlas-card-link" href="hundeatlas/franzosische-bulldogge.html">
-            <div class="atlas-card-image"><img src="assets/atlas/franzosische-bulldogge-side.webp"
-                srcset="assets/atlas/franzosische-bulldogge-side-small.webp 550w, assets/atlas/franzosische-bulldogge-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Französische Bulldogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Frankreich · FCI 101</span>
-              <h3>Französische Bulldogge</h3>
-              <p>Kleiner kompakter Molosser mit Fledermausohren, kurzem Fang und natürlicher Kurzrute.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="franzosische-bulldogge"
-            aria-label="Französische Bulldogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Golden Retriever Golden Goldie"><a class="atlas-card-link"
-            href="hundeatlas/golden-retriever.html">
-            <div class="atlas-card-image"><img src="assets/atlas/golden-retriever-side.webp"
-                srcset="assets/atlas/golden-retriever-side-small.webp 550w, assets/atlas/golden-retriever-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Golden Retriever – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 111</span>
-              <h3>Golden Retriever</h3>
-              <p>Harmonischer, kräftiger Apportierhund mit goldenem, wasserabweisendem Fell.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="golden-retriever"
-            aria-label="Golden Retriever vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Gordon Setter Scottish Setter Gordon"><a class="atlas-card-link"
-            href="hundeatlas/gordon-setter.html">
-            <div class="atlas-card-image"><img src="assets/atlas/gordon-setter-side.webp"
-                srcset="assets/atlas/gordon-setter-side-small.webp 550w, assets/atlas/gordon-setter-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Gordon Setter – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 6</span>
-              <h3>Gordon Setter</h3>
-              <p>Eleganter, ausdauernder Vorstehhund mit schwarzem Fell und lohfarbenen Abzeichen.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="gordon-setter"
-            aria-label="Gordon Setter vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Irischer Wolfshund Irish Wolfhound Wolfhound"><a
-            class="atlas-card-link" href="hundeatlas/irischer-wolfshund.html">
-            <div class="atlas-card-image"><img src="assets/atlas/irischer-wolfshund-side.webp"
-                srcset="assets/atlas/irischer-wolfshund-side-small.webp 550w, assets/atlas/irischer-wolfshund-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Irischer Wolfshund – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Irland · FCI 160</span>
-              <h3>Irischer Wolfshund</h3>
-              <p>Riesiger, langbeiniger Windhund mit rauem Fell und markantem Bart.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="irischer-wolfshund"
-            aria-label="Irischer Wolfshund vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Kangal Kangal-Hirtenhund Kangal Shepherd Dog Kangal Çoban Köpeği">
-          <a class="atlas-card-link" href="hundeatlas/kangal.html">
-            <div class="atlas-card-image"><img src="assets/atlas/kangal-side.webp"
-                srcset="assets/atlas/kangal-side-small.webp 550w, assets/atlas/kangal-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Kangal – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Türkei · FCI 331</span>
-              <h3>Kangal</h3>
-              <p>Großer, kräftiger türkischer Herdenschutzhund mit falbfarbenem Deckhaar und dunkler Maske.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="kangal"
-            aria-label="Kangal vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Kuvasz Ungarischer Kuvasz Hungarian Kuvasz"><a
-            class="atlas-card-link" href="hundeatlas/kuvasz.html">
-            <div class="atlas-card-image"><img src="assets/atlas/kuvasz-side.webp"
-                srcset="assets/atlas/kuvasz-side-small.webp 550w, assets/atlas/kuvasz-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Kuvasz – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Ungarn · FCI 54</span>
-              <h3>Kuvasz</h3>
-              <p>Großer weißer Hirtenhund mit kräftigem Körper und dichtem, gewelltem Fell.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="kuvasz"
-            aria-label="Kuvasz vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Mastiff English Mastiff Englischer Mastiff Old English Mastiff"><a
-            class="atlas-card-link" href="hundeatlas/mastiff.html">
-            <div class="atlas-card-image"><img src="assets/atlas/mastiff-side.webp"
-                srcset="assets/atlas/mastiff-side-small.webp 550w, assets/atlas/mastiff-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Mastiff – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 264</span>
-              <h3>Mastiff</h3>
-              <p>Sehr großer, massiger englischer Molosser mit breitem Kopf, dunkler Maske und kurzem Fell.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="mastiff"
-            aria-label="Mastiff vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card"
-          data-atlas-card="Mastín Español Mastino Espanol Mastin Español Spanischer Mastiff Spanish Mastiff"><a
-            class="atlas-card-link" href="hundeatlas/mastin-espanol.html">
-            <div class="atlas-card-image"><img src="assets/atlas/mastin-espanol-side.webp"
-                srcset="assets/atlas/mastin-espanol-side-small.webp 550w, assets/atlas/mastin-espanol-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Mastín Español – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Spanien · FCI 91</span>
-              <h3>Mastín Español</h3>
-              <p>Großer spanischer Herdenschutzhund mit dichtem Fell, kräftigem Körper und ausgeprägter Halswamme.</p>
-              <span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="mastin-espanol"
-            aria-label="Mastín Español vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card"
-          data-atlas-card="Mastino Napoletano Neapolitan Mastiff Neapolitanischer Mastiff Neapolitanische Dogge"><a
-            class="atlas-card-link" href="hundeatlas/mastino-napoletano.html">
-            <div class="atlas-card-image"><img src="assets/atlas/mastino-napoletano-side.webp"
-                srcset="assets/atlas/mastino-napoletano-side-small.webp 550w, assets/atlas/mastino-napoletano-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Mastino Napoletano – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Italien · FCI 197</span>
-              <h3>Mastino Napoletano</h3>
-              <p>Massiger italienischer Molosser mit markanter loser Haut, breitem Kopf und kurzer grauer Behaarung.</p>
-              <span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="mastino-napoletano"
-            aria-label="Mastino Napoletano vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Mops Pug Carlin"><a class="atlas-card-link"
-            href="hundeatlas/mops.html">
-            <div class="atlas-card-image"><img src="assets/atlas/mops-side.webp"
-                srcset="assets/atlas/mops-side-small.webp 550w, assets/atlas/mops-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Mops – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien (Ursprung China) · FCI 253</span>
-              <h3>Mops</h3>
-              <p>Kleiner stämmiger Begleithund mit kurzem Fell, rundem Kopf und Ringelrute.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="mops" aria-label="Mops vergleichen"
-            aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Riesenschnauzer Giant Schnauzer"><a class="atlas-card-link"
-            href="hundeatlas/riesenschnauzer.html">
-            <div class="atlas-card-image"><img src="assets/atlas/riesenschnauzer-side.webp"
-                srcset="assets/atlas/riesenschnauzer-side-small.webp 550w, assets/atlas/riesenschnauzer-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Riesenschnauzer – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 181</span>
-              <h3>Riesenschnauzer</h3>
-              <p>Großer, drahthaariger Arbeitshund mit kräftigem Kopf, Bart und Augenbrauen.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="riesenschnauzer"
-            aria-label="Riesenschnauzer vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Rottweiler Rottweiler Metzgerhund"><a class="atlas-card-link"
-            href="hundeatlas/rottweiler.html">
-            <div class="atlas-card-image"><img src="assets/atlas/rottweiler-side.webp"
-                srcset="assets/atlas/rottweiler-side-small.webp 550w, assets/atlas/rottweiler-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Rottweiler – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 147</span>
-              <h3>Rottweiler</h3>
-              <p>Kräftiger Körperbau, schwarzes Fell mit rotbraunen Abzeichen und eine lange Geschichte als
-                Gebrauchshund.</p><span class="atlas-card-cta">Rasseprofil ansehen <span
-                  aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="rottweiler"
-            aria-label="Rottweiler vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="Siberian Husky Husky Sibirischer Husky"><a class="atlas-card-link"
-            href="hundeatlas/siberian-husky.html">
-            <div class="atlas-card-image"><img src="assets/atlas/siberian-husky-side.webp"
-                srcset="assets/atlas/siberian-husky-side-small.webp 550w, assets/atlas/siberian-husky-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Siberian Husky – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">USA (Ursprung Sibirien) · FCI 270</span>
-              <h3>Siberian Husky</h3>
-              <p>Ausdauernder nordischer Schlittenhund mit dichter Unterwolle und aufrechten Ohren.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="siberian-husky"
-            aria-label="Siberian Husky vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card"
-          data-atlas-card="Staffordshire Bullterrier Staffordshire Bull Terrier Staffie Staffy"><a
-            class="atlas-card-link" href="hundeatlas/staffordshire-bullterrier.html">
-            <div class="atlas-card-image"><img src="assets/atlas/staffordshire-bullterrier-side.webp"
-                srcset="assets/atlas/staffordshire-bullterrier-side-small.webp 550w, assets/atlas/staffordshire-bullterrier-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Staffordshire Bullterrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async">
-            </div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 76</span>
-              <h3>Staffordshire Bullterrier</h3>
-              <p>Kleiner, kräftiger Terrier mit kurzem Fell, breitem Kopf und beweglichem Körper.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="staffordshire-bullterrier"
-            aria-label="Staffordshire Bullterrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button>
-        </article>
-        <article class="atlas-card" data-atlas-card="Tosa Inu Tosa Japanischer Tosa Tosa Ken"><a class="atlas-card-link"
-            href="hundeatlas/tosa-inu.html">
-            <div class="atlas-card-image"><img src="assets/atlas/tosa-inu-side.webp"
-                srcset="assets/atlas/tosa-inu-side-small.webp 550w, assets/atlas/tosa-inu-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="Tosa Inu – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div>
-            <div class="atlas-card-content"><span class="eyebrow">Japan · FCI 260</span>
-              <h3>Tosa Inu</h3>
-              <p>Großer japanischer Molosser mit kräftigem Körper, kurzem Fell und breitem Kopf.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="tosa-inu"
-            aria-label="Tosa Inu vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>
-        <article class="atlas-card" data-atlas-card="West Highland White Terrier Westie West Highland Terrier"><a
-            class="atlas-card-link" href="hundeatlas/west-highland-white-terrier.html">
-            <div class="atlas-card-image"><img src="assets/atlas/west-highland-white-terrier-side.webp"
-                srcset="assets/atlas/west-highland-white-terrier-side-small.webp 550w, assets/atlas/west-highland-white-terrier-side.webp 1100w"
-                sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820"
-                alt="West Highland White Terrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async">
-            </div>
-            <div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 85</span>
-              <h3>West Highland White Terrier</h3>
-              <p>Kleiner, kompakter weißer Terrier mit rauem Fell und aufrechten Ohren.</p><span
-                class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span>
-            </div>
-          </a><button type="button" class="compare-open compare-card" data-compare="west-highland-white-terrier"
-            aria-label="West Highland White Terrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button>
-        </article>
-      </div>
+    <section class="atlas-directory" aria-labelledby="atlasDirectoryTitle"><div class="atlas-directory-top"><div><p class="eyebrow">Rassen entdecken</p><h2 id="atlasDirectoryTitle">Rasseprofile</h2><p class="microcopy atlas-directory-count" data-atlas-count aria-live="polite">35 Rasseprofile</p></div><div data-atlas-search-tools hidden><label for="atlasSearch">Rassen suchen</label><input id="atlasSearch" type="search" placeholder="Name oder Synonym" data-atlas-search></div></div>
+      <button type="button" class="compare-open compare-directory" data-compare="" aria-haspopup="dialog" hidden>Rassen vergleichen</button>
+      <div class="atlas-cards"><article class="atlas-card" data-atlas-card="Alano Español Alano Spanischer Alano Spanish Alano"><a class="atlas-card-link" href="hundeatlas/alano.html"><div class="atlas-card-image"><img src="assets/atlas/alano-side.webp" srcset="assets/atlas/alano-side-small.webp 550w, assets/atlas/alano-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Alano Español – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Spanien · RSCE 406</span><h3>Alano Español</h3><p>Athletischer spanischer Molosser mit kräftigem Kopf, gestromtem Kurzhaar und ausgeprägter Beweglichkeit.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="alano" aria-label="Alano Español vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="American Bulldog Amerikanische Bulldogge AB"><a class="atlas-card-link" href="hundeatlas/american-bulldog.html"><div class="atlas-card-image"><img src="assets/atlas/american-bulldog-side.webp" srcset="assets/atlas/american-bulldog-side-small.webp 550w, assets/atlas/american-bulldog-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="American Bulldog – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">USA · UKC</span><h3>American Bulldog</h3><p>Großer, kräftiger Hund mit breiter Brust, kurzem Fell und unterschiedlichen Körperbautypen.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="american-bulldog" aria-label="American Bulldog vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="American Pit Bull Terrier Pitbull Terrier Pittbull Terrier American Pitbull Terrier APBT"><a class="atlas-card-link" href="hundeatlas/american-pit-bull-terrier.html"><div class="atlas-card-image"><img src="assets/atlas/american-pit-bull-terrier-side.webp" srcset="assets/atlas/american-pit-bull-terrier-side-small.webp 550w, assets/atlas/american-pit-bull-terrier-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="American Pit Bull Terrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">USA · UKC</span><h3>American Pit Bull Terrier</h3><p>Athletischer, mittelgroßer Terrier mit kurzem Fell, kräftigen Muskeln und beweglichem Körper.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="american-pit-bull-terrier" aria-label="American Pit Bull Terrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="American Staffordshire Terrier Amstaff Am Staff"><a class="atlas-card-link" href="hundeatlas/american-staffordshire-terrier.html"><div class="atlas-card-image"><img src="assets/atlas/american-staffordshire-terrier-side.webp" srcset="assets/atlas/american-staffordshire-terrier-side-small.webp 550w, assets/atlas/american-staffordshire-terrier-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="American Staffordshire Terrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">USA · FCI 286</span><h3>American Staffordshire Terrier</h3><p>Kompakter, muskulöser Terrier mit kurzem Fell, breitem Kopf und beweglichem Körperbau.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="american-staffordshire-terrier" aria-label="American Staffordshire Terrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Beagle English Beagle"><a class="atlas-card-link" href="hundeatlas/beagle.html"><div class="atlas-card-image"><img src="assets/atlas/beagle-side.webp" srcset="assets/atlas/beagle-side-small.webp 550w, assets/atlas/beagle-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Beagle – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 161</span><h3>Beagle</h3><p>Kompakter, ausdauernder Laufhund mit Hängeohren, kurzem Fell und weißer Rutenspitze.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="beagle" aria-label="Beagle vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Bordeauxdogge Dogue de Bordeaux French Mastiff"><a class="atlas-card-link" href="hundeatlas/bordeauxdogge.html"><div class="atlas-card-image"><img src="assets/atlas/bordeauxdogge-side.webp" srcset="assets/atlas/bordeauxdogge-side-small.webp 550w, assets/atlas/bordeauxdogge-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Bordeauxdogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Frankreich · FCI 116</span><h3>Bordeauxdogge</h3><p>Schwerer französischer Molosser mit breitem Kopf und falbfarbenem Kurzhaar.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="bordeauxdogge" aria-label="Bordeauxdogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Border Collie Border Border Collie Sheepdog"><a class="atlas-card-link" href="hundeatlas/border-collie.html"><div class="atlas-card-image"><img src="assets/atlas/border-collie-side.webp" srcset="assets/atlas/border-collie-side-small.webp 550w, assets/atlas/border-collie-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Border Collie – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 297</span><h3>Border Collie</h3><p>Agiler, ausdauernder Hütehund mit aufmerksamer Haltung und ausgeprägter Arbeitsorientierung.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="border-collie" aria-label="Border Collie vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Bullmastiff Bull Mastiff"><a class="atlas-card-link" href="hundeatlas/bullmastiff.html"><div class="atlas-card-image"><img src="assets/atlas/bullmastiff-side.webp" srcset="assets/atlas/bullmastiff-side-small.webp 550w, assets/atlas/bullmastiff-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Bullmastiff – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 157</span><h3>Bullmastiff</h3><p>Großer, kräftiger Hund mit breitem Kopf, kurzem Fell und charakteristischer dunkler Maske.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="bullmastiff" aria-label="Bullmastiff vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Bullterrier Bull Terrier English Bull Terrier Englischer Bullterrier"><a class="atlas-card-link" href="hundeatlas/bullterrier.html"><div class="atlas-card-image"><img src="assets/atlas/bullterrier-side.webp" srcset="assets/atlas/bullterrier-side-small.webp 550w, assets/atlas/bullterrier-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Bullterrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 11</span><h3>Bullterrier</h3><p>Kräftiger Terrier mit unverwechselbarem eiförmigem Kopf, aufrechten Ohren und kurzem Fell.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="bullterrier" aria-label="Bullterrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Cane Corso Italiano Cane Corso Italienischer Corso-Hund"><a class="atlas-card-link" href="hundeatlas/cane-corso-italiano.html"><div class="atlas-card-image"><img src="assets/atlas/cane-corso-italiano-side.webp" srcset="assets/atlas/cane-corso-italiano-side-small.webp 550w, assets/atlas/cane-corso-italiano-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Cane Corso Italiano – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Italien · FCI 343</span><h3>Cane Corso Italiano</h3><p>Athletischer italienischer Molosser mit breitem Kopf, kräftigem Körper und kurzem Haar.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="cane-corso-italiano" aria-label="Cane Corso Italiano vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Cavalier King Charles Spaniel Cavalier Cavalier King Charles"><a class="atlas-card-link" href="hundeatlas/cavalier-king-charles-spaniel.html"><div class="atlas-card-image"><img src="assets/atlas/cavalier-king-charles-spaniel-side.webp" srcset="assets/atlas/cavalier-king-charles-spaniel-side-small.webp 550w, assets/atlas/cavalier-king-charles-spaniel-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Cavalier King Charles Spaniel – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 136</span><h3>Cavalier King Charles Spaniel</h3><p>Kleiner, harmonischer Gesellschaftsspaniel mit langen befederten Ohren.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="cavalier-king-charles-spaniel" aria-label="Cavalier King Charles Spaniel vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Chihuahua Chihuahueño Chiwawa"><a class="atlas-card-link" href="hundeatlas/chihuahua.html"><div class="atlas-card-image"><img src="assets/atlas/chihuahua-side.webp" srcset="assets/atlas/chihuahua-side-small.webp 550w, assets/atlas/chihuahua-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Chihuahua – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Mexiko · FCI 218</span><h3>Chihuahua</h3><p>Sehr kleiner, kompakter Begleithund mit charakteristischen großen Stehohren.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="chihuahua" aria-label="Chihuahua vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Dackel Teckel Dachshund Kurzhaardackel"><a class="atlas-card-link" href="hundeatlas/dackel.html"><div class="atlas-card-image"><img src="assets/atlas/dackel-side.webp" srcset="assets/atlas/dackel-side-small.webp 550w, assets/atlas/dackel-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Dackel – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 148</span><h3>Dackel</h3><p>Niederläufiger Jagdhund mit langem Körper, kräftigem Fang und Hängeohren.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="dackel" aria-label="Dackel vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Deutsche Dogge Great Dane German Mastiff"><a class="atlas-card-link" href="hundeatlas/deutsche-dogge.html"><div class="atlas-card-image"><img src="assets/atlas/deutsche-dogge-side.webp" srcset="assets/atlas/deutsche-dogge-side-small.webp 550w, assets/atlas/deutsche-dogge-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Deutsche Dogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 235</span><h3>Deutsche Dogge</h3><p>Sehr großer, hochbeiniger und kräftiger Molosser mit langem Kopf.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="deutsche-dogge" aria-label="Deutsche Dogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Deutscher Schäferhund Schäferhund German Shepherd Dog DSH"><a class="atlas-card-link" href="hundeatlas/deutscher-schaferhund.html"><div class="atlas-card-image"><img src="assets/atlas/deutscher-schaferhund-side.webp" srcset="assets/atlas/deutscher-schaferhund-side-small.webp 550w, assets/atlas/deutscher-schaferhund-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Deutscher Schäferhund – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 166</span><h3>Deutscher Schäferhund</h3><p>Athletischer, vielseitiger Arbeitshund mit aufrechten Ohren und dichtem Stockhaar.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="deutscher-schaferhund" aria-label="Deutscher Schäferhund vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Dobermann Doberman Doberman Pinscher"><a class="atlas-card-link" href="hundeatlas/dobermann.html"><div class="atlas-card-image"><img src="assets/atlas/dobermann-side.webp" srcset="assets/atlas/dobermann-side-small.webp 550w, assets/atlas/dobermann-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Dobermann – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 143</span><h3>Dobermann</h3><p>Eleganter, kräftiger und beweglicher Hund mit kurzem Fell und lohfarbenen Abzeichen.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="dobermann" aria-label="Dobermann vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Dogo Argentino Argentinische Dogge"><a class="atlas-card-link" href="hundeatlas/dogo-argentino.html"><div class="atlas-card-image"><img src="assets/atlas/dogo-argentino-side.webp" srcset="assets/atlas/dogo-argentino-side-small.webp 550w, assets/atlas/dogo-argentino-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Dogo Argentino – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Argentinien · FCI 292</span><h3>Dogo Argentino</h3><p>Athletischer, großrahmiger Hund mit weißem Kurzhaar, kräftigem Kopf und muskulösem Körper.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="dogo-argentino" aria-label="Dogo Argentino vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Englische Bulldogge Bulldog English Bulldog Englischer Bulldog"><a class="atlas-card-link" href="hundeatlas/englische-bulldogge.html"><div class="atlas-card-image"><img src="assets/atlas/englische-bulldogge-side.webp" srcset="assets/atlas/englische-bulldogge-side-small.webp 550w, assets/atlas/englische-bulldogge-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Englische Bulldogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 149</span><h3>Englische Bulldogge</h3><p>Kompakter, breiter Hund mit kräftigem Körper, kurzem Fang und natürlicher Kurzrute.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="englische-bulldogge" aria-label="Englische Bulldogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Fila Brasileiro Brasilianischer Mastiff Brazilian Mastiff"><a class="atlas-card-link" href="hundeatlas/fila-brasileiro.html"><div class="atlas-card-image"><img src="assets/atlas/fila-brasileiro-side.webp" srcset="assets/atlas/fila-brasileiro-side-small.webp 550w, assets/atlas/fila-brasileiro-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Fila Brasileiro – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Brasilien · FCI 225</span><h3>Fila Brasileiro</h3><p>Großer brasilianischer Molosser mit locker sitzender Haut, langem kräftigen Fang und beweglichem Körper.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="fila-brasileiro" aria-label="Fila Brasileiro vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Französische Bulldogge French Bulldog Bouledogue Français Frenchie"><a class="atlas-card-link" href="hundeatlas/franzosische-bulldogge.html"><div class="atlas-card-image"><img src="assets/atlas/franzosische-bulldogge-side.webp" srcset="assets/atlas/franzosische-bulldogge-side-small.webp 550w, assets/atlas/franzosische-bulldogge-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Französische Bulldogge – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Frankreich · FCI 101</span><h3>Französische Bulldogge</h3><p>Kleiner kompakter Molosser mit Fledermausohren, kurzem Fang und natürlicher Kurzrute.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="franzosische-bulldogge" aria-label="Französische Bulldogge vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Golden Retriever Golden Goldie"><a class="atlas-card-link" href="hundeatlas/golden-retriever.html"><div class="atlas-card-image"><img src="assets/atlas/golden-retriever-side.webp" srcset="assets/atlas/golden-retriever-side-small.webp 550w, assets/atlas/golden-retriever-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Golden Retriever – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 111</span><h3>Golden Retriever</h3><p>Harmonischer, kräftiger Apportierhund mit goldenem, wasserabweisendem Fell.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="golden-retriever" aria-label="Golden Retriever vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Gordon Setter Scottish Setter Gordon"><a class="atlas-card-link" href="hundeatlas/gordon-setter.html"><div class="atlas-card-image"><img src="assets/atlas/gordon-setter-side.webp" srcset="assets/atlas/gordon-setter-side-small.webp 550w, assets/atlas/gordon-setter-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Gordon Setter – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 6</span><h3>Gordon Setter</h3><p>Eleganter, ausdauernder Vorstehhund mit schwarzem Fell und lohfarbenen Abzeichen.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="gordon-setter" aria-label="Gordon Setter vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Irischer Wolfshund Irish Wolfhound Wolfhound"><a class="atlas-card-link" href="hundeatlas/irischer-wolfshund.html"><div class="atlas-card-image"><img src="assets/atlas/irischer-wolfshund-side.webp" srcset="assets/atlas/irischer-wolfshund-side-small.webp 550w, assets/atlas/irischer-wolfshund-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Irischer Wolfshund – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Irland · FCI 160</span><h3>Irischer Wolfshund</h3><p>Riesiger, langbeiniger Windhund mit rauem Fell und markantem Bart.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="irischer-wolfshund" aria-label="Irischer Wolfshund vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Kangal Kangal-Hirtenhund Kangal Shepherd Dog Kangal Çoban Köpeği"><a class="atlas-card-link" href="hundeatlas/kangal.html"><div class="atlas-card-image"><img src="assets/atlas/kangal-side.webp" srcset="assets/atlas/kangal-side-small.webp 550w, assets/atlas/kangal-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Kangal – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Türkei · FCI 331</span><h3>Kangal</h3><p>Großer, kräftiger türkischer Herdenschutzhund mit falbfarbenem Deckhaar und dunkler Maske.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="kangal" aria-label="Kangal vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Kuvasz Ungarischer Kuvasz Hungarian Kuvasz"><a class="atlas-card-link" href="hundeatlas/kuvasz.html"><div class="atlas-card-image"><img src="assets/atlas/kuvasz-side.webp" srcset="assets/atlas/kuvasz-side-small.webp 550w, assets/atlas/kuvasz-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Kuvasz – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Ungarn · FCI 54</span><h3>Kuvasz</h3><p>Großer weißer Hirtenhund mit kräftigem Körper und dichtem, gewelltem Fell.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="kuvasz" aria-label="Kuvasz vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Mastiff English Mastiff Englischer Mastiff Old English Mastiff"><a class="atlas-card-link" href="hundeatlas/mastiff.html"><div class="atlas-card-image"><img src="assets/atlas/mastiff-side.webp" srcset="assets/atlas/mastiff-side-small.webp 550w, assets/atlas/mastiff-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Mastiff – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 264</span><h3>Mastiff</h3><p>Sehr großer, massiger englischer Molosser mit breitem Kopf, dunkler Maske und kurzem Fell.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="mastiff" aria-label="Mastiff vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Mastín Español Mastino Espanol Mastin Español Spanischer Mastiff Spanish Mastiff"><a class="atlas-card-link" href="hundeatlas/mastin-espanol.html"><div class="atlas-card-image"><img src="assets/atlas/mastin-espanol-side.webp" srcset="assets/atlas/mastin-espanol-side-small.webp 550w, assets/atlas/mastin-espanol-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Mastín Español – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Spanien · FCI 91</span><h3>Mastín Español</h3><p>Großer spanischer Herdenschutzhund mit dichtem Fell, kräftigem Körper und ausgeprägter Halswamme.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="mastin-espanol" aria-label="Mastín Español vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Mastino Napoletano Neapolitan Mastiff Neapolitanischer Mastiff Neapolitanische Dogge"><a class="atlas-card-link" href="hundeatlas/mastino-napoletano.html"><div class="atlas-card-image"><img src="assets/atlas/mastino-napoletano-side.webp" srcset="assets/atlas/mastino-napoletano-side-small.webp 550w, assets/atlas/mastino-napoletano-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Mastino Napoletano – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Italien · FCI 197</span><h3>Mastino Napoletano</h3><p>Massiger italienischer Molosser mit markanter loser Haut, breitem Kopf und kurzer grauer Behaarung.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="mastino-napoletano" aria-label="Mastino Napoletano vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Mops Pug Carlin"><a class="atlas-card-link" href="hundeatlas/mops.html"><div class="atlas-card-image"><img src="assets/atlas/mops-side.webp" srcset="assets/atlas/mops-side-small.webp 550w, assets/atlas/mops-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Mops – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien (Ursprung China) · FCI 253</span><h3>Mops</h3><p>Kleiner stämmiger Begleithund mit kurzem Fell, rundem Kopf und Ringelrute.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="mops" aria-label="Mops vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Riesenschnauzer Giant Schnauzer"><a class="atlas-card-link" href="hundeatlas/riesenschnauzer.html"><div class="atlas-card-image"><img src="assets/atlas/riesenschnauzer-side.webp" srcset="assets/atlas/riesenschnauzer-side-small.webp 550w, assets/atlas/riesenschnauzer-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Riesenschnauzer – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 181</span><h3>Riesenschnauzer</h3><p>Großer, drahthaariger Arbeitshund mit kräftigem Kopf, Bart und Augenbrauen.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="riesenschnauzer" aria-label="Riesenschnauzer vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Rottweiler Rottweiler Metzgerhund"><a class="atlas-card-link" href="hundeatlas/rottweiler.html"><div class="atlas-card-image"><img src="assets/atlas/rottweiler-side.webp" srcset="assets/atlas/rottweiler-side-small.webp 550w, assets/atlas/rottweiler-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Rottweiler – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Deutschland · FCI 147</span><h3>Rottweiler</h3><p>Kräftiger Körperbau, schwarzes Fell mit rotbraunen Abzeichen und eine lange Geschichte als Gebrauchshund.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="rottweiler" aria-label="Rottweiler vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Siberian Husky Husky Sibirischer Husky"><a class="atlas-card-link" href="hundeatlas/siberian-husky.html"><div class="atlas-card-image"><img src="assets/atlas/siberian-husky-side.webp" srcset="assets/atlas/siberian-husky-side-small.webp 550w, assets/atlas/siberian-husky-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Siberian Husky – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">USA (Ursprung Sibirien) · FCI 270</span><h3>Siberian Husky</h3><p>Ausdauernder nordischer Schlittenhund mit dichter Unterwolle und aufrechten Ohren.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="siberian-husky" aria-label="Siberian Husky vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Staffordshire Bullterrier Staffordshire Bull Terrier Staffie Staffy"><a class="atlas-card-link" href="hundeatlas/staffordshire-bullterrier.html"><div class="atlas-card-image"><img src="assets/atlas/staffordshire-bullterrier-side.webp" srcset="assets/atlas/staffordshire-bullterrier-side-small.webp 550w, assets/atlas/staffordshire-bullterrier-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Staffordshire Bullterrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 76</span><h3>Staffordshire Bullterrier</h3><p>Kleiner, kräftiger Terrier mit kurzem Fell, breitem Kopf und beweglichem Körper.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="staffordshire-bullterrier" aria-label="Staffordshire Bullterrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="Tosa Inu Tosa Japanischer Tosa Tosa Ken"><a class="atlas-card-link" href="hundeatlas/tosa-inu.html"><div class="atlas-card-image"><img src="assets/atlas/tosa-inu-side.webp" srcset="assets/atlas/tosa-inu-side-small.webp 550w, assets/atlas/tosa-inu-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="Tosa Inu – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Japan · FCI 260</span><h3>Tosa Inu</h3><p>Großer japanischer Molosser mit kräftigem Körper, kurzem Fell und breitem Kopf.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="tosa-inu" aria-label="Tosa Inu vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article><article class="atlas-card" data-atlas-card="West Highland White Terrier Westie West Highland Terrier"><a class="atlas-card-link" href="hundeatlas/west-highland-white-terrier.html"><div class="atlas-card-image"><img src="assets/atlas/west-highland-white-terrier-side.webp" srcset="assets/atlas/west-highland-white-terrier-side-small.webp 550w, assets/atlas/west-highland-white-terrier-side.webp 1100w" sizes="(max-width: 700px) 90vw, 420px" width="1100" height="820" alt="West Highland White Terrier – Seite, KI-generierte Illustration" loading="lazy" decoding="async"></div><div class="atlas-card-content"><span class="eyebrow">Großbritannien · FCI 85</span><h3>West Highland White Terrier</h3><p>Kleiner, kompakter weißer Terrier mit rauem Fell und aufrechten Ohren.</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="west-highland-white-terrier" aria-label="West Highland White Terrier vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article></div>
 
     </section>
     <!-- BLOCK END: Atlasübersicht -->
   </main>
   <footer class="site-footer wrap" data-layout-src="templates/site-footer.html" data-embedded>
-    <!-- BLOCK START: Gemeinsame Fußzeilenmarke -->
-    <a class="footer-brand" href="./">SACHKUNDE<span>Für Mensch &amp; Hund. / NRW</span></a>
-    <!-- BLOCK END: Gemeinsame Fußzeilenmarke -->
-    <p class="footer-scope">Aktuell gibt es die Lernhilfe nur für NRW. Weitere Bundesländer können auf Anfrage ergänzt
-      werden. <a
-        href="mailto:kontakt@design-code-repeat.de?subject=Sachkundenachweis%20f%C3%BCr%20Hunde%20%28Bundesland%29">Erweiterung
-        per E-Mail anfragen</a> – bitte das Bundesland im Betreff angeben.</p>
+  <!-- BLOCK START: Gemeinsame Fußzeilenmarke -->
+  <a class="footer-brand" href="./">SACHKUNDE<span>Für Mensch &amp; Hund. / NRW</span></a>
+  <!-- BLOCK END: Gemeinsame Fußzeilenmarke -->
+  <p class="footer-scope">Aktuell gibt es die Lernhilfe nur für NRW. Weitere Bundesländer können auf Anfrage ergänzt
+    werden. <a
+      href="mailto:kontakt@design-code-repeat.de?subject=Sachkundenachweis%20f%C3%BCr%20Hunde%20%28Bundesland%29">Erweiterung
+      per E-Mail anfragen</a> – bitte das Bundesland im Betreff angeben.</p>
 
-    <p class="footer-credit">© 2026 Benjamin Bennewitz <a class="developer-tag" href="https://design-code-repeat.de/"
-        aria-label="Entwicklung und Design: Benjamin Bennewitz">[B²]</a></p>
-    <nav aria-label="Rechtliches und Informationen"><a href="./" data-open-release aria-haspopup="dialog">Was ist
-        neu?</a><a href="./#geschichte" data-open-story aria-haspopup="dialog">Die Geschichte hinter dem Trainer</a><a
-        href="quellen.html">Originalquellen</a><a href="gut-zu-wissen.html">Gut zu wissen</a><a
-        href="hundewissen.html">Haltung &amp; Recht</a><a href="impressum.html">Impressum</a><a
-        href="datenschutz.html">Datenschutz</a><a href="lernen.html#trainer" class="action-link">Zum Lernen <span
-          class="action-arrow action-arrow--up">↑</span></a>
-    </nav>
-  </footer>
+  <p class="footer-credit">© 2026 Benjamin Bennewitz <a class="developer-tag" href="https://design-code-repeat.de/"
+      aria-label="Entwicklung und Design: Benjamin Bennewitz">[B²]</a></p>
+  <nav aria-label="Rechtliches und Informationen"><a href="./" data-open-release aria-haspopup="dialog">Was ist
+      neu?</a><a href="./#geschichte" data-open-story aria-haspopup="dialog">Die Geschichte hinter dem Trainer</a><a
+      href="quellen.html">Originalquellen</a><a href="gut-zu-wissen.html">Gut zu wissen</a><a
+      href="hundewissen.html">Haltung &amp; Recht</a><a href="impressum.html">Impressum</a><a
+      href="datenschutz.html">Datenschutz</a><a href="lernen.html#trainer" class="action-link">Zum Lernen <span
+        class="action-arrow action-arrow--up">↑</span></a>
+  </nav>
+</footer>
   <script src="scripts/ui/include.js?v=10" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
   <script src="scripts/ui/shared.js?v=68" defer></script>

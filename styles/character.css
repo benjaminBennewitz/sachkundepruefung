@@ -240,11 +240,8 @@
   .site-header.wrap {
     width: 100%;
     padding: 14px max(var(--page-gutter), calc((100% - 1440px) / 2));
-    background: var(--nav-bg);
     border: 0;
     color: var(--text);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
-    border-bottom: 1px solid var(--line);
   }
 
   .site-header .brand {
@@ -386,7 +383,6 @@
   .site-header .icon-button {
     border: 1px solid var(--nav-line);
     border-radius: var(--utility-radius);
-    background: transparent;
     color: var(--text);
   }
 
