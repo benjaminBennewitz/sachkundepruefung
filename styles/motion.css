@@ -175,26 +175,9 @@
     transition: var(--interaction) !important;
   }
 
-  /* Auch bei Navigation ohne Snapshot sichtbar. Die Lernansicht startet erst, wenn sie bereit ist. */
-  body:not(.learning-page)>main,
-  .learning-page:not(.tv-mode) #trainer[data-ready]>.learning-layout {
-    animation: page-arrival 380ms cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
-  }
-
+  /* Sichtbare Seiteninhalte werden beim ersten Paint vollständig dargestellt. */
   .learning-page #trainer[data-loading=''] .trainer-loading {
     animation-delay: 400ms;
-  }
-
-  @keyframes page-arrival {
-    from {
-      opacity: 0.25;
-      translate: 0 18px;
-    }
-
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
   }
 
   #inhalt .atlas-image-frame:not([hidden]) {

@@ -107,8 +107,11 @@
    * @returns {Promise<void> | undefined} Abschluss der optionalen Profilwahl.
    */
   function bindLayoutControls() {
-    /* Das Release wird vor Geschichte, Grundlagen und allen weiteren Dialogen eingereiht. */
-    void ui.bindRelease(modal, { automatic: !document.body?.hasAttribute('data-manual-updates') });
+    /* Neuigkeiten werden nur auf der Startseite automatisch und nach dem Laden eingeplant. */
+    void ui.bindRelease(modal, {
+      automatic: document.body?.hasAttribute('data-auto-updates') === true,
+      delay: 3000
+    });
     const learnersReady = ui.bindLearners?.(modal);
     ui.bindAccessibility(modal);
     bindAbout();

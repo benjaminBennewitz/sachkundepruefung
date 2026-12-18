@@ -160,7 +160,11 @@
         script.addEventListener('error', reject, { once: true });
         document.head.append(script);
       });
-    questionScripts ??= Promise.all([loadScript(root.dataset.questionScript), loadScript(root.dataset.coreScript)])
+    questionScripts ??= Promise.all([
+      loadScript(root.dataset.questionScript),
+      loadScript(root.dataset.coreScript),
+      loadScript(root.dataset.regionalScript)
+    ])
       .then(() => loadScript(root.dataset.exampleScript));
     return questionScripts;
   }

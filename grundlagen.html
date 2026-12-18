@@ -21,9 +21,9 @@
   <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
-  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/tokens.css?v=66">
+  <link rel="preload" href="assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css?v=67">
   <link rel="stylesheet" href="styles/interface.css?v=55">
   <link rel="stylesheet" href="styles/navigation.css?v=84">
   <link rel="stylesheet" href="styles/character.css?v=72">
@@ -33,12 +33,12 @@
   <link rel="stylesheet" href="styles/magazine.css?v=96">
 
   <link rel="stylesheet" href="styles/foundations.css?v=68">
-  <link rel="stylesheet" href="styles/studio.css?v=4">
+  <link rel="stylesheet" href="styles/studio.css?v=5">
   <link rel="stylesheet" href="styles/lesebuch.css?v=3">
   <link rel="stylesheet" href="styles/companion.css?v=3">
   <script src="scripts/ui/learner-state.js?v=97" defer></script>
   <script src="scripts/ui/companion.js?v=3" defer></script>
-  <link rel="stylesheet" href="styles/motion.css?v=3">
+  <link rel="stylesheet" href="styles/motion.css?v=4">
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -128,7 +128,7 @@
         <p class="masthead-deck">Ein guter Anfang. Für euch beide.</p>
         <a class="read-start" href="#einzug">Zum ersten Kapitel <span aria-hidden="true">↓</span></a>
       </div>
-      <figure class="masthead-image"><img src="assets/public/zwei-hunde.webp" width="1200" height="900"
+      <figure class="masthead-image"><img src="assets/public/zwei-hunde.webp" srcset="assets/public/zwei-hunde-720.webp 720w, assets/public/zwei-hunde.webp 1200w" sizes="(max-width: 720px) 94vw, 55vw" width="1200" height="900"
           alt="Zwei Hunde ruhen nebeneinander auf einer sonnigen Terrasse." loading="eager" fetchpriority="high"
           decoding="async">
       </figure>
@@ -172,8 +172,8 @@
               Begleitung in einen neuen Alltag einfinden.</p>
           </div>
           <figure class="editorial-photo">
-            <div class="editorial-photo-frame"><img src="assets/public/huendin-ruhe.webp" width="1200" height="675"
-                alt="Eine Hündin liegt zu Hause entspannt." loading="lazy" decoding="async"></div>
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-ruhe.webp" srcset="assets/public/huendin-ruhe-720.webp 720w, assets/public/huendin-ruhe.webp 1200w" sizes="(max-width: 720px) 92vw, 550px" width="1200" height="675"
+                alt="Eine Hündin liegt zu Hause entspannt." loading="lazy" fetchpriority="low" decoding="async"></div>
           </figure>
         </article>
         <article class="editorial-spread" id="chapter-lernen-verstehen" data-foundations-chapter>
@@ -198,8 +198,8 @@
               verantwortlichen Vorbereitung.</p>
           </div>
           <figure class="editorial-photo">
-            <div class="editorial-photo-frame"><img src="assets/public/huendin-miteinander.webp" width="1200"
-                height="595" alt="Die Hündin in einer gemeinsamen Alltagssituation." loading="lazy" decoding="async">
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-miteinander.webp" srcset="assets/public/huendin-miteinander-720.webp 720w, assets/public/huendin-miteinander.webp 1200w" sizes="(max-width: 720px) 92vw, 550px" width="1200"
+                height="595" alt="Die Hündin in einer gemeinsamen Alltagssituation." loading="lazy" fetchpriority="low" decoding="async">
             </div>
           </figure>
         </article>
@@ -221,8 +221,8 @@
               die Annahme, dass bisher immer alles gut gegangen ist.</p>
           </div>
           <figure class="editorial-photo">
-            <div class="editorial-photo-frame"><img src="assets/public/huendin-auge.webp" width="1100" height="825"
-                alt="Nahaufnahme des Auges der Hündin." loading="lazy" decoding="async"></div>
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-auge.webp" srcset="assets/public/huendin-auge-720.webp 720w, assets/public/huendin-auge.webp 1100w" sizes="(max-width: 720px) 92vw, 550px" width="1100" height="825"
+                alt="Nahaufnahme des Auges der Hündin." loading="lazy" fetchpriority="low" decoding="async"></div>
           </figure>
         </article>
         <article class="editorial-spread" id="chapter-unterwegs" data-foundations-chapter>
@@ -243,8 +243,8 @@
               Ausstattung ergänzen sich so zu einem Alltag, in dem du dich auf deinen Hund konzentrieren kannst.</p>
           </div>
           <figure class="editorial-photo">
-            <div class="editorial-photo-frame"><img src="assets/public/huendin-strand.webp?v=62" width="1000"
-                height="1333" alt="Hündin von hinten am Strand mit Blick auf das Wasser." loading="lazy"
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-strand.webp?v=62" srcset="assets/public/huendin-strand-720.webp 720w, assets/public/huendin-strand.webp?v=62 1000w" sizes="(max-width: 720px) 92vw, 550px" width="1000"
+                height="1333" alt="Hündin von hinten am Strand mit Blick auf das Wasser." loading="lazy" fetchpriority="low"
                 decoding="async"></div>
           </figure>
         </article>
@@ -267,8 +267,8 @@
             </p>
           </div>
           <figure class="editorial-photo editorial-photo--paws">
-            <div class="editorial-photo-frame"><img src="assets/public/huendin-pfote.webp" width="1000" height="1333"
-                alt="Pfote der schlafenden Hündin auf dem Sofa." loading="lazy" decoding="async"></div>
+            <div class="editorial-photo-frame"><img src="assets/public/huendin-pfote.webp" srcset="assets/public/huendin-pfote-720.webp 720w, assets/public/huendin-pfote.webp 1000w" sizes="(max-width: 720px) 92vw, 550px" width="1000" height="1333"
+                alt="Pfote der schlafenden Hündin auf dem Sofa." loading="lazy" fetchpriority="low" decoding="async"></div>
           </figure>
         </article>
         <aside class="editorial-endnote">
@@ -325,9 +325,9 @@
   <script src="scripts/ui/navigation.js?v=77" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=59" defer></script>
-  <script src="scripts/ui/release.js?v=97" defer></script>
+  <script src="scripts/ui/release.js?v=98" defer></script>
   <script src="scripts/ui/page-tools.js?v=78" defer></script>
-  <script src="scripts/ui/common.js?v=91" defer></script>
+  <script src="scripts/ui/common.js?v=92" defer></script>
   <script src="scripts/ui/controls.js?v=67" defer></script>
 </body>
 

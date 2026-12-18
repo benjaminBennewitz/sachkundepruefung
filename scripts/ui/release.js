@@ -210,11 +210,14 @@
   }
 
   /**
-   * Bindet manuelle Update-Zugänge und reiht ein neues Release vor den übrigen Einstiegen ein.
+   * Bindet manuelle Update-Zugänge und optional eine verzögerte automatische Anzeige.
    * @param {Modal} modal Gemeinsame native Dialogsteuerung.
-   * @returns {Promise<void>} Abschluss des gegebenenfalls automatisch angezeigten Updates.
+   * @param {object} [options] Automatische Anzeige und Wartezeit nach dem Laden.
+   * @param {boolean} [options.automatic] Ob ein neues Release automatisch erscheint.
+   * @param {number} [options.delay] Wartezeit in Millisekunden.
+   * @returns {Promise<void>} Abschluss der Bindung bzw. einer sofortigen Anzeige.
    */
-  ui.bindRelease = async (modal, { automatic = true } = {}) => {
+  ui.bindRelease = async (modal, { automatic = true, delay = 0 } = {}) => {
     let opening = false;
 
     /**
@@ -256,7 +259,26 @@
           await openUpdate(link);
         });
     }
-    /* Die Anmeldung erfolgt vor dem ersten await dieser Bindung und behält dadurch ihren Vorrang. */
-    if (automatic && seenVersion() !== release.version) await openUpdate();
+    if (!automatic || seenVersion() === release.version) return;
+    if (!delay) {
+      await openUpdate();
+      return;
+    }
+
+    /* Andere Dialoge und bereits begonnene Bedienung haben Vorrang. */
+    let interacted = false;
+    const controller = new AbortController();
+    const markInteraction = () => { interacted = true; controller.abort(); };
+    for (const event of ['pointerdown', 'keydown', 'scroll']) {
+      window.addEventListener(event, markInteraction, { once: true, passive: true, signal: controller.signal });
+    }
+    const schedule = () => window.setTimeout(() => {
+      controller.abort();
+      if (interacted || document.hidden || window.location.hash ||
+          document.querySelector('dialog[open]') || seenVersion() === release.version) return;
+      void openUpdate();
+    }, delay);
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
   };
 })(window.LHUNDG_UI_PARTS);

@@ -481,7 +481,7 @@
   aspect-ratio: 1;
   width: 100%;
   border-radius: 50%;
-  background: url('../assets/public/profilhunde.png') 0 0/300% 200% no-repeat;
+  background: url('../assets/public/profilhunde.webp') 0 0/300% 200% no-repeat;
 }
 
 .dog-face[data-current-dog='ice'] {

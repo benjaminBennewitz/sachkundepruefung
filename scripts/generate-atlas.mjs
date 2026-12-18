@@ -25,9 +25,11 @@ const pageName = breed => `hundeatlas/${breed.slug}.html`;
 const imagePath = (breed, view, small = false) => `assets/atlas/${breed.slug}-${view}${small ? '-small' : ''}.webp`;
 
 /** Erzeugt eine responsive lokale Darstellung mit festem Bildformat. */
-function image(breed, view, eager = false, size = '700px', root = '') {
+function image(breed, view, eager = false, size = '700px', root = '', thumbnail = false) {
   const path = root + imagePath(breed, view.id);
-  return `<img src="${path}" srcset="${root}${imagePath(breed, view.id, true)} 550w, ${path} 1100w" sizes="(max-width: 700px) 90vw, ${size}" width="${breed.images.width}" height="${breed.images.height}" alt="${escape(breed.name)} – ${escape(view.label)}, KI-generierte Illustration" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  const small = root + imagePath(breed, view.id, true);
+  const source = thumbnail ? `src="${small}"` : `src="${path}" srcset="${small} 550w, ${path} 1100w" sizes="(max-width: 700px) 90vw, ${size}"`;
+  return `<img ${source} width="${breed.images.width}" height="${breed.images.height}" alt="${escape(breed.name)} – ${escape(view.label)}, KI-generierte Illustration" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ' fetchpriority="low"'}>`;
 }
 
 /** Erzeugt die gemeinsame Profilgalerie. Markierungen sind perspektivbezogene Daten. */
@@ -184,11 +186,11 @@ function overview() {
     <!-- BLOCK START: Atlasübersicht -->
     <header class="atlas-overview-hero">
       <div class="atlas-overview-copy"><p class="eyebrow">${profiles.length} Rassen · Körperbau und Haltung</p><h1>Hundeatlas<span class="atlas-title-dot">.</span></h1><p class="atlas-lead">Vom Chihuahua bis zum Wolfshund. Entdecke Körperbau, Verhalten und Haltung jeder Rasse.</p><a class="atlas-explore" href="#atlasDirectoryTitle">Alle Rassen ansehen <span aria-hidden="true">↓</span></a></div>
-      <a class="atlas-cover" href="hundeatlas/rottweiler.html"><img src="assets/atlas/rottweiler-front.webp" width="1100" height="820" alt="Rottweiler von vorne, KI-generierte Illustration"><span>Rottweiler entdecken ↗</span></a>
+      <a class="atlas-cover" href="hundeatlas/rottweiler.html"><img src="assets/atlas/rottweiler-front.webp" srcset="assets/atlas/rottweiler-front-small.webp 550w, assets/atlas/rottweiler-front.webp 1100w" sizes="(max-width: 720px) 94vw, 45vw" fetchpriority="high" width="1100" height="820" alt="Rottweiler von vorne, KI-generierte Illustration"><span>Rottweiler entdecken ↗</span></a>
     </header>
     <section class="atlas-directory" aria-labelledby="atlasDirectoryTitle"><div class="atlas-directory-top"><div><p class="eyebrow">Rassen entdecken</p><h2 id="atlasDirectoryTitle">Rasseprofile</h2><p class="microcopy atlas-directory-count" data-atlas-count aria-live="polite">${profiles.length} ${profiles.length === 1 ? 'Rasseprofil' : 'Rasseprofile'}</p></div><div data-atlas-search-tools hidden><label for="atlasSearch">Rassen suchen</label><input id="atlasSearch" type="search" placeholder="Name oder Synonym" data-atlas-search></div></div>
       <button type="button" class="compare-open compare-directory" data-compare="" aria-haspopup="dialog" hidden>Rassen vergleichen</button>
-      <div class="atlas-cards">${profiles.map(breed => `<article class="atlas-card" data-atlas-card="${escape([breed.name, ...breed.aliases].join(' '))}"><a class="atlas-card-link" href="${pageName(breed)}"><div class="atlas-card-image">${image(breed, breed.images.views[0], false, '420px')}</div><div class="atlas-card-content"><span class="eyebrow">${escape(breed.origin)} · ${breed.fci ? `FCI ${breed.fci.standard}` : escape(breed.registry)}</span><h3>${escape(breed.name)}</h3><p>${escape(breed.intro)}</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="${escape(breed.slug)}" aria-label="${escape(breed.name)} vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>`).join('')}</div>
+      <div class="atlas-cards">${profiles.map(breed => `<article class="atlas-card" data-atlas-card="${escape([breed.name, ...breed.aliases].join(' '))}"><a class="atlas-card-link" href="${pageName(breed)}"><div class="atlas-card-image">${image(breed, breed.images.views[0], false, '420px', '', true)}</div><div class="atlas-card-content"><span class="eyebrow">${escape(breed.origin)} · ${breed.fci ? `FCI ${breed.fci.standard}` : escape(breed.registry)}</span><h3>${escape(breed.name)}</h3><p>${escape(breed.intro)}</p><span class="atlas-card-cta">Rasseprofil ansehen <span aria-hidden="true">→</span></span></div></a><button type="button" class="compare-open compare-card" data-compare="${escape(breed.slug)}" aria-label="${escape(breed.name)} vergleichen" aria-haspopup="dialog" hidden>Vergleichen</button></article>`).join('')}</div>
 
     </section>
     <!-- BLOCK END: Atlasübersicht -->
