@@ -11,7 +11,12 @@
   .companion button {pointer-events:auto}
   .companion-toggle:hover {outline:3px solid var(--accent-bg)}
   body .companion .companion-mute {width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;background:var(--surface);color:var(--text);border:1px solid var(--line);margin-right:6px;box-shadow:0 3px 14px #09193221}
-  .companion-mute:before {content:"";display:block;width:22px;height:22px;background:currentColor;margin:auto;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+  body .companion > button:is(.companion-mute,.companion-toggle):not([hidden]) {
+    display:grid;place-items:center;align-self:center;box-sizing:border-box;flex:none;
+    margin-block:0;line-height:1;position:static;transform:none;translate:none
+  }
+  body .companion .companion-mute svg {display:block;width:23px;height:23px;stroke:currentColor;fill:none;opacity:1}
+  body .companion .companion-toggle .dog-face {margin:0;display:block}
   body .companion .companion-mute:is(:hover,[aria-pressed=true]) {background:var(--accent);color:var(--on-accent)}
   .companion-message {position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(310px,calc(100vw - 40px));border-radius:18px 18px 4px 18px;padding:14px 18px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 5px 25px #0e213b29;font:550 .98rem/1.45 var(--body-font);pointer-events:none}
   #dog-tour .tour-links {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -39,7 +44,7 @@
   .companion:not(:hover,:focus-within) .companion-mute[aria-pressed=false] {opacity:0;pointer-events:none}
 }
 @media screen and (max-width:760px) {
-  body .companion .companion-toggle {width:48px;height:48px;padding:2px}
+  body .companion .companion-toggle,body .companion .companion-mute {width:48px;height:48px;min-height:48px;padding:2px}
   #dog-tour .tour-card {padding:14px}
   #dog-tour h2 {margin-top:10px;font-size:1.45rem}
   #dog-tour p {font-size:.92rem;margin-bottom:12px}

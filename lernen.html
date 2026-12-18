@@ -23,6 +23,8 @@
   <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon">
   <script src="scripts/ui/accessibility-state.js?v=56"></script>
   <script src="scripts/ui/theme.js?v=38"></script>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css?v=66">
   <link rel="stylesheet" href="styles/interface.css?v=54">
   <link rel="stylesheet" href="styles/navigation.css?v=84">
@@ -46,15 +48,48 @@
   <meta property="og:url" content="https://hunde-sachkundetrainer.de/nrw/lernen.html">
   <link rel="stylesheet" href="styles/studio.css?v=4">
   <link rel="stylesheet" href="styles/fokus.css?v=5">
-  <link rel="stylesheet" href="styles/companion.css?v=2">
-  <script src="scripts/ui/companion.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles/companion.css?v=3">
+  <script src="scripts/ui/companion.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles/motion.css?v=3">
 </head>
 
 <body class="learning-page" data-manual-updates>
   <a class="skip-link" href="#trainer">Zu den Fragen</a>
-  <header class="site-header wrap" data-layout-src="templates/site-header.html?v=11" id="geschichte">
+  <header class="site-header wrap" data-layout-src="templates/site-header.html?v=11" id="geschichte" data-embedded>
+  <!-- BLOCK START: Marke und Projekthinweise -->
+  <div class="header-brand-group">
+    <a class="brand" href="./" aria-label="Hunde-Sachkundetrainer NRW – Startseite">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 160 160" fill="none" focusable="false" aria-hidden="true">
+          <path class="brand-monogram" fill="currentColor"
+            d="M0 26C0 11 11 0 24 0S48 11 48 26V50C67 42 94 42 112 50V26C112 11 123 0 136 0S160 11 160 26V137C160 151 150 160 137 160C125 160 118 150 114 140L109 129C107 125 104 123 100 122C94 120 94 113 99 110C102 107 109 107 115 107C127 107 134 99 135 84C135 79 133 77 128 77L105 75C101 63 94 56 84 55C73 54 64 58 57 66C44 81 39 100 39 119L39 137C39 151 30 160 20 160C8 160 0 150 0 137Z" />
+          <path class="brand-accent" fill="currentColor" d="M44 160C52 148 64 139 77 139C91 139 103 148 111 160Z" />
+          <path fill="currentColor" d="M77 81C76 77 79 73 84 73S92 77 91 81C89 80 87 78 84 78S79 80 77 81Z" />
+        </svg>
+      </span>
+      <span class="brand-name">Hundesachkunde<span class="brand-sub">NRW · LERNTRAINER</span></span>
+    </a>
+    <div class="header-project">
+      <p>Wissen für Mensch &amp; Hund.</p>
+      <a href="impressum.html#haftung" data-open-about aria-haspopup="dialog">Über diese Lernhilfe</a>
+    </div>
+  </div>
+  <!-- BLOCK END: Marke und Projekthinweise -->
+  <nav class="header-nav" aria-label="Hauptnavigation">
     <a href="./">Startseite</a>
-    <div class="header-tools" role="group" aria-label="Lernstandswerkzeuge">
+    <a href="lernen.html#trainer" aria-current="page">Lernen</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="gut-zu-wissen.html">Gut zu wissen</a>
+    <a href="hundewissen.html">Haltung &amp; Recht</a>
+    <a href="hundeatlas.html">Hundeatlas</a>
+    <a href="quellen.html">Quellen</a>
+  </nav>
+  <button type="button" class="icon-button header-menu-toggle" aria-label="Menü öffnen" aria-haspopup="dialog" aria-expanded="false">☰</button><div class="header-tools header-actions"><div class="header-utilities"><button class="icon-button" type="button" aria-label="Über PayPal unterstützen" data-open-support><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Über PayPal unterstützen</span></button></div><div class="header-learning-tools" role="group" aria-label="Lernstandswerkzeuge">
       <button class="icon-button"
         type="button" aria-label="Lernstand laden" id="importTrigger"><svg class="" width="20" height="20"
           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -72,8 +107,24 @@
           stroke-linejoin="round" aria-hidden="true">
           <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
         </svg><span class="tool-tip" aria-hidden="true">Diesen Lernbereich zurücksetzen</span></button>
-    </div>
-  </header>
+    </div><div class="header-display-tools" role="group" aria-label="Darstellung">
+      <button class="icon-button" type="button" aria-label="Farbschema wechseln" id="themeToggle" data-display-setting><svg class="theme-sun"
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+        </svg><svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Farbschema wechseln</span></button><button class="icon-button"
+        type="button" data-display-setting data-open-accessibility aria-label="Barrierefreiheit einstellen" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="4" r="2" />
+          <path d="M4 8h16m-8 0v6m0 0-4 7m4-7 4 7M8 8l1 6m7-6-1 6" />
+        </svg><span class="tool-tip" aria-hidden="true">Barrierefreiheit</span></button>
+    </div></div>
+</header>
   <dialog id="examStartCountdown" class="exam-start-countdown" aria-labelledby="examStartTitle">
     <p id="examStartTitle">Der Test beginnt</p>
     <p id="examStartDigit" role="status" aria-atomic="true"></p>
@@ -314,7 +365,7 @@
         href="quellen.html">Originalquellen</a> kannst du auch ohne JavaScript öffnen.</p>
   </noscript>
   <script src="scripts/ui/learner-state.js?v=97" defer></script>
-  <script src="scripts/ui/include.js?v=7" defer></script>
+  <script src="scripts/ui/include.js?v=10" defer></script>
   <script src="scripts/site-config.js?v=38" defer></script>
   <script src="scripts/ui/shared.js?v=69" defer></script>
   <script src="scripts/ui/modal.js?v=89" defer></script>
@@ -322,10 +373,10 @@
   <script src="scripts/ui/toast-item.js?v=67" defer></script>
   <script src="scripts/ui/toasts.js?v=38" defer></script>
   <script src="scripts/ui/support.js?v=38" defer></script>
-  <script src="scripts/ui/navigation.js?v=76" defer></script>
+  <script src="scripts/ui/navigation.js?v=77" defer></script>
   <script src="scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="scripts/ui/accessibility-panel.js?v=59" defer></script>
-  <script src="scripts/ui/release.js?v=98" defer></script>
+  <script src="scripts/ui/release.js?v=97" defer></script>
   <script src="scripts/ui/page-tools.js?v=78" defer></script>
   <script src="scripts/ui/learner-panel.js?v=97" defer></script>
   <script src="scripts/ui/common.js?v=91" defer></script>

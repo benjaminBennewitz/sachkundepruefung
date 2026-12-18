@@ -116,6 +116,16 @@
     const root = node(document.body,'aside','','companion');
     const mute = node(root,'button','','companion-mute');
     mute.hidden = !find('#questionStage');
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns,'svg');
+    for (const [attr,value] of Object.entries({viewBox:'0 0 24 24',width:23,height:23,fill:'none',
+      stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) {
+      icon.setAttribute(attr,value);
+    }
+    const path = document.createElementNS(ns,'path');
+    path.setAttribute('d','M2 9h5l5-5v16l-5-5H2z M16 9l6 6m0-6-6 6');
+    icon.append(path);
+    mute.append(icon);
     const toggle = node(root,'button','','companion-toggle');
     const face = node(toggle,'span','','dog-face');
     const message = node(root,'div','','companion-message');

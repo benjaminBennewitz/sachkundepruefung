@@ -21,7 +21,7 @@ function bindHeaderNavigation() {
   const project = header.querySelector('.header-project');
   const displayTools = actions.querySelector('.header-display-tools');
   const panel = document.createElement('div');
-  const toggle = document.createElement('button');
+  const toggle = header.querySelector('.header-menu-toggle') || document.createElement('button');
   const overlay = document.createElement('dialog');
   const topbar = document.createElement('div');
   const title = document.createElement('h2');

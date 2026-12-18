@@ -21,6 +21,8 @@
   <link rel="shortcut icon" href="../favicon.ico?v=2" type="image/x-icon">
   <script src="../scripts/ui/accessibility-state.js?v=56"></script>
   <script src="../scripts/ui/theme.js?v=38"></script>
+  <link rel="preload" href="../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles/tokens.css?v=66">
   <link rel="stylesheet" href="../styles/interface.css?v=54">
   <link rel="stylesheet" href="../styles/navigation.css?v=84">
@@ -32,16 +34,84 @@
   <link rel="stylesheet" href="../styles/magazine.css?v=95">
   <link rel="stylesheet" href="../styles/atlas.css?v=6">
   <link rel="stylesheet" href="../styles/studio.css?v=4">
-  <link rel="stylesheet" href="../styles/companion.css?v=2">
+  <link rel="stylesheet" href="../styles/companion.css?v=3">
   <script src="../scripts/ui/learner-state.js?v=97" defer></script>
-  <script src="../scripts/ui/companion.js?v=2" defer></script>
+  <script src="../scripts/ui/companion.js?v=3" defer></script>
   <link rel="stylesheet" href="../styles/atlas-studio.css?v=2">
+  <link rel="stylesheet" href="../styles/motion.css?v=3">
 </head>
 
 <body><a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header class="site-header wrap" data-layout-src="../templates/site-header.html?v=11">
-    <nav aria-label="Hauptnavigation"><a href=".././">Startseite</a> · <a href="../hundeatlas.html">Hundeatlas</a></nav>
-  </header>
+  <header class="site-header wrap" data-layout-src="../templates/site-header.html?v=11" data-embedded>
+  <!-- BLOCK START: Marke und Projekthinweise -->
+  <div class="header-brand-group">
+    <a class="brand" href=".././" aria-label="Hunde-Sachkundetrainer NRW – Startseite">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 160 160" fill="none" focusable="false" aria-hidden="true">
+          <path class="brand-monogram" fill="currentColor"
+            d="M0 26C0 11 11 0 24 0S48 11 48 26V50C67 42 94 42 112 50V26C112 11 123 0 136 0S160 11 160 26V137C160 151 150 160 137 160C125 160 118 150 114 140L109 129C107 125 104 123 100 122C94 120 94 113 99 110C102 107 109 107 115 107C127 107 134 99 135 84C135 79 133 77 128 77L105 75C101 63 94 56 84 55C73 54 64 58 57 66C44 81 39 100 39 119L39 137C39 151 30 160 20 160C8 160 0 150 0 137Z" />
+          <path class="brand-accent" fill="currentColor" d="M44 160C52 148 64 139 77 139C91 139 103 148 111 160Z" />
+          <path fill="currentColor" d="M77 81C76 77 79 73 84 73S92 77 91 81C89 80 87 78 84 78S79 80 77 81Z" />
+        </svg>
+      </span>
+      <span class="brand-name">Hundesachkunde<span class="brand-sub">NRW · LERNTRAINER</span></span>
+    </a>
+    <div class="header-project">
+      <p>Wissen für Mensch &amp; Hund.</p>
+      <a href="../impressum.html#haftung" data-open-about aria-haspopup="dialog">Über diese Lernhilfe</a>
+    </div>
+  </div>
+  <!-- BLOCK END: Marke und Projekthinweise -->
+  <nav class="header-nav" aria-label="Hauptnavigation">
+    <a href=".././">Startseite</a>
+    <a href="../lernen.html#trainer">Lernen</a>
+    <a href="../grundlagen.html">Grundlagen</a>
+    <a href="../gut-zu-wissen.html">Gut zu wissen</a>
+    <a href="../hundewissen.html">Haltung &amp; Recht</a>
+    <a href="../hundeatlas.html" aria-current="location">Hundeatlas</a>
+    <a href="../quellen.html">Quellen</a>
+  </nav>
+  <button type="button" class="icon-button header-menu-toggle" aria-label="Menü öffnen" aria-haspopup="dialog" aria-expanded="false">☰</button><div class="header-tools header-actions"><div class="header-utilities"><button class="icon-button" type="button" aria-label="Über PayPal unterstützen" data-open-support><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Über PayPal unterstützen</span></button></div><div class="header-learning-tools" role="group" aria-label="Lernstandswerkzeuge">
+      <!-- BLOCK START: Lernstandswerkzeuge -->
+      <a class="icon-button" aria-label="Lernstand laden – im Trainer" href="../lernen.html?action=import"><svg
+          class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m-4 4 4-4 4 4M5 16v5h14v-5" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernstand laden</span></a><a class="icon-button"
+        aria-label="Lernstand sichern – im Trainer" href="../lernen.html?action=export"><svg class="" width="20"
+          height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernstand sichern</span></a><a class="icon-button"
+        aria-label="Lernbereich zurücksetzen" aria-haspopup="dialog" href="../lernen.html?action=reset" data-header-reset><svg class=""
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+        </svg><span class="tool-tip" aria-hidden="true">Lernbereich zurücksetzen</span></a>
+      <!-- BLOCK END: Lernstandswerkzeuge -->
+    </div><div class="header-display-tools" role="group" aria-label="Darstellung">
+      <button class="icon-button" type="button" aria-label="Farbschema wechseln" id="themeToggle" data-display-setting><svg class="theme-sun"
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+        </svg><svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+        </svg><span class="tool-tip" aria-hidden="true">Farbschema wechseln</span></button><button class="icon-button"
+        type="button" data-display-setting data-open-accessibility aria-label="Barrierefreiheit einstellen" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="4" r="2" />
+          <path d="M4 8h16m-8 0v6m0 0-4 7m4-7 4 7M8 8l1 6m7-6-1 6" />
+        </svg><span class="tool-tip" aria-hidden="true">Barrierefreiheit</span></button>
+    </div></div>
+</header>
   <main id="inhalt" class="atlas wrap" tabindex="-1">
     <!-- BLOCK START: Rasseprofil und Bildgalerie -->
     <article itemscope itemtype="https://schema.org/Article">
@@ -165,10 +235,25 @@
       </div>
     </article>
   </main>
-  <footer class="site-footer wrap" data-layout-src="../templates/site-footer.html">
-    <nav aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav>
-  </footer>
-  <script src="../scripts/ui/include.js?v=8" defer></script>
+  <footer class="site-footer wrap" data-layout-src="../templates/site-footer.html" data-embedded>
+  <!-- BLOCK START: Gemeinsame Fußzeilenmarke -->
+  <a class="footer-brand" href=".././">SACHKUNDE<span>Für Mensch &amp; Hund. / NRW</span></a>
+  <!-- BLOCK END: Gemeinsame Fußzeilenmarke -->
+  <p class="footer-scope">Aktuell gibt es die Lernhilfe nur für NRW. Weitere Bundesländer können auf Anfrage ergänzt
+    werden. <a
+      href="mailto:kontakt@design-code-repeat.de?subject=Sachkundenachweis%20f%C3%BCr%20Hunde%20%28Bundesland%29">Erweiterung
+      per E-Mail anfragen</a> – bitte das Bundesland im Betreff angeben.</p>
+
+  <p class="footer-credit">© 2026 Benjamin Bennewitz <a class="developer-tag" href="https://design-code-repeat.de/"
+      aria-label="Entwicklung und Design: Benjamin Bennewitz">[B²]</a></p>
+  <nav aria-label="Rechtliches und Informationen"><a href=".././" data-open-release aria-haspopup="dialog">Was ist
+      neu?</a><a href=".././#geschichte" data-open-story aria-haspopup="dialog">Die Geschichte hinter dem Trainer</a><a
+      href="../quellen.html">Originalquellen</a><a href="../gut-zu-wissen.html">Gut zu wissen</a><a
+      href="../hundewissen.html">Haltung &amp; Recht</a><a href="../impressum.html">Impressum</a><a
+      href="../datenschutz.html">Datenschutz</a><a href="../lernen.html#trainer" class="action-link">Zum Lernen <span class="action-arrow action-arrow--up">↑</span></a>
+  </nav>
+</footer>
+  <script src="../scripts/ui/include.js?v=10" defer></script>
   <script src="../scripts/site-config.js?v=38" defer></script>
   <script src="../scripts/ui/shared.js?v=68" defer></script>
   <script src="../scripts/ui/modal.js?v=89" defer></script>
@@ -176,16 +261,16 @@
   <script src="../scripts/ui/toast-item.js?v=67" defer></script>
   <script src="../scripts/ui/toasts.js?v=38" defer></script>
   <script src="../scripts/ui/support.js?v=38" defer></script>
-  <script src="../scripts/ui/navigation.js?v=76" defer></script>
+  <script src="../scripts/ui/navigation.js?v=77" defer></script>
   <script src="../scripts/ui/accessibility-speech.js?v=55" defer></script>
   <script src="../scripts/ui/accessibility-panel.js?v=59" defer></script>
-  <script src="../scripts/ui/release.js?v=98" defer></script>
+  <script src="../scripts/ui/release.js?v=97" defer></script>
   <script src="../scripts/ui/page-tools.js?v=79" defer></script>
   <script src="../scripts/ui/common.js?v=91" defer></script>
   <script src="../scripts/atlas/profile.js?v=1" defer></script>
   <script src="../scripts/atlas/size.js?v=4" defer></script>
   <script src="../scripts/atlas/scales.js?v=1" defer></script>
-  <script src="../scripts/atlas/compare.js?v=1" defer></script>
+  <script src="../scripts/atlas/compare.js?v=2" defer></script>
 </body>
 
 </html>

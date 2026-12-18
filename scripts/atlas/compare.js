@@ -42,6 +42,12 @@
     const button = document.querySelector('.compare-directory');
     if (button) button.textContent = chosen.length ? 'Vergleich öffnen · ' + chosen.length + '/3' : 'Rassen vergleichen';
   }
+  function reveal() {
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    body.getAnimations().forEach(animation => animation.cancel());
+    body.animate([{opacity:.74,translate:'0 4px'}, {opacity:1,translate:'0 0'}],
+      {duration:165,easing:'ease-out'});
+  }
   function picker(index) {
     body.replaceChildren();
     title.textContent = 'Rasse auswählen';
@@ -74,6 +80,7 @@
     filter();
     dialog.scrollTop = 0;
     search.focus({preventScroll:true});
+    reveal();
   }
   function render(suggestion) {
     if (!chosen.length) return picker(0);
@@ -162,6 +169,7 @@
     }
     dialog.scrollTop = 0;
     title.focus({preventScroll:true});
+    reveal();
   }
   for (const button of document.querySelectorAll('[data-compare]')) {
     button.hidden = false;

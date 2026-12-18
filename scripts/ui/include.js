@@ -106,11 +106,15 @@
    * @returns {Promise<void>} Einfügen des Fragments oder Erhalt der Ersatzlinks im Fehlerfall.
    */
   async function loadFragment(slot) {
+    if (slot.hasAttribute?.('data-embedded')) {
+      slot.removeAttribute('data-layout-src');
+      return;
+    }
     const path = slot.dataset.layoutSrc;
     try {
       const response = await fetch(path, {
         mode: 'same-origin',
-        cache: slot.tagName === 'HEADER' ? 'no-cache' : 'default',
+        cache: 'default',
         credentials: 'same-origin',
         signal: AbortSignal.timeout(8000)
       });
@@ -139,6 +143,14 @@
       console.error(`Der gemeinsame Seitenbereich konnte nicht geladen werden: ${path}`, error);
     }
   }
+
+  // Bei reduzierter Bewegung und im TV-Modus auch den Snapshot-Übergang überspringen.
+  function checkMotion(event) {
+    if (event.viewTransition && (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        document.body.classList.contains('tv-mode'))) event.viewTransition.skipTransition();
+  }
+  window.addEventListener?.('pageswap', checkMotion);
+  window.addEventListener?.('pagereveal', checkMotion);
 
   window.LHUNDG_LAYOUT_READY = Promise.all(
     Array.from(document.querySelectorAll('[data-layout-src]'), loadFragment)

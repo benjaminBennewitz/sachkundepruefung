@@ -5,6 +5,7 @@
  * @description Erzeugt statische, indexierbare Atlas-Seiten aus geprüften Profilen; niemals Bestandteil des Deployments.
  * @author Benjamin Bennewitz [B²]
  */
+import { renderLayout } from './render-layout.mjs';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { projectRoot } from './config.mjs';
@@ -187,7 +188,7 @@ function overview() {
 function writePage(page, title, description, content, scripts) {
   const root = page.includes('/') ? '../' : '';
   const values = {ROOT: root, REGISTER_STYLE: scripts.includes('profile') ? `  <link rel="stylesheet" href="${root}styles/magazine.css?v=95">` : '', PAGE: page, TITLE: escape(`${title} | Hunde-Sachkundetrainer`), DESCRIPTION: escape(description), CONTENT: content, SCRIPTS: scripts.map(name => `  <script src="${root}scripts/atlas/${name}.js?v=${name === 'size' ? 4 : 1}" defer></script>`).join('\n')};
-  const html = shell.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]).trimEnd() + '\n';
+  const html = renderLayout(shell.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]).trimEnd() + '\n', page);
   const path = resolve(projectRoot, page);
   if (checkOnly) {
     if (readFileSync(path, 'utf8').replace(/\r\n/g, '\n') !== html) throw new Error(`${page}: Atlas-Seite veraltet.`);
